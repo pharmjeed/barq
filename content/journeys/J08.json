@@ -1,0 +1,1479 @@
+{
+  "journey": {
+    "id": "J08",
+    "number": 8,
+    "title": "ورشة الحركة",
+    "guides": ["wamdah", "uqdah"],
+    "color": "#F2913D",
+    "icon": "⚙️",
+    "story": "حين انطفأ نور برق توقفت آلات الورشة التي تنقل هدايا العالم. جرّب مع ومضة وعقدة كيف تحرّك القوة والاتجاه الأشياء، وأعد تشغيل الآلات لتعود إلى برق شرارة جديدة.",
+    "skillSummary": "توقع الحركة ومقارنة التجارب",
+    "origin": "proposed"
+  },
+  "games": [
+    {
+      "id": "J08G01",
+      "journeyId": "J08",
+      "number": 1,
+      "title": "منحدر الكرات",
+      "skill": "توقع الحركة وتغيير عامل واحد",
+      "icon": "⚽",
+      "summary": "يختار الطفل ارتفاع بداية المنحدر ويترك الكرة دون دفع ليرى أين تتوقف على أرض مقسّمة إلى علامات، في نموذج مبسّط ثابت النتائج.",
+      "origin": "proposed",
+      "ideaStatus": "proposed",
+      "levels": [
+        {
+          "id": "J08G01L01",
+          "number": 1,
+          "title": "منخفض وعالٍ",
+          "source": "جرّب المنحدر المنخفض والعالي بكرة واحدة؛ شاهد أثر كل تجربة واحفظ علامتي التوقف.",
+          "steps": [
+            {
+              "type": "experiment",
+              "say": "اترك الكرة دون دفع من المُنحدَر المنخفض ثم من العالي، ولاحظ أين تتوقف.",
+              "settings": [
+                {
+                  "id": "r1",
+                  "label": "منخفض",
+                  "token": {"shape": "triangle", "color": "#6FA84B", "size": 0.7, "label": "١", "say": "منحدر منخفض"},
+                  "outcome": 2
+                },
+                {
+                  "id": "r3",
+                  "label": "عالٍ",
+                  "token": {"shape": "triangle", "color": "#6FA84B", "size": 1.1, "label": "٣", "say": "منحدر عالٍ"},
+                  "outcome": 6
+                }
+              ],
+              "scale": {"kind": "line", "min": 0, "max": 10},
+              "actor": {"emoji": "⚽"},
+              "goal": {"tryAll": true},
+              "hints": ["كل تجربة تترك علامة على الأرض. كم علامة تركت؟", "بقي منحدر لم تجربه بعد؛ اختره واضغط جرّب."],
+              "solution": [{"run": "r1"}, {"run": "r3"}]
+            }
+          ],
+          "success": "بقيت على الأرض علامتان: علامة المنحدر المنخفض قريبة، وعلامة العالي أبعد.",
+          "fixtureStatus": "draft"
+        },
+        {
+          "id": "J08G01L02",
+          "number": 2,
+          "title": "المنطقة القريبة",
+          "source": "أوصل الكرة إلى المنطقة القريبة باختيار المنحدر المنخفض من خيارين؛ النجاح عند توقفها داخل المنطقة.",
+          "steps": [
+            {
+              "type": "experiment",
+              "say": "أوصل الكرة إلى المنطقة القريبة. اختر ارتفاع المُنحدَر ثم اضغط جرّب.",
+              "settings": [
+                {
+                  "id": "r3",
+                  "label": "عالٍ",
+                  "token": {"shape": "triangle", "color": "#6FA84B", "size": 1.1, "label": "٣", "say": "منحدر عالٍ"},
+                  "outcome": 6
+                },
+                {
+                  "id": "r1",
+                  "label": "منخفض",
+                  "token": {"shape": "triangle", "color": "#6FA84B", "size": 0.7, "label": "١", "say": "منحدر منخفض"},
+                  "outcome": 2
+                }
+              ],
+              "scale": {"kind": "line", "min": 0, "max": 10, "zone": {"from": 1, "to": 3, "label": "المنطقة القريبة"}},
+              "actor": {"emoji": "⚽"},
+              "goal": {"zone": true},
+              "hints": ["جرّب ارتفاعًا ولاحظ أين توقفت الكرة.", "في هذه الورشة يوقف المنحدر المنخفض الكرة أقرب."],
+              "solution": [{"run": "r3"}, {"run": "r1"}]
+            }
+          ],
+          "success": "توقفت الكرة داخل المنطقة القريبة.",
+          "fixtureStatus": "draft"
+        },
+        {
+          "id": "J08G01L03",
+          "number": 3,
+          "title": "المنطقة البعيدة",
+          "source": "أوصلها إلى المنطقة البعيدة مع ثبات الكرة والسطح؛ اختر ارتفاعًا أعلى يطابق المنطقة.",
+          "steps": [
+            {
+              "type": "experiment",
+              "say": "الكرة نفسها والأرض نفسها. اختر الارتفاع الذي يوصل الكرة إلى المنطقة البعيدة.",
+              "settings": [
+                {
+                  "id": "r1",
+                  "label": "منخفض",
+                  "token": {"shape": "triangle", "color": "#6FA84B", "size": 0.7, "label": "١", "say": "منحدر منخفض"},
+                  "outcome": 2
+                },
+                {
+                  "id": "r3",
+                  "label": "عالٍ",
+                  "token": {"shape": "triangle", "color": "#6FA84B", "size": 1.1, "label": "٣", "say": "منحدر عالٍ"},
+                  "outcome": 6
+                },
+                {
+                  "id": "r4",
+                  "label": "أعلى",
+                  "token": {"shape": "triangle", "color": "#6FA84B", "size": 1.3, "label": "٤", "say": "منحدر أعلى"},
+                  "outcome": 8
+                }
+              ],
+              "scale": {"kind": "line", "min": 0, "max": 10, "zone": {"from": 7, "to": 9, "label": "المنطقة البعيدة"}},
+              "actor": {"emoji": "⚽"},
+              "goal": {"zone": true},
+              "hints": ["قارن علامة كل تجربة بالمنطقة البعيدة: هل وقفت الكرة قبلها؟", "جرّب منحدرًا أعلى من الذي جربته."],
+              "solution": [{"run": "r3"}, {"run": "r4"}]
+            }
+          ],
+          "success": "انطلقت الكرة من المنحدر الأعلى وتوقفت في المنطقة البعيدة.",
+          "fixtureStatus": "draft"
+        },
+        {
+          "id": "J08G01L04",
+          "number": 4,
+          "title": "بين العلمين",
+          "source": "اختر من ثلاثة ارتفاعات ما يجعل الكرة تتوقف بين علمين؛ يُقبل كل إعداد يحقق ذلك.",
+          "steps": [
+            {
+              "type": "experiment",
+              "say": "اجعل الكرة تتوقف بين العلمين. أمامك ثلاثة ارتفاعات، وكل ارتفاع يوقفها هناك صحيح.",
+              "settings": [
+                {
+                  "id": "r4",
+                  "label": "أعلى",
+                  "token": {"shape": "triangle", "color": "#6FA84B", "size": 1.3, "label": "٤", "say": "منحدر أعلى"},
+                  "outcome": 8
+                },
+                {
+                  "id": "r2",
+                  "label": "متوسط",
+                  "token": {"shape": "triangle", "color": "#6FA84B", "size": 0.9, "label": "٢", "say": "منحدر متوسط"},
+                  "outcome": 4
+                },
+                {
+                  "id": "r3",
+                  "label": "عالٍ",
+                  "token": {"shape": "triangle", "color": "#6FA84B", "size": 1.1, "label": "٣", "say": "منحدر عالٍ"},
+                  "outcome": 6
+                }
+              ],
+              "scale": {"kind": "line", "min": 0, "max": 10, "zone": {"from": 3, "to": 7, "label": "بين العلمين"}},
+              "actor": {"emoji": "⚽"},
+              "goal": {"zone": true},
+              "hints": ["انظر إلى علامة الكرة: هل تجاوزت العلم الثاني؟", "جرّب ارتفاعًا أقل من الأعلى."],
+              "solution": [{"run": "r4"}, {"run": "r2"}]
+            }
+          ],
+          "success": "توقفت الكرة بين العلمين، وبقيت علامات التجارب كلها على الأرض.",
+          "fixtureStatus": "draft"
+        },
+        {
+          "id": "J08G01L05",
+          "number": 5,
+          "title": "توقّع ثم جرّب",
+          "source": "توقع أي ارتفاع يوصل الكرة إلى علم متوسط ثم اختبره؛ إن أخطأت عدّل الارتفاع وأبقِ الكرة والسطح ثابتين.",
+          "steps": [
+            {
+              "type": "choose",
+              "graded": false,
+              "say": "أي ارتفاع سيوصل الكرة إلى العلم الأوسط؟ اختر توقعك.",
+              "options": [
+                {
+                  "id": "r1",
+                  "token": {"shape": "triangle", "color": "#6FA84B", "size": 0.7, "label": "١", "say": "منحدر منخفض"},
+                  "say": "المنحدر المنخفض"
+                },
+                {
+                  "id": "r2",
+                  "token": {"shape": "triangle", "color": "#6FA84B", "size": 0.9, "label": "٢", "say": "منحدر متوسط"},
+                  "say": "المنحدر المتوسط"
+                },
+                {
+                  "id": "r3",
+                  "token": {"shape": "triangle", "color": "#6FA84B", "size": 1.1, "label": "٣", "say": "منحدر عالٍ"},
+                  "say": "المنحدر العالي"
+                },
+                {
+                  "id": "r4",
+                  "token": {"shape": "triangle", "color": "#6FA84B", "size": 1.3, "label": "٤", "say": "منحدر أعلى"},
+                  "say": "المنحدر الأعلى"
+                }
+              ],
+              "answer": ["r3"],
+              "hints": ["لا يوجد توقع خاطئ هنا. اختر ما تظنه.", "تذكّر: أين توقفت الكرة من المنحدر المنخفض ومن الأعلى؟"],
+              "solution": [{"pick": "r2"}]
+            },
+            {
+              "type": "experiment",
+              "say": "اختبر توقعك. إن لم تصل الكرة إلى العلم فغيّر الارتفاع وحده، وأبقِ الكرة والأرض كما هما.",
+              "settings": [
+                {
+                  "id": "r1",
+                  "label": "منخفض",
+                  "token": {"shape": "triangle", "color": "#6FA84B", "size": 0.7, "label": "١", "say": "منحدر منخفض"},
+                  "outcome": 2
+                },
+                {
+                  "id": "r2",
+                  "label": "متوسط",
+                  "token": {"shape": "triangle", "color": "#6FA84B", "size": 0.9, "label": "٢", "say": "منحدر متوسط"},
+                  "outcome": 4
+                },
+                {
+                  "id": "r3",
+                  "label": "عالٍ",
+                  "token": {"shape": "triangle", "color": "#6FA84B", "size": 1.1, "label": "٣", "say": "منحدر عالٍ"},
+                  "outcome": 6
+                },
+                {
+                  "id": "r4",
+                  "label": "أعلى",
+                  "token": {"shape": "triangle", "color": "#6FA84B", "size": 1.3, "label": "٤", "say": "منحدر أعلى"},
+                  "outcome": 8
+                }
+              ],
+              "scale": {"kind": "line", "min": 0, "max": 10, "zone": {"from": 5, "to": 7, "label": "العلم الأوسط"}},
+              "actor": {"emoji": "⚽"},
+              "goal": {"zone": true},
+              "hints": ["هل توقفت الكرة قبل العلم أم بعده؟", "إن توقفت قبله فاختر أعلى قليلًا، وإن تجاوزته فاختر أقل قليلًا."],
+              "solution": [{"run": "r2"}, {"run": "r3"}]
+            }
+          ],
+          "success": "وصلت الكرة إلى العلم الأوسط، وظهر توقعك بجوار النتيجة.",
+          "fixtureStatus": "draft"
+        }
+      ]
+    },
+    {
+      "id": "J08G02",
+      "journeyId": "J08",
+      "number": 2,
+      "title": "طاحونة الهواء",
+      "skill": "الاتجاه والعلاقة السببية",
+      "icon": "🌬️",
+      "summary": "يوجّه الطفل مروحة افتراضية آمنة نحو أشرعة طاحونة ويغيّر موضعها أو قوتها ليرى دورانها أو سكونها، في نموذج مبسّط ثابت النتائج.",
+      "origin": "proposed",
+      "ideaStatus": "proposed",
+      "levels": [
+        {
+          "id": "J08G02L01",
+          "number": 1,
+          "title": "وجّه الهواء",
+          "source": "وجّه الهواء إلى الشراع من أحد موضعين؛ تدور الطاحونة عند وصول الهواء إليه.",
+          "steps": [
+            {
+              "type": "experiment",
+              "scene": {"emoji": "🌬️", "caption": "مروحة الورشة الآمنة أمام طاحونة صغيرة"},
+              "say": "الطاحونة على اليسار وهي ساكنة. اختر موضع المِروحة الذي يوصل الهواء إلى الشِّراع، ثم جرّب.",
+              "settings": [
+                {
+                  "id": "below",
+                  "label": "تحت الطاحونة",
+                  "outcome": 0,
+                  "token": {"emoji": "⬆️", "color": "#DCEBF7", "say": "المروحة تحت الطاحونة، والهواء يصعد بجانبها"}
+                },
+                {
+                  "id": "front",
+                  "label": "أمام الشراع",
+                  "outcome": 1,
+                  "token": {"emoji": "⬅️", "color": "#DCEBF7", "say": "المروحة أمام الشراع، والهواء يتجه إليه"}
+                }
+              ],
+              "scale": {
+                "kind": "categories",
+                "categories": [
+                  {"value": 0, "label": "ساكنة", "token": {"shape": "star", "color": "#9AA3AD"}},
+                  {"value": 1, "label": "تدور", "token": {"emoji": "🌀", "color": "#DCEBF7"}}
+                ],
+                "zone": {"from": 1, "to": 1, "label": "تدور"}
+              },
+              "actor": {"emoji": "💨"},
+              "goal": {"zone": true},
+              "hints": ["لاحظ: هل وصل الهواء إلى الشراع في تجربتك؟", "اختر الموضع الذي يشير سهمه نحو الطاحونة."],
+              "solution": [{"run": "below"}, {"run": "front"}]
+            }
+          ],
+          "success": "وصل الهواء إلى الشراع فدارت الطاحونة.",
+          "fixtureStatus": "draft"
+        },
+        {
+          "id": "J08G02L02",
+          "number": 2,
+          "title": "تجاوز الحاجز",
+          "source": "حرّك المروحة بعيدًا عن الحاجز مع بقاء اتجاهها؛ يصل الهواء إلى الشراع.",
+          "adaptation": "تحريك المروحة صار اختيار موضع من ثلاثة مواضع ثابتة النتائج، والاتجاه نفسه في المواضع كلها.",
+          "steps": [
+            {
+              "type": "experiment",
+              "scene": {"emoji": "🧱", "caption": "حاجز بين المروحة والطاحونة"},
+              "say": "الحاجز يوقف الهواء. حرّك المِروحة إلى موضع آخر دون أن تغيّر اتجاهها، ثم جرّب.",
+              "settings": [
+                {
+                  "id": "behind",
+                  "label": "خلف الحاجز",
+                  "token": {"shape": "circle", "color": "#F2913D", "label": "١", "say": "المروحة خلف الحاجز"},
+                  "outcome": 0
+                },
+                {
+                  "id": "above",
+                  "label": "أعلى من الحاجز",
+                  "token": {"shape": "circle", "color": "#F2913D", "label": "٢", "say": "المروحة أعلى من الحاجز"},
+                  "outcome": 1
+                },
+                {
+                  "id": "aside",
+                  "label": "بجانب الحاجز",
+                  "token": {"shape": "circle", "color": "#F2913D", "label": "٣", "say": "المروحة بجانب الحاجز"},
+                  "outcome": 1
+                }
+              ],
+              "scale": {
+                "kind": "categories",
+                "categories": [
+                  {"value": 0, "label": "ساكنة", "token": {"shape": "star", "color": "#9AA3AD"}},
+                  {"value": 1, "label": "تدور", "token": {"emoji": "🌀", "color": "#DCEBF7"}}
+                ],
+                "zone": {"from": 1, "to": 1, "label": "تدور"}
+              },
+              "actor": {"emoji": "💨"},
+              "goal": {"zone": true},
+              "hints": ["في أي تجربة وقف الهواء عند الحاجز؟", "اختر موضعًا لا يقف فيه الحاجز بين المروحة والشراع."],
+              "solution": [{"run": "behind"}, {"run": "above"}]
+            }
+          ],
+          "success": "مرّ الهواء بجانب الحاجز ووصل إلى الشراع فدارت الطاحونة.",
+          "fixtureStatus": "draft"
+        },
+        {
+          "id": "J08G02L03",
+          "number": 3,
+          "title": "بطيئة أم سريعة",
+          "source": "اختر قوة منخفضة أو عالية من موضع ثابت؛ طابق سرعة دوران معروضة بحركة مرجعية.",
+          "adaptation": "الحركة المرجعية معروضة صورةً ووصفًا فوق التجربة، والسرعة ثلاث حالات ثابتة: ساكنة، بطيئة، سريعة.",
+          "steps": [
+            {
+              "type": "experiment",
+              "scene": {"emoji": "🌀", "caption": "طاحونة مرجعية تدور ببطء"},
+              "say": "الطاحونة المرجعية تدور ببطء. اختر قوة المِروحة التي تجعل طاحونتك تدور مثلها.",
+              "settings": [
+                {
+                  "id": "low",
+                  "label": "قوة منخفضة",
+                  "outcome": 1,
+                  "token": {"shape": "circle", "color": "#BFE0F7", "size": 0.8, "label": "١", "say": "قوة منخفضة"}
+                },
+                {
+                  "id": "high",
+                  "label": "قوة عالية",
+                  "outcome": 2,
+                  "token": {"shape": "circle", "color": "#4C9FD8", "size": 1.2, "label": "٢", "say": "قوة عالية"}
+                }
+              ],
+              "scale": {
+                "kind": "categories",
+                "categories": [
+                  {"value": 0, "label": "ساكنة", "token": {"shape": "star", "color": "#9AA3AD"}},
+                  {"value": 1, "label": "تدور ببطء", "token": {"emoji": "🌀", "color": "#DCEBF7", "size": 0.8}},
+                  {"value": 2, "label": "تدور بسرعة", "token": {"emoji": "🌀", "color": "#7FB8E6", "size": 1.3}}
+                ],
+                "zone": {"from": 1, "to": 1, "label": "مثل المرجعية"}
+              },
+              "actor": {"emoji": "💨"},
+              "goal": {"zone": true},
+              "hints": ["قارن سرعة طاحونتك بسرعة الطاحونة المرجعية.", "جرّب القوة الأخرى من الموضع نفسه."],
+              "solution": [{"run": "high"}, {"run": "low"}]
+            },
+            {
+              "type": "experiment",
+              "scene": {"emoji": "🌀", "caption": "طاحونة مرجعية تدور بسرعة"},
+              "say": "صارت الطاحونة المرجعية تدور بسرعة. طابق سرعتها من الموضع نفسه.",
+              "settings": [
+                {
+                  "id": "low",
+                  "label": "قوة منخفضة",
+                  "outcome": 1,
+                  "token": {"shape": "circle", "color": "#BFE0F7", "size": 0.8, "label": "١", "say": "قوة منخفضة"}
+                },
+                {
+                  "id": "high",
+                  "label": "قوة عالية",
+                  "outcome": 2,
+                  "token": {"shape": "circle", "color": "#4C9FD8", "size": 1.2, "label": "٢", "say": "قوة عالية"}
+                }
+              ],
+              "scale": {
+                "kind": "categories",
+                "categories": [
+                  {"value": 0, "label": "ساكنة", "token": {"shape": "star", "color": "#9AA3AD"}},
+                  {"value": 1, "label": "تدور ببطء", "token": {"emoji": "🌀", "color": "#DCEBF7", "size": 0.8}},
+                  {"value": 2, "label": "تدور بسرعة", "token": {"emoji": "🌀", "color": "#7FB8E6", "size": 1.3}}
+                ],
+                "zone": {"from": 2, "to": 2, "label": "مثل المرجعية"}
+              },
+              "actor": {"emoji": "💨"},
+              "goal": {"zone": true},
+              "hints": ["هل تدور طاحونتك أبطأ من المرجعية أم مثلها؟", "جرّب القوة الأخرى."],
+              "solution": [{"run": "low"}, {"run": "high"}]
+            }
+          ],
+          "success": "دارت طاحونتك ببطء ثم بسرعة، مثل الطاحونة المرجعية في كل مرة.",
+          "fixtureStatus": "draft"
+        },
+        {
+          "id": "J08G02L04",
+          "number": 4,
+          "title": "واحدة تدور",
+          "source": "شغّل طاحونة واحدة واترك المجاورة ساكنة بتحريك الحاجز؛ نجاح الشرطين معًا.",
+          "adaptation": "تحريك الحاجز صار اختيار موضعه من أربعة مواضع ثابتة النتائج، ويُقبل الحاجز أمام أي طاحونة من الاثنتين.",
+          "steps": [
+            {
+              "type": "experiment",
+              "scene": {"emoji": "🌬️", "caption": "مروحة أمام طاحونة حمراء وطاحونة زرقاء"},
+              "say": "المِروحة تدير الطاحونتين معًا. حرّك الحاجز حتى تدور واحدة وتبقى جارتها ساكنة.",
+              "settings": [
+                {
+                  "id": "away",
+                  "label": "الحاجز بعيد",
+                  "outcome": 2,
+                  "token": {"emoji": "🧱", "color": "#FFF8E7", "say": "الحاجز بعيد عن الطاحونتين"}
+                },
+                {
+                  "id": "fan",
+                  "label": "أمام المروحة",
+                  "outcome": 0,
+                  "token": {"emoji": "🧱", "color": "#9AA3AD", "say": "الحاجز أمام المروحة"}
+                },
+                {
+                  "id": "red",
+                  "label": "أمام الحمراء",
+                  "outcome": 1,
+                  "token": {"emoji": "🧱", "color": "#E2484F", "say": "الحاجز أمام الطاحونة الحمراء"}
+                },
+                {
+                  "id": "blue",
+                  "label": "أمام الزرقاء",
+                  "outcome": 1,
+                  "token": {"emoji": "🧱", "color": "#4C9FD8", "say": "الحاجز أمام الطاحونة الزرقاء"}
+                }
+              ],
+              "scale": {
+                "kind": "categories",
+                "categories": [
+                  {"value": 0, "label": "الطاحونتان ساكنتان", "token": {"shape": "star", "color": "#9AA3AD"}},
+                  {"value": 1, "label": "واحدة تدور والأخرى ساكنة", "token": {"emoji": "🌀", "color": "#FFE5A2"}},
+                  {"value": 2, "label": "الطاحونتان تدوران", "token": {"emoji": "🌀", "color": "#7FB8E6"}}
+                ],
+                "zone": {"from": 1, "to": 1, "label": "واحدة فقط تدور"}
+              },
+              "actor": {"emoji": "💨"},
+              "goal": {"zone": true},
+              "hints": ["ماذا حدث للطاحونتين حين وضعت الحاجز أمام المروحة؟", "ضع الحاجز أمام طاحونة واحدة فقط."],
+              "solution": [{"run": "fan"}, {"run": "red"}]
+            }
+          ],
+          "success": "دارت طاحونة واحدة وبقيت جارتها ساكنة خلف الحاجز.",
+          "fixtureStatus": "draft"
+        },
+        {
+          "id": "J08G02L05",
+          "number": 5,
+          "title": "طريقتان للحمراء",
+          "source": "اصنع إعدادين مختلفين (موضع أو زاوية) يديران الطاحونة نفسها دون الثانية؛ احفظ التجربتين.",
+          "adaptation": "يجرّب الطفل أربعة إعدادات ثابتة النتائج ثم يحفظ بطاقتي الإعدادين الناجحين، لأن المحرّك لا يحفظ تجربتين حرّتين مباشرة.",
+          "steps": [
+            {
+              "type": "experiment",
+              "scene": {"emoji": "🌬️", "caption": "طاحونة حمراء وطاحونة زرقاء"},
+              "say": "جرّب الإعدادات الأربعة: موضعين وزاويتين. لاحظ متى تدور الحمراء وحدها.",
+              "settings": [
+                {
+                  "id": "s1",
+                  "label": "الموضع ١، مستقيمة",
+                  "token": {"shape": "circle", "color": "#F2913D", "label": "١", "say": "الموضع الأول، المروحة مستقيمة"},
+                  "outcome": 1
+                },
+                {
+                  "id": "t1",
+                  "label": "الموضع ١، مائلة",
+                  "token": {"shape": "diamond", "color": "#F2913D", "label": "١", "say": "الموضع الأول، المروحة مائلة"},
+                  "outcome": 3
+                },
+                {
+                  "id": "t2",
+                  "label": "الموضع ٢، مائلة",
+                  "token": {"shape": "diamond", "color": "#F2913D", "label": "٢", "say": "الموضع الثاني، المروحة مائلة"},
+                  "outcome": 1
+                },
+                {
+                  "id": "s2",
+                  "label": "الموضع ٢، مستقيمة",
+                  "token": {"shape": "circle", "color": "#F2913D", "label": "٢", "say": "الموضع الثاني، المروحة مستقيمة"},
+                  "outcome": 2
+                }
+              ],
+              "scale": {
+                "kind": "categories",
+                "categories": [
+                  {"value": 0, "label": "لا تدور أي طاحونة", "token": {"shape": "star", "color": "#9AA3AD"}},
+                  {"value": 1, "label": "تدور الحمراء وحدها", "token": {"emoji": "🌀", "color": "#E2484F"}},
+                  {"value": 2, "label": "تدور الزرقاء وحدها", "token": {"emoji": "🌀", "color": "#4C9FD8"}},
+                  {"value": 3, "label": "تدوران معًا", "token": {"emoji": "🌀", "color": "#FFE5A2"}}
+                ]
+              },
+              "actor": {"emoji": "💨"},
+              "goal": {"tryAll": true},
+              "hints": ["كل تجربة تترك علامة في السجل. أي إعداد لم تجربه بعد؟", "جرّب كل بطاقة مرة واحدة على الأقل."],
+              "solution": [{"run": "s1"}, {"run": "t1"}, {"run": "t2"}, {"run": "s2"}]
+            },
+            {
+              "type": "place",
+              "layout": "bins",
+              "say": "احفظ إعدادين مختلفين أدارا الحمراء وحدها. ضع بطاقتيهما في السجل.",
+              "slots": [
+                {"id": "save1", "label": "التجربة الأولى", "accepts": {"tags": ["redOnly"]}},
+                {"id": "save2", "label": "التجربة الثانية", "accepts": {"tags": ["redOnly"]}}
+              ],
+              "tray": [
+                {
+                  "shape": "diamond",
+                  "color": "#F2913D",
+                  "label": "١",
+                  "say": "الموضع الأول، المروحة مائلة",
+                  "id": "t1"
+                },
+                {
+                  "shape": "circle",
+                  "color": "#F2913D",
+                  "label": "١",
+                  "say": "الموضع الأول، المروحة مستقيمة",
+                  "id": "s1",
+                  "tags": ["redOnly"]
+                },
+                {
+                  "shape": "circle",
+                  "color": "#F2913D",
+                  "label": "٢",
+                  "say": "الموضع الثاني، المروحة مستقيمة",
+                  "id": "s2"
+                },
+                {
+                  "shape": "diamond",
+                  "color": "#F2913D",
+                  "label": "٢",
+                  "say": "الموضع الثاني، المروحة مائلة",
+                  "id": "t2",
+                  "tags": ["redOnly"]
+                }
+              ],
+              "goal": {"type": "allSlots"},
+              "hints": [
+                "انظر إلى علامات التجارب: أي بطاقتين أدارتا الحمراء وحدها؟",
+                "الموضع الأول مستقيمًا، والموضع الثاني مائلًا."
+              ],
+              "solution": [{"token": "s1", "slot": "save1"}, {"token": "t2", "slot": "save2"}]
+            }
+          ],
+          "success": "حُفظت في السجل طريقتان مختلفتان تديران الحمراء وحدها.",
+          "fixtureStatus": "draft"
+        }
+      ]
+    },
+    {
+      "id": "J08G03",
+      "journeyId": "J08",
+      "number": 3,
+      "title": "عربة السطوح",
+      "skill": "مقارنة عادلة والاحتكاك المبسط",
+      "icon": "🚗",
+      "summary": "يطلق الطفل عربة من نقطة ثابتة على سطح أملس أو خشن ويقارن خط توقفها، في نموذج مبسّط يثبّت العربة والمنحدر.",
+      "origin": "proposed",
+      "ideaStatus": "proposed",
+      "levels": [
+        {
+          "id": "J08G03L01",
+          "number": 1,
+          "title": "سطحان وعربة",
+          "source": "أطلق العربة على سطحين وشاهد أثر العجلات وخط التوقف في كليهما.",
+          "steps": [
+            {
+              "type": "experiment",
+              "say": "أطلق العَرَبة من البداية نفسها على اللوح الأملس ثم على العشب الخَشِن، وانظر أين يقف كل أثر.",
+              "settings": [
+                {
+                  "id": "smooth",
+                  "label": "لوح أملس",
+                  "token": {"shape": "rect", "color": "#D9B38C", "say": "لوح أملس"},
+                  "outcome": 7
+                },
+                {
+                  "id": "rough",
+                  "label": "عشب خشن",
+                  "token": {"emoji": "🌾", "color": "#CFE8B8", "say": "عشب خشن"},
+                  "outcome": 3
+                }
+              ],
+              "scale": {"kind": "line", "min": 0, "max": 10},
+              "actor": {"emoji": "🚗"},
+              "goal": {"tryAll": true},
+              "hints": ["كل انطلاقة تترك أثر عجلات وخط توقف.", "بقي سطح لم تطلق عليه العربة بعد."],
+              "solution": [{"run": "smooth"}, {"run": "rough"}]
+            }
+          ],
+          "success": "ظهر خطّا توقف: على العشب قريب، وعلى اللوح الأملس أبعد.",
+          "fixtureStatus": "draft"
+        },
+        {
+          "id": "J08G03L02",
+          "number": 2,
+          "title": "أبعد من العلامة",
+          "source": "اختر السطح الذي يوصل العربة أبعد من علامة وسطية؛ تحقق بالانطلاق.",
+          "steps": [
+            {
+              "type": "experiment",
+              "say": "اختر السطح الذي يوصل العَرَبة أبعد من العلامة الوسطى، ثم أطلقها لتتحقق.",
+              "settings": [
+                {
+                  "id": "rough",
+                  "label": "عشب خشن",
+                  "token": {"emoji": "🌾", "color": "#CFE8B8", "say": "عشب خشن"},
+                  "outcome": 3
+                },
+                {
+                  "id": "smooth",
+                  "label": "لوح أملس",
+                  "token": {"shape": "rect", "color": "#D9B38C", "say": "لوح أملس"},
+                  "outcome": 7
+                }
+              ],
+              "scale": {"kind": "line", "min": 0, "max": 10, "zone": {"from": 5, "to": 10, "label": "أبعد من العلامة الوسطى"}},
+              "actor": {"emoji": "🚗"},
+              "goal": {"zone": true},
+              "hints": ["أين وقفت العربة في تجربتك؟ قبل العلامة أم بعدها؟", "جرّب السطح الذي تنزلق عليه العجلات بسهولة."],
+              "solution": [{"run": "rough"}, {"run": "smooth"}]
+            }
+          ],
+          "success": "تجاوزت العربة العلامة الوسطى على اللوح الأملس.",
+          "fixtureStatus": "draft"
+        },
+        {
+          "id": "J08G03L03",
+          "number": 3,
+          "title": "قبل الصندوق",
+          "source": "اختر السطح الذي يوقفها قبل صندوق هش دون اصطدام؛ تحقق من موقع التوقف.",
+          "steps": [
+            {
+              "type": "experiment",
+              "scene": {"emoji": "📦", "caption": "صندوق هش عند العلامة السادسة"},
+              "say": "هنا صندوق هش. اختر السطح الذي يوقف العَرَبة قبله دون أن تلمسه.",
+              "settings": [
+                {
+                  "id": "smooth",
+                  "label": "لوح أملس",
+                  "token": {"shape": "rect", "color": "#D9B38C", "say": "لوح أملس"},
+                  "outcome": 7
+                },
+                {
+                  "id": "rough",
+                  "label": "عشب خشن",
+                  "token": {"emoji": "🌾", "color": "#CFE8B8", "say": "عشب خشن"},
+                  "outcome": 3
+                }
+              ],
+              "scale": {"kind": "line", "min": 0, "max": 10, "zone": {"from": 1, "to": 5, "label": "قبل الصندوق"}},
+              "actor": {"emoji": "🚗"},
+              "goal": {"zone": true},
+              "hints": ["انظر إلى خط التوقف: هل وصلت العربة إلى الصندوق؟", "في هذه الورشة يوقف السطح الخشن العربة أقرب."],
+              "solution": [{"run": "smooth"}, {"run": "rough"}]
+            }
+          ],
+          "success": "توقفت العربة على العشب قبل الصندوق وبقي الصندوق سليمًا.",
+          "fixtureStatus": "draft"
+        },
+        {
+          "id": "J08G03L04",
+          "number": 4,
+          "title": "اختبار عادل",
+          "source": "أصلح اختبارًا بدأ فيه أحد المسارين من ارتفاع مختلف؛ وحّد الارتفاع قبل المقارنة.",
+          "adaptation": "توحيد الارتفاع صار لمسًا يغيّر منحدر العشب بين ثلاثة ارتفاعات ثابتة، ثم تُعاد المقارنة.",
+          "steps": [
+            {
+              "type": "tap",
+              "layout": "row",
+              "cols": 2,
+              "say": "في هذا الاختبار بدأت عربة العشب من مكان أعلى. المس منحدر العشب حتى يصير بارتفاع منحدر اللوح.",
+              "items": [
+                {
+                  "id": "grassRamp",
+                  "start": 2,
+                  "states": [
+                    {"shape": "triangle", "color": "#6FA84B", "size": 0.7, "label": "١", "say": "منحدر العشب منخفض"},
+                    {"shape": "triangle", "color": "#6FA84B", "size": 1.0, "label": "٢", "say": "منحدر العشب متوسط"},
+                    {"shape": "triangle", "color": "#6FA84B", "size": 1.3, "label": "٣", "say": "منحدر العشب عالٍ"}
+                  ]
+                },
+                {
+                  "id": "boardRamp",
+                  "start": 0,
+                  "locked": true,
+                  "states": [{"shape": "triangle", "color": "#D9B38C", "size": 1.0, "label": "٢", "say": "منحدر اللوح متوسط"}]
+                }
+              ],
+              "goal": {"states": {"grassRamp": 1}},
+              "hints": ["قارن ارتفاع المنحدرين: هل هما متساويان؟", "اجعل منحدر العشب بالارتفاع الثاني مثل منحدر اللوح."],
+              "solution": [{"tap": "grassRamp"}, {"tap": "grassRamp"}]
+            },
+            {
+              "type": "experiment",
+              "say": "صار الاختبار عادلًا. أطلق العَرَبة على السطحين وقارن خطّي التوقف.",
+              "settings": [
+                {
+                  "id": "smooth",
+                  "label": "لوح أملس",
+                  "token": {"shape": "rect", "color": "#D9B38C", "say": "لوح أملس"},
+                  "outcome": 7
+                },
+                {
+                  "id": "rough",
+                  "label": "عشب خشن",
+                  "token": {"emoji": "🌾", "color": "#CFE8B8", "say": "عشب خشن"},
+                  "outcome": 3
+                }
+              ],
+              "scale": {"kind": "line", "min": 0, "max": 10},
+              "actor": {"emoji": "🚗"},
+              "goal": {"tryAll": true},
+              "hints": ["الارتفاع واحد الآن، فالفرق يأتي من السطح.", "جرّب السطحين كليهما."],
+              "solution": [{"run": "rough"}, {"run": "smooth"}]
+            }
+          ],
+          "success": "انطلقت العربة من الارتفاع نفسه على السطحين، فظهر أثر السطح وحده في خطّي التوقف.",
+          "fixtureStatus": "draft"
+        },
+        {
+          "id": "J08G03L05",
+          "number": 5,
+          "title": "الدليل لا التخمين",
+          "source": "توقع المسافة الأطول ثم اختبر السطحين من البداية نفسها؛ سجّل أيهما أبعد اعتمادًا على الأثر لا التخمين.",
+          "steps": [
+            {
+              "type": "choose",
+              "graded": false,
+              "say": "أي سطح سيوصل العَرَبة أبعد: الجليد أم اللوح الأملس؟ اختر توقعك.",
+              "options": [
+                {"id": "ice", "token": {"emoji": "🧊", "color": "#DCEBF7", "say": "جليد أملس"}, "say": "الجليد"},
+                {
+                  "id": "smooth",
+                  "token": {"shape": "rect", "color": "#D9B38C", "say": "لوح أملس"},
+                  "say": "اللوح الأملس"
+                }
+              ],
+              "answer": ["ice"],
+              "hints": ["لا يوجد توقع خاطئ هنا. اختر ما تظنه.", "فكّر في سطح تنزلق عليه الأشياء بسهولة."],
+              "solution": [{"pick": "smooth"}]
+            },
+            {
+              "type": "experiment",
+              "say": "اختبر السطحين من البداية نفسها، ولاحظ خط التوقف لكل منهما.",
+              "settings": [
+                {
+                  "id": "smooth",
+                  "label": "لوح أملس",
+                  "token": {"shape": "rect", "color": "#D9B38C", "say": "لوح أملس"},
+                  "outcome": 7
+                },
+                {
+                  "id": "ice",
+                  "label": "جليد",
+                  "token": {"emoji": "🧊", "color": "#DCEBF7", "say": "جليد أملس"},
+                  "outcome": 9
+                }
+              ],
+              "scale": {"kind": "line", "min": 0, "max": 10},
+              "actor": {"emoji": "🚗"},
+              "goal": {"tryAll": true},
+              "hints": ["كل انطلاقة تترك علامة. هل جربت السطحين؟", "أطلق العربة على السطح الذي لم تجربه بعد."],
+              "solution": [{"run": "smooth"}, {"run": "ice"}]
+            },
+            {
+              "type": "choose",
+              "say": "انظر إلى العلامتين. على أي سطح وصلت العَرَبة أبعد؟",
+              "options": [
+                {
+                  "id": "smooth",
+                  "token": {"shape": "rect", "color": "#D9B38C", "say": "لوح أملس"},
+                  "say": "اللوح الأملس",
+                  "reveal": "علامة اللوح أقرب إلى البداية من علامة الجليد."
+                },
+                {"id": "ice", "token": {"emoji": "🧊", "color": "#DCEBF7", "say": "جليد أملس"}, "say": "الجليد"}
+              ],
+              "answer": ["ice"],
+              "hints": ["قارن بُعد كل علامة عن خط البداية.", "العلامة الأبعد عن البداية هي علامة الجليد."],
+              "solution": [{"pick": "ice"}]
+            }
+          ],
+          "success": "سُجّل الجليد أبعد اعتمادًا على علامتي التوقف لا على التخمين.",
+          "fixtureStatus": "draft"
+        }
+      ]
+    },
+    {
+      "id": "J08G04",
+      "journeyId": "J08",
+      "number": 4,
+      "title": "ممر المغناطيس",
+      "skill": "التمييز بين المواد من خلال اختبار",
+      "icon": "🧲",
+      "summary": "يقرّب الطفل مغناطيسًا افتراضيًا من مشابك فولاذية وقطع خشبية وبلاستيكية، فتتحرك المشابك وحدها ضمن مدى ظاهر.",
+      "origin": "proposed",
+      "ideaStatus": "proposed",
+      "levels": [
+        {
+          "id": "J08G04L01",
+          "number": 1,
+          "title": "مشبك وخشبة",
+          "source": "قرّب المغناطيس من مشبك ثم قطعة خشب؛ شاهد نتيجتي الاختبار.",
+          "steps": [
+            {
+              "type": "experiment",
+              "say": "قرّب المِغناطيس من المِشبك ثم من قطعة الخشب، وشاهد ما يحدث لكل منهما.",
+              "settings": [
+                {"id": "clip", "label": "مِشبك", "token": {"emoji": "📎", "say": "مِشبك فولاذي"}, "outcome": 1},
+                {"id": "wood", "label": "قطعة خشب", "token": {"emoji": "🪵", "say": "قطعة خشب"}, "outcome": 0}
+              ],
+              "scale": {
+                "kind": "categories",
+                "categories": [
+                  {"value": 0, "label": "تبقى مكانها", "token": {"emoji": "🚫"}},
+                  {"value": 1, "label": "تنجذب إلى المغناطيس", "token": {"emoji": "🧲", "color": "#FFE5A2"}}
+                ]
+              },
+              "actor": {"emoji": "🧲"},
+              "goal": {"tryAll": true},
+              "hints": ["كل اختبار يترك نتيجته في السجل.", "بقيت قطعة لم تقرّب منها المغناطيس بعد."],
+              "solution": [{"run": "wood"}, {"run": "clip"}]
+            }
+          ],
+          "success": "انجذب المِشبك إلى المغناطيس وبقيت قطعة الخشب مكانها.",
+          "fixtureStatus": "draft"
+        },
+        {
+          "id": "J08G04L02",
+          "number": 2,
+          "title": "مشبكان فقط",
+          "source": "استخرج مشبكين من صندوق دون نقل القطع الخشبية؛ ينجح عند انتقال المشبكين وحدهما.",
+          "adaptation": "يسحب الطفل القطع إلى المغناطيس بدل تمريره فوق الصندوق، والقطعة الخشبية تهتز ولا تُحسب.",
+          "steps": [
+            {
+              "type": "place",
+              "layout": "bins",
+              "say": "في الصندوق مشبكان وقطعتا خشب. انقل إلى المِغناطيس المشبكين وحدهما.",
+              "slots": [{"id": "magnet", "label": "المِغناطيس", "capacity": 2, "accepts": {"tags": ["steel"]}}],
+              "tray": [
+                {"emoji": "📎", "say": "مِشبك فولاذي", "id": "clip1", "tags": ["steel"]},
+                {"emoji": "🪵", "say": "قطعة خشب", "id": "wood1", "tags": ["wood"], "distractor": true},
+                {"emoji": "🪵", "say": "قطعة خشب", "id": "wood2", "tags": ["wood"], "distractor": true},
+                {"emoji": "📎", "say": "مِشبك فولاذي", "id": "clip2", "tags": ["steel"]}
+              ],
+              "goal": {"type": "allTokens"},
+              "hints": ["إذا اهتزت قطعة عند المغناطيس فهي لا تلتصق به.", "اسحب المشبكين فقط، واترك الخشب في الصندوق."],
+              "solution": [{"token": "clip1", "slot": "magnet"}, {"token": "clip2", "slot": "magnet"}]
+            }
+          ],
+          "success": "خرج المشبكان ملتصقين بالمغناطيس وبقي الخشب في الصندوق.",
+          "fixtureStatus": "draft"
+        },
+        {
+          "id": "J08G04L03",
+          "number": 3,
+          "title": "دائرة المدى",
+          "source": "غيّر موضع المغناطيس لالتقاط مشبك بعيد من دون سحب مشبك قريب من سلة أخرى؛ تُظهر دائرة المدى الأثر.",
+          "adaptation": "تغيير موضع المغناطيس صار اختيارًا من ثلاثة مواضع ثابتة النتائج، ودائرة المدى موصوفة في النتيجة.",
+          "steps": [
+            {
+              "type": "experiment",
+              "scene": {"emoji": "🧺", "caption": "مِشبك بعيد، ومِشبك قريب في سلة أخرى"},
+              "say": "تريد المِشبك البعيد وحده. غيّر موضع المِغناطيس وجرّب، وراقب دائرة المدى حوله.",
+              "settings": [
+                {
+                  "id": "between",
+                  "label": "بين السلتين",
+                  "outcome": 2,
+                  "token": {"shape": "circle", "color": "#F2913D", "label": "١", "say": "المغناطيس بين السلتين"}
+                },
+                {
+                  "id": "overFar",
+                  "label": "فوق المشبك البعيد",
+                  "outcome": 1,
+                  "token": {"shape": "circle", "color": "#F2913D", "label": "٢", "say": "المغناطيس فوق المشبك البعيد"}
+                },
+                {
+                  "id": "high",
+                  "label": "عاليًا بعيدًا",
+                  "outcome": 0,
+                  "token": {"shape": "circle", "color": "#F2913D", "label": "٣", "say": "المغناطيس عاليًا بعيدًا عن الاثنين"}
+                }
+              ],
+              "scale": {
+                "kind": "categories",
+                "categories": [
+                  {"value": 0, "label": "لا يسحب شيئًا", "token": {"emoji": "🚫"}},
+                  {"value": 1, "label": "يسحب البعيد وحده", "token": {"emoji": "📎", "color": "#FFE5A2"}},
+                  {"value": 2, "label": "يسحب المشبكين معًا", "token": {"emoji": "🖇️", "color": "#FFE5A2"}}
+                ],
+                "zone": {"from": 1, "to": 1, "label": "البعيد وحده"}
+              },
+              "actor": {"emoji": "🧲"},
+              "goal": {"zone": true},
+              "hints": [
+                "دائرة المدى تسحب كل مِشبك يقع داخلها. أي المشابك كان داخلها؟",
+                "اختر موضعًا فوق المِشبك البعيد، بعيدًا عن السلة الأخرى."
+              ],
+              "solution": [{"run": "between"}, {"run": "overFar"}]
+            }
+          ],
+          "success": "التقط المغناطيس المِشبك البعيد وبقي المِشبك القريب في سلته.",
+          "fixtureStatus": "draft"
+        },
+        {
+          "id": "J08G04L04",
+          "number": 4,
+          "title": "أيها الفولاذية؟",
+          "source": "اختبر ثلاث قطع تبدو متشابهة، واحدة فولاذية؛ ضع بطاقة النتيجة بعد تجربة كل قطعة.",
+          "steps": [
+            {
+              "type": "experiment",
+              "say": "ثلاث قطع رمادية متشابهة، واحدة منها فولاذية. اختبر كل قطعة بالمِغناطيس.",
+              "settings": [
+                {
+                  "id": "p1",
+                  "label": "القطعة ١",
+                  "token": {"shape": "square", "color": "#9AA3AD", "label": "١", "say": "القطعة الأولى"},
+                  "outcome": 0
+                },
+                {
+                  "id": "p2",
+                  "label": "القطعة ٢",
+                  "token": {"shape": "square", "color": "#9AA3AD", "label": "٢", "say": "القطعة الثانية"},
+                  "outcome": 1
+                },
+                {
+                  "id": "p3",
+                  "label": "القطعة ٣",
+                  "token": {"shape": "square", "color": "#9AA3AD", "label": "٣", "say": "القطعة الثالثة"},
+                  "outcome": 0
+                }
+              ],
+              "scale": {
+                "kind": "categories",
+                "categories": [
+                  {"value": 0, "label": "تبقى مكانها", "token": {"emoji": "🚫"}},
+                  {"value": 1, "label": "تنجذب إلى المغناطيس", "token": {"emoji": "🧲", "color": "#FFE5A2"}}
+                ]
+              },
+              "actor": {"emoji": "🧲"},
+              "goal": {"tryAll": true},
+              "hints": ["الشكل واللون لا يكفيان هنا، والنتيجة تظهر بالاختبار.", "جرّب القطع الثلاث واحدة بعد أخرى."],
+              "solution": [{"run": "p1"}, {"run": "p2"}, {"run": "p3"}]
+            },
+            {
+              "type": "place",
+              "layout": "grid",
+              "say": "ضع تحت كل قطعة بطاقة نتيجتها.",
+              "board": {
+                "rows": 2,
+                "cols": 3,
+                "axis": "none",
+                "cells": [
+                  {
+                    "r": 0,
+                    "c": 0,
+                    "token": {"shape": "square", "color": "#9AA3AD", "label": "١", "say": "القطعة الأولى"}
+                  },
+                  {
+                    "r": 0,
+                    "c": 1,
+                    "token": {"shape": "square", "color": "#9AA3AD", "label": "٢", "say": "القطعة الثانية"}
+                  },
+                  {
+                    "r": 0,
+                    "c": 2,
+                    "token": {"shape": "square", "color": "#9AA3AD", "label": "٣", "say": "القطعة الثالثة"}
+                  }
+                ]
+              },
+              "slots": [
+                {"id": "r1", "r": 1, "c": 0, "accepts": {"tags": ["no"]}},
+                {"id": "r2", "r": 1, "c": 1, "accepts": {"tags": ["yes"]}},
+                {"id": "r3", "r": 1, "c": 2, "accepts": {"tags": ["no"]}}
+              ],
+              "tray": [
+                {"id": "no1", "emoji": "🚫", "tags": ["no"], "say": "بقيت مكانها"},
+                {"id": "yes", "emoji": "🧲", "color": "#FFE5A2", "tags": ["yes"], "say": "انجذبت إلى المغناطيس"},
+                {"id": "no2", "emoji": "🚫", "tags": ["no"], "say": "بقيت مكانها"}
+              ],
+              "goal": {"type": "allSlots"},
+              "hints": [
+                "تذكّر: أي قطعة تحركت نحو المغناطيس؟",
+                "بطاقة المغناطيس تحت القطعة الثانية، وبطاقتا البقاء تحت الأولى والثالثة."
+              ],
+              "solution": [{"token": "yes", "slot": "r2"}, {"token": "no1", "slot": "r1"}, {"token": "no2", "slot": "r3"}]
+            }
+          ],
+          "success": "صار تحت كل قطعة بطاقة نتيجتها، وعُرفت القطعة الفولاذية بالاختبار.",
+          "fixtureStatus": "draft"
+        },
+        {
+          "id": "J08G04L05",
+          "number": 5,
+          "title": "بحسب الاختبار",
+          "source": "اختر قطعة جديدة غير معلومة الاستجابة؛ ضع توقعك واختبرها وصنّفها بحسب الاستجابة الفعلية، لا بحسب اللون.",
+          "adaptation": "القطعة الجديدة محددة سلفًا ومعها غطاء بلاستيكي بلونها نفسه للمقارنة، لأن نتائج المحرّك ثابتة.",
+          "steps": [
+            {
+              "type": "choose",
+              "graded": false,
+              "say": "هذا غطاء أحمر جديد. هل تتوقع أن ينجذب إلى المِغناطيس؟",
+              "prompt": {
+                "tokens": [{"shape": "circle", "color": "#E2484F", "label": "١", "say": "الغطاء الأحمر الجديد", "id": "cap1"}]
+              },
+              "options": [
+                {"id": "yes", "token": {"emoji": "🧲", "color": "#FFE5A2"}, "say": "ينجذب"},
+                {"id": "no", "token": {"emoji": "🚫"}, "say": "يبقى مكانه"}
+              ],
+              "answer": ["yes"],
+              "hints": ["لا يوجد توقع خاطئ هنا. اختر ما تظنه.", "فكّر: هل يكفي اللون لنعرف؟"],
+              "solution": [{"pick": "no"}]
+            },
+            {
+              "type": "experiment",
+              "say": "اختبر الغطاء الجديد، ثم غطاءً بلاستيكيًا له اللون نفسه.",
+              "settings": [
+                {
+                  "id": "cap1",
+                  "label": "الغطاء الجديد",
+                  "token": {"shape": "circle", "color": "#E2484F", "label": "١", "say": "الغطاء الأحمر الجديد"},
+                  "outcome": 1
+                },
+                {
+                  "id": "cap2",
+                  "label": "الغطاء البلاستيكي",
+                  "token": {"shape": "circle", "color": "#E2484F", "label": "٢", "say": "غطاء بلاستيكي أحمر"},
+                  "outcome": 0
+                }
+              ],
+              "scale": {
+                "kind": "categories",
+                "categories": [
+                  {"value": 0, "label": "تبقى مكانها", "token": {"emoji": "🚫"}},
+                  {"value": 1, "label": "تنجذب إلى المغناطيس", "token": {"emoji": "🧲", "color": "#FFE5A2"}}
+                ]
+              },
+              "actor": {"emoji": "🧲"},
+              "goal": {"tryAll": true},
+              "hints": ["هل جربت الغطاءين كليهما؟", "قرّب المغناطيس من الغطاء الذي لم تختبره بعد."],
+              "solution": [{"run": "cap1"}, {"run": "cap2"}]
+            },
+            {
+              "type": "place",
+              "layout": "bins",
+              "say": "صنّف القطع بحسب ما حدث في الاختبار، لا بحسب لونها.",
+              "slots": [
+                {"id": "yes", "label": "ينجذب", "capacity": 2, "accepts": {"tags": ["magnetic"]}},
+                {"id": "no", "label": "يبقى مكانه", "capacity": 2, "accepts": {"tags": ["nonmagnetic"]}}
+              ],
+              "tray": [
+                {
+                  "shape": "circle",
+                  "color": "#E2484F",
+                  "label": "٢",
+                  "say": "غطاء بلاستيكي أحمر",
+                  "id": "cap2",
+                  "tags": ["nonmagnetic"]
+                },
+                {"emoji": "📎", "say": "مِشبك فولاذي", "id": "clip", "tags": ["magnetic"]},
+                {
+                  "shape": "circle",
+                  "color": "#E2484F",
+                  "label": "١",
+                  "say": "الغطاء الأحمر الجديد",
+                  "id": "cap1",
+                  "tags": ["magnetic"]
+                },
+                {"emoji": "🪵", "say": "قطعة خشب", "id": "wood", "tags": ["nonmagnetic"]}
+              ],
+              "goal": {"type": "allTokens"},
+              "hints": [
+                "الغطاءان بلون واحد، لكن نتيجتيهما مختلفتان.",
+                "الغطاء الأول والمِشبك مع المغناطيس، والغطاء الثاني والخشب في الجهة الأخرى."
+              ],
+              "solution": [
+                {"token": "cap1", "slot": "yes"},
+                {"token": "clip", "slot": "yes"},
+                {"token": "cap2", "slot": "no"},
+                {"token": "wood", "slot": "no"}
+              ]
+            }
+          ],
+          "success": "ذهب الغطاءان الأحمران إلى مكانين مختلفين بحسب ما فعله المغناطيس.",
+          "fixtureStatus": "draft"
+        }
+      ]
+    },
+    {
+      "id": "J08G05",
+      "journeyId": "J08",
+      "number": 5,
+      "title": "مصعد الصناديق",
+      "skill": "فهم الرافعة وتوزيع الحمل",
+      "icon": "📦",
+      "summary": "يضع الطفل أثقالًا في فتحات ذراع ذات نقطة ارتكاز ليرفع صندوقًا، في نموذج مبسّط يقارن الثقل والمسافة على الجهتين.",
+      "origin": "proposed",
+      "ideaStatus": "proposed",
+      "levels": [
+        {
+          "id": "J08G05L01",
+          "number": 1,
+          "title": "قريب وبعيد",
+          "source": "ضع ثقلًا في الفتحة القريبة ثم البعيدة على الجهة نفسها؛ راقب اختلاف الارتفاع.",
+          "adaptation": "وضع الأثقال صار اختيار بطاقة فتحة ثابتة النتيجة، وحركة الصندوق ثلاث حالات: على الأرض، متوازن، مرتفع.",
+          "steps": [
+            {
+              "type": "experiment",
+              "scene": {"emoji": "📦", "caption": "صندوق وزنه وحدة على بعد فتحتين من نقطة الارتكاز"},
+              "say": "ضع الثِّقل في الفتحة القريبة من نقطة الارتِكاز ثم في البعيدة، وراقب ارتفاع الصندوق.",
+              "settings": [
+                {
+                  "id": "h1",
+                  "label": "الفتحة ١",
+                  "token": {"shape": "square", "color": "#696E78", "label": "١", "say": "ثقل في الفتحة الأولى"},
+                  "outcome": 0
+                },
+                {
+                  "id": "h3",
+                  "label": "الفتحة ٣",
+                  "token": {"shape": "square", "color": "#696E78", "label": "٣", "say": "ثقل في الفتحة الثالثة"},
+                  "outcome": 2
+                }
+              ],
+              "scale": {
+                "kind": "categories",
+                "categories": [
+                  {"value": 0, "label": "يبقى الصندوق على الأرض", "token": {"emoji": "⬇️"}},
+                  {"value": 1, "label": "تتوازن الذراع", "token": {"emoji": "⚖️"}},
+                  {"value": 2, "label": "يرتفع الصندوق", "token": {"emoji": "⬆️"}}
+                ],
+                "zone": {"from": 2, "to": 2, "label": "يرتفع الصندوق"}
+              },
+              "actor": {"emoji": "📦"},
+              "goal": {"tryAll": true},
+              "hints": ["كل تجربة تترك علامة لارتفاع الصندوق.", "جرّب الفتحة البعيدة أيضًا."],
+              "solution": [{"run": "h1"}, {"run": "h3"}]
+            }
+          ],
+          "success": "بقي الصندوق على الأرض حين كان الثقل قريبًا، وارتفع حين صار بعيدًا.",
+          "fixtureStatus": "draft"
+        },
+        {
+          "id": "J08G05L02",
+          "number": 2,
+          "title": "ارفع الصندوق",
+          "source": "ارفع صندوقًا وزنه وحدة واحدة عند مسافة وحدتين بوضع ثقل وحدة عند مسافة ثلاث وحدات.",
+          "adaptation": "وضع الأثقال صار اختيار بطاقة فتحة ثابتة النتيجة، وحركة الصندوق ثلاث حالات: على الأرض، متوازن، مرتفع.",
+          "steps": [
+            {
+              "type": "experiment",
+              "scene": {"emoji": "📦", "caption": "صندوق وزنه وحدة على بعد فتحتين من نقطة الارتكاز"},
+              "say": "الصندوق على بُعد فتحتين من نقطة الارتِكاز. اختر فتحة للثِّقل ترفعه.",
+              "settings": [
+                {
+                  "id": "h1",
+                  "label": "الفتحة ١",
+                  "token": {"shape": "square", "color": "#696E78", "label": "١", "say": "ثقل في الفتحة الأولى"},
+                  "outcome": 0
+                },
+                {
+                  "id": "h2",
+                  "label": "الفتحة ٢",
+                  "token": {"shape": "square", "color": "#696E78", "label": "٢", "say": "ثقل في الفتحة الثانية"},
+                  "outcome": 1
+                },
+                {
+                  "id": "h3",
+                  "label": "الفتحة ٣",
+                  "token": {"shape": "square", "color": "#696E78", "label": "٣", "say": "ثقل في الفتحة الثالثة"},
+                  "outcome": 2
+                }
+              ],
+              "scale": {
+                "kind": "categories",
+                "categories": [
+                  {"value": 0, "label": "يبقى الصندوق على الأرض", "token": {"emoji": "⬇️"}},
+                  {"value": 1, "label": "تتوازن الذراع", "token": {"emoji": "⚖️"}},
+                  {"value": 2, "label": "يرتفع الصندوق", "token": {"emoji": "⬆️"}}
+                ],
+                "zone": {"from": 2, "to": 2, "label": "يرتفع الصندوق"}
+              },
+              "actor": {"emoji": "📦"},
+              "goal": {"zone": true},
+              "hints": ["حين تتوازن الذراع لا يرتفع الصندوق؛ يحتاج الثقل إلى أكثر قليلًا.", "جرّب فتحة أبعد من بُعد الصندوق."],
+              "solution": [{"run": "h2"}, {"run": "h3"}]
+            }
+          ],
+          "success": "رجحت جهة الثقل في الفتحة الثالثة فارتفع الصندوق.",
+          "fixtureStatus": "draft"
+        },
+        {
+          "id": "J08G05L03",
+          "number": 3,
+          "title": "صندوق أثقل",
+          "source": "مع صندوق وزنه وحدتان عند مسافة وحدة، اختر ثقل وحدة وموضعًا يرفعه؛ المسافة ثلاث وحدات تكفي.",
+          "adaptation": "وضع الأثقال صار اختيار بطاقة فتحة ثابتة النتيجة، وحركة الصندوق ثلاث حالات: على الأرض، متوازن، مرتفع.",
+          "steps": [
+            {
+              "type": "choose",
+              "graded": false,
+              "say": "هذا الصندوق وزنه وحدتان وهو قريب من نقطة الارتِكاز. أي فتحة ستحتاج لثِقل واحد؟",
+              "options": [
+                {
+                  "id": "h1",
+                  "token": {"shape": "square", "color": "#696E78", "label": "١", "say": "ثقل في الفتحة الأولى"},
+                  "say": "الفتحة الأولى"
+                },
+                {
+                  "id": "h2",
+                  "token": {"shape": "square", "color": "#696E78", "label": "٢", "say": "ثقل في الفتحة الثانية"},
+                  "say": "الفتحة الثانية"
+                },
+                {
+                  "id": "h3",
+                  "token": {"shape": "square", "color": "#696E78", "label": "٣", "say": "ثقل في الفتحة الثالثة"},
+                  "say": "الفتحة الثالثة"
+                }
+              ],
+              "answer": ["h3"],
+              "hints": ["لا يوجد توقع خاطئ هنا. اختر ما تظنه.", "في هذه الذراع يرفع الثقل البعيد أكثر من القريب."],
+              "solution": [{"pick": "h2"}]
+            },
+            {
+              "type": "experiment",
+              "scene": {"emoji": "📦", "caption": "صندوق وزنه وحدتان على بعد فتحة من نقطة الارتكاز"},
+              "say": "اختبر توقعك: ضع الثِّقل في فتحة وجرّب حتى يرتفع الصندوق.",
+              "settings": [
+                {
+                  "id": "h1",
+                  "label": "الفتحة ١",
+                  "token": {"shape": "square", "color": "#696E78", "label": "١", "say": "ثقل في الفتحة الأولى"},
+                  "outcome": 0
+                },
+                {
+                  "id": "h2",
+                  "label": "الفتحة ٢",
+                  "token": {"shape": "square", "color": "#696E78", "label": "٢", "say": "ثقل في الفتحة الثانية"},
+                  "outcome": 1
+                },
+                {
+                  "id": "h3",
+                  "label": "الفتحة ٣",
+                  "token": {"shape": "square", "color": "#696E78", "label": "٣", "say": "ثقل في الفتحة الثالثة"},
+                  "outcome": 2
+                }
+              ],
+              "scale": {
+                "kind": "categories",
+                "categories": [
+                  {"value": 0, "label": "يبقى الصندوق على الأرض", "token": {"emoji": "⬇️"}},
+                  {"value": 1, "label": "تتوازن الذراع", "token": {"emoji": "⚖️"}},
+                  {"value": 2, "label": "يرتفع الصندوق", "token": {"emoji": "⬆️"}}
+                ],
+                "zone": {"from": 2, "to": 2, "label": "يرتفع الصندوق"}
+              },
+              "actor": {"emoji": "📦"},
+              "goal": {"zone": true},
+              "hints": ["هل بقي الصندوق على الأرض أم توازنت الذراع؟", "جرّب الفتحة الأبعد عن نقطة الارتكاز."],
+              "solution": [{"run": "h2"}, {"run": "h3"}]
+            }
+          ],
+          "success": "رفع ثقل واحد في الفتحة الثالثة صندوقًا وزنه وحدتان.",
+          "fixtureStatus": "draft"
+        },
+        {
+          "id": "J08G05L04",
+          "number": 4,
+          "title": "ثقلان معًا",
+          "source": "استخدم ثقلين من وحدة واحدة لرفع الصندوق السابق مع وجود الفتحات ١ و٢ و٣؛ يقبل أي مجموع عزوم أكبر من ٢.",
+          "adaptation": "وضع الأثقال صار اختيار بطاقة فتحة ثابتة النتيجة، وحركة الصندوق ثلاث حالات: على الأرض، متوازن، مرتفع؛ وتُقبل كل بطاقة يزيد مجموعها على ٢.",
+          "steps": [
+            {
+              "type": "experiment",
+              "scene": {"emoji": "📦", "caption": "صندوق وزنه وحدتان على بعد فتحة من نقطة الارتكاز"},
+              "say": "معك ثقلان وزن كل منهما وحدة. ضعهما في الفتحات بطريقة ترفع الصندوق.",
+              "settings": [
+                {
+                  "id": "w11",
+                  "label": "الفتحتان ١ و١",
+                  "token": {"shape": "square", "color": "#696E78", "label": "١+١", "say": "ثقلان في الفتحة الأولى"},
+                  "outcome": 1
+                },
+                {
+                  "id": "w12",
+                  "label": "الفتحتان ١ و٢",
+                  "token": {
+                    "shape": "square",
+                    "color": "#696E78",
+                    "label": "١+٢",
+                    "say": "ثقل في الفتحة الأولى وثقل في الفتحة الثانية"
+                  },
+                  "outcome": 2
+                },
+                {
+                  "id": "w13",
+                  "label": "الفتحتان ١ و٣",
+                  "token": {
+                    "shape": "square",
+                    "color": "#696E78",
+                    "label": "١+٣",
+                    "say": "ثقل في الفتحة الأولى وثقل في الفتحة الثالثة"
+                  },
+                  "outcome": 2
+                },
+                {
+                  "id": "w23",
+                  "label": "الفتحتان ٢ و٣",
+                  "token": {
+                    "shape": "square",
+                    "color": "#696E78",
+                    "label": "٢+٣",
+                    "say": "ثقل في الفتحة الثانية وثقل في الفتحة الثالثة"
+                  },
+                  "outcome": 2
+                }
+              ],
+              "scale": {
+                "kind": "categories",
+                "categories": [
+                  {"value": 0, "label": "يبقى الصندوق على الأرض", "token": {"emoji": "⬇️"}},
+                  {"value": 1, "label": "تتوازن الذراع", "token": {"emoji": "⚖️"}},
+                  {"value": 2, "label": "يرتفع الصندوق", "token": {"emoji": "⬆️"}}
+                ],
+                "zone": {"from": 2, "to": 2, "label": "يرتفع الصندوق"}
+              },
+              "actor": {"emoji": "📦"},
+              "goal": {"zone": true},
+              "hints": [
+                "حين يكون الثقلان في الفتحة القريبة تتوازن الذراع فقط.",
+                "أبعد أحد الثقلين إلى فتحة أبعد؛ كل طريقة ترفع الصندوق صحيحة."
+              ],
+              "solution": [{"run": "w11"}, {"run": "w13"}]
+            }
+          ],
+          "success": "ارتفع الصندوق حين ابتعد أحد الثقلين عن نقطة الارتكاز.",
+          "fixtureStatus": "draft"
+        },
+        {
+          "id": "J08G05L05",
+          "number": 5,
+          "title": "طريقتان للرفع",
+          "source": "ارفع صندوقًا وزنه ٣ وحدات عند مسافة وحدة بطريقتين مختلفتين من ثقلين متاحين؛ مثال ١+٣ أو ٢+٣ على الجهة المقابلة؛ تحفظ النتيجتان.",
+          "adaptation": "يجرّب الطفل الطرق الثلاث الثابتة ثم يحفظ بطاقتي الطريقتين الناجحتين، لأن المحرّك لا يحفظ تجربتين حرّتين مباشرة.",
+          "steps": [
+            {
+              "type": "experiment",
+              "scene": {"emoji": "📦", "caption": "صندوق وزنه ثلاث وحدات على بعد فتحة من نقطة الارتكاز"},
+              "say": "صندوق وزنه ثلاث وحدات قرب نقطة الارتِكاز. جرّب الطرق الثلاث لوضع الثقلين.",
+              "settings": [
+                {
+                  "id": "w12",
+                  "label": "الفتحتان ١ و٢",
+                  "token": {
+                    "shape": "square",
+                    "color": "#696E78",
+                    "label": "١+٢",
+                    "say": "ثقل في الفتحة الأولى وثقل في الفتحة الثانية"
+                  },
+                  "outcome": 1
+                },
+                {
+                  "id": "w13",
+                  "label": "الفتحتان ١ و٣",
+                  "token": {
+                    "shape": "square",
+                    "color": "#696E78",
+                    "label": "١+٣",
+                    "say": "ثقل في الفتحة الأولى وثقل في الفتحة الثالثة"
+                  },
+                  "outcome": 2
+                },
+                {
+                  "id": "w23",
+                  "label": "الفتحتان ٢ و٣",
+                  "token": {
+                    "shape": "square",
+                    "color": "#696E78",
+                    "label": "٢+٣",
+                    "say": "ثقل في الفتحة الثانية وثقل في الفتحة الثالثة"
+                  },
+                  "outcome": 2
+                }
+              ],
+              "scale": {
+                "kind": "categories",
+                "categories": [
+                  {"value": 0, "label": "يبقى الصندوق على الأرض", "token": {"emoji": "⬇️"}},
+                  {"value": 1, "label": "تتوازن الذراع", "token": {"emoji": "⚖️"}},
+                  {"value": 2, "label": "يرتفع الصندوق", "token": {"emoji": "⬆️"}}
+                ],
+                "zone": {"from": 2, "to": 2, "label": "يرتفع الصندوق"}
+              },
+              "actor": {"emoji": "📦"},
+              "goal": {"tryAll": true},
+              "hints": ["كل تجربة تترك علامة. هل جربت البطاقات الثلاث؟", "جرّب البطاقة التي لم تختبرها بعد."],
+              "solution": [{"run": "w12"}, {"run": "w13"}, {"run": "w23"}]
+            },
+            {
+              "type": "place",
+              "layout": "bins",
+              "say": "احفظ الطريقتين اللتين رفعتا الصندوق. ضع بطاقتيهما في السجل.",
+              "slots": [
+                {"id": "save1", "label": "الطريقة الأولى", "accepts": {"tags": ["lifts"]}},
+                {"id": "save2", "label": "الطريقة الثانية", "accepts": {"tags": ["lifts"]}}
+              ],
+              "tray": [
+                {
+                  "shape": "square",
+                  "color": "#696E78",
+                  "label": "٢+٣",
+                  "say": "ثقل في الفتحة الثانية وثقل في الفتحة الثالثة",
+                  "id": "w23",
+                  "tags": ["lifts"]
+                },
+                {
+                  "shape": "square",
+                  "color": "#696E78",
+                  "label": "١+٢",
+                  "say": "ثقل في الفتحة الأولى وثقل في الفتحة الثانية",
+                  "id": "w12",
+                  "tags": ["level"]
+                },
+                {
+                  "shape": "square",
+                  "color": "#696E78",
+                  "label": "١+٣",
+                  "say": "ثقل في الفتحة الأولى وثقل في الفتحة الثالثة",
+                  "id": "w13",
+                  "tags": ["lifts"]
+                }
+              ],
+              "goal": {"type": "allSlots"},
+              "hints": [
+                "انظر إلى العلامات: في أي تجربة توازنت الذراع فقط؟",
+                "البطاقتان اللتان فيهما ثقل في الفتحة الثالثة رفعتا الصندوق."
+              ],
+              "solution": [{"token": "w13", "slot": "save1"}, {"token": "w23", "slot": "save2"}]
+            }
+          ],
+          "success": "حُفظت طريقتان مختلفتان ترفعان الصندوق: ١+٣ و٢+٣.",
+          "fixtureStatus": "draft"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,2059 @@
+{
+  "journey": {
+    "id": "J07",
+    "number": 7,
+    "title": "مرسم الأحلام",
+    "guides": ["reesha"],
+    "color": "#E77BA4",
+    "icon": "🖌️",
+    "story": "في مرسم الأحلام تحوّل ريشة الأفكار إلى أعمال فنية. اختبأت شرارات برق بين الطين والألوان والورق، وكل عمل تكمله يعيد إليه شرارة.",
+    "skillSummary": "الشكل والوظيفة / التأطير البصري / التخيّل البصري / العمق والسرد / التنبؤ والسرد البصري",
+    "origin": "source"
+  },
+  "games": [
+    {
+      "id": "J07G01",
+      "journeyId": "J07",
+      "number": 1,
+      "title": "دولاب الخزّاف",
+      "skill": "الشكل والوظيفة",
+      "icon": "🏺",
+      "summary": "يشكّل الطفل فوهة الإناء ووسطه وقاعدته على دولاب الخزف، ثم يختبر صنعته بالكرة أو الغطاء أو الزهرة.",
+      "origin": "source",
+      "ideaStatus": "review",
+      "levels": [
+        {
+          "id": "J07G01L01",
+          "number": 1,
+          "title": "وعاء للكرة",
+          "source": "يصنع من الطين وعاءً عريض الفوهة، ثم يجرّب إدخال كرة من الفتحة. نجاحه مرتبط باتساع الفتحة لمرور الكرة.",
+          "adaptation": "سحب الطين إلى الداخل والخارج صار لمسًا يبدّل عرض كل جزء بين أحجام ثابتة، وتجربة الكرة تظهر عند النجاح لأن المحرّك لا يحاكي الطين بحرية.",
+          "steps": [
+            {
+              "type": "tap",
+              "layout": "grid",
+              "cols": 1,
+              "say": "المس فُوهة الوعاء لتتسع حتى تدخل الكرة منها. ويمكنك أن تغيّر جسمه وقاعدته كما تحب.",
+              "scene": {"emoji": "⚽", "caption": "كرة تنتظر أن تدخل الوعاء"},
+              "items": [
+                {
+                  "id": "mouth",
+                  "r": 0,
+                  "c": 0,
+                  "states": [
+                    {"shape": "rect", "color": "#A85F35", "size": 0.7, "say": "فُوهة ضيقة"},
+                    {"shape": "rect", "color": "#A85F35", "size": 1.0, "say": "فُوهة متوسطة"},
+                    {"shape": "rect", "color": "#A85F35", "size": 1.4, "say": "فُوهة عريضة"}
+                  ],
+                  "start": 0
+                },
+                {
+                  "id": "body",
+                  "r": 1,
+                  "c": 0,
+                  "states": [
+                    {"shape": "rect", "color": "#C8794A", "size": 0.9, "say": "جسم نحيل"},
+                    {"shape": "circle", "color": "#C8794A", "size": 1.4, "say": "جسم مستدير"}
+                  ],
+                  "start": 0
+                },
+                {
+                  "id": "base",
+                  "r": 2,
+                  "c": 0,
+                  "states": [
+                    {"shape": "rect", "color": "#9C5A33", "size": 0.7, "say": "قاعدة صغيرة"},
+                    {"shape": "rect", "color": "#9C5A33", "size": 1.2, "say": "قاعدة عريضة"}
+                  ],
+                  "start": 0
+                }
+              ],
+              "goal": {"states": {"mouth": 2}},
+              "hints": ["قارن عرض الفُوهة بحجم الكرة.", "المس الجزء العلوي من الوعاء حتى يصير عريضًا."],
+              "solution": [{"tap": "mouth"}, {"tap": "mouth"}]
+            }
+          ],
+          "success": "دخلت الكرة من الفُوهة العريضة واستقرت في الوعاء.",
+          "fixtureStatus": "draft"
+        },
+        {
+          "id": "J07G01L02",
+          "number": 2,
+          "title": "غطاء الجرّة",
+          "source": "يجرّب غطاءً على جرّة ويعدّل الفوهة إلى أن يستقر على حافتها. تعرض اللعبة موضع التماس ليرى أين يعدّل.",
+          "adaptation": "تعديل الفوهة صار لمسًا يبدّل عرضها بين ثلاثة أحجام، ويظهر الغطاء فوقها مباشرة بدل رسم موضع التماس بالتفصيل.",
+          "steps": [
+            {
+              "type": "tap",
+              "layout": "grid",
+              "cols": 1,
+              "say": "الفُوهة واسعة فيسقط الغطاء داخل الجرّة. المس الفُوهة حتى يصير عرضها مثل عرض الغطاء.",
+              "scene": {"emoji": "🏺", "caption": "جرّة وغطاؤها فوقها"},
+              "items": [
+                {
+                  "id": "lid",
+                  "locked": true,
+                  "start": 0,
+                  "states": [{"shape": "rect", "color": "#7A4A2A", "size": 1.0, "say": "الغطاء"}],
+                  "r": 0,
+                  "c": 0
+                },
+                {
+                  "id": "mouth",
+                  "r": 1,
+                  "c": 0,
+                  "states": [
+                    {"shape": "rect", "color": "#A85F35", "size": 0.7, "say": "فُوهة ضيقة"},
+                    {"shape": "rect", "color": "#A85F35", "size": 1.0, "say": "فُوهة متوسطة"},
+                    {"shape": "rect", "color": "#A85F35", "size": 1.4, "say": "فُوهة عريضة"}
+                  ],
+                  "start": 2
+                },
+                {
+                  "id": "body",
+                  "r": 2,
+                  "c": 0,
+                  "states": [
+                    {"shape": "rect", "color": "#C8794A", "size": 0.9, "say": "جسم نحيل"},
+                    {"shape": "circle", "color": "#C8794A", "size": 1.4, "say": "جسم مستدير"}
+                  ],
+                  "start": 0
+                },
+                {
+                  "id": "base",
+                  "r": 3,
+                  "c": 0,
+                  "states": [
+                    {"shape": "rect", "color": "#9C5A33", "size": 0.7, "say": "قاعدة صغيرة"},
+                    {"shape": "rect", "color": "#9C5A33", "size": 1.2, "say": "قاعدة عريضة"}
+                  ],
+                  "start": 0
+                }
+              ],
+              "goal": {"states": {"mouth": 1}},
+              "hints": [
+                "انظر إلى حافة الفُوهة تحت الغطاء: هل هي أوسع منه أم أضيق؟",
+                "اجعل الفُوهة بعرض الغطاء تمامًا، لا أوسع ولا أضيق."
+              ],
+              "solution": [{"tap": "mouth"}, {"tap": "mouth"}]
+            }
+          ],
+          "success": "استقر الغطاء على حافة الجرّة ولم يسقط.",
+          "fixtureStatus": "draft"
+        },
+        {
+          "id": "J07G01L03",
+          "number": 3,
+          "title": "مزهرية لزهرة",
+          "source": "يصنع مزهرية لزهرة واحدة. في المحاكاة البسيطة تميل الزهرة إذا اتسعت الفوهة كثيرًا، ويعاين الطفل أثر تضييقها مع بقاء فسحة للساق.",
+          "adaptation": "يرى الطفل أثر ثلاث فوهات في تجربة ثابتة النتائج ثم يشكّل مزهريته، لأن المحرّك لا يحاكي ميل الزهرة مع الطين مباشرة.",
+          "steps": [
+            {
+              "type": "experiment",
+              "say": "جرّب الزهرة في فُوهات مختلفة. أي فُوهة تجعلها تقف مستقيمة؟",
+              "settings": [
+                {
+                  "id": "wide",
+                  "label": "فُوهة عريضة",
+                  "token": {"shape": "rect", "color": "#A85F35", "size": 1.4, "say": "فُوهة عريضة"},
+                  "outcome": 2
+                },
+                {
+                  "id": "narrow",
+                  "label": "فُوهة ضيقة",
+                  "token": {"shape": "rect", "color": "#A85F35", "size": 0.85, "say": "فُوهة ضيقة"},
+                  "outcome": 1
+                },
+                {
+                  "id": "closed",
+                  "label": "فُوهة شبه مغلقة",
+                  "token": {"shape": "rect", "color": "#A85F35", "size": 0.6, "say": "فُوهة شبه مغلقة"},
+                  "outcome": 0
+                }
+              ],
+              "scale": {
+                "kind": "categories",
+                "categories": [
+                  {"value": 0, "label": "لا تتسع للساق", "token": {"emoji": "🚫"}},
+                  {"value": 1, "label": "تقف الزهرة مستقيمة", "token": {"emoji": "🌷"}},
+                  {"value": 2, "label": "تميل الزهرة", "token": {"emoji": "↘️"}}
+                ],
+                "zone": {"from": 1, "to": 1, "label": "تقف مستقيمة"}
+              },
+              "actor": {"emoji": "🌷"},
+              "goal": {"zone": true},
+              "hints": ["لاحظ أين مالت الزهرة في الفُوهة العريضة.", "جرّب فُوهة أضيق تترك مكانًا للساق."],
+              "solution": [{"run": "wide"}, {"run": "narrow"}]
+            },
+            {
+              "type": "tap",
+              "layout": "grid",
+              "cols": 1,
+              "say": "الآن اصنع مزهريتك: المس الفُوهة حتى تصير ضيقة، وشكّل الجسم والقاعدة كما تحب.",
+              "scene": {"emoji": "🌷", "caption": "زهرة واحدة بساق طويلة"},
+              "items": [
+                {
+                  "id": "mouth",
+                  "r": 0,
+                  "c": 0,
+                  "states": [
+                    {"shape": "rect", "color": "#A85F35", "size": 0.6, "say": "فُوهة شبه مغلقة"},
+                    {"shape": "rect", "color": "#A85F35", "size": 0.85, "say": "فُوهة ضيقة"},
+                    {"shape": "rect", "color": "#A85F35", "size": 1.4, "say": "فُوهة عريضة"}
+                  ],
+                  "start": 2
+                },
+                {
+                  "id": "body",
+                  "r": 1,
+                  "c": 0,
+                  "states": [
+                    {"shape": "rect", "color": "#C8794A", "size": 0.9, "say": "جسم نحيل"},
+                    {"shape": "circle", "color": "#C8794A", "size": 1.4, "say": "جسم مستدير"}
+                  ],
+                  "start": 0
+                },
+                {
+                  "id": "base",
+                  "r": 2,
+                  "c": 0,
+                  "states": [
+                    {"shape": "rect", "color": "#9C5A33", "size": 0.7, "say": "قاعدة صغيرة"},
+                    {"shape": "rect", "color": "#9C5A33", "size": 1.2, "say": "قاعدة عريضة"}
+                  ],
+                  "start": 0
+                }
+              ],
+              "goal": {"states": {"mouth": 1}},
+              "hints": ["تذكّر الفُوهة التي وقفت فيها الزهرة مستقيمة.", "المس الفُوهة حتى تضيق، مع فسحة صغيرة للساق."],
+              "solution": [{"tap": "mouth"}, {"tap": "mouth"}]
+            }
+          ],
+          "success": "وقفت الزهرة مستقيمة في مزهريتك وبقي حول ساقها مكان صغير.",
+          "fixtureStatus": "draft"
+        },
+        {
+          "id": "J07G01L04",
+          "number": 4,
+          "title": "شكلان لزهرة واحدة",
+          "source": "تقترح ريشة مزهريتين للزهرة نفسها. يحتفظ الطفل بعرض الفوهة المناسب ويغيّر جسم الإناء ليصنع شكلين مختلفين يؤديان الغرض.",
+          "adaptation": "يختار الطفل جسم كل مزهرية من قطع جاهزة بدل تشكيله بالسحب؛ الفوهة الضيقة ثابتة في الاثنتين، وأي جسمين مقبولان.",
+          "steps": [
+            {
+              "type": "place",
+              "layout": "grid",
+              "say": "الفُوهتان ضيقتان كما تحب الزهرة. اختر جسمًا مختلفًا لكل مزهرية، وقاعدة إن أحببت.",
+              "board": {
+                "rows": 3,
+                "cols": 3,
+                "axis": "none",
+                "cells": [
+                  {"r": 0, "c": 0, "token": {"shape": "rect", "color": "#A85F35", "size": 0.85, "say": "فُوهة ضيقة"}},
+                  {"r": 0, "c": 2, "token": {"shape": "rect", "color": "#A85F35", "size": 0.85, "say": "فُوهة ضيقة"}},
+                  {"r": 0, "c": 1, "token": {"emoji": "🌷"}}
+                ]
+              },
+              "slots": [
+                {"id": "bodyA", "r": 1, "c": 0, "label": "الجسم", "accepts": {"tags": ["body"]}},
+                {"id": "bodyB", "r": 1, "c": 2, "label": "الجسم", "accepts": {"tags": ["body"]}},
+                {"id": "baseA", "r": 2, "c": 0, "label": "القاعدة", "accepts": {"tags": ["base"]}, "required": false},
+                {"id": "baseB", "r": 2, "c": 2, "label": "القاعدة", "accepts": {"tags": ["base"]}, "required": false}
+              ],
+              "tray": [
+                {
+                  "id": "round",
+                  "shape": "circle",
+                  "color": "#C8794A",
+                  "size": 1.3,
+                  "tags": ["body"],
+                  "say": "جسم مستدير"
+                },
+                {
+                  "id": "wideBase",
+                  "shape": "rect",
+                  "color": "#9C5A33",
+                  "size": 1.2,
+                  "tags": ["base"],
+                  "say": "قاعدة عريضة"
+                },
+                {"id": "slim", "shape": "rect", "color": "#C8794A", "size": 0.9, "tags": ["body"], "say": "جسم نحيل"},
+                {
+                  "id": "heart",
+                  "shape": "heart",
+                  "color": "#C8794A",
+                  "size": 1.2,
+                  "tags": ["body"],
+                  "say": "جسم كالقلب"
+                },
+                {
+                  "id": "smallBase",
+                  "shape": "rect",
+                  "color": "#9C5A33",
+                  "size": 0.7,
+                  "tags": ["base"],
+                  "say": "قاعدة صغيرة"
+                },
+                {
+                  "id": "facet",
+                  "shape": "hexagon",
+                  "color": "#C8794A",
+                  "size": 1.2,
+                  "tags": ["body"],
+                  "say": "جسم مضلّع"
+                }
+              ],
+              "goal": {"type": "allSlots"},
+              "hints": [
+                "الفُوهتان جاهزتان، وينقص كل مزهرية جسم تحت فُوهتها.",
+                "ضع قطعة جسم تحت كل فُوهة؛ كل قطعة لها شكل مختلف."
+              ],
+              "solution": [{"token": "round", "slot": "bodyA"}, {"token": "slim", "slot": "bodyB"}]
+            }
+          ],
+          "success": "صارت للزهرة مزهريتان مختلفتان، وتقف في كل منهما مستقيمة.",
+          "fixtureStatus": "draft"
+        },
+        {
+          "id": "J07G01L05",
+          "number": 5,
+          "title": "طلب من ورشة ريشة",
+          "source": "يختار طلبًا من ورشة ريشة، ويرسم محيط القطعة بإصبعه ثم يحاول تشكيله. يختبر وظيفتها ويعرض القطعة بجوار مخطّطه. يمكنه الاحتفاظ بالفروق التي تعجبه.",
+          "adaptation": "رسم المحيط بالإصبع صار تركيب المخطّط من فوهة وجسم وقاعدة جاهزة، وكل الطلبات أزهار بساق واحدة حتى يبقى اختبار الوظيفة ثابتًا.",
+          "steps": [
+            {
+              "type": "choose",
+              "graded": false,
+              "say": "في ورشة ريشة ثلاثة طلبات. اختر الزهرة التي ستصنع لها مزهرية.",
+              "options": [
+                {"id": "tulip", "token": {"emoji": "🌷"}, "say": "زهرة التوليب"},
+                {"id": "rose", "token": {"emoji": "🌹"}, "say": "وردة"},
+                {"id": "sunflower", "token": {"emoji": "🌻"}, "say": "زهرة دوّار الشمس"}
+              ],
+              "hints": ["لا يوجد اختيار خاطئ هنا. اختر ما تحب.", "المس الزهرة التي تريد أن تصنع لها مزهرية."],
+              "solution": [{"pick": "tulip"}]
+            },
+            {
+              "type": "place",
+              "layout": "grid",
+              "say": "ركّب مخطّط مزهريتك من فُوهة وجسم وقاعدة. ستختبر ريشة زهرتك فيها.",
+              "board": {"rows": 3, "cols": 3, "axis": "none", "cells": [{"r": 0, "c": 0, "token": {"emoji": "✏️"}}]},
+              "slots": [
+                {"id": "mouth", "r": 0, "c": 1, "label": "الفُوهة", "accepts": {"tags": ["narrow"]}},
+                {"id": "body", "r": 1, "c": 1, "label": "الجسم", "accepts": {"tags": ["body"]}},
+                {"id": "base", "r": 2, "c": 1, "label": "القاعدة", "accepts": {"tags": ["base"]}}
+              ],
+              "tray": [
+                {
+                  "id": "wideMouth",
+                  "shape": "rect",
+                  "color": "#A85F35",
+                  "size": 1.4,
+                  "tags": ["mouth", "wide"],
+                  "say": "فُوهة عريضة"
+                },
+                {
+                  "id": "round",
+                  "shape": "circle",
+                  "color": "#C8794A",
+                  "size": 1.3,
+                  "tags": ["body"],
+                  "say": "جسم مستدير"
+                },
+                {
+                  "id": "wideBase",
+                  "shape": "rect",
+                  "color": "#9C5A33",
+                  "size": 1.2,
+                  "tags": ["base"],
+                  "say": "قاعدة عريضة"
+                },
+                {
+                  "id": "narrowMouth",
+                  "shape": "rect",
+                  "color": "#A85F35",
+                  "size": 0.85,
+                  "tags": ["mouth", "narrow"],
+                  "say": "فُوهة ضيقة"
+                },
+                {"id": "slim", "shape": "rect", "color": "#C8794A", "size": 0.9, "tags": ["body"], "say": "جسم نحيل"},
+                {
+                  "id": "heart",
+                  "shape": "heart",
+                  "color": "#C8794A",
+                  "size": 1.2,
+                  "tags": ["body"],
+                  "say": "جسم كالقلب"
+                },
+                {
+                  "id": "smallBase",
+                  "shape": "rect",
+                  "color": "#9C5A33",
+                  "size": 0.7,
+                  "tags": ["base"],
+                  "say": "قاعدة صغيرة"
+                }
+              ],
+              "goal": {"type": "allSlots"},
+              "hints": [
+                "إذا اهتزت قطعة فالزهرة لا تقف فيها؛ انظر إلى عرض الفُوهة.",
+                "الزهرة ذات الساق الواحدة تحتاج فُوهة ضيقة، والجسم والقاعدة من اختيارك."
+              ],
+              "solution": [
+                {"token": "narrowMouth", "slot": "mouth"},
+                {"token": "round", "slot": "body"},
+                {"token": "wideBase", "slot": "base"}
+              ]
+            }
+          ],
+          "success": "وقفت زهرتك في مزهريتك، وعُرضت القطعة بجوار مخطّطك بالفروق التي اخترتها.",
+          "fixtureStatus": "draft"
+        }
+      ]
+    },
+    {
+      "id": "J07G02",
+      "journeyId": "J07",
+      "number": 2,
+      "title": "نافذة المصوّر",
+      "skill": "التأطير البصري",
+      "icon": "📷",
+      "summary": "يختار الطفل ما يدخل في إطار الكاميرا من مشهد الفراشة والزهرة والإبريق، ثم يرى في شريط الصور ما عرفه المشاهد من كل لقطة.",
+      "origin": "source",
+      "ideaStatus": "review",
+      "levels": [
+        {
+          "id": "J07G02L01",
+          "number": 1,
+          "title": "الفراشة في الإطار",
+          "source": "يحرّك الإطار حتى تقع الفراشة كاملة داخله.",
+          "adaptation": "سحب الإطار وتكبيره صار لمسًا يُدخل كل جزء من المشهد في اللقطة أو يخرجه منها، لأن المحرّك لا يملك إطارًا يُسحب.",
+          "steps": [
+            {
+              "type": "tap",
+              "layout": "grid",
+              "cols": 3,
+              "say": "الأجزاء المضيئة داخل إطار الصورة. المس الأجزاء لتنقل الإطار حتى تصير الفراشة داخله.",
+              "legend": [{"left": {"shape": "circle", "color": "#FFE5A2"}, "right": {"emoji": "📷"}}],
+              "items": [
+                {
+                  "id": "cloud",
+                  "r": 0,
+                  "c": 0,
+                  "states": [
+                    {"emoji": "☁️", "color": "#D9D9D9", "size": 0.8, "say": "الغيمة خارج الصورة"},
+                    {"emoji": "☁️", "color": "#FFE5A2", "size": 1.1, "say": "الغيمة داخل الصورة"}
+                  ],
+                  "start": 1
+                },
+                {
+                  "id": "bfly",
+                  "r": 0,
+                  "c": 1,
+                  "states": [
+                    {"emoji": "🦋", "color": "#D9D9D9", "size": 0.8, "say": "الفراشة خارج الصورة"},
+                    {"emoji": "🦋", "color": "#FFE5A2", "size": 1.1, "say": "الفراشة داخل الصورة"}
+                  ],
+                  "start": 0
+                },
+                {
+                  "id": "tree",
+                  "r": 0,
+                  "c": 2,
+                  "states": [
+                    {"emoji": "🌳", "color": "#D9D9D9", "size": 0.8, "say": "الشجرة خارج الصورة"},
+                    {"emoji": "🌳", "color": "#FFE5A2", "size": 1.1, "say": "الشجرة داخل الصورة"}
+                  ],
+                  "start": 0
+                },
+                {
+                  "id": "teapot",
+                  "r": 1,
+                  "c": 0,
+                  "states": [
+                    {"emoji": "🫖", "color": "#D9D9D9", "size": 0.8, "say": "الإبريق خارج الصورة"},
+                    {"emoji": "🫖", "color": "#FFE5A2", "size": 1.1, "say": "الإبريق داخل الصورة"}
+                  ],
+                  "start": 1
+                },
+                {
+                  "id": "flower",
+                  "r": 1,
+                  "c": 1,
+                  "states": [
+                    {"emoji": "🌷", "color": "#D9D9D9", "size": 0.8, "say": "الزهرة خارج الصورة"},
+                    {"emoji": "🌷", "color": "#FFE5A2", "size": 1.1, "say": "الزهرة داخل الصورة"}
+                  ],
+                  "start": 0
+                },
+                {
+                  "id": "bush",
+                  "r": 1,
+                  "c": 2,
+                  "states": [
+                    {"emoji": "🌿", "color": "#D9D9D9", "size": 0.8, "say": "الشجيرة خارج الصورة"},
+                    {"emoji": "🌿", "color": "#FFE5A2", "size": 1.1, "say": "الشجيرة داخل الصورة"}
+                  ],
+                  "start": 0
+                }
+              ],
+              "goal": {"states": {"bfly": 1}},
+              "hints": ["الأجزاء المضيئة تظهر في الصورة. هل الفراشة مضيئة؟", "المس الفراشة لتدخل في الإطار."],
+              "solution": [{"tap": "bfly"}]
+            }
+          ],
+          "success": "ظهرت الفراشة كاملة في الصورة الأولى من الشريط.",
+          "fixtureStatus": "draft"
+        },
+        {
+          "id": "J07G02L02",
+          "number": 2,
+          "title": "الفراشة وزهرتها",
+          "source": "يلتقط صورة تجمع الفراشة والزهرة التي حطّت عليها.",
+          "adaptation": "سحب الإطار وتكبيره صار لمسًا يُدخل كل جزء من المشهد في اللقطة أو يخرجه منها، لأن المحرّك لا يملك إطارًا يُسحب.",
+          "steps": [
+            {
+              "type": "tap",
+              "layout": "grid",
+              "cols": 3,
+              "say": "حطّت الفراشة على زهرة. التقط صورة تظهر فيها الفراشة والزهرة معًا.",
+              "legend": [{"left": {"shape": "circle", "color": "#FFE5A2"}, "right": {"emoji": "📷"}}],
+              "items": [
+                {
+                  "id": "cloud",
+                  "r": 0,
+                  "c": 0,
+                  "states": [
+                    {"emoji": "☁️", "color": "#D9D9D9", "size": 0.8, "say": "الغيمة خارج الصورة"},
+                    {"emoji": "☁️", "color": "#FFE5A2", "size": 1.1, "say": "الغيمة داخل الصورة"}
+                  ],
+                  "start": 0
+                },
+                {
+                  "id": "bfly",
+                  "r": 0,
+                  "c": 1,
+                  "states": [
+                    {"emoji": "🦋", "color": "#D9D9D9", "size": 0.8, "say": "الفراشة خارج الصورة"},
+                    {"emoji": "🦋", "color": "#FFE5A2", "size": 1.1, "say": "الفراشة داخل الصورة"}
+                  ],
+                  "start": 0
+                },
+                {
+                  "id": "tree",
+                  "r": 0,
+                  "c": 2,
+                  "states": [
+                    {"emoji": "🌳", "color": "#D9D9D9", "size": 0.8, "say": "الشجرة خارج الصورة"},
+                    {"emoji": "🌳", "color": "#FFE5A2", "size": 1.1, "say": "الشجرة داخل الصورة"}
+                  ],
+                  "start": 1
+                },
+                {
+                  "id": "teapot",
+                  "r": 1,
+                  "c": 0,
+                  "states": [
+                    {"emoji": "🫖", "color": "#D9D9D9", "size": 0.8, "say": "الإبريق خارج الصورة"},
+                    {"emoji": "🫖", "color": "#FFE5A2", "size": 1.1, "say": "الإبريق داخل الصورة"}
+                  ],
+                  "start": 0
+                },
+                {
+                  "id": "flower",
+                  "r": 1,
+                  "c": 1,
+                  "states": [
+                    {"emoji": "🌷", "color": "#D9D9D9", "size": 0.8, "say": "الزهرة خارج الصورة"},
+                    {"emoji": "🌷", "color": "#FFE5A2", "size": 1.1, "say": "الزهرة داخل الصورة"}
+                  ],
+                  "start": 0
+                },
+                {
+                  "id": "bush",
+                  "r": 1,
+                  "c": 2,
+                  "states": [
+                    {"emoji": "🌿", "color": "#D9D9D9", "size": 0.8, "say": "الشجيرة خارج الصورة"},
+                    {"emoji": "🌿", "color": "#FFE5A2", "size": 1.1, "say": "الشجيرة داخل الصورة"}
+                  ],
+                  "start": 1
+                }
+              ],
+              "goal": {"states": {"bfly": 1, "flower": 1}},
+              "hints": ["أين الزهرة التي حطّت عليها الفراشة؟ انظر تحتها.", "المس الفراشة والزهرة حتى تضيئا معًا."],
+              "solution": [{"tap": "bfly"}, {"tap": "flower"}]
+            }
+          ],
+          "success": "في الصورة فراشة فوق زهرتها، فعرف المشاهد أين حطّت.",
+          "fixtureStatus": "draft"
+        },
+        {
+          "id": "J07G02L03",
+          "number": 3,
+          "title": "قريبة وبعيدة",
+          "source": "يلتقط صورتين من المكان نفسه، واحدة تُظهر الفراشة عن قرب وأخرى تكشف موقعها في الحديقة.",
+          "adaptation": "اللقطة القريبة هي الفراشة وحدها في الإطار، والبعيدة تضم ما حولها، لأن المحرّك لا يكبّر الإطار أو يصغّره.",
+          "steps": [
+            {
+              "type": "tap",
+              "layout": "grid",
+              "cols": 3,
+              "say": "الصورة الأولى عن قرب: أخرج من الإطار كل شيء إلا الفراشة.",
+              "legend": [{"left": {"shape": "circle", "color": "#FFE5A2"}, "right": {"emoji": "📷"}}],
+              "items": [
+                {
+                  "id": "cloud",
+                  "r": 0,
+                  "c": 0,
+                  "states": [
+                    {"emoji": "☁️", "color": "#D9D9D9", "size": 0.8, "say": "الغيمة خارج الصورة"},
+                    {"emoji": "☁️", "color": "#FFE5A2", "size": 1.1, "say": "الغيمة داخل الصورة"}
+                  ],
+                  "start": 1
+                },
+                {
+                  "id": "bfly",
+                  "r": 0,
+                  "c": 1,
+                  "states": [
+                    {"emoji": "🦋", "color": "#D9D9D9", "size": 0.8, "say": "الفراشة خارج الصورة"},
+                    {"emoji": "🦋", "color": "#FFE5A2", "size": 1.1, "say": "الفراشة داخل الصورة"}
+                  ],
+                  "start": 1
+                },
+                {
+                  "id": "tree",
+                  "r": 0,
+                  "c": 2,
+                  "states": [
+                    {"emoji": "🌳", "color": "#D9D9D9", "size": 0.8, "say": "الشجرة خارج الصورة"},
+                    {"emoji": "🌳", "color": "#FFE5A2", "size": 1.1, "say": "الشجرة داخل الصورة"}
+                  ],
+                  "start": 1
+                },
+                {
+                  "id": "teapot",
+                  "r": 1,
+                  "c": 0,
+                  "states": [
+                    {"emoji": "🫖", "color": "#D9D9D9", "size": 0.8, "say": "الإبريق خارج الصورة"},
+                    {"emoji": "🫖", "color": "#FFE5A2", "size": 1.1, "say": "الإبريق داخل الصورة"}
+                  ],
+                  "start": 1
+                },
+                {
+                  "id": "flower",
+                  "r": 1,
+                  "c": 1,
+                  "states": [
+                    {"emoji": "🌷", "color": "#D9D9D9", "size": 0.8, "say": "الزهرة خارج الصورة"},
+                    {"emoji": "🌷", "color": "#FFE5A2", "size": 1.1, "say": "الزهرة داخل الصورة"}
+                  ],
+                  "start": 1
+                },
+                {
+                  "id": "bush",
+                  "r": 1,
+                  "c": 2,
+                  "states": [
+                    {"emoji": "🌿", "color": "#D9D9D9", "size": 0.8, "say": "الشجيرة خارج الصورة"},
+                    {"emoji": "🌿", "color": "#FFE5A2", "size": 1.1, "say": "الشجيرة داخل الصورة"}
+                  ],
+                  "start": 1
+                }
+              ],
+              "goal": {"states": {"bfly": 1, "cloud": 0, "tree": 0, "teapot": 0, "flower": 0, "bush": 0}},
+              "hints": ["الصورة القريبة لا يظهر فيها إلا شيء واحد.", "المس كل جزء مضيء غير الفراشة ليخرج من الإطار."],
+              "solution": [{"tap": "cloud"}, {"tap": "tree"}, {"tap": "teapot"}, {"tap": "flower"}, {"tap": "bush"}]
+            },
+            {
+              "type": "tap",
+              "layout": "grid",
+              "cols": 3,
+              "say": "الصورة الثانية من المكان نفسه: وسّع الإطار ليعرف المشاهد أين الفراشة في الحديقة.",
+              "legend": [{"left": {"shape": "circle", "color": "#FFE5A2"}, "right": {"emoji": "📷"}}],
+              "items": [
+                {
+                  "id": "cloud",
+                  "r": 0,
+                  "c": 0,
+                  "states": [
+                    {"emoji": "☁️", "color": "#D9D9D9", "size": 0.8, "say": "الغيمة خارج الصورة"},
+                    {"emoji": "☁️", "color": "#FFE5A2", "size": 1.1, "say": "الغيمة داخل الصورة"}
+                  ],
+                  "start": 0
+                },
+                {
+                  "id": "bfly",
+                  "r": 0,
+                  "c": 1,
+                  "states": [
+                    {"emoji": "🦋", "color": "#D9D9D9", "size": 0.8, "say": "الفراشة خارج الصورة"},
+                    {"emoji": "🦋", "color": "#FFE5A2", "size": 1.1, "say": "الفراشة داخل الصورة"}
+                  ],
+                  "start": 1
+                },
+                {
+                  "id": "tree",
+                  "r": 0,
+                  "c": 2,
+                  "states": [
+                    {"emoji": "🌳", "color": "#D9D9D9", "size": 0.8, "say": "الشجرة خارج الصورة"},
+                    {"emoji": "🌳", "color": "#FFE5A2", "size": 1.1, "say": "الشجرة داخل الصورة"}
+                  ],
+                  "start": 0
+                },
+                {
+                  "id": "teapot",
+                  "r": 1,
+                  "c": 0,
+                  "states": [
+                    {"emoji": "🫖", "color": "#D9D9D9", "size": 0.8, "say": "الإبريق خارج الصورة"},
+                    {"emoji": "🫖", "color": "#FFE5A2", "size": 1.1, "say": "الإبريق داخل الصورة"}
+                  ],
+                  "start": 0
+                },
+                {
+                  "id": "flower",
+                  "r": 1,
+                  "c": 1,
+                  "states": [
+                    {"emoji": "🌷", "color": "#D9D9D9", "size": 0.8, "say": "الزهرة خارج الصورة"},
+                    {"emoji": "🌷", "color": "#FFE5A2", "size": 1.1, "say": "الزهرة داخل الصورة"}
+                  ],
+                  "start": 0
+                },
+                {
+                  "id": "bush",
+                  "r": 1,
+                  "c": 2,
+                  "states": [
+                    {"emoji": "🌿", "color": "#D9D9D9", "size": 0.8, "say": "الشجيرة خارج الصورة"},
+                    {"emoji": "🌿", "color": "#FFE5A2", "size": 1.1, "say": "الشجيرة داخل الصورة"}
+                  ],
+                  "start": 0
+                }
+              ],
+              "goal": {"states": {"bfly": 1, "flower": 1, "tree": 1}},
+              "hints": ["ماذا يوجد حول الفراشة في الحديقة؟", "أدخل الزهرة والشجرة مع الفراشة في الإطار."],
+              "solution": [{"tap": "flower"}, {"tap": "tree"}]
+            }
+          ],
+          "success": "في الشريط صورتان: فراشة قريبة واضحة، وفراشة على زهرتها قرب الشجرة.",
+          "fixtureStatus": "draft"
+        },
+        {
+          "id": "J07G02L04",
+          "number": 4,
+          "title": "الإبريق والزهرة",
+          "source": "يصور الإبريق والزهرة معًا ويستبعد من الإطار عنصرًا اختاره؛ ثم يرى اللقطة بجوار المشهد الكامل.",
+          "adaptation": "سحب الإطار وتكبيره صار لمسًا يُدخل كل جزء من المشهد في اللقطة أو يخرجه منها، لأن المحرّك لا يملك إطارًا يُسحب؛ وفي الخطوة الثانية يبقى الإبريق والزهرة داخل اللقطة ليستبعد الطفل عنصرًا واحدًا يختاره.",
+          "steps": [
+            {
+              "type": "tap",
+              "layout": "grid",
+              "cols": 3,
+              "say": "التقط صورة يظهر فيها الإبريق والزهرة معًا.",
+              "legend": [{"left": {"shape": "circle", "color": "#FFE5A2"}, "right": {"emoji": "📷"}}],
+              "items": [
+                {
+                  "id": "cloud",
+                  "r": 0,
+                  "c": 0,
+                  "states": [
+                    {"emoji": "☁️", "color": "#D9D9D9", "size": 0.8, "say": "الغيمة خارج الصورة"},
+                    {"emoji": "☁️", "color": "#FFE5A2", "size": 1.1, "say": "الغيمة داخل الصورة"}
+                  ],
+                  "start": 1
+                },
+                {
+                  "id": "bfly",
+                  "r": 0,
+                  "c": 1,
+                  "states": [
+                    {"emoji": "🦋", "color": "#D9D9D9", "size": 0.8, "say": "الفراشة خارج الصورة"},
+                    {"emoji": "🦋", "color": "#FFE5A2", "size": 1.1, "say": "الفراشة داخل الصورة"}
+                  ],
+                  "start": 1
+                },
+                {
+                  "id": "tree",
+                  "r": 0,
+                  "c": 2,
+                  "states": [
+                    {"emoji": "🌳", "color": "#D9D9D9", "size": 0.8, "say": "الشجرة خارج الصورة"},
+                    {"emoji": "🌳", "color": "#FFE5A2", "size": 1.1, "say": "الشجرة داخل الصورة"}
+                  ],
+                  "start": 0
+                },
+                {
+                  "id": "teapot",
+                  "r": 1,
+                  "c": 0,
+                  "states": [
+                    {"emoji": "🫖", "color": "#D9D9D9", "size": 0.8, "say": "الإبريق خارج الصورة"},
+                    {"emoji": "🫖", "color": "#FFE5A2", "size": 1.1, "say": "الإبريق داخل الصورة"}
+                  ],
+                  "start": 0
+                },
+                {
+                  "id": "flower",
+                  "r": 1,
+                  "c": 1,
+                  "states": [
+                    {"emoji": "🌷", "color": "#D9D9D9", "size": 0.8, "say": "الزهرة خارج الصورة"},
+                    {"emoji": "🌷", "color": "#FFE5A2", "size": 1.1, "say": "الزهرة داخل الصورة"}
+                  ],
+                  "start": 0
+                },
+                {
+                  "id": "bush",
+                  "r": 1,
+                  "c": 2,
+                  "states": [
+                    {"emoji": "🌿", "color": "#D9D9D9", "size": 0.8, "say": "الشجيرة خارج الصورة"},
+                    {"emoji": "🌿", "color": "#FFE5A2", "size": 1.1, "say": "الشجيرة داخل الصورة"}
+                  ],
+                  "start": 0
+                }
+              ],
+              "goal": {"states": {"teapot": 1, "flower": 1}},
+              "hints": ["الإبريق والزهرة متجاوران في الأسفل.", "المس الإبريق والزهرة حتى يضيئا."],
+              "solution": [{"tap": "teapot"}, {"tap": "flower"}]
+            },
+            {
+              "type": "tap",
+              "layout": "grid",
+              "cols": 3,
+              "say": "الإبريق والزهرة ثابتان في الصورة. اختر شيئًا واحدًا تريد أن تخرجه منها، والمسه.",
+              "legend": [{"left": {"shape": "circle", "color": "#FFE5A2"}, "right": {"emoji": "📷"}}],
+              "items": [
+                {
+                  "id": "cloud",
+                  "r": 0,
+                  "c": 0,
+                  "states": [
+                    {"emoji": "☁️", "color": "#D9D9D9", "size": 0.8, "say": "الغيمة خارج الصورة"},
+                    {"emoji": "☁️", "color": "#FFE5A2", "size": 1.1, "say": "الغيمة داخل الصورة"}
+                  ],
+                  "start": 1
+                },
+                {
+                  "id": "bfly",
+                  "r": 0,
+                  "c": 1,
+                  "states": [
+                    {"emoji": "🦋", "color": "#D9D9D9", "size": 0.8, "say": "الفراشة خارج الصورة"},
+                    {"emoji": "🦋", "color": "#FFE5A2", "size": 1.1, "say": "الفراشة داخل الصورة"}
+                  ],
+                  "start": 1
+                },
+                {
+                  "id": "tree",
+                  "r": 0,
+                  "c": 2,
+                  "states": [
+                    {"emoji": "🌳", "color": "#D9D9D9", "size": 0.8, "say": "الشجرة خارج الصورة"},
+                    {"emoji": "🌳", "color": "#FFE5A2", "size": 1.1, "say": "الشجرة داخل الصورة"}
+                  ],
+                  "start": 1
+                },
+                {
+                  "id": "teapot",
+                  "r": 1,
+                  "c": 0,
+                  "states": [
+                    {"emoji": "🫖", "color": "#D9D9D9", "size": 0.8, "say": "الإبريق خارج الصورة"},
+                    {"emoji": "🫖", "color": "#FFE5A2", "size": 1.1, "say": "الإبريق داخل الصورة"}
+                  ],
+                  "start": 1,
+                  "locked": true
+                },
+                {
+                  "id": "flower",
+                  "r": 1,
+                  "c": 1,
+                  "states": [
+                    {"emoji": "🌷", "color": "#D9D9D9", "size": 0.8, "say": "الزهرة خارج الصورة"},
+                    {"emoji": "🌷", "color": "#FFE5A2", "size": 1.1, "say": "الزهرة داخل الصورة"}
+                  ],
+                  "start": 1,
+                  "locked": true
+                },
+                {
+                  "id": "bush",
+                  "r": 1,
+                  "c": 2,
+                  "states": [
+                    {"emoji": "🌿", "color": "#D9D9D9", "size": 0.8, "say": "الشجيرة خارج الصورة"},
+                    {"emoji": "🌿", "color": "#FFE5A2", "size": 1.1, "say": "الشجيرة داخل الصورة"}
+                  ],
+                  "start": 1
+                }
+              ],
+              "goal": {"countState": {"state": 0, "equals": 1}},
+              "hints": ["كل ما يضيء سيظهر في الصورة. ما الذي لا تريده فيها؟", "المس شيئًا واحدًا فقط غير الإبريق والزهرة."],
+              "solution": [{"tap": "cloud"}]
+            }
+          ],
+          "success": "ظهرت لقطتك بجوار المشهد الكامل، وغاب عنها ما اخترت أن تخرجه.",
+          "fixtureStatus": "draft"
+        },
+        {
+          "id": "J07G02L05",
+          "number": 5,
+          "title": "حكاية بثلاث صور",
+          "source": "يروي حدثًا بثلاث صور من لحظات متتابعة في الحديقة، ثم يرتبها ويعرضها لبرق. يقبل المحرّر تسلسلات مختلفة.",
+          "adaptation": "الصور الثلاث تُختار من أربع صور جاهزة بدل التقاطها، ويُقبل كل ترتيب تتتابع فيه اللحظات تتابعًا ممكنًا.",
+          "steps": [
+            {
+              "type": "sequence",
+              "mode": "tray",
+              "length": 3,
+              "say": "اختر ثلاث صور لحكاية من الحديقة ورتّبها من أولها، ثم اعرضها لبرق.",
+              "tray": [
+                {"id": "bfly", "emoji": "🦋", "color": "#FFF8E7", "say": "جاءت الفراشة"},
+                {"id": "teapot", "emoji": "🫖", "color": "#FFF8E7", "say": "سقينا الحديقة بالإبريق"},
+                {"id": "sprout", "emoji": "🌱", "color": "#FFF8E7", "say": "برعم صغير"},
+                {"id": "bloom", "emoji": "🌷", "color": "#FFF8E7", "say": "تفتّحت الزهرة"}
+              ],
+              "goal": {
+                "orders": [
+                  ["sprout", "bloom", "bfly"],
+                  ["sprout", "bloom", "teapot"],
+                  ["sprout", "bfly", "teapot"],
+                  ["sprout", "teapot", "bloom"],
+                  ["sprout", "teapot", "bfly"],
+                  ["bloom", "bfly", "teapot"],
+                  ["bloom", "teapot", "bfly"],
+                  ["teapot", "sprout", "bloom"],
+                  ["teapot", "sprout", "bfly"],
+                  ["teapot", "bloom", "bfly"]
+                ]
+              },
+              "run": {"label": "اعرض لبرق", "actor": "⚡"},
+              "hints": [
+                "المس كل صورة لتسمع ما فيها. أيها حدث أولًا؟",
+                "البرعم يأتي قبل الزهرة المتفتحة، والفراشة تأتي بعد أن تتفتح الزهرة."
+              ],
+              "solution": [{"token": "sprout", "index": 0}, {"token": "bloom", "index": 1}, {"token": "bfly", "index": 2}]
+            }
+          ],
+          "success": "عرضت حكايتك لبرق صورة بعد صورة، فعرف ما حدث في الحديقة.",
+          "fixtureStatus": "draft"
+        }
+      ]
+    },
+    {
+      "id": "J07G03",
+      "journeyId": "J07",
+      "number": 3,
+      "title": "مطبعة أوراق الحديقة",
+      "skill": "التخيّل البصري",
+      "icon": "🍁",
+      "summary": "يدهن الطفل ورقة نبات ويقلبها ويضغطها ليرى عروقها مطبوعة، ثم يدير الطبعة ويكرّرها لتصير جزءًا من رسم أكبر.",
+      "origin": "source",
+      "ideaStatus": "review",
+      "levels": [
+        {
+          "id": "J07G03L01",
+          "number": 1,
+          "title": "طبعتي الأولى",
+          "source": "يطبع ورقة واحدة ويرى أي أجزاء منها تركت أثرًا.",
+          "adaptation": "يرتّب الطفل خطوات الطبع الأربع بدل أدائها بالسحب، ويظهر أثر الحواف والعروق عند النجاح.",
+          "steps": [
+            {
+              "type": "sequence",
+              "mode": "tray",
+              "length": 4,
+              "say": "رتّب خطوات الطبع من أولها، ثم اضغط اطبع لترى أثر الورقة.",
+              "tray": [
+                {"id": "press", "emoji": "✋", "say": "اضغط على الورقة"},
+                {"id": "paint", "emoji": "🖌️", "say": "ادهن الورقة باللون"},
+                {"id": "lift", "emoji": "⬆️", "say": "ارفع الورقة"},
+                {"id": "flip", "emoji": "🔄", "say": "اقلب الورقة على الورق"}
+              ],
+              "goal": {"orders": [["paint", "flip", "press", "lift"]]},
+              "run": {"label": "اطبع", "actor": "🍃"},
+              "hints": [
+                "المس كل بطاقة لتسمع خطوتها. ماذا نفعل بالورقة قبل أن نقلبها؟",
+                "ابدأ بالدهن، ثم القلب، ثم الضغط، ثم الرفع."
+              ],
+              "solution": [
+                {"token": "paint", "index": 0},
+                {"token": "flip", "index": 1},
+                {"token": "press", "index": 2},
+                {"token": "lift", "index": 3}
+              ]
+            }
+          ],
+          "success": "ظهرت على الورق حواف الورقة وعروقها، وبقيت الفراغات بينها فاتحة.",
+          "fixtureStatus": "draft"
+        },
+        {
+          "id": "J07G03L02",
+          "number": 2,
+          "title": "كل ورقة وأثرها",
+          "source": "يطبع ورقتين مختلفتين باللون نفسه، ويصل كل ورقة بأثرها مستعينًا بالحواف والعروق.",
+          "adaptation": "الطبعتان جاهزتان على الورق بلون واحد، ويصل الطفل كل ورقة بأثرها بسحبها إليه.",
+          "steps": [
+            {
+              "type": "place",
+              "layout": "grid",
+              "say": "طبعنا ورقتين باللون نفسه. ضع كل ورقة تحت الأثر الذي تركته.",
+              "board": {
+                "rows": 2,
+                "cols": 3,
+                "axis": "none",
+                "cells": [
+                  {"r": 0, "c": 0, "token": {"shape": "star", "color": "#7A4BA8", "size": 1.2}},
+                  {"r": 0, "c": 2, "token": {"shape": "leaf", "color": "#7A4BA8", "size": 1.2}}
+                ]
+              },
+              "slots": [
+                {"id": "underStar", "r": 1, "c": 0, "accepts": {"tags": ["maple"]}},
+                {"id": "underLeaf", "r": 1, "c": 2, "accepts": {"tags": ["oval"]}}
+              ],
+              "tray": [
+                {"id": "oval", "emoji": "🍃", "tags": ["oval"], "say": "ورقة بيضوية ملساء الحواف"},
+                {"id": "maple", "emoji": "🍁", "tags": ["maple"], "say": "ورقة مدببة الأطراف"}
+              ],
+              "goal": {"type": "allSlots"},
+              "hints": [
+                "انظر إلى حواف كل أثر: هل هي مدببة أم ملساء؟",
+                "الورقة ذات الأطراف المدببة تركت الأثر الذي يشبه النجمة."
+              ],
+              "solution": [{"token": "maple", "slot": "underStar"}, {"token": "oval", "slot": "underLeaf"}]
+            }
+          ],
+          "success": "التقت كل ورقة بأثرها، وتطابقت الحواف والعروق.",
+          "fixtureStatus": "draft"
+        },
+        {
+          "id": "J07G03L03",
+          "number": 3,
+          "title": "جناحا الطائر",
+          "source": "يدير الورقة نفسها ليطبع جناحين لطائر، ويعاين اتجاههما قبل إضافة الجسم.",
+          "adaptation": "إدارة الورقة صارت لمسًا يدير الطبعة ربع دورة في كل مرة ويُظهر اتجاهها بسهم، والجسم يُضاف بعد ضبط الاتجاه.",
+          "steps": [
+            {
+              "type": "tap",
+              "layout": "grid",
+              "cols": 3,
+              "say": "طبعنا جناحين بالورقة نفسها. المس كل طبعة لتديرها حتى يتجه كل جناح إلى الخارج.",
+              "items": [
+                {
+                  "id": "wingL",
+                  "r": 0,
+                  "c": 0,
+                  "states": [
+                    {"emoji": "⬆️", "color": "#6FA84B", "say": "إلى الأعلى"},
+                    {"emoji": "➡️", "color": "#6FA84B", "say": "إلى اليمين"},
+                    {"emoji": "⬇️", "color": "#6FA84B", "say": "إلى الأسفل"},
+                    {"emoji": "⬅️", "color": "#6FA84B", "say": "إلى اليسار"}
+                  ],
+                  "start": 1
+                },
+                {
+                  "id": "wingR",
+                  "r": 0,
+                  "c": 2,
+                  "states": [
+                    {"emoji": "⬆️", "color": "#6FA84B", "say": "إلى الأعلى"},
+                    {"emoji": "➡️", "color": "#6FA84B", "say": "إلى اليمين"},
+                    {"emoji": "⬇️", "color": "#6FA84B", "say": "إلى الأسفل"},
+                    {"emoji": "⬅️", "color": "#6FA84B", "say": "إلى اليسار"}
+                  ],
+                  "start": 0
+                }
+              ],
+              "goal": {"states": {"wingL": 3, "wingR": 1}},
+              "hints": [
+                "الجناحان يتجهان بعيدًا عن وسط الطائر.",
+                "أدر الطبعة اليسرى حتى تشير إلى اليسار، واليمنى حتى تشير إلى اليمين."
+              ],
+              "solution": [{"tap": "wingL"}, {"tap": "wingL"}, {"tap": "wingR"}]
+            },
+            {
+              "type": "place",
+              "layout": "grid",
+              "say": "الجناحان في اتجاههما الصحيح. أضف جسمًا بينهما، ورأسًا إن أحببت.",
+              "board": {
+                "rows": 2,
+                "cols": 3,
+                "axis": "none",
+                "cells": [
+                  {"r": 1, "c": 0, "token": {"emoji": "⬅️", "color": "#6FA84B"}},
+                  {"r": 1, "c": 2, "token": {"emoji": "➡️", "color": "#6FA84B"}}
+                ]
+              },
+              "slots": [
+                {"id": "body", "r": 1, "c": 1, "label": "الجسم", "accepts": {"tags": ["body"]}},
+                {"id": "head", "r": 0, "c": 1, "label": "الرأس", "accepts": {"tags": ["head"]}, "required": false}
+              ],
+              "tray": [
+                {"id": "drop", "shape": "drop", "color": "#6FA84B", "tags": ["body"], "say": "جسم كالقطرة"},
+                {
+                  "id": "head",
+                  "shape": "circle",
+                  "color": "#6FA84B",
+                  "size": 0.6,
+                  "tags": ["head"],
+                  "say": "رأس صغير"
+                },
+                {
+                  "id": "round",
+                  "shape": "circle",
+                  "color": "#6FA84B",
+                  "size": 1.1,
+                  "tags": ["body"],
+                  "say": "جسم مستدير"
+                }
+              ],
+              "goal": {"type": "allSlots"},
+              "hints": ["بين الجناحين مكان فارغ.", "ضع أي جسم في الوسط بين الجناحين."],
+              "solution": [{"token": "round", "slot": "body"}]
+            }
+          ],
+          "success": "صار للطائر جناحان متقابلان وجسم في الوسط.",
+          "fixtureStatus": "draft"
+        },
+        {
+          "id": "J07G03L04",
+          "number": 4,
+          "title": "مشهد من ورقتين",
+          "source": "يختار ورقتين ويصنع منهما مشهدًا، ثم يغيّر حجم إحدى الطبعتين ليرى كيف يتغيّر التكوين.",
+          "adaptation": "تغيير الحجم يجري في خطوة ثانية على طبعتين مرسومتين، لأن الخطوة لا تحمل الورقتين اللتين اختارهما الطفل في الخطوة الأولى.",
+          "steps": [
+            {
+              "type": "place",
+              "layout": "grid",
+              "say": "اختر ورقتين واطبع بهما مشهدًا: تاجًا للشجرة وشمسًا في السماء.",
+              "board": {
+                "rows": 3,
+                "cols": 3,
+                "axis": "none",
+                "cells": [
+                  {"r": 0, "c": 0, "color": "#DCEBF7"},
+                  {"r": 0, "c": 1, "color": "#DCEBF7"},
+                  {"r": 0, "c": 2, "color": "#DCEBF7"},
+                  {"r": 2, "c": 0, "color": "#CFE8B8"},
+                  {"r": 2, "c": 2, "color": "#CFE8B8"},
+                  {"r": 2, "c": 1, "color": "#CFE8B8", "token": {"shape": "rect", "color": "#8A5A3B", "size": 0.8}}
+                ]
+              },
+              "slots": [
+                {"id": "crown", "r": 1, "c": 1, "label": "تاج الشجرة", "accepts": {"tags": ["leaf"]}},
+                {"id": "sun", "r": 0, "c": 2, "label": "الشمس", "accepts": {"tags": ["leaf"]}}
+              ],
+              "tray": [
+                {"id": "maple", "emoji": "🍁", "tags": ["leaf"], "say": "ورقة مدببة الأطراف"},
+                {"id": "oval", "emoji": "🍃", "tags": ["leaf"], "say": "ورقة بيضوية"},
+                {"id": "clover", "emoji": "🍀", "tags": ["leaf"], "say": "ورقة برسيم"},
+                {"id": "herb", "emoji": "🌿", "tags": ["leaf"], "say": "غصن صغير"}
+              ],
+              "goal": {"type": "allSlots"},
+              "hints": ["في المشهد مكانان فارغان: فوق الجذع وفي السماء.", "ضع أي ورقة فوق الجذع، وأي ورقة أخرى في السماء."],
+              "solution": [{"token": "oval", "slot": "crown"}, {"token": "maple", "slot": "sun"}]
+            },
+            {
+              "type": "tap",
+              "layout": "row",
+              "cols": 2,
+              "say": "غيّر حجم إحدى الطبعتين فقط، وانظر كيف يتغيّر المشهد.",
+              "items": [
+                {
+                  "id": "sunPrint",
+                  "states": [
+                    {"shape": "star", "color": "#F2B33D", "size": 1.0, "say": "الحجم الأول"},
+                    {"shape": "star", "color": "#F2B33D", "size": 1.5, "say": "أكبر"},
+                    {"shape": "star", "color": "#F2B33D", "size": 0.6, "say": "أصغر"}
+                  ],
+                  "start": 0
+                },
+                {
+                  "id": "crownPrint",
+                  "states": [
+                    {"shape": "leaf", "color": "#6FA84B", "size": 1.0, "say": "الحجم الأول"},
+                    {"shape": "leaf", "color": "#6FA84B", "size": 1.5, "say": "أكبر"},
+                    {"shape": "leaf", "color": "#6FA84B", "size": 0.6, "say": "أصغر"}
+                  ],
+                  "start": 0
+                }
+              ],
+              "goal": {"countState": {"state": 0, "equals": 1}},
+              "hints": ["المس طبعة واحدة لتكبر أو تصغر.", "اترك الطبعة الأخرى كما هي، وغيّر واحدة فقط."],
+              "solution": [{"tap": "crownPrint"}]
+            }
+          ],
+          "success": "تبدّل التكوين حين كبرت إحدى الطبعتين أو صغرت.",
+          "fixtureStatus": "draft"
+        },
+        {
+          "id": "J07G03L05",
+          "number": 5,
+          "title": "تحدّي برق",
+          "source": "يتحدى برقًا أن يعثر على الورقة التي صنعت جزءًا من لوحته؛ يحدد الجزء ويكشف الأثر الأصلي بعد التخمين.",
+          "adaptation": "تخمين برق يُروى في التعليمات، ويكشف الطفل الأثر الأصلي بوصل كل جزء من اللوحة بورقته، لأن المحرّك لا يتتبّع الجزء الذي اختاره.",
+          "steps": [
+            {
+              "type": "choose",
+              "graded": false,
+              "say": "في لوحتك شمس وسمكة وفراشة صنعتها أوراق. اختر جزءًا تتحدّى به برقًا.",
+              "options": [
+                {"id": "sun", "token": {"shape": "star", "color": "#F2913D"}, "say": "الشمس"},
+                {"id": "fish", "token": {"shape": "leaf", "color": "#4C9FD8"}, "say": "السمكة"},
+                {"id": "bfly", "token": {"shape": "heart", "color": "#E77BA4"}, "say": "الفراشة"}
+              ],
+              "hints": ["لا يوجد اختيار خاطئ هنا. اختر ما تحب.", "المس جزءًا واحدًا من اللوحة."],
+              "solution": [{"pick": "sun"}]
+            },
+            {
+              "type": "place",
+              "layout": "grid",
+              "say": "خمّن برق، والآن اكشف له: ضع كل ورقة تحت الجزء الذي صنعته.",
+              "board": {
+                "rows": 2,
+                "cols": 3,
+                "axis": "none",
+                "cells": [
+                  {"r": 0, "c": 0, "token": {"shape": "star", "color": "#F2913D", "size": 1.3}},
+                  {"r": 0, "c": 1, "token": {"shape": "leaf", "color": "#4C9FD8", "size": 1.1}},
+                  {"r": 0, "c": 2, "token": {"shape": "heart", "color": "#E77BA4", "size": 0.9}}
+                ]
+              },
+              "slots": [
+                {"id": "underSun", "r": 1, "c": 0, "accepts": {"tags": ["maple"]}},
+                {"id": "underFish", "r": 1, "c": 1, "accepts": {"tags": ["oval"]}},
+                {"id": "underBfly", "r": 1, "c": 2, "accepts": {"tags": ["clover"]}}
+              ],
+              "tray": [
+                {"id": "clover", "emoji": "🍀", "tags": ["clover"], "say": "ورقة برسيم أوراقها كالقلوب"},
+                {"id": "maple", "emoji": "🍁", "tags": ["maple"], "say": "ورقة مدببة الأطراف"},
+                {"id": "herb", "emoji": "🌿", "tags": ["herb"], "say": "غصن صغير", "distractor": true},
+                {"id": "oval", "emoji": "🍃", "tags": ["oval"], "say": "ورقة بيضوية"}
+              ],
+              "goal": {"type": "allSlots"},
+              "hints": [
+                "قارن حواف كل جزء بحواف الأوراق، لا بلونه.",
+                "الأطراف المدببة من الورقة المدببة، والقلوب من البرسيم، والشكل البيضوي من الورقة البيضوية."
+              ],
+              "solution": [
+                {"token": "maple", "slot": "underSun"},
+                {"token": "oval", "slot": "underFish"},
+                {"token": "clover", "slot": "underBfly"}
+              ]
+            }
+          ],
+          "success": "انكشفت الأوراق الأصلية تحت أجزاء لوحتك، ورأى برق ما صنع كل جزء.",
+          "fixtureStatus": "draft"
+        }
+      ]
+    },
+    {
+      "id": "J07G04",
+      "journeyId": "J07",
+      "number": 4,
+      "title": "مسرح القصاصات",
+      "skill": "العمق والسرد",
+      "icon": "🎭",
+      "summary": "ينقل الطفل الثعلب والشجرة بين مقدّمة مسرح ورقي ووسطه وخلفيته، ثم يشغّل العرض ليرى ما يظهر وما يختبئ.",
+      "origin": "source",
+      "ideaStatus": "review",
+      "levels": [
+        {
+          "id": "J07G04L01",
+          "number": 1,
+          "title": "أمام الشجرة",
+          "source": "يضع الثعلب أمام الشجرة ليراه كاملًا.",
+          "adaptation": "العمق ممثَّل بصفوف المسرح الثلاثة (الخلفية في الأعلى والمقدّمة في الأسفل)، والحجب موصوف بالكلام لأن اللوحة لا ترسم القصاصات فوق بعضها.",
+          "steps": [
+            {
+              "type": "place",
+              "layout": "grid",
+              "say": "الصف القريب منك في أسفل المسرح هو المقدّمة. ضع الثعلب أمام الشجرة لنراه كاملًا.",
+              "board": {
+                "rows": 3,
+                "cols": 3,
+                "axis": "none",
+                "cells": [
+                  {"r": 0, "c": 0, "color": "#DCEBF7"},
+                  {"r": 0, "c": 1, "color": "#DCEBF7"},
+                  {"r": 0, "c": 2, "color": "#DCEBF7"},
+                  {"r": 1, "c": 0, "color": "#E8D5B0"},
+                  {"r": 1, "c": 1, "color": "#E8D5B0", "token": {"emoji": "🌳", "size": 1.3}},
+                  {"r": 1, "c": 2, "color": "#E8D5B0"},
+                  {"r": 2, "c": 0, "color": "#CFE8B8"},
+                  {"r": 2, "c": 1, "color": "#CFE8B8"},
+                  {"r": 2, "c": 2, "color": "#CFE8B8"}
+                ]
+              },
+              "slots": [
+                {"id": "front", "r": 2, "c": 1, "label": "أمام الشجرة", "accepts": {"tags": ["fox"]}},
+                {
+                  "id": "behind",
+                  "r": 0,
+                  "c": 1,
+                  "label": "خلف الشجرة",
+                  "accepts": {"tags": ["fox"]},
+                  "required": false
+                }
+              ],
+              "tray": [{"id": "fox", "emoji": "🦊", "tags": ["fox"], "say": "الثعلب"}],
+              "goal": {"type": "allSlots"},
+              "hints": ["الصف الأقرب إليك في أسفل المسرح.", "ضع الثعلب في الصف السفلي تحت الشجرة مباشرة."],
+              "solution": [{"token": "fox", "slot": "front"}]
+            }
+          ],
+          "success": "وقف الثعلب أمام الشجرة وظهر كاملًا.",
+          "fixtureStatus": "draft"
+        },
+        {
+          "id": "J07G04L02",
+          "number": 2,
+          "title": "ذيل خلف الشجرة",
+          "source": "ينقله خلفها حتى يظهر ذيله فقط.",
+          "adaptation": "العمق ممثَّل بصفوف المسرح الثلاثة (الخلفية في الأعلى والمقدّمة في الأسفل)، والحجب موصوف بالكلام لأن اللوحة لا ترسم القصاصات فوق بعضها.",
+          "steps": [
+            {
+              "type": "place",
+              "layout": "grid",
+              "board": {
+                "rows": 3,
+                "cols": 3,
+                "axis": "none",
+                "cells": [
+                  {"r": 0, "c": 0, "color": "#DCEBF7"},
+                  {"r": 0, "c": 1, "color": "#DCEBF7"},
+                  {"r": 0, "c": 2, "color": "#DCEBF7"},
+                  {"r": 1, "c": 0, "color": "#E8D5B0"},
+                  {"r": 1, "c": 1, "color": "#E8D5B0", "token": {"emoji": "🌳", "size": 1.3}},
+                  {"r": 1, "c": 2, "color": "#E8D5B0"},
+                  {"r": 2, "c": 0, "color": "#CFE8B8"},
+                  {"r": 2, "c": 1, "color": "#CFE8B8"},
+                  {"r": 2, "c": 2, "color": "#CFE8B8"}
+                ]
+              },
+              "slots": [
+                {"id": "behind", "r": 0, "c": 1, "label": "خلف الشجرة", "accepts": {"tags": ["fox"]}},
+                {
+                  "id": "backL",
+                  "r": 0,
+                  "c": 0,
+                  "label": "في الخلفية",
+                  "accepts": {"tags": ["fox"]},
+                  "required": false
+                },
+                {
+                  "id": "backR",
+                  "r": 0,
+                  "c": 2,
+                  "label": "في الخلفية",
+                  "accepts": {"tags": ["fox"]},
+                  "required": false
+                },
+                {
+                  "id": "front",
+                  "r": 2,
+                  "c": 1,
+                  "label": "أمام الشجرة",
+                  "accepts": {"tags": ["fox"]},
+                  "required": false
+                }
+              ],
+              "tray": [{"id": "fox", "emoji": "🦊", "tags": ["fox"], "say": "الثعلب"}],
+              "goal": {"type": "allSlots"},
+              "say": "انقل الثعلب إلى الخلفية، خلف الشجرة تمامًا، حتى لا يظهر منه إلا ذيله.",
+              "hints": ["الخلفية هي الصف الأبعد في أعلى المسرح.", "ضع الثعلب في الصف الأعلى فوق الشجرة مباشرة، لا بجانبها."],
+              "solution": [{"token": "fox", "slot": "behind"}]
+            }
+          ],
+          "success": "اختبأ الثعلب خلف الشجرة ولم يظهر منه إلا ذيله.",
+          "fixtureStatus": "draft"
+        },
+        {
+          "id": "J07G04L03",
+          "number": 3,
+          "title": "يختبئ ثم يخرج",
+          "source": "يعرض لقطتين متتابعتين يختبئ فيهما الثعلب ثم يخرج. يحرّك القصاصة نفسها بين اللقطتين.",
+          "adaptation": "كل لقطة خطوة مستقلة، فيبدأ الثعلب اللقطة الثانية من الصينية، ويُقبل فيها كل مكان يظهر فيه.",
+          "steps": [
+            {
+              "type": "place",
+              "layout": "grid",
+              "board": {
+                "rows": 3,
+                "cols": 3,
+                "axis": "none",
+                "cells": [
+                  {"r": 0, "c": 0, "color": "#DCEBF7"},
+                  {"r": 0, "c": 1, "color": "#DCEBF7"},
+                  {"r": 0, "c": 2, "color": "#DCEBF7"},
+                  {"r": 1, "c": 0, "color": "#E8D5B0"},
+                  {"r": 1, "c": 1, "color": "#E8D5B0", "token": {"emoji": "🌳", "size": 1.3}},
+                  {"r": 1, "c": 2, "color": "#E8D5B0"},
+                  {"r": 2, "c": 0, "color": "#CFE8B8"},
+                  {"r": 2, "c": 1, "color": "#CFE8B8"},
+                  {"r": 2, "c": 2, "color": "#CFE8B8"}
+                ]
+              },
+              "slots": [
+                {"id": "behind", "r": 0, "c": 1, "label": "خلف الشجرة", "accepts": {"tags": ["fox"]}},
+                {
+                  "id": "backL",
+                  "r": 0,
+                  "c": 0,
+                  "label": "في الخلفية",
+                  "accepts": {"tags": ["fox"]},
+                  "required": false
+                },
+                {
+                  "id": "backR",
+                  "r": 0,
+                  "c": 2,
+                  "label": "في الخلفية",
+                  "accepts": {"tags": ["fox"]},
+                  "required": false
+                },
+                {
+                  "id": "front",
+                  "r": 2,
+                  "c": 1,
+                  "label": "أمام الشجرة",
+                  "accepts": {"tags": ["fox"]},
+                  "required": false
+                }
+              ],
+              "tray": [{"id": "fox", "emoji": "🦊", "tags": ["fox"], "say": "الثعلب"}],
+              "goal": {"type": "allSlots"},
+              "say": "اللقطة الأولى: خبّئ الثعلب خلف الشجرة.",
+              "hints": ["الشجرة في وسط المسرح. ما الذي خلفها؟", "ضع الثعلب في الصف الأعلى خلف الشجرة مباشرة."],
+              "solution": [{"token": "fox", "slot": "behind"}]
+            },
+            {
+              "type": "place",
+              "layout": "grid",
+              "say": "اللقطة الثانية: أخرج الثعلب إلى مكان يراه فيه الجمهور.",
+              "board": {
+                "rows": 3,
+                "cols": 3,
+                "axis": "none",
+                "cells": [
+                  {"r": 0, "c": 0, "color": "#DCEBF7"},
+                  {"r": 0, "c": 1, "color": "#DCEBF7"},
+                  {"r": 0, "c": 2, "color": "#DCEBF7"},
+                  {"r": 1, "c": 0, "color": "#E8D5B0"},
+                  {"r": 1, "c": 1, "color": "#E8D5B0", "token": {"emoji": "🌳", "size": 1.3}},
+                  {"r": 1, "c": 2, "color": "#E8D5B0"},
+                  {"r": 2, "c": 0, "color": "#CFE8B8"},
+                  {"r": 2, "c": 1, "color": "#CFE8B8"},
+                  {"r": 2, "c": 2, "color": "#CFE8B8"}
+                ]
+              },
+              "slots": [
+                {"id": "front", "r": 2, "c": 1, "label": "أمام الشجرة", "accepts": {"tags": ["fox"]}},
+                {"id": "frontL", "r": 2, "c": 0, "label": "في المقدّمة", "accepts": {"tags": ["fox"]}},
+                {"id": "frontR", "r": 2, "c": 2, "label": "في المقدّمة", "accepts": {"tags": ["fox"]}},
+                {"id": "midL", "r": 1, "c": 0, "label": "بجانب الشجرة", "accepts": {"tags": ["fox"]}},
+                {"id": "midR", "r": 1, "c": 2, "label": "بجانب الشجرة", "accepts": {"tags": ["fox"]}},
+                {"id": "backL", "r": 0, "c": 0, "label": "في الخلفية", "accepts": {"tags": ["fox"]}},
+                {"id": "backR", "r": 0, "c": 2, "label": "في الخلفية", "accepts": {"tags": ["fox"]}}
+              ],
+              "tray": [{"id": "fox", "emoji": "🦊", "tags": ["fox"], "say": "الثعلب"}],
+              "goal": {"type": "allTokens"},
+              "hints": ["يختفي الثعلب إذا كان خلف الشجرة مباشرة.", "ضعه أمام الشجرة أو بجانبها."],
+              "solution": [{"token": "fox", "slot": "front"}]
+            }
+          ],
+          "success": "في اللقطة الأولى اختبأ الثعلب، وفي الثانية خرج وظهر للجمهور.",
+          "fixtureStatus": "draft"
+        },
+        {
+          "id": "J07G04L04",
+          "number": 4,
+          "title": "رتّب الطبقات",
+          "source": "يجعل الثعلب يختفي خلف الشجرة الأولى ثم يمر أمام الثانية. يختبر الحركة ويعدّل ترتيب الطبقات.",
+          "adaptation": "لمس الشجرة ينقلها بين المقدّمة والخلفية بدل سحبها في المجاري، والحجم يدل على القرب، ويمشي الثعلب في الوسط عند النجاح.",
+          "steps": [
+            {
+              "type": "tap",
+              "layout": "grid",
+              "cols": 4,
+              "say": "سيمشي الثعلب من اليمين في وسط المسرح. المس الشجرتين لتنقلهما بين الأمام والخلف حتى يختفي خلف الأولى ويمرّ أمام الثانية.",
+              "items": [
+                {
+                  "id": "tree2",
+                  "r": 0,
+                  "c": 0,
+                  "start": 1,
+                  "states": [
+                    {"emoji": "🌲", "color": "#DCEBF7", "size": 0.8, "say": "الشجرة الثانية في الخلفية"},
+                    {"emoji": "🌲", "color": "#CFE8B8", "size": 1.4, "say": "الشجرة الثانية في المقدّمة"}
+                  ]
+                },
+                {
+                  "id": "tree1",
+                  "r": 0,
+                  "c": 2,
+                  "start": 0,
+                  "states": [
+                    {"emoji": "🌳", "color": "#DCEBF7", "size": 0.8, "say": "الشجرة الأولى في الخلفية"},
+                    {"emoji": "🌳", "color": "#CFE8B8", "size": 1.4, "say": "الشجرة الأولى في المقدّمة"}
+                  ]
+                },
+                {
+                  "id": "fox",
+                  "r": 0,
+                  "c": 3,
+                  "start": 0,
+                  "locked": true,
+                  "states": [{"emoji": "🦊", "color": "#E8D5B0", "say": "الثعلب في الوسط"}]
+                }
+              ],
+              "goal": {"states": {"tree1": 1, "tree2": 0}},
+              "hints": [
+                "الشجرة الكبيرة في المقدّمة تغطي ما خلفها، والصغيرة في الخلفية لا تغطي شيئًا.",
+                "الشجرة القريبة من الثعلب تأتي إلى الأمام، والبعيدة تذهب إلى الخلف."
+              ],
+              "solution": [{"tap": "tree1"}, {"tap": "tree2"}]
+            }
+          ],
+          "success": "مشى الثعلب فاختفى خلف الشجرة الأولى ثم ظهر أمام الثانية.",
+          "fixtureStatus": "draft"
+        },
+        {
+          "id": "J07G04L05",
+          "number": 5,
+          "title": "عرضي لبرق",
+          "source": "يصمّم دخول شخصية ورقية من اختياره ومفاجأة تظهر في نهاية المشهد، ثم يشغّل العرض لبرق.",
+          "adaptation": "يُبنى العرض شريطًا من ثلاث قصاصات: شخصية أولًا، ثم أي قصاصة، ثم مفاجأة في النهاية؛ ويُقبل كل اختيار يحقق ذلك.",
+          "steps": [
+            {
+              "type": "sequence",
+              "mode": "tray",
+              "length": 3,
+              "say": "صمّم عرضك: شخصية تدخل أولًا، ثم ما تحب، ثم مفاجأة في النهاية. اضغط شغّل العرض ليشاهده برق.",
+              "tray": [
+                {"id": "gift", "emoji": "🎁", "say": "هدية مفاجئة"},
+                {"id": "fox", "emoji": "🦊", "say": "ثعلب"},
+                {"id": "pine", "emoji": "🌲", "say": "شجرة"},
+                {"id": "balloon", "emoji": "🎈", "say": "بالون مفاجئ"},
+                {"id": "rabbit", "emoji": "🐰", "say": "أرنب"},
+                {"id": "house", "emoji": "🏠", "say": "بيت"},
+                {"id": "rainbow", "emoji": "🌈", "say": "قوس قزح مفاجئ"},
+                {"id": "turtle", "emoji": "🐢", "say": "سلحفاة"}
+              ],
+              "goal": {
+                "orders": [
+                  ["fox", "rabbit", "gift"],
+                  ["fox", "turtle", "gift"],
+                  ["fox", "pine", "gift"],
+                  ["fox", "house", "gift"],
+                  ["fox", "rainbow", "gift"],
+                  ["fox", "balloon", "gift"],
+                  ["fox", "rabbit", "rainbow"],
+                  ["fox", "turtle", "rainbow"],
+                  ["fox", "pine", "rainbow"],
+                  ["fox", "house", "rainbow"],
+                  ["fox", "gift", "rainbow"],
+                  ["fox", "balloon", "rainbow"],
+                  ["fox", "rabbit", "balloon"],
+                  ["fox", "turtle", "balloon"],
+                  ["fox", "pine", "balloon"],
+                  ["fox", "house", "balloon"],
+                  ["fox", "gift", "balloon"],
+                  ["fox", "rainbow", "balloon"],
+                  ["rabbit", "fox", "gift"],
+                  ["rabbit", "turtle", "gift"],
+                  ["rabbit", "pine", "gift"],
+                  ["rabbit", "house", "gift"],
+                  ["rabbit", "rainbow", "gift"],
+                  ["rabbit", "balloon", "gift"],
+                  ["rabbit", "fox", "rainbow"],
+                  ["rabbit", "turtle", "rainbow"],
+                  ["rabbit", "pine", "rainbow"],
+                  ["rabbit", "house", "rainbow"],
+                  ["rabbit", "gift", "rainbow"],
+                  ["rabbit", "balloon", "rainbow"],
+                  ["rabbit", "fox", "balloon"],
+                  ["rabbit", "turtle", "balloon"],
+                  ["rabbit", "pine", "balloon"],
+                  ["rabbit", "house", "balloon"],
+                  ["rabbit", "gift", "balloon"],
+                  ["rabbit", "rainbow", "balloon"],
+                  ["turtle", "fox", "gift"],
+                  ["turtle", "rabbit", "gift"],
+                  ["turtle", "pine", "gift"],
+                  ["turtle", "house", "gift"],
+                  ["turtle", "rainbow", "gift"],
+                  ["turtle", "balloon", "gift"],
+                  ["turtle", "fox", "rainbow"],
+                  ["turtle", "rabbit", "rainbow"],
+                  ["turtle", "pine", "rainbow"],
+                  ["turtle", "house", "rainbow"],
+                  ["turtle", "gift", "rainbow"],
+                  ["turtle", "balloon", "rainbow"],
+                  ["turtle", "fox", "balloon"],
+                  ["turtle", "rabbit", "balloon"],
+                  ["turtle", "pine", "balloon"],
+                  ["turtle", "house", "balloon"],
+                  ["turtle", "gift", "balloon"],
+                  ["turtle", "rainbow", "balloon"]
+                ]
+              },
+              "run": {"label": "شغّل العرض", "actor": "⚡"},
+              "hints": [
+                "المس كل قصاصة لتسمع اسمها. من سيدخل أولًا؟",
+                "ضع حيوانًا في أول الشريط، ومفاجأة مثل الهدية أو البالون أو قوس قزح في آخره."
+              ],
+              "solution": [{"token": "fox", "index": 0}, {"token": "pine", "index": 1}, {"token": "gift", "index": 2}]
+            }
+          ],
+          "success": "دخلت شخصيتك المسرح، وفي النهاية ظهرت المفاجأة أمام برق.",
+          "fixtureStatus": "draft"
+        }
+      ]
+    },
+    {
+      "id": "J07G05",
+      "journeyId": "J07",
+      "number": 5,
+      "title": "لوحتي تغيّر الطقس",
+      "skill": "التنبؤ والسرد البصري",
+      "icon": "🌦️",
+      "summary": "يركّب الطفل مشهدًا من بيت وشجرة وجسر ومظلة فوق لوحة أرض وسماء وجدول، ثم يبدّل بين الشمس والمطر ليرى أثر قراره في المشهد نفسه.",
+      "origin": "source",
+      "ideaStatus": "review",
+      "levels": [
+        {
+          "id": "J07G05L01",
+          "number": 1,
+          "title": "لوحتي الأولى",
+          "source": "يجرّب ثلاث قطع فوق لوحة بسيطة. يضيف البيت في مكان يختاره وينقل الشجرة حتى يرضى عن المشهد.",
+          "steps": [
+            {
+              "type": "place",
+              "layout": "grid",
+              "say": "هذه لوحتك: سماء وأرض. ضع البيت والشجرة والغيمة حيث تحب، وانقلها حتى يعجبك المشهد.",
+              "board": {
+                "rows": 3,
+                "cols": 4,
+                "axis": "none",
+                "cells": [
+                  {"r": 0, "c": 0, "color": "#DCEBF7"},
+                  {"r": 0, "c": 1, "color": "#DCEBF7"},
+                  {"r": 0, "c": 2, "color": "#DCEBF7"},
+                  {"r": 0, "c": 3, "color": "#DCEBF7"},
+                  {"r": 1, "c": 0, "color": "#CFE8B8"},
+                  {"r": 1, "c": 1, "color": "#CFE8B8"},
+                  {"r": 1, "c": 2, "color": "#CFE8B8"},
+                  {"r": 1, "c": 3, "color": "#CFE8B8"},
+                  {"r": 2, "c": 0, "color": "#CFE8B8"},
+                  {"r": 2, "c": 1, "color": "#CFE8B8"},
+                  {"r": 2, "c": 2, "color": "#CFE8B8"},
+                  {"r": 2, "c": 3, "color": "#CFE8B8"}
+                ]
+              },
+              "slots": [
+                {"id": "s0", "r": 0, "c": 0, "accepts": {"tags": ["sky"]}, "required": false},
+                {"id": "s1", "r": 0, "c": 1, "accepts": {"tags": ["sky"]}, "required": false},
+                {"id": "s2", "r": 0, "c": 2, "accepts": {"tags": ["sky"]}, "required": false},
+                {"id": "s3", "r": 0, "c": 3, "accepts": {"tags": ["sky"]}, "required": false},
+                {"id": "g10", "r": 1, "c": 0, "accepts": {"tags": ["ground"]}, "required": false},
+                {"id": "g11", "r": 1, "c": 1, "accepts": {"tags": ["ground"]}, "required": false},
+                {"id": "g12", "r": 1, "c": 2, "accepts": {"tags": ["ground"]}, "required": false},
+                {"id": "g13", "r": 1, "c": 3, "accepts": {"tags": ["ground"]}, "required": false},
+                {"id": "g20", "r": 2, "c": 0, "accepts": {"tags": ["ground"]}, "required": false},
+                {"id": "g21", "r": 2, "c": 1, "accepts": {"tags": ["ground"]}, "required": false},
+                {"id": "g22", "r": 2, "c": 2, "accepts": {"tags": ["ground"]}, "required": false},
+                {"id": "g23", "r": 2, "c": 3, "accepts": {"tags": ["ground"]}, "required": false}
+              ],
+              "tray": [
+                {"id": "tree", "emoji": "🌳", "tags": ["ground"], "say": "شجرة"},
+                {"id": "cloud", "emoji": "☁️", "tags": ["sky"], "say": "غيمة"},
+                {"id": "house", "emoji": "🏠", "tags": ["ground"], "say": "بيت"}
+              ],
+              "goal": {"type": "allTokens"},
+              "hints": ["الغيمة تسكن السماء، والبيت والشجرة على الأرض.", "اسحب كل قطعة إلى مربع فارغ يناسبها."],
+              "solution": [{"token": "house", "slot": "g21"}, {"token": "tree", "slot": "g12"}, {"token": "cloud", "slot": "s1"}]
+            }
+          ],
+          "success": "صار على لوحتك بيت وشجرة وغيمة في الأماكن التي اخترتها.",
+          "fixtureStatus": "draft"
+        },
+        {
+          "id": "J07G05L02",
+          "number": 2,
+          "title": "جسر فوق الجدول",
+          "source": "يضع جسرًا بحيث تتصل ضفتا الجدول. يعبر برق عندما يقع طرفا الجسر على الضفتين، ويمكن نقل الجسر أو تدويره وتجربة أكثر من موضع.",
+          "adaptation": "تدوير الجسر غير متاح في المحرّك؛ يجرّب الطفل الجسر في أكثر من موضع، ويُقبل كل موضع فوق الجدول.",
+          "steps": [
+            {
+              "type": "place",
+              "layout": "grid",
+              "say": "يريد برق أن يعبر الجدول. ضع الجسر بحيث يقع طرفاه على الضفتين.",
+              "board": {
+                "rows": 3,
+                "cols": 5,
+                "axis": "none",
+                "cells": [
+                  {"r": 0, "c": 0, "color": "#DCEBF7"},
+                  {"r": 0, "c": 1, "color": "#DCEBF7"},
+                  {"r": 0, "c": 2, "color": "#DCEBF7"},
+                  {"r": 0, "c": 3, "color": "#DCEBF7"},
+                  {"r": 0, "c": 4, "color": "#DCEBF7"},
+                  {"r": 1, "c": 0, "color": "#CFE8B8", "token": {"emoji": "⚡", "color": "#FFE5A2"}},
+                  {"r": 1, "c": 1, "color": "#CFE8B8"},
+                  {"r": 1, "c": 2, "color": "#7FB8E6"},
+                  {"r": 1, "c": 3, "color": "#CFE8B8"},
+                  {"r": 1, "c": 4, "color": "#CFE8B8"},
+                  {"r": 2, "c": 0, "color": "#CFE8B8"},
+                  {"r": 2, "c": 1, "color": "#CFE8B8"},
+                  {"r": 2, "c": 2, "color": "#7FB8E6"},
+                  {"r": 2, "c": 3, "color": "#CFE8B8"},
+                  {"r": 2, "c": 4, "color": "#CFE8B8"}
+                ]
+              },
+              "slots": [
+                {"id": "g11", "r": 1, "c": 1, "accepts": {"tags": ["ground"]}, "required": false},
+                {"id": "w1", "r": 1, "c": 2, "label": "فوق الجدول", "accepts": {"tags": ["bridge"]}},
+                {"id": "g13", "r": 1, "c": 3, "accepts": {"tags": ["ground"]}, "required": false},
+                {"id": "g14", "r": 1, "c": 4, "accepts": {"tags": ["ground"]}, "required": false},
+                {"id": "g20", "r": 2, "c": 0, "accepts": {"tags": ["ground"]}, "required": false},
+                {"id": "g21", "r": 2, "c": 1, "accepts": {"tags": ["ground"]}, "required": false},
+                {"id": "w2", "r": 2, "c": 2, "label": "فوق الجدول", "accepts": {"tags": ["bridge"]}},
+                {"id": "g23", "r": 2, "c": 3, "accepts": {"tags": ["ground"]}, "required": false},
+                {"id": "g24", "r": 2, "c": 4, "accepts": {"tags": ["ground"]}, "required": false}
+              ],
+              "tray": [
+                {"id": "house", "emoji": "🏠", "tags": ["ground"], "say": "بيت", "distractor": true},
+                {
+                  "id": "bridge",
+                  "shape": "rect",
+                  "color": "#A0703C",
+                  "size": 1.3,
+                  "tags": ["bridge"],
+                  "say": "جسر خشبي"
+                },
+                {"id": "tree", "emoji": "🌳", "tags": ["ground"], "say": "شجرة", "distractor": true}
+              ],
+              "goal": {"type": "allTokens"},
+              "hints": ["الجدول هو الماء الأزرق بين الضفتين.", "ضع الجسر فوق أي مربع أزرق، وجرّب أكثر من موضع إن أحببت."],
+              "solution": [{"token": "bridge", "slot": "g11"}, {"token": "bridge", "slot": "w1"}]
+            }
+          ],
+          "success": "اتصلت الضفتان بالجسر وعبر برق إلى الجهة الأخرى.",
+          "fixtureStatus": "draft"
+        },
+        {
+          "id": "J07G05L03",
+          "number": 3,
+          "title": "شمس أم مطر؟",
+          "source": "يختار مكان الشجرة والبيت، ثم يتوقع ما الذي سيتغيّر إذا أمطرت. يبدّل بين زر الشمس وزر المطر ويقارن صورتين من المكان نفسه.",
+          "adaptation": "تبديل الطقس تجربة من إعدادين ثابتين تترك صورة لكل منهما في السجل، بدل إعادة رسم مشهد الطفل نفسه تحت المطر.",
+          "steps": [
+            {
+              "type": "place",
+              "layout": "grid",
+              "say": "اختر مكان البيت والشجرة على الأرض.",
+              "board": {
+                "rows": 3,
+                "cols": 5,
+                "axis": "none",
+                "cells": [
+                  {"r": 0, "c": 0, "color": "#DCEBF7"},
+                  {"r": 0, "c": 1, "color": "#DCEBF7"},
+                  {"r": 0, "c": 2, "color": "#DCEBF7"},
+                  {"r": 0, "c": 3, "color": "#DCEBF7"},
+                  {"r": 0, "c": 4, "color": "#DCEBF7"},
+                  {"r": 1, "c": 0, "color": "#CFE8B8"},
+                  {"r": 1, "c": 1, "color": "#CFE8B8"},
+                  {"r": 1, "c": 2, "color": "#7FB8E6"},
+                  {"r": 1, "c": 3, "color": "#CFE8B8"},
+                  {"r": 1, "c": 4, "color": "#CFE8B8"},
+                  {"r": 2, "c": 0, "color": "#CFE8B8"},
+                  {"r": 2, "c": 1, "color": "#CFE8B8"},
+                  {"r": 2, "c": 2, "color": "#7FB8E6"},
+                  {"r": 2, "c": 3, "color": "#CFE8B8"},
+                  {"r": 2, "c": 4, "color": "#CFE8B8"}
+                ]
+              },
+              "slots": [
+                {"id": "g10", "r": 1, "c": 0, "accepts": {"tags": ["ground"]}, "required": false},
+                {"id": "g11", "r": 1, "c": 1, "accepts": {"tags": ["ground"]}, "required": false},
+                {"id": "g13", "r": 1, "c": 3, "accepts": {"tags": ["ground"]}, "required": false},
+                {"id": "g14", "r": 1, "c": 4, "accepts": {"tags": ["ground"]}, "required": false},
+                {"id": "g20", "r": 2, "c": 0, "accepts": {"tags": ["ground"]}, "required": false},
+                {"id": "g21", "r": 2, "c": 1, "accepts": {"tags": ["ground"]}, "required": false},
+                {"id": "g23", "r": 2, "c": 3, "accepts": {"tags": ["ground"]}, "required": false},
+                {"id": "g24", "r": 2, "c": 4, "accepts": {"tags": ["ground"]}, "required": false}
+              ],
+              "tray": [
+                {"id": "tree", "emoji": "🌳", "tags": ["ground"], "say": "شجرة"},
+                {"id": "house", "emoji": "🏠", "tags": ["ground"], "say": "بيت"}
+              ],
+              "goal": {"type": "allTokens"},
+              "hints": ["الأرض الخضراء على جانبي الجدول.", "اسحب البيت والشجرة إلى مربعين أخضرين."],
+              "solution": [{"token": "house", "slot": "g11"}, {"token": "tree", "slot": "g24"}]
+            },
+            {
+              "type": "choose",
+              "graded": false,
+              "say": "توقّع: إذا أمطرت، ما الذي سيتغيّر في لوحتك؟",
+              "options": [
+                {"id": "sky", "token": {"emoji": "☁️"}, "say": "تتلبّد السماء بالغيوم"},
+                {"id": "stream", "token": {"emoji": "💧"}, "say": "تظهر دوائر في الجدول"},
+                {"id": "house", "token": {"emoji": "🏠"}, "say": "ينتقل البيت من مكانه"},
+                {"id": "shadow", "token": {"emoji": "🌳"}, "say": "تختفي ظلال الشجرة"}
+              ],
+              "answer": ["sky", "stream", "shadow"],
+              "hints": ["لا يوجد توقع خاطئ هنا. اختر ما تظنه.", "فكّر: ماذا يحدث للسماء والماء حين تمطر؟"],
+              "solution": [{"pick": "sky"}]
+            },
+            {
+              "type": "experiment",
+              "say": "اضغط زر الشمس ثم زر المطر، وقارن الصورتين من المكان نفسه.",
+              "settings": [
+                {"id": "sun", "label": "شمس", "token": {"emoji": "☀️", "say": "شمس"}, "outcome": 0},
+                {"id": "rain", "label": "مطر", "token": {"emoji": "🌧️", "say": "مطر"}, "outcome": 1}
+              ],
+              "scale": {
+                "kind": "categories",
+                "categories": [
+                  {"value": 0, "label": "سماء صافية وظلال واضحة", "token": {"emoji": "☀️"}},
+                  {"value": 1, "label": "غيوم وقطرات ودوائر في الجدول", "token": {"emoji": "🌧️"}}
+                ]
+              },
+              "actor": {"emoji": "🖼️"},
+              "goal": {"tryAll": true},
+              "hints": [
+                "كل زر يترك صورة صغيرة في السجل. أي زر لم تجربه بعد؟",
+                "جرّب الشمس والمطر كليهما، ثم قارن ما تغيّر وما بقي مكانه."
+              ],
+              "solution": [{"run": "sun"}, {"run": "rain"}]
+            }
+          ],
+          "success": "في الصورتين بقي البيت والشجرة مكانهما، وتبدّلت السماء والظلال والماء.",
+          "fixtureStatus": "draft"
+        },
+        {
+          "id": "J07G05L04",
+          "number": 4,
+          "title": "مكان جاف لبرق",
+          "source": "يضع برقًا في الحديقة ويشغّل المطر. يختار كيف يوفر له مكانًا جافًا، مثل وضع مظلة فوقه أو نقله تحت سقيفة. تُظهر المحاكاة أين تصل القطرات.",
+          "adaptation": "طرق الحماية صارت أربعة إعدادات ثابتة النتائج يجرّبها الطفل تحت المطر، ويُقبل كل إعداد يبقي برقًا جافًا.",
+          "steps": [
+            {
+              "type": "place",
+              "layout": "grid",
+              "say": "ضع برقًا في أي مكان من الحديقة.",
+              "board": {
+                "rows": 3,
+                "cols": 4,
+                "axis": "none",
+                "cells": [
+                  {"r": 0, "c": 0, "color": "#DCEBF7"},
+                  {"r": 0, "c": 1, "color": "#DCEBF7"},
+                  {"r": 0, "c": 2, "color": "#DCEBF7"},
+                  {"r": 0, "c": 3, "color": "#DCEBF7"},
+                  {"r": 1, "c": 0, "color": "#CFE8B8"},
+                  {"r": 1, "c": 1, "color": "#CFE8B8"},
+                  {"r": 1, "c": 2, "color": "#CFE8B8"},
+                  {"r": 1, "c": 3, "color": "#CFE8B8"},
+                  {"r": 2, "c": 0, "color": "#CFE8B8"},
+                  {"r": 2, "c": 1, "color": "#CFE8B8"},
+                  {"r": 2, "c": 2, "color": "#CFE8B8"},
+                  {"r": 2, "c": 3, "color": "#CFE8B8"}
+                ]
+              },
+              "slots": [
+                {"id": "g10", "r": 1, "c": 0, "accepts": {"tags": ["ground"]}, "required": false},
+                {"id": "g11", "r": 1, "c": 1, "accepts": {"tags": ["ground"]}, "required": false},
+                {"id": "g12", "r": 1, "c": 2, "accepts": {"tags": ["ground"]}, "required": false},
+                {"id": "g13", "r": 1, "c": 3, "accepts": {"tags": ["ground"]}, "required": false},
+                {"id": "g20", "r": 2, "c": 0, "accepts": {"tags": ["ground"]}, "required": false},
+                {"id": "g21", "r": 2, "c": 1, "accepts": {"tags": ["ground"]}, "required": false},
+                {"id": "g22", "r": 2, "c": 2, "accepts": {"tags": ["ground"]}, "required": false},
+                {"id": "g23", "r": 2, "c": 3, "accepts": {"tags": ["ground"]}, "required": false}
+              ],
+              "tray": [{"id": "barq", "emoji": "⚡", "color": "#FFE5A2", "tags": ["ground"], "say": "برق"}],
+              "goal": {"type": "allTokens"},
+              "hints": ["الحديقة هي الأرض الخضراء.", "اسحب برقًا إلى أي مربع أخضر."],
+              "solution": [{"token": "barq", "slot": "g12"}]
+            },
+            {
+              "type": "experiment",
+              "say": "بدأ المطر. اختر كيف تحمي برقًا، ثم جرّب لترى أين تصل القطرات.",
+              "settings": [
+                {"id": "open", "label": "في العراء", "token": {"emoji": "⚡", "say": "برق في العراء"}, "outcome": 0},
+                {
+                  "id": "umbrella",
+                  "label": "مظلة مفتوحة فوقه",
+                  "token": {"emoji": "☂️", "say": "مظلة مفتوحة فوق برق"},
+                  "outcome": 1
+                },
+                {
+                  "id": "closed",
+                  "label": "مظلة مطوية بجانبه",
+                  "token": {"emoji": "🌂", "say": "مظلة مطوية بجانب برق"},
+                  "outcome": 0
+                },
+                {
+                  "id": "shed",
+                  "label": "تحت السقيفة",
+                  "token": {"emoji": "🛖", "say": "برق تحت السقيفة"},
+                  "outcome": 1
+                }
+              ],
+              "scale": {
+                "kind": "categories",
+                "categories": [
+                  {"value": 0, "label": "تصل القطرات إلى برق", "token": {"emoji": "💧"}},
+                  {"value": 1, "label": "يبقى برق جافًا", "token": {"emoji": "⚡", "color": "#FFE5A2"}}
+                ],
+                "zone": {"from": 1, "to": 1, "label": "مكان جاف"}
+              },
+              "actor": {"emoji": "💧"},
+              "goal": {"zone": true},
+              "hints": ["انظر أين وقعت القطرات في تجربتك الأخيرة.", "برق يحتاج شيئًا مفتوحًا فوقه، مثل مظلة مفتوحة أو سقف."],
+              "solution": [{"run": "open"}, {"run": "umbrella"}]
+            }
+          ],
+          "success": "تساقطت القطرات حول برق وبقي هو جافًا في المكان الذي اخترته.",
+          "fixtureStatus": "draft"
+        },
+        {
+          "id": "J07G05L05",
+          "number": 5,
+          "title": "حكاية يوم ماطر",
+          "source": "يحفظ مشهدًا مشمسًا ثم يركّب لقطة ثانية لما حدث حين هطل المطر. يستطيع إضافة رسمة أو تحريكها، ثم يشغّل اللقطتين ويختار عنوانًا لحكايته أو يصفها شفهيًا.",
+          "adaptation": "كل لقطة خطوة مستقلة فيُعاد وضع البيت والشجرة في اللقطة الثانية، والعنوان يُختار من أربعة عناوين مصوّرة دون تسجيل صوت.",
+          "steps": [
+            {
+              "type": "place",
+              "layout": "grid",
+              "say": "اللقطة الأولى في يوم مشمس: ضع البيت والشجرة، وأضف ما تحب.",
+              "board": {
+                "rows": 3,
+                "cols": 5,
+                "axis": "none",
+                "cells": [
+                  {"r": 0, "c": 0, "color": "#DCEBF7"},
+                  {"r": 0, "c": 1, "color": "#DCEBF7"},
+                  {"r": 0, "c": 2, "color": "#DCEBF7"},
+                  {"r": 0, "c": 3, "color": "#DCEBF7"},
+                  {"r": 0, "c": 4, "color": "#DCEBF7", "token": {"emoji": "☀️"}},
+                  {"r": 1, "c": 0, "color": "#CFE8B8"},
+                  {"r": 1, "c": 1, "color": "#CFE8B8"},
+                  {"r": 1, "c": 2, "color": "#7FB8E6"},
+                  {"r": 1, "c": 3, "color": "#CFE8B8"},
+                  {"r": 1, "c": 4, "color": "#CFE8B8"},
+                  {"r": 2, "c": 0, "color": "#CFE8B8"},
+                  {"r": 2, "c": 1, "color": "#CFE8B8"},
+                  {"r": 2, "c": 2, "color": "#7FB8E6"},
+                  {"r": 2, "c": 3, "color": "#CFE8B8"},
+                  {"r": 2, "c": 4, "color": "#CFE8B8"}
+                ]
+              },
+              "slots": [
+                {"id": "s0", "r": 0, "c": 0, "accepts": {"tags": ["sky"]}, "required": false},
+                {"id": "s1", "r": 0, "c": 1, "accepts": {"tags": ["sky"]}, "required": false},
+                {"id": "s2", "r": 0, "c": 2, "accepts": {"tags": ["sky"]}, "required": false},
+                {"id": "s3", "r": 0, "c": 3, "accepts": {"tags": ["sky"]}, "required": false},
+                {"id": "g10", "r": 1, "c": 0, "accepts": {"tags": ["ground"]}, "required": false},
+                {"id": "g11", "r": 1, "c": 1, "accepts": {"tags": ["ground"]}, "required": false},
+                {"id": "g13", "r": 1, "c": 3, "accepts": {"tags": ["ground"]}, "required": false},
+                {"id": "g14", "r": 1, "c": 4, "accepts": {"tags": ["ground"]}, "required": false},
+                {"id": "g20", "r": 2, "c": 0, "accepts": {"tags": ["ground"]}, "required": false},
+                {"id": "g21", "r": 2, "c": 1, "accepts": {"tags": ["ground"]}, "required": false},
+                {"id": "g23", "r": 2, "c": 3, "accepts": {"tags": ["ground"]}, "required": false},
+                {"id": "g24", "r": 2, "c": 4, "accepts": {"tags": ["ground"]}, "required": false}
+              ],
+              "tray": [
+                {"id": "house", "emoji": "🏠", "tags": ["ground"], "say": "بيت"},
+                {"id": "bird", "emoji": "🐦", "tags": ["sky"], "say": "طائر", "distractor": true},
+                {"id": "tree", "emoji": "🌳", "tags": ["ground"], "say": "شجرة"},
+                {"id": "flower", "emoji": "🌷", "tags": ["ground"], "say": "زهرة", "distractor": true}
+              ],
+              "goal": {"type": "allTokens"},
+              "hints": ["البيت والشجرة لم يدخلا اللوحة بعد.", "ضع البيت والشجرة على الأرض الخضراء، والطائر والزهرة إن أحببت."],
+              "solution": [{"token": "house", "slot": "g10"}, {"token": "tree", "slot": "g13"}]
+            },
+            {
+              "type": "place",
+              "layout": "grid",
+              "say": "اللقطة الثانية حين هطل المطر: ضع البيت والشجرة، وأضف ما حدث إن أحببت.",
+              "board": {
+                "rows": 3,
+                "cols": 5,
+                "axis": "none",
+                "cells": [
+                  {"r": 0, "c": 0, "color": "#C9D3DD", "token": {"emoji": "☁️"}},
+                  {"r": 0, "c": 1, "color": "#C9D3DD"},
+                  {"r": 0, "c": 2, "color": "#C9D3DD"},
+                  {"r": 0, "c": 3, "color": "#C9D3DD"},
+                  {"r": 0, "c": 4, "color": "#C9D3DD", "token": {"emoji": "🌧️"}},
+                  {"r": 1, "c": 0, "color": "#CFE8B8"},
+                  {"r": 1, "c": 1, "color": "#CFE8B8"},
+                  {"r": 1, "c": 2, "color": "#7FB8E6"},
+                  {"r": 1, "c": 3, "color": "#CFE8B8"},
+                  {"r": 1, "c": 4, "color": "#CFE8B8"},
+                  {"r": 2, "c": 0, "color": "#CFE8B8"},
+                  {"r": 2, "c": 1, "color": "#CFE8B8"},
+                  {"r": 2, "c": 2, "color": "#7FB8E6"},
+                  {"r": 2, "c": 3, "color": "#CFE8B8"},
+                  {"r": 2, "c": 4, "color": "#CFE8B8"}
+                ]
+              },
+              "slots": [
+                {"id": "s1", "r": 0, "c": 1, "accepts": {"tags": ["sky"]}, "required": false},
+                {"id": "s2", "r": 0, "c": 2, "accepts": {"tags": ["sky"]}, "required": false},
+                {"id": "s3", "r": 0, "c": 3, "accepts": {"tags": ["sky"]}, "required": false},
+                {"id": "g10", "r": 1, "c": 0, "accepts": {"tags": ["ground"]}, "required": false},
+                {"id": "g11", "r": 1, "c": 1, "accepts": {"tags": ["ground"]}, "required": false},
+                {"id": "g13", "r": 1, "c": 3, "accepts": {"tags": ["ground"]}, "required": false},
+                {"id": "g14", "r": 1, "c": 4, "accepts": {"tags": ["ground"]}, "required": false},
+                {"id": "g20", "r": 2, "c": 0, "accepts": {"tags": ["ground"]}, "required": false},
+                {"id": "g21", "r": 2, "c": 1, "accepts": {"tags": ["ground"]}, "required": false},
+                {"id": "g23", "r": 2, "c": 3, "accepts": {"tags": ["ground"]}, "required": false},
+                {"id": "g24", "r": 2, "c": 4, "accepts": {"tags": ["ground"]}, "required": false}
+              ],
+              "tray": [
+                {"id": "umbrella", "emoji": "☂️", "tags": ["ground"], "say": "مظلة", "distractor": true},
+                {"id": "tree", "emoji": "🌳", "tags": ["ground"], "say": "شجرة"},
+                {"id": "frog", "emoji": "🐸", "tags": ["ground"], "say": "ضفدع", "distractor": true},
+                {"id": "house", "emoji": "🏠", "tags": ["ground"], "say": "بيت"},
+                {"id": "rainbow", "emoji": "🌈", "tags": ["sky"], "say": "قوس قزح", "distractor": true}
+              ],
+              "goal": {"type": "allTokens"},
+              "hints": [
+                "المطر يهطل، فأين البيت والشجرة الآن؟",
+                "ضع البيت والشجرة، ويمكنك أن تضيف المظلة أو الضفدع أو قوس قزح."
+              ],
+              "solution": [
+                {"token": "house", "slot": "g10"},
+                {"token": "tree", "slot": "g13"},
+                {"token": "umbrella", "slot": "g21"}
+              ]
+            },
+            {
+              "type": "choose",
+              "graded": false,
+              "say": "شغّلنا اللقطتين. اختر عنوانًا لحكايتك، ويمكنك أن تحكيها بصوتك لمن معك.",
+              "options": [
+                {"id": "change", "token": {"emoji": "🌦️"}, "say": "يوم تبدّل فيه الطقس"},
+                {"id": "umbrella", "token": {"emoji": "☂️"}, "say": "المظلة في الحديقة"},
+                {"id": "after", "token": {"emoji": "🌈"}, "say": "بعد المطر"},
+                {"id": "home", "token": {"emoji": "🏠"}, "say": "بيتنا تحت المطر"}
+              ],
+              "hints": ["لا يوجد عنوان خاطئ. المس كل صورة لتسمع عنوانها.", "اختر العنوان الذي يشبه حكايتك."],
+              "solution": [{"pick": "change"}]
+            }
+          ],
+          "success": "عُرضت اللقطتان واحدة بعد الأخرى تحت عنوان حكايتك.",
+          "fixtureStatus": "draft"
+        }
+      ]
+    }
+  ]
+}
