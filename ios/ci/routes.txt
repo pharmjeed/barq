@@ -1,0 +1,27 @@
+parentIntro|-route parentIntro|5
+gate|-route gate -demo|5
+profiles|-route profiles -demo|5
+character|-route character -demo|5
+intro|-route intro -demo|5
+map|-route map -demo|5
+journey|-route journey -arg J02 -demo|5
+game|-route game -arg J02G01 -demo|5
+level|-route level -arg J02G01L04 -demo|5
+success|-route success -arg J02G01L04 -demo|5
+spark|-route spark -arg J02G01 -demo|5
+fragment|-route fragment -arg J01 -demo|5
+board|-route board -demo|5
+finale|-route finale -demo|5
+friends|-route friends -demo|5
+goodbye|-route goodbye -demo|5
+parent|-route parent -demo|5
+settings|-route settings -demo|5
+privacy|-route privacy -demo|5
+activities|-route activities -demo|5
+level-balance|-route level -arg J02G01L04 -demo|5
+level-place|-route level -arg J01G01L01 -demo|5
+level-sequence|-route level -arg J01G04L02 -demo|5
+level-path|-route level -arg J11G01L01 -demo|5
+level-choose|-route level -arg J06G01L01 -demo|5
+level-tap|-route level -arg J01G02L01 -demo|5
+level-experiment|-route level -arg J08G01L02 -demo|5
