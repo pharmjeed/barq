@@ -159,6 +159,22 @@ final class EngineTests: XCTestCase {
         XCTAssertEqual(PathSolver.shortest(p)?.count, 4)
         let hint = HintAdvisor.move(for: s, state: .path(PathState(program: ["right", "up"])))
         XCTAssertEqual(hint, .path(index: 1, cmd: "right"))
+        // the first four commands already solve: the extra one must be removed (replacing it cycled forever)
+        let extra = HintAdvisor.move(for: s, state: .path(PathState(program: ["right", "right", "up", "up", "up"])))
+        XCTAssertEqual(extra, .pathRemove(index: 4))
+    }
+
+    func testSumHintFromAnEmptySlot() {
+        guard let s = step("""
+        {"type": "place", "layout": "bins", "say": "ضع",
+         "slots": [{"id": "pay", "label": "الصينية", "capacity": 6, "accepts": {"any": true}}],
+         "tray": [{"id": "c1", "label": "١", "value": 1}, {"id": "c2", "label": "١", "value": 1},
+                  {"id": "c3", "label": "١", "value": 1}, {"id": "c4", "label": "١", "value": 1}],
+         "goal": {"type": "sum", "slot": "pay", "equals": 3}, "hints": ["أ", "ب"],
+         "solution": [{"token": "c1", "slot": "pay"}, {"token": "c2", "slot": "pay"}, {"token": "c3", "slot": "pay"}]}
+        """) else { return }
+        // every subset that reaches the sum scores below zero on an empty slot; it must still give a move
+        XCTAssertEqual(HintAdvisor.move(for: s, state: Engine.initialState(s)), .place(token: "c1", slot: "pay"))
     }
 
     func testSequenceTrayMovesAndBreakIndex() {

@@ -184,11 +184,21 @@ final class StateStore {
         }
     }
 
-    /// Deletes every state file (parent «delete all data»).
+    /// Saves, then makes the backup a copy of the new state as well. Used after deleting a child, so the
+    /// previous file (which still holds that child) does not survive as .bak and come back on a restore.
+    func saveReplacingBackup(_ data: AppData) throws {
+        try save(data)
+        let fm = FileManager.default
+        if fm.fileExists(atPath: bakURL.path) { try fm.removeItem(at: bakURL) }
+        try fm.copyItem(at: mainURL, to: bakURL)
+    }
+
+    /// Deletes every state file (parent «delete all data»): main, .tmp, .bak and any kept .corrupt-* copy.
     func deleteAll() {
         let fm = FileManager.default
-        for url in [mainURL, tmpURL, bakURL] where fm.fileExists(atPath: url.path) {
-            try? fm.removeItem(at: url)
+        let names = (try? fm.contentsOfDirectory(atPath: directory.path)) ?? []
+        for name in names where name.hasPrefix(StateStore.fileName) {
+            try? fm.removeItem(at: directory.appendingPathComponent(name))
         }
     }
 }

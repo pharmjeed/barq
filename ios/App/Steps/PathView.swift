@@ -115,7 +115,7 @@ struct PathView: View {
 
     private func controls(width: CGFloat, height: CGFloat) -> some View {
         let chip = min(50, max(36, (width - 5 * 6) / 6))
-        return VStack(spacing: 10) {
+        return VStack(spacing: 8) {
             programStrip(chip: chip)
             HStack(spacing: 10) {
                 ForEach(spec.palette, id: \.self) { cmd in paletteButton(cmd, size: min(60, chip + 10)) }
@@ -124,19 +124,19 @@ struct PathView: View {
                         selectedIndex = nil
                         if play.apply(.pathRemoveAt(i)) { play.model.play(.tap) }
                     }
+                    .pulse(hintRemoveIndex == i, cornerRadius: min(56, chip + 6) / 2)
                 }
             }
             .frame(maxWidth: .infinity)
-            .padding(.vertical, 4)
             .background(RoundedRectangle(cornerRadius: 16).fill(drag.hoverZone == "palette" ? Theme.accentLight : Color.clear))
             .dropZone("palette", drag)
             HStack(spacing: 14) {
                 if spec.stepButton {
-                    BigButton(title: "خطوة", symbol: "forward.frame.fill", tint: Theme.info, height: 52) { stepOnce() }
+                    BigButton(title: "خطوة", symbol: "forward.frame.fill", tint: Theme.info, height: Theme.minTarget) { stepOnce() }
                         .disabled(running || play.stepSolved)
                         .environment(\.layoutDirection, .rightToLeft)
                 }
-                BigButton(title: "شغّل", symbol: "play.fill", tint: Theme.success, height: 52) { runAll() }
+                BigButton(title: "شغّل", symbol: "play.fill", tint: Theme.success, height: Theme.minTarget) { runAll() }
                     .disabled(running || play.stepSolved)
                     .environment(\.layoutDirection, .rightToLeft)
             }
@@ -177,6 +177,12 @@ struct PathView: View {
         return nil
     }
 
+    /// Hint «remove this command» (the program is longer than any solution can be).
+    private var hintRemoveIndex: Int? {
+        if case .pathRemove(let i)? = play.hintMove { return i }
+        return nil
+    }
+
     private func programChip(_ i: Int, size: CGFloat) -> some View {
         let filled = i < program.count
         let cmd = filled ? program[i] : nil
@@ -195,8 +201,10 @@ struct PathView: View {
             }
         }
         .frame(width: size, height: size)
-        .pulse(filled && hintIndex == i, cornerRadius: 10)
-        .dropZone(filled ? payload : "slot.\(i)", drag)
+        .pulse(filled && (hintIndex == i || hintRemoveIndex == i), cornerRadius: 10)
+        // One stable zone id per place: DropZone registers its id once, so an id that changed with
+        // `filled` stayed stale. Whether the place is filled is decided when the drop happens.
+        .dropZone(payload, drag)
         .dragSource(payload, ghost: Token(id: payload, emoji: PathView.emoji(cmd ?? "right")),
                     enabled: filled && !running && !play.stepSolved, drag: drag,
                     onTap: { tapChip(i) }, onDrop: { zone in droppedChip(i, zone: zone) })
@@ -239,9 +247,10 @@ struct PathView: View {
 
     private func droppedPalette(_ cmd: String, zone: String?) {
         guard let zone = zone else { return }
-        if zone.hasPrefix("chip:"), let i = Int(zone.dropFirst(5)) {
+        if zone.hasPrefix("chip:"), let i = Int(zone.dropFirst(5)), i < program.count {
             if play.apply(.pathReplaceAt(i, cmd)) { play.model.play(.place) }
-        } else if zone == "program" || zone.hasPrefix("slot.") {
+        } else if zone == "program" || zone.hasPrefix("chip:") {
+            // an empty place (or the strip): the command is added at the end
             if play.apply(.pathAppend(cmd)) { play.model.play(.place) }
         }
         selectedIndex = nil
@@ -251,13 +260,15 @@ struct PathView: View {
         guard let zone = zone, i < program.count else { return }
         if zone == "palette" {
             if play.apply(.pathRemoveAt(i)) { play.model.play(.tap) }
-        } else if zone.hasPrefix("chip:"), let j = Int(zone.dropFirst(5)), j != i {
-            let cmd = program[i]
-            if play.apply(.pathRemoveAt(i)) {
-                play.apply(.pathInsertAt(j, cmd))
-                play.model.play(.place)
+        } else if zone.hasPrefix("chip:"), let j = Int(zone.dropFirst(5)), j < program.count {
+            if j != i {
+                let cmd = program[i]
+                if play.apply(.pathRemoveAt(i)) {
+                    play.apply(.pathInsertAt(j, cmd))
+                    play.model.play(.place)
+                }
             }
-        } else if zone == "program" || zone.hasPrefix("slot.") {
+        } else if zone == "program" || zone.hasPrefix("chip:") {
             // dropped on an empty place: the command moves to the end of the program
             let cmd = program[i]
             if i != program.count - 1, play.apply(.pathRemoveAt(i)) {

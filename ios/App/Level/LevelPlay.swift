@@ -80,6 +80,15 @@ final class LevelPlay: ObservableObject {
         advanceTask?.cancel()
         messageTask?.cancel()
         model.speech.stop()
+        saveCompletionIfPending()
+    }
+
+    /// The last step is solved but the delayed advance has not run (the child left, restarted, or the
+    /// session limit was reached during the short pause): save the completion now (§4), without navigating.
+    private func saveCompletionIfPending() {
+        guard !finished, stepSolved, stepIndex == level.steps.count - 1 else { return }
+        finished = true
+        model.saveCompletedLevel(level.id, prediction: prediction, moves: compareMoves)
     }
 
     // MARK: actions
@@ -170,6 +179,7 @@ final class LevelPlay: ObservableObject {
 
     func restart() {
         advanceTask?.cancel()
+        saveCompletionIfPending()
         finished = false
         prediction = nil
         compareMoves = nil

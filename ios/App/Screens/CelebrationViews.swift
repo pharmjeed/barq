@@ -83,10 +83,13 @@ struct SparkView: View {
                             .font(Theme.body(18))
                             .foregroundStyle(Color.white)
                     }
+                    // the spark leaves the game (left) and lands on Barq (right, ~150 pt away)
                     Text("✨")
                         .font(.system(size: 64))
-                        .offset(x: arrived ? -40 : 40)
-                        .opacity(arrived ? 0.2 : 1)
+                        .scaleEffect(arrived ? 0.5 : 1)
+                        .offset(x: arrived ? 150 : -20)
+                        .opacity(arrived ? 0.3 : 1)
+                        .zIndex(1)
                     BarqGlow(fragments: model.fragmentCount, height: 150)
                 }
                 .environment(\.layoutDirection, .leftToRight)

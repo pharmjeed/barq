@@ -49,7 +49,9 @@ enum PathSolver {
 
     /// The next useful edit of the child's program: keep the longest prefix that can still reach the goal,
     /// then the first command of a shortest continuation (index == program.count → append).
-    static func nextCommand(_ s: PathSpec, program: [String]) -> (index: Int, cmd: String)? {
+    /// cmd == nil → remove the command at index (the program is longer than the rest needs; replacing
+    /// alone could never shorten it, so the hint would cycle).
+    static func nextCommand(_ s: PathSpec, program: [String]) -> (index: Int, cmd: String?)? {
         var k = program.count
         while k >= 0 {
             let prefix = Array(program.prefix(k))
@@ -59,9 +61,9 @@ enum PathSolver {
                 for cell in walk.visited { m |= mask(of: cell, s.checkpoints) }
                 let budget = s.maxCommands - k
                 if budget >= 0, let rest = shortest(s, from: walk.end, mask: m, budget: budget) {
+                    // too many commands after the prefix (including a prefix that already solves)
+                    if k < program.count && k + rest.count < program.count { return (k, nil) }
                     if let first = rest.first { return (k, first) }
-                    // prefix already solves; extra commands after it are the problem
-                    if k < program.count { return (k, program[k]) }
                     return nil
                 }
             }
@@ -80,6 +82,8 @@ enum HintMove: Equatable {
     case place(token: String, slot: String?)
     case sequence(token: String, index: Int)
     case path(index: Int, cmd: String)
+    /// Remove the program command at index.
+    case pathRemove(index: Int)
     case dimOption(String)
     case tapItem(String)
     case setting(String)
@@ -93,7 +97,8 @@ enum HintAdvisor {
         case (.sequence(let s), .sequence(let st)): return sequence(s, st, step: step)
         case (.path(let s), .path(let st)):
             guard let n = PathSolver.nextCommand(s, program: st.program) else { return nil }
-            return .path(index: n.index, cmd: n.cmd)
+            if let cmd = n.cmd { return .path(index: n.index, cmd: cmd) }
+            return .pathRemove(index: n.index)
         case (.choose(let s), _):
             if !step.graded { return nil }
             let wrong = s.options.filter { !s.answer.contains($0.id) && !dimmed.contains($0.id) }
@@ -172,8 +177,8 @@ enum HintAdvisor {
                 if let sl = s.slots.first(where: { $0.accepts.matches(t) && st.tokens(in: $0.id).count < $0.capacity }) {
                     return .place(token: t.id, slot: sl.id)
                 }
-                if let sl = s.slots.first(where: { $0.accepts.matches(t) }) { return .place(token: t.id, slot: sl.id) }
             }
+            // no slot with room: proposing a full slot only swapped tokens in a cycle; the solution decides
         case .count:
             if let slotId = s.goal.slot, let eq = s.goal.equals, let sl = s.slot(slotId) {
                 let n = st.tokens(in: slotId).count
@@ -185,8 +190,9 @@ enum HintAdvisor {
                 }
             }
         case .sum:
-            if let slotId = s.goal.slot, let eq = s.goal.equals, let sl = s.slot(slotId) {
-                return sumHint(s, st, slot: sl, equals: eq, toks: toks)
+            if let slotId = s.goal.slot, let eq = s.goal.equals, let sl = s.slot(slotId),
+               let move = sumHint(s, st, slot: sl, equals: eq, toks: toks) {
+                return move
             }
         case .unknown:
             break
@@ -203,7 +209,8 @@ enum HintAdvisor {
         let candidates = s.tray.filter { slot.accepts.matches($0) }
         guard candidates.count <= 12 else { return nil }
         var best: Set<String>? = nil
-        var bestOverlap = -1
+        // overlap is negative whenever a token is still missing, so start below every possible value
+        var bestOverlap = Int.min
         let current = Set(inSlot)
         let n = candidates.count
         for m in 0..<(1 << n) {

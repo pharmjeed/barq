@@ -22,7 +22,11 @@ struct ChooseView: View {
             let n = max(spec.options.count, 1)
             let promptH: CGFloat = hasPrompt ? min(88, h * 0.3) : 0
             let cardW = min(190, (w - CGFloat(n + 1) * 14) / CGFloat(n))
-            let cardH = min(h - promptH - (spec.multi ? 70 : 12), 210)
+            // prompt spacing + «تم» row (spacing + a full 56 pt target) + a small margin
+            let promptGap: CGFloat = hasPrompt ? 10 : 0
+            let doneRow: CGFloat = spec.multi ? 10 + Theme.minTarget : 0
+            let reserve: CGFloat = max(12, promptGap + doneRow + 4)
+            let cardH = min(h - promptH - reserve, 210)
             VStack(spacing: 10) {
                 if hasPrompt {
                     promptRow(height: promptH)
@@ -34,7 +38,7 @@ struct ChooseView: View {
                 }
                 .frame(maxHeight: .infinity)
                 if spec.multi {
-                    BigButton(title: "تم", symbol: "checkmark", tint: st.selected.isEmpty ? Theme.neutral : Theme.success, height: 54) {
+                    BigButton(title: "تم", symbol: "checkmark", tint: st.selected.isEmpty ? Theme.neutral : Theme.success, height: Theme.minTarget) {
                         submit()
                     }
                     .disabled(st.selected.isEmpty || play.stepSolved)

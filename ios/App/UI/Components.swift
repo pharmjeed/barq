@@ -208,7 +208,9 @@ struct InstructionBubble: View {
                 .multilineTextAlignment(.leading)
                 .lineLimit(3)
                 .minimumScaleFactor(0.7)
-                .fixedSize(horizontal: false, vertical: true)
+                // In the compact (level top bar) form the text must stay inside the bar's height,
+                // so it may not claim its ideal height; minimumScaleFactor then shrinks long lines.
+                .fixedSize(horizontal: false, vertical: !compact)
                 .padding(.horizontal, 12)
                 .padding(.vertical, 8)
                 .background(RoundedRectangle(cornerRadius: 16, style: .continuous).fill(Color.white))

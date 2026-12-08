@@ -109,11 +109,21 @@ struct WorldMapView: View {
             ScrollViewReader { proxy in
                 ScrollView(.horizontal, showsIndicators: false) {
                     ZStack(alignment: .topLeading) {
+                        // Invisible scroll anchors with real frames, laid out with the same x as the
+                        // nodes (a node placed with .position fills the whole ZStack, so scrolling to
+                        // it centred the middle of the map instead of the child's journey).
+                        HStack(spacing: 0) {
+                            ForEach(Array(ids.reversed()), id: \.self) { jid in
+                                Color.clear
+                                    .frame(width: spacing, height: 1)
+                                    .id(jid)
+                            }
+                        }
+                        .padding(.leading, 40)
                         MapPath(points: points)
                             .stroke(Theme.accent.opacity(0.45), style: StrokeStyle(lineWidth: 10, lineCap: .round, dash: [2, 18]))
                         ForEach(Array(ids.enumerated()), id: \.offset) { i, jid in
                             node(jid, number: i + 1)
-                                .id(jid)
                                 .position(points[i])
                         }
                     }
@@ -121,7 +131,9 @@ struct WorldMapView: View {
                 }
                 .onAppear {
                     let focus = currentJourney(ids)
-                    proxy.scrollTo(focus, anchor: .center)
+                    DispatchQueue.main.async {
+                        proxy.scrollTo(focus, anchor: .center)
+                    }
                 }
             }
         }

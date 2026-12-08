@@ -216,6 +216,33 @@ final class StoreTests: XCTestCase {
         XCTAssertTrue(names.contains { $0.contains(".corrupt-") })
     }
 
+    func testDeleteAllAlsoRemovesCorruptCopies() throws {
+        let store = StateStore(directory: dir)
+        try store.save(sample("سيف"))
+        try store.save(sample("ليلى"))
+        try Data("{ this is not json".utf8).write(to: store.mainURL)
+        _ = store.load()           // keeps the damaged file as .corrupt-*
+        store.deleteAll()
+        let names = try FileManager.default.contentsOfDirectory(atPath: dir.path)
+        XCTAssertTrue(names.filter { $0.hasPrefix(StateStore.fileName) }.isEmpty, "\(names.count) file(s) left")
+    }
+
+    func testSaveReplacingBackupForgetsTheDeletedChild() throws {
+        let store = StateStore(directory: dir)
+        var d = sample("سيف")
+        let other = Profile(nickname: "ليلى", ageBand: "5-6", character: "layla")
+        d.profiles.append(other)
+        d.progress[other.id] = ProfileProgress()
+        try store.save(d)
+        try store.save(d)          // .bak now holds both children
+        d.profiles.removeAll { $0.id == other.id }
+        d.progress[other.id] = nil
+        try store.saveReplacingBackup(d)
+        let bak = try Data(contentsOf: store.bakURL)
+        XCTAssertEqual(StateStore.decode(bak), d)
+        XCTAssertFalse(String(decoding: bak, as: UTF8.self).contains(other.id))
+    }
+
     func testBothCorruptStartsFreshWithNotice() throws {
         let store = StateStore(directory: dir)
         try Data("garbage".utf8).write(to: store.mainURL)

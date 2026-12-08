@@ -58,12 +58,14 @@ struct ExperimentView: View {
                 let x0 = x(z.from, width: width)
                 let x1 = x(z.to, width: width)
                 let zw = max(x1 - x0, 26)
+                // with a label the zone starts lower (0.21 h), so its dashed edge does not cross the label at y 14
+                let zh = height * (z.label == nil ? 0.82 : 0.7)
                 RoundedRectangle(cornerRadius: 10)
                     .fill(Theme.success.opacity(0.18))
                     .overlay(RoundedRectangle(cornerRadius: 10).stroke(Theme.success.opacity(0.6),
                                                                        style: StrokeStyle(lineWidth: 2, dash: [6, 4])))
-                    .frame(width: zw, height: height * 0.82)
-                    .position(x: (x0 + x1) / 2, y: height * 0.5)
+                    .frame(width: zw, height: zh)
+                    .position(x: (x0 + x1) / 2, y: height * 0.91 - zh / 2)
                 if let label = z.label {
                     Text(label)
                         .font(Theme.body(13))

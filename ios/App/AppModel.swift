@@ -307,11 +307,27 @@ final class AppModel: ObservableObject {
 
     /// Saves the completed level BEFORE any celebration (§4), then shows the success screen.
     func completeLevel(_ levelId: String, prediction: (optionId: String, label: String)?, moves: Int?) {
-        guard let pid = data.activeProfileId else {
+        guard data.activeProfileId != nil else {
             lastResult = LevelResult(levelId: levelId, predictionText: nil, grant: Grant())
             go(.success(levelId))
             return
         }
+        let (grant, text) = saveCompletedLevel(levelId, prediction: prediction, moves: moves)
+        var queue: [Celebration] = []
+        if let s = grant.spark { queue.append(.spark(String(s.dropFirst("spark.".count)))) }
+        if let f = grant.fragment { queue.append(.fragment(String(f.dropFirst("fragment.".count)))) }
+        if grant.finaleUnlocked { queue.append(.finale) }
+        pending = queue
+        lastResult = LevelResult(levelId: levelId, predictionText: text, grant: grant)
+        go(.success(levelId))
+    }
+
+    /// Records a completed level (progress, spark, fragment, prediction) and saves it, without any navigation.
+    /// Also used when the child leaves during the short pause after the last step, so nothing earned is lost.
+    @discardableResult
+    func saveCompletedLevel(_ levelId: String, prediction: (optionId: String, label: String)?,
+                            moves: Int?) -> (grant: Grant, text: String?) {
+        guard let pid = data.activeProfileId else { return (Grant(), nil) }
         flushPlayTime()
         var p = data.progress(for: pid)
         let grant = ProgressRules.completeLevel(levelId, catalog: catalog, progress: &p)
@@ -324,13 +340,7 @@ final class AppModel: ObservableObject {
         }
         data.progress[pid] = p
         save()
-        var queue: [Celebration] = []
-        if let s = grant.spark { queue.append(.spark(String(s.dropFirst("spark.".count)))) }
-        if let f = grant.fragment { queue.append(.fragment(String(f.dropFirst("fragment.".count)))) }
-        if grant.finaleUnlocked { queue.append(.finale) }
-        pending = queue
-        lastResult = LevelResult(levelId: levelId, predictionText: text, grant: grant)
-        go(.success(levelId))
+        return (grant, text)
     }
 
     /// Next celebration, or the map when there is none left.
@@ -426,7 +436,13 @@ final class AppModel: ObservableObject {
         data.profiles.removeAll { $0.id == id }
         data.progress[id] = nil
         if data.activeProfileId == id { data.activeProfileId = data.profiles.first?.id }
-        save()
+        // the backup must not keep the deleted child either
+        guard persist else { return }
+        do {
+            try store.saveReplacingBackup(data)
+        } catch {
+            // nothing is logged (no nicknames, no progress)
+        }
     }
 
     func setCharacter(_ character: String) {

@@ -31,7 +31,7 @@ struct ParentIntroView: View {
         ZStack {
             SceneBackground(tint: Theme.info)
             HStack(spacing: 24) {
-                BarqGlow(fragments: 6, height: 150)
+                BarqGlow(fragments: 6, height: 110)
                 VStack(alignment: .leading, spacing: 12) {
                     Text("أهلًا بكم في برق")
                         .font(Theme.title(28))
@@ -46,7 +46,9 @@ struct ParentIntroView: View {
                             bullet("المستويات الحالية مقترحات أولية بانتظار اعتماد المؤلفة.")
                         }
                     }
-                    .frame(maxHeight: 210)
+                    .scrollIndicators(.visible)
+                    .scrollIndicatorsFlash(onAppear: true)
+                    .frame(maxHeight: .infinity)
                     HStack {
                         Spacer()
                         BigButton(title: "متابعة", symbol: "arrow.forward", tint: Theme.action) {
@@ -65,7 +67,7 @@ struct ParentIntroView: View {
         HStack(alignment: .top, spacing: 8) {
             Image(systemName: "checkmark.circle.fill").foregroundStyle(Theme.success)
             Text(text)
-                .font(Theme.parent(17))
+                .font(Theme.parent(15))
                 .foregroundStyle(Theme.ink)
                 .fixedSize(horizontal: false, vertical: true)
         }
@@ -272,10 +274,6 @@ struct CharacterChoiceView: View {
         ZStack {
             SceneBackground(tint: Theme.gold)
             VStack(spacing: 10) {
-                HStack {
-                    IconButton(symbol: "speaker.wave.2.fill", tint: Theme.info, accessibility: "اسمع") { speakPrompt() }
-                    Spacer()
-                }
                 HStack(spacing: 40) {
                     ForEach(model.content.index.playable, id: \.self) { cid in
                         Button {
@@ -284,7 +282,7 @@ struct CharacterChoiceView: View {
                             model.say(model.content.character(cid)?.name ?? cid)
                         } label: {
                             VStack(spacing: 6) {
-                                CharacterImage(id: cid, height: 190)
+                                CharacterImage(id: cid, height: 170)
                                 Text(model.content.character(cid)?.name ?? cid)
                                     .font(Theme.title(26))
                                     .foregroundStyle(Theme.ink)
@@ -310,6 +308,11 @@ struct CharacterChoiceView: View {
             }
             .padding(16)
             .animation(.spring(response: 0.35, dampingFraction: 0.7), value: chosen)
+        }
+        // The listen button floats in the top corner so the column fits a landscape iPhone (375 pt).
+        .overlay(alignment: .topLeading) {
+            IconButton(symbol: "speaker.wave.2.fill", tint: Theme.info, accessibility: "اسمع") { speakPrompt() }
+                .padding(16)
         }
         .onAppear { speakPrompt() }
     }

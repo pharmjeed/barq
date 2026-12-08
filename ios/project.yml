@@ -22,6 +22,8 @@ targets:
     sources:
       - path: App
       - path: Resources/Assets.xcassets
+      - path: Resources/PrivacyInfo.xcprivacy
+        buildPhase: resources
       - path: ../content
         type: folder
         buildPhase: resources

@@ -56,6 +56,8 @@ struct DragSource: ViewModifier {
     let payload: String
     let ghost: Token?
     var enabled: Bool = true
+    /// False keeps the tap (tap-tap) working while a drag cannot start (e.g. an empty pan).
+    var canDrag: Bool = true
     @ObservedObject var drag: DragModel
     let onTap: () -> Void
     let onDrop: (String?) -> Void
@@ -68,7 +70,7 @@ struct DragSource: ViewModifier {
                 DragGesture(minimumDistance: 0, coordinateSpace: PlaySpace.space)
                     .onChanged { v in
                         let d = (v.translation.width * v.translation.width + v.translation.height * v.translation.height).squareRoot()
-                        if drag.payload == payload || (d > 10 && drag.payload == nil) {
+                        if drag.payload == payload || (canDrag && d > 10 && drag.payload == nil) {
                             if drag.payload != payload {
                                 drag.ghost = ghost
                                 drag.payload = payload
@@ -98,9 +100,10 @@ extension View {
         modifier(DropZone(id: id, drag: drag))
     }
 
-    func dragSource(_ payload: String, ghost: Token?, enabled: Bool = true, drag: DragModel,
+    func dragSource(_ payload: String, ghost: Token?, enabled: Bool = true, canDrag: Bool = true, drag: DragModel,
                     onTap: @escaping () -> Void, onDrop: @escaping (String?) -> Void) -> some View {
-        modifier(DragSource(payload: payload, ghost: ghost, enabled: enabled, drag: drag, onTap: onTap, onDrop: onDrop))
+        modifier(DragSource(payload: payload, ghost: ghost, enabled: enabled, canDrag: canDrag, drag: drag,
+                            onTap: onTap, onDrop: onDrop))
     }
 }
 

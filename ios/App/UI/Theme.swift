@@ -74,23 +74,28 @@ func hexLuminance(_ hex: String) -> Double {
 struct SceneBackground: View {
     var tint: Color = Theme.gold
 
+    // The decorative circles live in overlays so they never take part in layout: a 420 pt circle
+    // inside a ZStack made every screen at least 420 pt tall and clipped top and bottom on iPhone.
     var body: some View {
-        ZStack {
-            Theme.surface
-            LinearGradient(colors: [tint.opacity(0.22), tint.opacity(0.06), Theme.surface.opacity(0)],
-                           startPoint: .top, endPoint: .bottom)
-            Circle()
-                .fill(tint.opacity(0.10))
-                .frame(width: 420, height: 420)
-                .offset(x: -260, y: 160)
-                .blur(radius: 8)
-            Circle()
-                .fill(Theme.spark.opacity(0.12))
-                .frame(width: 300, height: 300)
-                .offset(x: 300, y: -150)
-                .blur(radius: 8)
-        }
-        .ignoresSafeArea()
+        Theme.surface
+            .overlay(LinearGradient(colors: [tint.opacity(0.22), tint.opacity(0.06), Theme.surface.opacity(0)],
+                                    startPoint: .top, endPoint: .bottom))
+            .overlay {
+                ZStack {
+                    Circle()
+                        .fill(tint.opacity(0.10))
+                        .frame(width: 420, height: 420)
+                        .offset(x: -260, y: 160)
+                        .blur(radius: 8)
+                    Circle()
+                        .fill(Theme.spark.opacity(0.12))
+                        .frame(width: 300, height: 300)
+                        .offset(x: 300, y: -150)
+                        .blur(radius: 8)
+                }
+            }
+            .clipped()
+            .ignoresSafeArea()
     }
 }
 
