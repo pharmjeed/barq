@@ -169,7 +169,7 @@ struct WorldMapView: View {
                 }
                 .pulse(status == .available && journey != nil, cornerRadius: 41)
                 Text(journey?.title ?? arabicDigits(number))
-                    .titleText(15)
+                    .titleText(19)
                     .foregroundStyle(Theme.night.opacity(locked ? 0.5 : 1))
                     .lineLimit(1)
                     .minimumScaleFactor(0.6)
@@ -293,7 +293,7 @@ struct JourneyView: View {
             VStack(spacing: 6) {
                 Text(g.icon).font(.system(size: 40))
                 Text(g.title)
-                    .titleText(15)
+                    .titleText(18)
                     .foregroundStyle(Theme.night)
                     .lineLimit(2)
                     .multilineTextAlignment(.center)

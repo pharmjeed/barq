@@ -55,13 +55,23 @@ while IFS='|' read -r name uri settle <&3 || [ -n "${name:-}" ]; do
   S 20 am force-stop "$PKG"          || log "  force-stop timed out"
   S 45 pm clear "$PKG" >/dev/null    || log "  pm clear timed out"
   A 10 logcat -c                     || true
-  # no -W: it waits without limit for the activity to report being drawn
-  S 20 am start -a android.intent.action.VIEW -d "'$uri'" -n "$PKG/.MainActivity" >"$D/am-start.txt" 2>&1 \
-    || log "  am start timed out"
-  ready=no; end=$((SECONDS + READY_MAX))
-  while [ "$SECONDS" -lt "$end" ]; do
-    pid=$(app_pid)
-    if [ -n "$pid" ] && A 5 logcat -d --pid="$pid" -s BarqCI:I 2>/dev/null | grep -q 'ready'; then ready=yes; break; fi
+  ready=no
+  for try in 1 2; do
+    # no -W: it waits without limit for the activity to report being drawn
+    S 20 am start -a android.intent.action.VIEW -d "'$uri'" -n "$PKG/.MainActivity" >"$D/am-start.txt" 2>&1       || log "  am start timed out"
+    end=$((SECONDS + READY_MAX))
+    while [ "$SECONDS" -lt "$end" ]; do
+      pid=$(app_pid)
+      if [ -n "$pid" ] && A 5 logcat -d --pid="$pid" -s BarqCI:I 2>/dev/null | grep -q 'ready'; then ready=yes; break; fi
+      sleep 1
+    done
+    [ "$ready" = yes ] && break
+    # a slow emulator sometimes never draws the first window: start the app once more
+    [ "$try" = 1 ] && { log "  not ready, starting again"; S 20 am force-stop "$PKG" || true; A 10 logcat -c || true; }
+  done
+  # the system's own starting window («Splash Screen <package>») can outlive the first frame: wait until it is gone
+  for _ in 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15; do
+    S 10 dumpsys window windows 2>/dev/null | grep -q "Splash Screen $PKG" || break
     sleep 1
   done
   log "  ready=$ready after $((SECONDS - t0))s"

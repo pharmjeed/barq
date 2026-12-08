@@ -269,7 +269,7 @@ private fun JourneyNode(model: AppModel, jid: String, side: Dp, width: Dp, reduc
         }
         Text(
             text = journey?.title ?: "",
-            fontSize = 13.sp,
+            fontSize = 16.sp,
             fontFamily = BarqFonts.Title,
             color = BarqColors.Night,
             maxLines = 1,
@@ -408,7 +408,7 @@ private fun GameTile(model: AppModel, g: Game, available: Boolean, accent: Color
         Text(text = g.icon.ifBlank { "🎲" }, fontSize = 34.sp, modifier = Modifier.alpha(if (available) 1f else 0.5f))
         Text(
             text = g.title,
-            fontSize = 14.sp,
+            fontSize = 17.sp,
             fontFamily = BarqFonts.Title,
             color = BarqColors.Night,
             maxLines = 2,

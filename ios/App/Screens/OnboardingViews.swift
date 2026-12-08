@@ -47,12 +47,12 @@ struct ParentIntroView: View {
                         .font(Theme.parent(16))
                         .foregroundStyle(Theme.violet)
                 }
-                VStack(alignment: .leading, spacing: 12) {
+                VStack(alignment: .leading, spacing: 8) {
                     Text("أهلًا بكم في ألعاب برق")
-                        .titleText(26)
+                        .titleText(22)
                         .foregroundStyle(Theme.night)
                     ScrollView {
-                        VStack(alignment: .leading, spacing: 8) {
+                        VStack(alignment: .leading, spacing: 6) {
                             bullet("مغامرة عربية لطفل في الخامسة: يلاحظ ويتوقع ويجرب في أربعة عشر عالمًا.")
                             bullet("كل تعليمة مسموعة، فلا يحتاج الطفل إلى القراءة.")
                             bullet("لا إعلانات ولا مشتريات ولا روابط خارجية ولا حساب ولا اتصال بالإنترنت.")
@@ -82,8 +82,9 @@ struct ParentIntroView: View {
         HStack(alignment: .top, spacing: 8) {
             Image(systemName: "checkmark.circle.fill").foregroundStyle(Theme.success)
             Text(text)
-                .font(Theme.parent(16))
-                .lineSpacing(-6)
+                .font(Theme.parent(15))
+                .lineSpacing(-10)
+                .padding(.vertical, -4)
                 .foregroundStyle(Theme.ink)
                 .fixedSize(horizontal: false, vertical: true)
         }
