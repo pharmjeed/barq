@@ -113,6 +113,7 @@ fun BigButton(
             .heightIn(min = 56.dp)
             .clip(CardShape)
             .background(if (enabled) color else BarqColors.Locked)
+            .border(3.dp, Color.White.copy(alpha = 0.9f), CardShape)
             .clickable(enabled = enabled) { onClick() }
             .padding(horizontal = 22.dp, vertical = 10.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -161,6 +162,8 @@ fun RoundButton(
     bg: Color = BarqColors.Card,
     highlighted: Boolean = false,
     description: String? = null,
+    /** White on the world background; pass the ink colour inside a light panel. */
+    labelColor: Color = Color.White,
     onClick: () -> Unit,
 ) {
     Column(
@@ -183,7 +186,7 @@ fun RoundButton(
         }
         if (label != null) {
             // explicit line height: the button stays 2 + side + 14 + 2 dp tall in every bar
-            Text(text = label, fontSize = 12.sp, lineHeight = 14.sp, color = BarqColors.Ink, maxLines = 1, softWrap = false)
+            Text(text = label, fontSize = 12.sp, lineHeight = 14.sp, color = labelColor, maxLines = 1, softWrap = false)
         }
     }
 }
@@ -206,7 +209,14 @@ fun BackButton(onClick: () -> Unit) {
 
 /** Screen header: back button, optional emoji, title. */
 @Composable
-fun TopBar(title: String, emoji: String? = null, onBack: (() -> Unit)?, trailing: @Composable () -> Unit = {}) {
+fun TopBar(
+    title: String,
+    emoji: String? = null,
+    onBack: (() -> Unit)?,
+    /** True on the world background of the child screens: white title. */
+    light: Boolean = false,
+    trailing: @Composable () -> Unit = {},
+) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
@@ -227,7 +237,7 @@ fun TopBar(title: String, emoji: String? = null, onBack: (() -> Unit)?, trailing
             fontSize = 24.sp,
             fontWeight = FontWeight.Bold,
             fontFamily = BarqFonts.Title,
-            color = BarqColors.Night,
+            color = if (light) Color.White else BarqColors.Night,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
             modifier = Modifier.weight(1f),
@@ -249,7 +259,8 @@ fun StepDots(count: Int, current: Int, color: Color, modifier: Modifier = Modifi
                     .padding(3.dp)
                     .size(if (now) 16.dp else 12.dp)
                     .clip(CircleShape)
-                    .background(if (done || now) color else BarqColors.Locked),
+                    .background(if (now) BarqColors.Spark else if (done) color else Color.White.copy(alpha = 0.45f))
+                    .border(1.5.dp, Color.White, CircleShape),
             )
         }
     }

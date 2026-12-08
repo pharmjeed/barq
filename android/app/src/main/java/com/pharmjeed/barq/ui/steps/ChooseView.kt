@@ -122,7 +122,7 @@ fun ChooseView(ui: StepUi) {
                         }
                         if (prompt.sound != null || !ps.isNullOrBlank()) {
                             Spacer(Modifier.width(8.dp))
-                            RoundButton(emoji = "👂", label = "أعد سماع السؤال", side = 48.dp) {
+                            RoundButton(emoji = "👂", label = "أعد سماع السؤال", side = 48.dp, labelColor = BarqColors.Ink) {
                                 if (prompt.sound != null) ui.sound(prompt.sound) else ui.say(ps)
                             }
                         }

@@ -69,13 +69,12 @@ import com.pharmjeed.barq.ui.parseHexColor
 import com.pharmjeed.barq.util.arabicDigits
 import kotlin.random.Random
 
-private val NightGradient = listOf(BarqColors.Night, Color(0xFF3B5A86))
 
 // ----------------------------------------------------------------------------------------------- splash
 @Composable
 fun SplashScreen(model: AppModel) {
     Box(
-        modifier = Modifier.fillMaxSize().background(Brush.verticalGradient(NightGradient)),
+        modifier = Modifier.fillMaxSize(),
         contentAlignment = Alignment.Center,
     ) {
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
@@ -303,7 +302,7 @@ fun ProfilesScreen(model: AppModel) {
                 fontSize = 28.sp,
                 fontWeight = FontWeight.Bold,
                 fontFamily = BarqFonts.Title,
-                color = BarqColors.Night,
+                color = Color.White,
                 modifier = Modifier.weight(1f),
             )
             ParentGear { model.push(Screen.Gate(GateTarget.PARENT)) }
@@ -501,7 +500,7 @@ fun CharacterScreen(model: AppModel, profileId: String) {
                 fontSize = 28.sp,
                 fontWeight = FontWeight.Bold,
                 fontFamily = BarqFonts.Title,
-                color = BarqColors.Night,
+                color = Color.White,
                 modifier = Modifier.weight(1f),
             )
             RoundButton(emoji = "🔊", label = "اسمع") { model.say("اختر صديقك في المغامرة: سيف أو ليلى.") }
@@ -519,7 +518,7 @@ fun CharacterScreen(model: AppModel, profileId: String) {
                     Column(
                         modifier = Modifier
                             .clip(CardShape)
-                            .background(if (sel) color.copy(alpha = 0.18f) else BarqColors.Card)
+                            .background(if (sel) com.pharmjeed.barq.ui.tint(color, 0.82f) else BarqColors.Card)
                             .border(if (sel) 5.dp else 2.dp, if (sel) color else BarqColors.Line, CardShape)
                             .clickable {
                                 selected = c.id
@@ -586,7 +585,7 @@ fun StoryScreen(model: AppModel, finale: Boolean) {
         if (i < lines.lastIndex) index = i + 1 else finish()
     }
 
-    Column(modifier = Modifier.fillMaxSize().background(Brush.verticalGradient(NightGradient)).padding(12.dp)) {
+    Column(modifier = Modifier.fillMaxSize().padding(12.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(
                 text = if (finale) "النهاية" else "الحكاية",

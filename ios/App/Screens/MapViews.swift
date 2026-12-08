@@ -53,8 +53,8 @@ struct WorldMapView: View {
                 HStack(spacing: 6) {
                     BarqBoard(size: 62)
                     Text("\(arabicDigits(model.fragmentCount))/\(arabicDigits(14))")
-                        .bodyText(16)
-                        .foregroundStyle(Theme.ink)
+                        .titleText(18)
+                        .onScene()
                 }
             }
             .buttonStyle(SoftPressStyle())
@@ -72,7 +72,7 @@ struct WorldMapView: View {
             }
             Image(systemName: "gearshape.fill")
                 .font(.system(size: 22))
-                .foregroundStyle(Theme.neutral.opacity(0.7))
+                .foregroundStyle(Color.white.opacity(0.85))
                 .frame(width: 48, height: 48)
                 .contentShape(Rectangle())
                 .onLongPressGesture(minimumDuration: 2) {
@@ -121,7 +121,7 @@ struct WorldMapView: View {
                         }
                         .padding(.leading, 40)
                         MapPath(points: points)
-                            .stroke(Theme.accent.opacity(0.45), style: StrokeStyle(lineWidth: 10, lineCap: .round, dash: [2, 18]))
+                            .stroke(Theme.spark.opacity(0.8), style: StrokeStyle(lineWidth: 10, lineCap: .round, dash: [2, 18]))
                         ForEach(Array(ids.enumerated()), id: \.offset) { i, jid in
                             node(jid, number: i + 1)
                                 .position(points[i])
@@ -156,10 +156,10 @@ struct WorldMapView: View {
             VStack(spacing: 2) {
                 ZStack {
                     Circle()
-                        .fill(locked ? Color.gray.opacity(0.35) : color)
+                        .fill(locked ? Color.white.opacity(0.22) : color)
                         .frame(width: 82, height: 82)
                         .overlay(Circle().stroke(Color.white, lineWidth: 4))
-                        .shadow(color: status == .completed ? Theme.spark : Color.black.opacity(0.15),
+                        .shadow(color: status == .completed ? Theme.spark : Color.black.opacity(0.3),
                                 radius: status == .completed ? 10 : 4)
                     Text(journey?.icon ?? "✨")
                         .font(.system(size: 36))
@@ -170,7 +170,7 @@ struct WorldMapView: View {
                 .pulse(status == .available && journey != nil, cornerRadius: 41)
                 Text(journey?.title ?? arabicDigits(number))
                     .titleText(19)
-                    .foregroundStyle(Theme.night.opacity(locked ? 0.5 : 1))
+                    .onScene(Color.white.opacity(locked ? 0.65 : 1))
                     .lineLimit(1)
                     .minimumScaleFactor(0.6)
                     .frame(width: 118)
@@ -242,8 +242,8 @@ struct JourneyView: View {
                 VStack(spacing: 8) {
                     ChildTopBar(back: { model.go(.map) }, listen: { speakStory(journey) }) {
                         Text(journey.icon + " " + journey.title)
-                            .titleText(24)
-                            .foregroundStyle(Theme.night)
+                            .titleText(26)
+                            .onScene()
                             .lineLimit(1)
                             .minimumScaleFactor(0.7)
                     }
@@ -256,7 +256,7 @@ struct JourneyView: View {
                             .minimumScaleFactor(0.7)
                             .padding(12)
                             .frame(maxWidth: .infinity, alignment: .leading)
-                            .background(RoundedRectangle(cornerRadius: Theme.radius).fill(Theme.cream.opacity(0.9)))
+                            .background(RoundedRectangle(cornerRadius: Theme.radius).fill(Theme.cream))
                     }
                     .frame(maxHeight: 130)
                     HStack(spacing: 10) {
@@ -306,7 +306,7 @@ struct JourneyView: View {
             .frame(maxWidth: .infinity, maxHeight: .infinity)
             .background(RoundedRectangle(cornerRadius: Theme.radius, style: .continuous).fill(Theme.cream))
             .overlay(RoundedRectangle(cornerRadius: Theme.radius, style: .continuous)
-                .stroke(status == .completed ? Theme.spark : tint.opacity(0.5), lineWidth: status == .completed ? 4 : 2))
+                .stroke(status == .completed ? Theme.spark : tint, lineWidth: 4))
             .shadow(color: status == .completed ? Theme.spark.opacity(0.6) : .clear, radius: 6)
         }
         .buttonStyle(SoftPressStyle())
@@ -339,8 +339,8 @@ struct GameView: View {
                     HStack(spacing: 12) {
                         Text(game.icon).font(.system(size: 54))
                         Text(game.title)
-                            .titleText(28)
-                            .foregroundStyle(Theme.night)
+                            .titleText(30)
+                            .onScene()
                     }
                     Spacer(minLength: 0)
                     HStack(spacing: 18) {
@@ -371,10 +371,10 @@ struct GameView: View {
         } label: {
             ZStack {
                 Circle()
-                    .fill(status == .locked ? Color.gray.opacity(0.3) : (status == .completed ? Theme.success : tint))
+                    .fill(status == .locked ? Color.white.opacity(0.22) : (status == .completed ? Theme.leaf : tint))
                     .frame(width: 92, height: 92)
                     .overlay(Circle().stroke(Color.white, lineWidth: 4))
-                    .shadow(color: Color.black.opacity(0.12), radius: 4, y: 2)
+                    .shadow(color: Color.black.opacity(0.3), radius: 4, y: 2)
                 if status == .locked {
                     Image(systemName: "lock.fill").font(.system(size: 28)).foregroundStyle(Color.white)
                 } else {
@@ -407,7 +407,7 @@ struct MissingContentView: View {
             Text("🧩").font(.system(size: 60))
             Text("هذا الجزء يُجهَّز الآن.")
                 .titleText(24)
-                .foregroundStyle(Theme.night)
+                .onScene()
             BigButton(symbol: "house.fill", tint: Theme.action, action: back)
         }
     }

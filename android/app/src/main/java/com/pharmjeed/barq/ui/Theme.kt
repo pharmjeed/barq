@@ -53,6 +53,16 @@ object BarqColors {
     val Mismatch = Color(0xFFF2913D)
     val Locked = Color(0xFFBFC3CB)
 
+    // World colours of the child screens (from the cover of «عباقرة بحجم أصغر»).
+    val SkyTop = Color(0xFF1B1464)
+    val SkyMid = Color(0xFF4A2BA6)
+    val SkyLow = Color(0xFF9A5BD6)
+    val Hill = Color(0xFF58B947)
+    val HillDeep = Color(0xFF2F8F3A)
+
+    /** Locked nodes and levels on the world background. */
+    val LockedOnSky = Color(0xFF6A58B0)
+
     // Former names, kept as aliases of brand colours (the old accent / action colours are no longer used).
     val Accent = GoldDeep
     val AccentLight = Cream

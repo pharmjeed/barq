@@ -38,15 +38,28 @@ struct LevelPlayView: View {
             SceneBackground(tint: model.journeyColor(journeyId))
             VStack(spacing: 6) {
                 topBar
-                if let step = play.step, step.scene != nil || !step.legend.isEmpty {
-                    sceneRow(step)
+                // The play board: a light stage inside the world, so the pieces keep their contrast.
+                VStack(spacing: 4) {
+                    if let step = play.step, step.scene != nil || !step.legend.isEmpty {
+                        sceneRow(step)
+                    }
+                    stepArea
+                        .frame(maxWidth: .infinity, maxHeight: .infinity)
+                        .padding(.horizontal, 6)
                 }
-                stepArea
-                    .frame(maxWidth: .infinity, maxHeight: .infinity)
-                    .padding(.horizontal, 6)
+                .padding(.horizontal, 6)
+                .padding(.vertical, 4)
+                .background(RoundedRectangle(cornerRadius: 24, style: .continuous)
+                    .fill(LinearGradient(colors: [model.journeyColor(journeyId).opacity(0.04), model.journeyColor(journeyId).opacity(0.2)],
+                                         startPoint: .top, endPoint: .bottom)))
+                .background(RoundedRectangle(cornerRadius: 24, style: .continuous).fill(Theme.surface))
+                .background(RoundedRectangle(cornerRadius: 24, style: .continuous)
+                    .fill(Color.black.opacity(0.25)).offset(y: 4))
+                .overlay(RoundedRectangle(cornerRadius: 24, style: .continuous).stroke(Color.white, lineWidth: 4))
             }
             .padding(.horizontal, 10)
-            .padding(.vertical, 6)
+            .padding(.top, 4)
+            .padding(.bottom, 8)
             if let text = play.message {
                 VStack {
                     Spacer()

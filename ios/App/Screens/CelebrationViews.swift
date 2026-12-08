@@ -22,8 +22,8 @@ struct LevelSuccessView: View {
                     VStack(spacing: 10) {
                         Text(effect).font(.system(size: 64))
                         Text(level?.success ?? "أحسنت!")
-                            .titleText(24)
-                            .foregroundStyle(Theme.night)
+                            .titleText(26)
+                            .onScene()
                             .multilineTextAlignment(.center)
                             .fixedSize(horizontal: false, vertical: true)
                         if let text = result?.predictionText {
@@ -74,7 +74,7 @@ struct SparkView: View {
     var body: some View {
         let game = model.content.game(gameId)
         ZStack {
-            Theme.night.ignoresSafeArea()
+            SceneBackground(tint: Theme.spark)
             VStack(spacing: 14) {
                 HStack(spacing: 30) {
                     VStack(spacing: 6) {
@@ -123,7 +123,7 @@ struct FragmentView: View {
     var body: some View {
         let journey = model.content.journey(journeyId)
         ZStack {
-            Theme.night.ignoresSafeArea()
+            SceneBackground(tint: Theme.spark)
             HStack(spacing: 30) {
                 BarqBoard(size: 250, highlight: journeyId)
                 VStack(spacing: 14) {
@@ -155,7 +155,7 @@ struct BoardView: View {
 
     var body: some View {
         ZStack {
-            Theme.night.ignoresSafeArea()
+            SceneBackground(tint: Theme.spark)
             VStack(spacing: 8) {
                 ChildTopBar(back: { model.go(.map) }, listen: { speak() }, onDark: true) {
                     EmptyView()
@@ -207,8 +207,8 @@ struct FriendsView: View {
             VStack(spacing: 8) {
                 ChildTopBar(back: { model.go(.map) }, listen: nil) {
                     Text("الأصدقاء")
-                        .titleText(24)
-                        .foregroundStyle(Theme.night)
+                        .titleText(26)
+                        .onScene()
                 }
                 HStack(alignment: .top, spacing: 14) {
                     LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 8), count: 5), spacing: 8) {
@@ -226,7 +226,7 @@ struct FriendsView: View {
                                 }
                                 .frame(maxWidth: .infinity)
                                 .padding(.vertical, 6)
-                                .background(RoundedRectangle(cornerRadius: 16).fill(Color.white.opacity(selected == c.id ? 1 : 0.7)))
+                                .background(RoundedRectangle(cornerRadius: 16).fill(Color.white.opacity(selected == c.id ? 1 : 0.9)))
                                 .overlay(RoundedRectangle(cornerRadius: 16).stroke(selected == c.id ? Color(hex: c.color) : Color.clear, lineWidth: 3))
                             }
                             .buttonStyle(SoftPressStyle())
@@ -266,7 +266,7 @@ struct GoodbyeView: View {
 
     var body: some View {
         ZStack {
-            Theme.night.ignoresSafeArea()
+            SceneBackground(tint: Theme.spark)
             VStack(spacing: 16) {
                 HStack(spacing: 20) {
                     BarqGlow(fragments: model.fragmentCount, height: 150)

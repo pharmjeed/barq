@@ -21,7 +21,7 @@ struct IconButton: View {
                 .foregroundStyle(filled ? ink : tint)
                 .frame(width: size, height: size)
                 .background(Circle().fill(filled ? tint : Color.white))
-                .overlay(Circle().stroke(tint.opacity(filled ? 0 : 0.6), lineWidth: 2))
+                .overlay(Circle().stroke(filled ? Color.white.opacity(0.9) : tint.opacity(0.6), lineWidth: filled ? 3 : 2))
                 .shadow(color: Color.black.opacity(0.12), radius: 3, y: 2)
         }
         .buttonStyle(SoftPressStyle())
@@ -57,7 +57,8 @@ struct BigButton: View {
             .padding(.horizontal, 22)
             .frame(minWidth: height * 1.6, minHeight: height)
             .background(Capsule().fill(tint))
-            .shadow(color: Color.black.opacity(0.15), radius: 4, y: 3)
+            .overlay(Capsule().stroke(Color.white.opacity(0.9), lineWidth: 3))
+            .shadow(color: Color.black.opacity(0.25), radius: 4, y: 3)
         }
         .buttonStyle(SoftPressStyle())
     }
@@ -157,16 +158,16 @@ struct BarqBoard: View {
         let earned = Set(model.progress.fragments)
         ZStack {
             Circle()
-                .fill(Theme.night.opacity(0.08))
+                .fill(Color.white.opacity(0.12))
                 .frame(width: size, height: size)
             ForEach(Array(ids.enumerated()), id: \.offset) { i, jid in
                 let angle = Double(i) / Double(max(ids.count, 1)) * 2 * Double.pi - Double.pi / 2
                 let lit = earned.contains(ProgressRules.fragmentId(jid))
                 let r = size * 0.42
                 RoundedRectangle(cornerRadius: size * 0.04, style: .continuous)
-                    .fill(lit ? model.journeyColor(jid) : Color.gray.opacity(0.25))
+                    .fill(lit ? model.journeyColor(jid) : Color.white.opacity(0.22))
                     .overlay(RoundedRectangle(cornerRadius: size * 0.04, style: .continuous)
-                        .stroke(lit ? Theme.spark : Color.gray.opacity(0.35), lineWidth: lit ? 2.5 : 1))
+                        .stroke(lit ? Theme.spark : Color.white.opacity(0.4), lineWidth: lit ? 2.5 : 1))
                     .frame(width: size * 0.1, height: size * 0.16)
                     .shadow(color: lit ? Theme.spark.opacity(0.8) : .clear, radius: lit ? 6 : 0)
                     .rotationEffect(.radians(angle + Double.pi / 2))
@@ -190,7 +191,7 @@ struct StepDots: View {
         HStack(spacing: 8) {
             ForEach(0..<max(count, 1), id: \.self) { i in
                 Circle()
-                    .fill(i < current ? Theme.success : (i == current ? Theme.gold : Color.gray.opacity(0.3)))
+                    .fill(i < current ? Theme.leaf : (i == current ? Theme.spark : Color.white.opacity(0.45)))
                     .frame(width: i == current ? 16 : 12, height: i == current ? 16 : 12)
             }
         }

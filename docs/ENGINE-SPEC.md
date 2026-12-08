@@ -320,6 +320,15 @@ The author's brand guide «ألعاب برق — الهوية والتسويق»
   danger #A63D42 (parent area only). World colours: coral #EF6F5A, blue #4C9FD8, green #6FA84B, violet #A98FDD,
   teal #1D8A86, pink #E77BA4, clay #C97E3F, orange #F2913D; each journey takes its colour from its file and its
   name always stays next to the colour. Light text on dark gates, navy text on spark buttons.
+- **World of the child screens (owner's decision, 2026-12-08: the colours of the cover of «عباقرة بحجم أصغر» are the
+  real colours of the game):** every child screen (splash, profiles, character choice, story, map, journey, game,
+  level, celebrations, board, friends, goodbye) is drawn on the world background: a violet night sky
+  (#1B1464 → #4A2BA6 → #9A5BD6) with fixed white and spark-yellow sparkles, a glow in the journey colour rising from
+  the horizon (spark yellow outside a journey) and two green hills along the bottom (#2F8F3A, #58B947). Text drawn
+  straight on the world is white (titles may use spark yellow); cards stay white with a thick border in the journey
+  colour; buttons carry a white rim. The play board of a level is a light rounded stage (canvas tinted with the
+  journey colour, white rim) so the pieces keep their contrast. Locked nodes use a muted violet (#6A58B0).
+  The calm canvas palette above remains for the parent screens (intro, gate, profile editing, parent area).
 - **Type (bundled, SIL OFL):** Baloo Bhaijaan 2 Bold for world, game and screen titles (station names 24–32);
   Noto Sans Arabic for buttons, instructions and all running text (child 18–22, parent 16–18). One instruction of
   one or two lines. Text is never baked into pictures.

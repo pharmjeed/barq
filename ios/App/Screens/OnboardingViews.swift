@@ -7,7 +7,7 @@ struct SplashView: View {
 
     var body: some View {
         ZStack {
-            Theme.night.ignoresSafeArea()
+            SceneBackground(tint: Theme.spark)
             VStack(spacing: 8) {
                 BarqGlow(fragments: 14, height: 150)
                 HStack(spacing: 10) {
@@ -38,7 +38,7 @@ struct ParentIntroView: View {
 
     var body: some View {
         ZStack {
-            SceneBackground(tint: Theme.info)
+            CalmBackground(tint: Theme.info)
             HStack(spacing: 24) {
                 VStack(spacing: 6) {
                     BarqGlow(fragments: 6, height: 110)
@@ -108,7 +108,7 @@ struct ParentGateView: View {
 
     var body: some View {
         ZStack {
-            SceneBackground(tint: Theme.info)
+            CalmBackground(tint: Theme.info)
             HStack(spacing: 28) {
                 VStack(spacing: 14) {
                     Image(systemName: "lock.fill")
@@ -197,8 +197,8 @@ struct ProfilesView: View {
             SceneBackground(tint: Theme.gold)
             VStack(spacing: 14) {
                 Text(model.data.profiles.isEmpty ? "أنشئ ملف طفلك الأول" : "من يلعب الآن؟")
-                    .titleText(26)
-                    .foregroundStyle(Theme.night)
+                    .titleText(28)
+                    .onScene()
                 if model.data.profiles.isEmpty || adding {
                     addForm
                 } else {
@@ -212,7 +212,7 @@ struct ProfilesView: View {
                                 }
                                 .foregroundStyle(Theme.action)
                                 .frame(width: 150, height: 170)
-                                .background(RoundedRectangle(cornerRadius: Theme.radius).fill(Color.white.opacity(0.7)))
+                                .background(RoundedRectangle(cornerRadius: Theme.radius).fill(Color.white.opacity(0.92)))
                                 .overlay(RoundedRectangle(cornerRadius: Theme.radius)
                                     .stroke(Theme.action.opacity(0.5), style: StrokeStyle(lineWidth: 2, dash: [6, 5])))
                             }
@@ -310,9 +310,9 @@ struct CharacterChoiceView: View {
                                     .foregroundStyle(Theme.night)
                             }
                             .padding(12)
-                            .background(RoundedRectangle(cornerRadius: 28).fill(Color.white.opacity(chosen == cid ? 0.95 : 0.6)))
+                            .background(RoundedRectangle(cornerRadius: 28).fill(Color.white.opacity(chosen == cid ? 1 : 0.9)))
                             .overlay(RoundedRectangle(cornerRadius: 28)
-                                .stroke(chosen == cid ? Theme.goldDeep : Color.clear, lineWidth: 5))
+                                .stroke(chosen == cid ? Theme.spark : Color.clear, lineWidth: 6))
                             .scaleEffect(chosen == cid ? 1.04 : 1)
                         }
                         .buttonStyle(SoftPressStyle())
@@ -361,14 +361,10 @@ struct StoryView: View {
 
     var body: some View {
         ZStack {
-            if mode == .finale {
-                Theme.night.ignoresSafeArea()
-            } else {
-                SceneBackground(tint: Theme.gold)
-            }
+            SceneBackground(tint: Theme.spark)
             VStack(spacing: 12) {
                 HStack {
-                    IconButton(symbol: "speaker.wave.2.fill", tint: Theme.info, filled: mode != .finale,
+                    IconButton(symbol: "speaker.wave.2.fill", tint: Theme.info,
                                accessibility: "اسمع") { speak() }
                     Spacer()
                     Button { finish() } label: {
@@ -376,7 +372,7 @@ struct StoryView: View {
                             Text("تخطَّ").bodyText(18)
                             Image(systemName: "forward.end.fill")
                         }
-                        .foregroundStyle(mode == .finale ? Theme.surface : Theme.action)
+                        .foregroundStyle(Color.white)
                         .frame(minWidth: 90, minHeight: Theme.minTarget)
                     }
                 }
@@ -394,7 +390,7 @@ struct StoryView: View {
                         }
                         Text(line.text)
                             .bodyText(22)
-                            .foregroundStyle(mode == .finale ? Theme.surface : Theme.ink)
+                            .onScene()
                             .fixedSize(horizontal: false, vertical: true)
                             .id(index)
                             .transition(.opacity)
@@ -405,13 +401,8 @@ struct StoryView: View {
                 Spacer(minLength: 0)
                 HStack {
                     Spacer()
-                    if mode == .finale {
-                        BigButton(symbol: index + 1 < lines.count ? "arrow.forward" : "checkmark",
-                                  tint: Theme.spark, ink: Theme.night) { next() }
-                    } else {
-                        BigButton(symbol: index + 1 < lines.count ? "arrow.forward" : "checkmark",
-                                  tint: index + 1 < lines.count ? Theme.action : Theme.success) { next() }
-                    }
+                    BigButton(symbol: index + 1 < lines.count ? "arrow.forward" : "checkmark",
+                              tint: Theme.spark, ink: Theme.night) { next() }
                 }
             }
             .padding(16)

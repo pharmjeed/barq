@@ -351,7 +351,7 @@ fun LevelScreen(model: AppModel, levelId: String, showSuccess: Boolean) {
         }
     }
 
-    Box(modifier = Modifier.fillMaxSize().background(tint(accent, 0.86f))) {
+    Box(modifier = Modifier.fillMaxSize()) {
         Column(modifier = Modifier.fillMaxSize()) {
             // ---- top bar: home (pause), guide + instruction, «اسمع», «تلميح», step dots
             Row(
@@ -383,7 +383,14 @@ fun LevelScreen(model: AppModel, levelId: String, showSuccess: Boolean) {
                 modifier = Modifier
                     .fillMaxWidth()
                     .weight(1f)
-                    .padding(start = 8.dp, end = 8.dp, bottom = 6.dp),
+                    .padding(start = 8.dp, end = 8.dp, bottom = 8.dp)
+                    // the play board: a light stage inside the world, so the pieces keep their contrast
+                    .background(
+                        androidx.compose.ui.graphics.Brush.verticalGradient(listOf(tint(accent, 0.97f), tint(accent, 0.80f))),
+                        androidx.compose.foundation.shape.RoundedCornerShape(24.dp),
+                    )
+                    .border(4.dp, Color.White, androidx.compose.foundation.shape.RoundedCornerShape(24.dp))
+                    .padding(8.dp),
             ) {
                 Box(modifier = Modifier.weight(1f).fillMaxHeight()) {
                     val st = ctl.state
@@ -567,14 +574,14 @@ private fun PauseSheet(onContinue: () -> Unit, onRestart: () -> Unit, onExit: ()
 @Composable
 fun MissingScreen(model: AppModel, message: String) {
     Column(modifier = Modifier.fillMaxSize()) {
-        TopBar(title = "", onBack = { model.pop() })
+        TopBar(title = "", onBack = { model.pop() }, light = true)
         Column(
             modifier = Modifier.fillMaxSize(),
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.Center,
         ) {
             TokenView(com.pharmjeed.barq.content.Token(id = "x", emoji = "🧩"), 80.dp)
-            Text(text = message, fontSize = 20.sp, color = BarqColors.Ink)
+            Text(text = message, fontSize = 20.sp, color = Color.White)
         }
     }
 }

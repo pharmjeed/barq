@@ -39,6 +39,15 @@ enum Theme {
     /// Primary buttons (= navy).
     static let action = Color(hex: "#1F3350")
 
+    // World colours of the child screens (from the cover of «عباقرة بحجم أصغر»).
+    static let skyTop = Color(hex: "#1B1464")
+    static let skyMid = Color(hex: "#4A2BA6")
+    static let skyLow = Color(hex: "#9A5BD6")
+    static let hill = Color(hex: "#58B947")
+    static let hillDeep = Color(hex: "#2F8F3A")
+    /// Bright green of finished steps and levels on the world background.
+    static let leaf = Color(hex: "#3DA24B")
+
     static let radius: CGFloat = 20
     static let minTarget: CGFloat = 56
 
@@ -147,32 +156,124 @@ func hexLuminance(_ hex: String) -> Double {
     return 0.299 * r + 0.587 * g + 0.114 * b
 }
 
-/// Soft storybook background tinted with a journey colour.
+/// The world of the child screens, in the colours of the cover of «عباقرة بحجم أصغر»: a violet night sky with
+/// sparkles, a glow in the journey colour and green hills.
 struct SceneBackground: View {
-    var tint: Color = Theme.gold
+    var tint: Color = Theme.spark
 
-    // The decorative circles live in overlays so they never take part in layout: a 420 pt circle
-    // inside a ZStack made every screen at least 420 pt tall and clipped top and bottom on iPhone.
+    // Everything decorative lives in an overlay so it never takes part in layout.
     var body: some View {
-        Theme.surface
-            .overlay(LinearGradient(colors: [tint.opacity(0.22), tint.opacity(0.06), Theme.surface.opacity(0)],
-                                    startPoint: .top, endPoint: .bottom))
+        LinearGradient(colors: [Theme.skyTop, Theme.skyMid, Theme.skyLow], startPoint: .top, endPoint: .bottom)
             .overlay {
-                ZStack {
-                    Circle()
-                        .fill(tint.opacity(0.10))
-                        .frame(width: 420, height: 420)
-                        .offset(x: -260, y: 160)
-                        .blur(radius: 8)
-                    Circle()
-                        .fill(Theme.spark.opacity(0.12))
-                        .frame(width: 300, height: 300)
-                        .offset(x: 300, y: -150)
-                        .blur(radius: 8)
+                GeometryReader { geo in
+                    let w = geo.size.width
+                    let h = geo.size.height
+                    ZStack {
+                        Circle()
+                            .fill(RadialGradient(colors: [tint.opacity(0.55), tint.opacity(0)],
+                                                 center: .center, startRadius: 0, endRadius: h * 0.75))
+                            .frame(width: h * 1.5, height: h * 1.5)
+                            .position(x: w * 0.5, y: h)
+                        StarField()
+                        Hill(crest: 0.84, lean: 0.0).fill(Theme.hillDeep)
+                        Hill(crest: 0.90, lean: 0.18).fill(Theme.hill)
+                    }
+                    .frame(width: w, height: h)
                 }
             }
             .clipped()
             .ignoresSafeArea()
+    }
+}
+
+/// Fixed sparkles of the night sky (same places on every screen, no animation).
+struct StarField: View {
+    struct Star {
+        let x: CGFloat
+        let y: CGFloat
+        let r: CGFloat
+        let alpha: Double
+        let gold: Bool
+    }
+
+    static let stars: [Star] = {
+        var seed: UInt64 = 20261208
+        func next() -> CGFloat {
+            seed = seed &* 6364136223846793005 &+ 1442695040888963407
+            return CGFloat((seed >> 33) % 10000) / 10000
+        }
+        var list: [Star] = []
+        for i in 0..<54 {
+            let x = next()
+            let y = next() * 0.72
+            let r = 1.2 + next() * (i % 6 == 0 ? 7 : 2.4)
+            list.append(Star(x: x, y: y, r: r, alpha: 0.4 + Double(next()) * 0.6, gold: i % 4 == 0))
+        }
+        return list
+    }()
+
+    var body: some View {
+        Canvas { ctx, size in
+            for s in StarField.stars {
+                let cx = s.x * size.width
+                let cy = s.y * size.height
+                var p = Path()
+                if s.r > 4 {
+                    // four-point sparkle
+                    let r = s.r
+                    let k = r * 0.22
+                    p.move(to: CGPoint(x: cx, y: cy - r))
+                    p.addQuadCurve(to: CGPoint(x: cx + r, y: cy), control: CGPoint(x: cx + k, y: cy - k))
+                    p.addQuadCurve(to: CGPoint(x: cx, y: cy + r), control: CGPoint(x: cx + k, y: cy + k))
+                    p.addQuadCurve(to: CGPoint(x: cx - r, y: cy), control: CGPoint(x: cx - k, y: cy + k))
+                    p.addQuadCurve(to: CGPoint(x: cx, y: cy - r), control: CGPoint(x: cx - k, y: cy - k))
+                } else {
+                    p.addEllipse(in: CGRect(x: cx - s.r, y: cy - s.r, width: s.r * 2, height: s.r * 2))
+                }
+                ctx.fill(p, with: .color((s.gold ? Theme.spark : Color.white).opacity(s.alpha)))
+            }
+        }
+        .allowsHitTesting(false)
+    }
+}
+
+/// A rolling hill along the bottom edge; `crest` is the height of its line (0 top … 1 bottom).
+struct Hill: Shape {
+    var crest: CGFloat
+    var lean: CGFloat
+
+    func path(in rect: CGRect) -> Path {
+        let w = rect.width
+        let h = rect.height
+        var p = Path()
+        p.move(to: CGPoint(x: 0, y: h))
+        p.addLine(to: CGPoint(x: 0, y: h * (crest + 0.05)))
+        p.addCurve(to: CGPoint(x: w, y: h * (crest + 0.03)),
+                   control1: CGPoint(x: w * (0.25 + lean), y: h * (crest - 0.09)),
+                   control2: CGPoint(x: w * (0.62 + lean), y: h * (crest + 0.12)))
+        p.addLine(to: CGPoint(x: w, y: h))
+        p.closeSubpath()
+        return p
+    }
+}
+
+/// Calm paper background of the parent screens (the brand guide's canvas).
+struct CalmBackground: View {
+    var tint: Color = Theme.info
+
+    var body: some View {
+        Theme.surface
+            .overlay(LinearGradient(colors: [tint.opacity(0.16), tint.opacity(0.05), Theme.surface.opacity(0)],
+                                    startPoint: .top, endPoint: .bottom))
+            .ignoresSafeArea()
+    }
+}
+
+extension View {
+    /// Text drawn straight on the world background: white with a soft dark edge (readable over the hills too).
+    func onScene(_ color: Color = Color.white) -> some View {
+        self.foregroundStyle(color)
+            .shadow(color: Theme.skyTop.opacity(0.7), radius: 2, y: 1)
     }
 }
 

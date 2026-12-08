@@ -78,7 +78,7 @@ private fun CelebrationFrame(reduceMotion: Boolean, millis: Long, autoClose: Boo
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(BarqColors.Night.copy(alpha = 0.82f))
+            .background(BarqColors.SkyTop.copy(alpha = 0.72f))
             .clickable { finish() },
         contentAlignment = Alignment.Center,
     ) {
@@ -147,7 +147,7 @@ fun FragmentOverlay(model: AppModel, journeyId: String, onDone: () -> Unit) {
 /** CI route «spark»: the overlay on its own; it closes back to the map. */
 @Composable
 fun SparkScreen(model: AppModel, gameId: String) {
-    Box(modifier = Modifier.fillMaxSize().background(BarqColors.Surface)) {
+    Box(modifier = Modifier.fillMaxSize()) {
         SparkOverlay(model, gameId) { model.pop() }
     }
 }
@@ -155,7 +155,7 @@ fun SparkScreen(model: AppModel, gameId: String) {
 /** CI route «fragment». */
 @Composable
 fun FragmentScreen(model: AppModel, journeyId: String) {
-    Box(modifier = Modifier.fillMaxSize().background(BarqColors.Surface)) {
+    Box(modifier = Modifier.fillMaxSize()) {
         FragmentOverlay(model, journeyId) { model.pop() }
     }
 }

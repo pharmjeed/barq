@@ -102,8 +102,7 @@ fun MapScreen(model: AppModel) {
     val soundOn = model.settings.voiceOn || model.settings.soundsOn
     Column(
         modifier = Modifier
-            .fillMaxSize()
-            .background(Brush.verticalGradient(listOf(Color(0xFFDCEBFA), BarqColors.Surface))),
+            .fillMaxSize(),
     ) {
         Row(
             modifier = Modifier
@@ -122,12 +121,12 @@ fun MapScreen(model: AppModel) {
                     fontSize = 22.sp,
                     fontWeight = FontWeight.Bold,
                     fontFamily = BarqFonts.Title,
-                    color = BarqColors.Night,
+                    color = Color.White,
                 )
                 if (profile != null) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         CharacterImage(profile.character, Modifier.size(22.dp))
-                        Text(text = profile.nickname, fontSize = 15.sp, color = BarqColors.Neutral, maxLines = 1)
+                        Text(text = profile.nickname, fontSize = 15.sp, color = Color.White, maxLines = 1)
                     }
                 }
             }
@@ -178,7 +177,7 @@ fun MapScreen(model: AppModel) {
                                 }
                                 drawPath(
                                     p,
-                                    color = Color(0xFFD9C29A),
+                                    color = BarqColors.Spark.copy(alpha = 0.8f),
                                     style = Stroke(
                                         width = 10.dp.toPx(),
                                         cap = StrokeCap.Round,
@@ -216,7 +215,7 @@ private fun JourneyNode(model: AppModel, jid: String, side: Dp, width: Dp, reduc
     val content = model.content ?: return
     val journey = content.journey(jid)
     val st = if (journey == null) JourneyState.LOCKED else Progress.journeyState(model.catalog, model.progress, jid, model.settings.exploreMode)
-    val color = if (st == JourneyState.LOCKED) BarqColors.Locked else parseHexColor(journey?.color, BarqColors.Accent)
+    val color = if (st == JourneyState.LOCKED) BarqColors.LockedOnSky else parseHexColor(journey?.color, BarqColors.Accent)
     val current = st == JourneyState.AVAILABLE || st == JourneyState.IN_PROGRESS
     Column(
         modifier = Modifier
@@ -269,9 +268,12 @@ private fun JourneyNode(model: AppModel, jid: String, side: Dp, width: Dp, reduc
         }
         Text(
             text = journey?.title ?: "",
-            fontSize = 16.sp,
+            fontSize = 17.sp,
             fontFamily = BarqFonts.Title,
-            color = BarqColors.Night,
+            color = Color.White.copy(alpha = if (st == JourneyState.LOCKED) 0.7f else 1f),
+            style = androidx.compose.ui.text.TextStyle(
+                shadow = androidx.compose.ui.graphics.Shadow(color = BarqColors.SkyTop, offset = androidx.compose.ui.geometry.Offset(0f, 2f), blurRadius = 5f),
+            ),
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
             textAlign = TextAlign.Center,
@@ -349,9 +351,9 @@ fun JourneyScreen(model: AppModel, journeyId: String) {
             model.markStorySeen(journeyId)
         }
     }
-    Column(modifier = Modifier.fillMaxSize().background(tint(accent, 0.84f))) {
-        TopBar(title = j.title, emoji = j.icon, onBack = { model.pop() }) {
-            Text(text = "⚡ ${sparks.ar()} / ${jf.games.size.ar()}", fontSize = 18.sp, color = BarqColors.Ink, fontWeight = FontWeight.Bold)
+    Column(modifier = Modifier.fillMaxSize()) {
+        TopBar(title = j.title, emoji = j.icon, onBack = { model.pop() }, light = true) {
+            Text(text = "⚡ ${sparks.ar()} / ${jf.games.size.ar()}", fontSize = 18.sp, color = BarqColors.Spark, fontWeight = FontWeight.Bold)
         }
         Row(modifier = Modifier.fillMaxWidth().weight(1f).padding(horizontal = 10.dp, vertical = 4.dp)) {
             Column(
@@ -388,12 +390,8 @@ private fun GameTile(model: AppModel, g: Game, available: Boolean, accent: Color
     Column(
         modifier = modifier
             .clip(CardShape)
-            .background(if (available) BarqColors.Card else BarqColors.Locked.copy(alpha = 0.5f))
-            .border(
-                if (st == GameState.COMPLETED) 3.dp else 2.dp,
-                if (st == GameState.COMPLETED) BarqColors.Gold else BarqColors.Line,
-                CardShape,
-            )
+            .background(if (available) BarqColors.Card else Color.White.copy(alpha = 0.55f))
+            .border(4.dp, if (st == GameState.COMPLETED) BarqColors.Spark else accent, CardShape)
             .clickable {
                 if (available) {
                     model.ui(UiTone.TAP)
@@ -444,8 +442,8 @@ fun GameScreen(model: AppModel, gameId: String) {
     val accent = parseHexColor(journey?.color, BarqColors.Accent)
     val reduce = model.settings.reduceMotion
     LaunchedEffect(gameId) { model.sayAuto(game.title) }
-    Column(modifier = Modifier.fillMaxSize().background(tint(accent, 0.84f))) {
-        TopBar(title = game.title, emoji = game.icon, onBack = { model.pop() }) {
+    Column(modifier = Modifier.fillMaxSize()) {
+        TopBar(title = game.title, emoji = game.icon, onBack = { model.pop() }, light = true) {
             RoundButton(emoji = "🔊", label = "اسمع") { model.say(game.title) }
         }
         Box(modifier = Modifier.fillMaxWidth().weight(1f), contentAlignment = Alignment.Center) {
@@ -453,7 +451,7 @@ fun GameScreen(model: AppModel, gameId: String) {
                 for (lv in game.levels) {
                     val st = model.levelState(lv.id)
                     val bg = when (st) {
-                        LevelState.LOCKED -> BarqColors.Locked
+                        LevelState.LOCKED -> BarqColors.LockedOnSky
                         LevelState.AVAILABLE -> accent
                         LevelState.COMPLETED -> BarqColors.Gold
                     }
@@ -499,7 +497,7 @@ fun GameScreen(model: AppModel, gameId: String) {
                         Text(
                             text = lv.title,
                             fontSize = 14.sp,
-                            color = BarqColors.Ink,
+                            color = Color.White,
                             maxLines = 2,
                             textAlign = TextAlign.Center,
                             overflow = TextOverflow.Ellipsis,
@@ -516,7 +514,7 @@ fun GameScreen(model: AppModel, gameId: String) {
 fun BoardScreen(model: AppModel) {
     val data = boardData(model)
     val count = data.lit.count { it }
-    Column(modifier = Modifier.fillMaxSize().background(Brush.verticalGradient(listOf(BarqColors.Night, Color(0xFF34507A))))) {
+    Column(modifier = Modifier.fillMaxSize()) {
         Row(modifier = Modifier.fillMaxWidth().heightIn(min = 64.dp).padding(horizontal = 12.dp), verticalAlignment = Alignment.CenterVertically) {
             BackButton { model.pop() }
             Spacer(Modifier.width(12.dp))
@@ -544,7 +542,7 @@ fun FriendsScreen(model: AppModel) {
     var selected by remember { mutableStateOf<String?>(null) }
     val chars = content.index.characters
     Column(modifier = Modifier.fillMaxSize()) {
-        TopBar(title = "الأصدقاء", emoji = "👫", onBack = { model.pop() })
+        TopBar(title = "الأصدقاء", emoji = "👫", onBack = { model.pop() }, light = true)
         BoxWithConstraints(modifier = Modifier.fillMaxWidth().weight(1f).padding(horizontal = 10.dp)) {
             val perRow = 5
             val rows = ((chars.size + perRow - 1) / perRow).coerceAtLeast(1)
@@ -605,8 +603,7 @@ fun GoodbyeScreen(model: AppModel) {
     }
     Box(
         modifier = Modifier
-            .fillMaxSize()
-            .background(Brush.verticalGradient(listOf(BarqColors.Night, Color(0xFF3B5A86)))),
+            .fillMaxSize(),
     ) {
         Column(
             modifier = Modifier.fillMaxSize(),

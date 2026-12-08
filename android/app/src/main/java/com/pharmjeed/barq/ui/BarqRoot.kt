@@ -46,10 +46,12 @@ import kotlinx.coroutines.delay
 fun BarqRoot(model: AppModel, request: RouteRequest?) {
     CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
         BarqTheme {
+            // The world is drawn here, under the safe area, so it also fills the band beside the camera cutout.
+            val glow = worldGlow(model, model.current)
             Box(
                 modifier = Modifier
                     .fillMaxSize()
-                    .background(cutoutBackground(model.current))
+                    .then(if (glow != null) Modifier.worldBackground(glow) else Modifier.background(BarqColors.Surface))
                     .windowInsetsPadding(WindowInsets.safeDrawing),
             ) {
                 LaunchedEffect(Unit) { model.boot(request) }
@@ -77,11 +79,16 @@ fun BarqRoot(model: AppModel, request: RouteRequest?) {
     }
 }
 
-/** Colour of the band beside the camera cutout (screens draw inside the safe area): night behind the dark screens. */
-private fun cutoutBackground(screen: Screen): Color = when (screen) {
-    is Screen.Splash, is Screen.Intro, is Screen.Finale, is Screen.Goodbye, is Screen.BarqBoardS,
-    is Screen.SparkS, is Screen.FragmentS -> BarqColors.Night
-    else -> BarqColors.Surface
+/** Glow colour of the world behind a child screen (the journey colour inside a journey); null = calm parent screen. */
+private fun worldGlow(model: AppModel, screen: Screen): Color? {
+    val content = model.content
+    return when (screen) {
+        is Screen.ParentIntro, is Screen.Gate, is Screen.ProfileEdit, is Screen.Parent, is Screen.RestoreNotice -> null
+        is Screen.JourneyS -> parseHexColor(content?.journey(screen.id)?.color, BarqColors.Spark)
+        is Screen.GameS -> parseHexColor(content?.journeyOfGame(screen.id)?.color, BarqColors.Spark)
+        is Screen.LevelS -> parseHexColor(content?.journeyOfLevel(screen.id)?.color, BarqColors.Spark)
+        else -> BarqColors.Spark
+    }
 }
 
 @Composable
