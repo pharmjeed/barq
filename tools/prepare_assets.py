@@ -97,29 +97,7 @@ def main():
         fit(im, 512).save(os.path.join(OUT, f"{cid}.png"), optimize=True)
         print("character", cid, im.size)
 
-    barq = cut["barq"]
-    # iOS app icon: a single 1024 image, no transparency (App Store rule)
-    ios_dir = os.path.join(ROOT, "ios", "Resources", "Assets.xcassets", "AppIcon.appiconset")
-    os.makedirs(ios_dir, exist_ok=True)
-    icon(barq, 1024).convert("RGB").save(os.path.join(ios_dir, "icon-1024.png"), optimize=True)
-
-    # Android launcher icons (legacy square + round) for every density
-    dens = {"mdpi": 48, "hdpi": 72, "xhdpi": 96, "xxhdpi": 144, "xxxhdpi": 192}
-    res = os.path.join(ROOT, "android", "app", "src", "main", "res")
-    for name, px in dens.items():
-        d = os.path.join(res, f"mipmap-{name}")
-        os.makedirs(d, exist_ok=True)
-        icon(barq, px * 4).resize((px, px), Image.LANCZOS).save(os.path.join(d, "ic_launcher.png"))
-        icon(barq, px * 4, round_bg=True).resize((px, px), Image.LANCZOS).save(os.path.join(d, "ic_launcher_round.png"))
-    # adaptive icon foreground (108dp canvas, art inside the 72dp safe zone)
-    for name, px in dens.items():
-        d = os.path.join(res, f"mipmap-{name}")
-        size = int(px * 108 / 48)
-        fg = Image.new("RGBA", (size * 4, size * 4), (0, 0, 0, 0))
-        b = fit(barq, int(size * 4 * 0.58))
-        fg.alpha_composite(b, ((fg.width - b.width) // 2, (fg.height - b.height) // 2))
-        fg.resize((size, size), Image.LANCZOS).save(os.path.join(d, "ic_launcher_foreground.png"))
-    print("icons written")
+    # App icons come from the brand symbol: run tools/brand_icons.py
 
 
 if __name__ == "__main__":

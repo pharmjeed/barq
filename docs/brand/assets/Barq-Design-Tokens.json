@@ -1,0 +1,44 @@
+{
+  "color": {
+    "brand": "#F2B33D",
+    "action": "#FFC94D",
+    "navy": "#1F3350",
+    "text": "#35455C",
+    "canvas": "#FAF8F2",
+    "surface": "#FFFFFF",
+    "success": "#24674D",
+    "focus": "#126663",
+    "journey": {
+      "مرجاني": "#EF6F5A",
+      "أزرق": "#4C9FD8",
+      "أخضر": "#6FA84B",
+      "بنفسجي": "#A98FDD",
+      "تركوازي": "#1D8A86",
+      "وردي": "#E77BA4",
+      "طيني": "#C97E3F",
+      "برتقالي": "#F2913D"
+    }
+  },
+  "type": {
+    "display": "Baloo Bhaijaan 2",
+    "body": "Noto Sans Arabic"
+  },
+  "spacing": [
+    4,
+    8,
+    16,
+    24,
+    32,
+    48
+  ],
+  "radius": {
+    "button": 12,
+    "card": 20
+  },
+  "touchTarget": 48,
+  "motion": {
+    "pressMs": 120,
+    "revealMs": 260,
+    "transitionMs": 800
+  }
+}

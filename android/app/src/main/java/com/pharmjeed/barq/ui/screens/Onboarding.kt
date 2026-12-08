@@ -80,13 +80,20 @@ fun SplashScreen(model: AppModel) {
     ) {
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
             BarqGlow(fragments = 14, side = 190.dp, reduceMotion = model.settings.reduceMotion)
-            Text(
-                text = "ألعاب برق",
-                fontSize = 48.sp,
-                fontWeight = FontWeight.Bold,
-                fontFamily = BarqFonts.Title,
-                color = Color.White,
-            )
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                androidx.compose.foundation.Image(
+                    painter = androidx.compose.ui.res.painterResource(com.pharmjeed.barq.R.drawable.ic_barq_symbol),
+                    contentDescription = null,
+                    modifier = Modifier.size(52.dp),
+                )
+                Text(
+                    text = "ألعاب برق",
+                    fontSize = 48.sp,
+                    fontWeight = FontWeight.Bold,
+                    fontFamily = BarqFonts.Title,
+                    color = Color.White,
+                )
+            }
             if (model.bootFailed) {
                 Text(
                     text = "تعذّر تحميل محتوى اللعبة. أعيدوا تثبيت التطبيق.",

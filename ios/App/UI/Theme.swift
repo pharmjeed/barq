@@ -5,11 +5,11 @@ import SwiftUI
 enum Theme {
     // Brand colours
     /// Paper: the surface of every light screen.
-    static let surface = Color(hex: "#FBF8F1")
-    /// Cream: cards and warm panels.
-    static let cream = Color(hex: "#FFF6E5")
+    static let surface = Color(hex: "#FAF8F2")
+    /// Card surface (white in the brand guide; the name is kept from the first guide).
+    static let cream = Color(hex: "#FFFFFF")
     /// Borders of cards and panels.
-    static let line = Color(hex: "#D5D4CB")
+    static let line = Color(hex: "#DCDCD3")
     /// Interface text.
     static let ink = Color(hex: "#35455C")
     /// Navy: titles, dark gates and primary buttons.
@@ -20,13 +20,13 @@ enum Theme {
     static let spark = Color(hex: "#FFC94D")
     /// Focus ring and gold-coloured text on light backgrounds.
     static let goldDeep = Color(hex: "#A25A00")
-    /// Small overlines and parent-area accents.
-    static let violet = Color(hex: "#5B239A")
+    /// Focus / secondary accent (teal in the brand guide; the name is kept from the first guide).
+    static let violet = Color(hex: "#126663")
 
     // Functional colours
-    static let success = Color(hex: "#27764A")
+    static let success = Color(hex: "#24674D")
     static let info = Color(hex: "#415B8A")
-    static let neutral = Color(hex: "#696E78")
+    static let neutral = Color(hex: "#546174")
     static let mismatch = Color(hex: "#F2913D")
     /// Parent area only.
     static let danger = Color(hex: "#A63D42")
@@ -76,6 +76,37 @@ extension View {
         self.font(Theme.body(size))
             .lineSpacing(-size * 0.4)
             .padding(.vertical, -size * 0.25)
+    }
+}
+
+/// Brand symbol: the bolt with the play triangle as a hole (docs/brand/assets/Barq-Symbol.svg).
+/// Fill it with `FillStyle(eoFill: true)`.
+struct BarqSymbol: Shape {
+    func path(in rect: CGRect) -> Path {
+        let k: CGFloat = min(rect.width, rect.height) / 64
+        let ox: CGFloat = rect.midX - 32 * k
+        let oy: CGFloat = rect.midY - 32 * k
+        func p(_ x: CGFloat, _ y: CGFloat) -> CGPoint { CGPoint(x: ox + x * k, y: oy + y * k) }
+        var path = Path()
+        path.move(to: p(40.5, 3.4))
+        path.addCurve(to: p(44.0, 5.7), control1: p(42.3, 1.5), control2: p(44.8, 3.2))
+        path.addLine(to: p(38.7, 21.3))
+        path.addLine(to: p(53.8, 21.3))
+        path.addCurve(to: p(56.4, 27.6), control1: p(57.8, 21.3), control2: p(59.2, 24.5))
+        path.addLine(to: p(23.1, 60.9))
+        path.addCurve(to: p(19.3, 58.8), control1: p(21.1, 62.9), control2: p(18.5, 61.3))
+        path.addLine(to: p(25.1, 41.9))
+        path.addLine(to: p(10.3, 41.9))
+        path.addCurve(to: p(7.9, 35.5), control1: p(6.7, 41.9), control2: p(5.0, 38.5))
+        path.closeSubpath()
+        path.move(to: p(27.1, 26.4))
+        path.addQuadCurve(to: p(28.2, 25.9), control: p(27.1, 25.3))
+        path.addLine(to: p(37.1, 30.9))
+        path.addQuadCurve(to: p(37.1, 32.5), control: p(38.4, 31.7))
+        path.addLine(to: p(28.2, 37.5))
+        path.addQuadCurve(to: p(27.1, 36.8), control: p(27.1, 38.2))
+        path.closeSubpath()
+        return path
     }
 }
 

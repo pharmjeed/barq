@@ -10,9 +10,14 @@ struct SplashView: View {
             Theme.night.ignoresSafeArea()
             VStack(spacing: 8) {
                 BarqGlow(fragments: 14, height: 150)
-                Text("ألعاب برق")
-                    .titleText(44)
-                    .foregroundStyle(Theme.spark)
+                HStack(spacing: 10) {
+                    BarqSymbol()
+                        .fill(Theme.spark, style: FillStyle(eoFill: true))
+                        .frame(width: 46, height: 46)
+                    Text("ألعاب برق")
+                        .titleText(44)
+                        .foregroundStyle(Color.white)
+                }
                 Text("عباقرة بحجم أصغر")
                     .bodyText(20)
                     .foregroundStyle(Theme.surface)

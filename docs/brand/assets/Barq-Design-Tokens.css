@@ -1,0 +1,22 @@
+:root {
+  --barq-brand: #F2B33D;
+  --barq-action: #FFC94D;
+  --barq-navy: #1F3350;
+  --barq-text: #35455C;
+  --barq-canvas: #FAF8F2;
+  --barq-surface: #FFFFFF;
+  --barq-success: #24674D;
+  --barq-focus: #126663;
+  --barq-space-4: 4px;
+  --barq-space-8: 8px;
+  --barq-space-16: 16px;
+  --barq-space-24: 24px;
+  --barq-space-32: 32px;
+  --barq-space-48: 48px;
+  --barq-font-display: "Baloo Bhaijaan 2", sans-serif;
+  --barq-font-body: "Noto Sans Arabic", sans-serif;
+  --barq-radius-button: 12px;
+  --barq-radius-card: 20px;
+  --barq-min-touch: 48px;
+  --barq-motion-reveal: 260ms;
+}

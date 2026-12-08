@@ -30,21 +30,21 @@ object BarqColors {
     val Spark = Color(0xFFFFC94D)
 
     /** Paper: the background. */
-    val Surface = Color(0xFFFBF8F1)
+    val Surface = Color(0xFFFAF8F2)
 
     /** Cream: cards and warm panels. */
-    val Cream = Color(0xFFFFF6E5)
+    val Cream = Color(0xFFFFFFFF)
     val Card = Cream
 
     /** Borders. */
-    val Line = Color(0xFFD5D4CB)
+    val Line = Color(0xFFDCDCD3)
 
     /** Small overlines and parent-area accents. */
-    val Violet = Color(0xFF5B239A)
+    val Violet = Color(0xFF126663)
 
-    val Success = Color(0xFF27764A)
+    val Success = Color(0xFF24674D)
     val Info = Color(0xFF415B8A)
-    val Neutral = Color(0xFF696E78)
+    val Neutral = Color(0xFF546174)
 
     /** Parent area only. */
     val Danger = Color(0xFFA63D42)
