@@ -1,0 +1,3501 @@
+{
+ "journey": {
+  "id": "J05",
+  "number": 5,
+  "title": "جزيرة الحروف",
+  "guides": [
+   "reesha"
+  ],
+  "color": "#A98FDD",
+  "icon": "🏝️",
+  "story": "بهتت لافتات جزيرة الحروف وانقطعت عقود لآلئها الناطقة، فاختبأت شرارات برق بين الحروف. ساعد ريشة على ترميم رسائل الجزيرة لتعود الشرارات إلى برق.",
+  "skillSummary": "وعي الحروف / الوعي الصوتي والتسلسل / فهم التوجيه المكاني / التمييز الصوتي / الوصف الدقيق",
+  "origin": "source"
+ },
+ "games": [
+  {
+   "id": "J05G01",
+   "journeyId": "J05",
+   "number": 1,
+   "title": "مرمّم اللافتات",
+   "skill": "وعي الحروف",
+   "icon": "🪧",
+   "summary": "يسمع الطفل الكلمة ثم يسحب الحرف الناقص إلى موضعه في اللافتة ويسمعها بعد ترميمها.",
+   "origin": "source",
+   "ideaStatus": "idea_approved",
+   "levels": [
+    {
+     "id": "J05G01L01",
+     "number": 1,
+     "title": "الحرف الباهت",
+     "source": "يطابق حرفًا ظاهرًا في اللافتة.",
+     "steps": [
+      {
+       "type": "place",
+       "say": "هذه لافتة بَحْرْ، وفيها حرف باهت. اسحب الحرف الذي يشبهه إلى مكانه.",
+       "layout": "grid",
+       "scene": {
+        "emoji": "🐚",
+        "caption": "صدفة تهمس: بَحْرْ"
+       },
+       "board": {
+        "rows": 1,
+        "cols": 3,
+        "axis": "none",
+        "cells": [
+         {
+          "r": 0,
+          "c": 2,
+          "color": "#FFE5A2",
+          "token": {
+           "id": "b",
+           "label": "ب"
+          }
+         },
+         {
+          "r": 0,
+          "c": 0,
+          "color": "#FFE5A2",
+          "token": {
+           "id": "r",
+           "label": "ر"
+          }
+         }
+        ]
+       },
+       "slots": [
+        {
+         "id": "gap",
+         "r": 0,
+         "c": 1,
+         "label": "ح",
+         "accepts": {
+          "tags": [
+           "ha"
+          ]
+         }
+        }
+       ],
+       "tray": [
+        {
+         "id": "ha",
+         "shape": "square",
+         "color": "#FFE5A2",
+         "label": "ح",
+         "say": "حَاءْ",
+         "tags": [
+          "ha"
+         ]
+        },
+        {
+         "id": "mim",
+         "shape": "square",
+         "color": "#FFE5A2",
+         "label": "م",
+         "say": "مِيمْ",
+         "tags": [
+          "mim"
+         ]
+        },
+        {
+         "id": "ain",
+         "shape": "square",
+         "color": "#FFE5A2",
+         "label": "ع",
+         "say": "عَيْنْ",
+         "tags": [
+          "ain"
+         ]
+        }
+       ],
+       "goal": {
+        "type": "allSlots"
+       },
+       "hints": [
+        "انظر إلى شكل الحرف الباهت في وسط اللافتة.",
+        "الحرف الذي يشبهه هو حَاءْ؛ المس كل حرف لتسمع اسمه."
+       ],
+       "solution": [
+        {
+         "token": "ha",
+         "slot": "gap"
+        }
+       ]
+      }
+     ],
+     "success": "عاد الحرف إلى لافتة البحر، ومرّ عليها الإصبع فقالت: بَحْرْ.",
+     "fixtureStatus": "draft"
+    },
+    {
+     "id": "J05G01L02",
+     "number": 2,
+     "title": "الحرف الأخير",
+     "source": "يكمل الحرف الأخير.",
+     "steps": [
+      {
+       "type": "place",
+       "say": "ضاع الحرف الأخير من لافتة سَمَكْ. ضعه في آخرها.",
+       "layout": "grid",
+       "scene": {
+        "emoji": "🐟",
+        "caption": "لافتة السمك"
+       },
+       "board": {
+        "rows": 1,
+        "cols": 4,
+        "axis": "none",
+        "cells": [
+         {
+          "r": 0,
+          "c": 3,
+          "token": {
+           "id": "pic",
+           "emoji": "🐟"
+          }
+         },
+         {
+          "r": 0,
+          "c": 2,
+          "color": "#FFE5A2",
+          "token": {
+           "id": "s",
+           "label": "س"
+          }
+         },
+         {
+          "r": 0,
+          "c": 1,
+          "color": "#FFE5A2",
+          "token": {
+           "id": "m",
+           "label": "م"
+          }
+         }
+        ]
+       },
+       "slots": [
+        {
+         "id": "end",
+         "r": 0,
+         "c": 0,
+         "accepts": {
+          "tags": [
+           "kaf"
+          ]
+         }
+        }
+       ],
+       "tray": [
+        {
+         "id": "lam",
+         "shape": "square",
+         "color": "#FFE5A2",
+         "label": "ل",
+         "say": "لَامْ",
+         "tags": [
+          "lam"
+         ]
+        },
+        {
+         "id": "kaf",
+         "shape": "square",
+         "color": "#FFE5A2",
+         "label": "ك",
+         "say": "كَافْ",
+         "tags": [
+          "kaf"
+         ]
+        },
+        {
+         "id": "nun",
+         "shape": "square",
+         "color": "#FFE5A2",
+         "label": "ن",
+         "say": "نُونْ",
+         "tags": [
+          "nun"
+         ]
+        }
+       ],
+       "goal": {
+        "type": "allSlots"
+       },
+       "hints": [
+        "اسمع آخر صوت في سَمَكْ، والآخر في جهة اليسار.",
+        "آخر صوت في سَمَكْ هو كْ؛ ابحث عن كَافْ."
+       ],
+       "solution": [
+        {
+         "token": "kaf",
+         "slot": "end"
+        }
+       ]
+      }
+     ],
+     "success": "اكتملت لافتة السمك وقالت: سَمَكْ.",
+     "fixtureStatus": "draft"
+    },
+    {
+     "id": "J05G01L03",
+     "number": 3,
+     "title": "حرف في الوسط",
+     "source": "يضع الحرف الناقص وسط كلمة يسمعها.",
+     "steps": [
+      {
+       "type": "place",
+       "say": "في وسط كلمة قَلَمْ حرف ناقص. ضعه في مكانه.",
+       "layout": "grid",
+       "scene": {
+        "emoji": "✏️",
+        "caption": "لافتة القلم"
+       },
+       "board": {
+        "rows": 1,
+        "cols": 4,
+        "axis": "none",
+        "cells": [
+         {
+          "r": 0,
+          "c": 3,
+          "token": {
+           "id": "pic",
+           "emoji": "✏️"
+          }
+         },
+         {
+          "r": 0,
+          "c": 2,
+          "color": "#FFE5A2",
+          "token": {
+           "id": "q",
+           "label": "ق"
+          }
+         },
+         {
+          "r": 0,
+          "c": 0,
+          "color": "#FFE5A2",
+          "token": {
+           "id": "m",
+           "label": "م"
+          }
+         }
+        ]
+       },
+       "slots": [
+        {
+         "id": "mid",
+         "r": 0,
+         "c": 1,
+         "accepts": {
+          "tags": [
+           "lam"
+          ]
+         }
+        }
+       ],
+       "tray": [
+        {
+         "id": "nun",
+         "shape": "square",
+         "color": "#FFE5A2",
+         "label": "ن",
+         "say": "نُونْ",
+         "tags": [
+          "nun"
+         ]
+        },
+        {
+         "id": "lam",
+         "shape": "square",
+         "color": "#FFE5A2",
+         "label": "ل",
+         "say": "لَامْ",
+         "tags": [
+          "lam"
+         ]
+        },
+        {
+         "id": "ra",
+         "shape": "square",
+         "color": "#FFE5A2",
+         "label": "ر",
+         "say": "رَاءْ",
+         "tags": [
+          "ra"
+         ]
+        },
+        {
+         "id": "ba",
+         "shape": "square",
+         "color": "#FFE5A2",
+         "label": "ب",
+         "say": "بَاءْ",
+         "tags": [
+          "ba"
+         ]
+        }
+       ],
+       "goal": {
+        "type": "allSlots"
+       },
+       "hints": [
+        "قل الكلمة ببطء: قَـ لَـ مْ. ما الصوت الذي في الوسط؟",
+        "الصوت في الوسط هو لَـ؛ ابحث عن لَامْ."
+       ],
+       "solution": [
+        {
+         "token": "lam",
+         "slot": "mid"
+        }
+       ]
+      }
+     ],
+     "success": "رجع الحرف إلى وسط اللافتة فقالت: قَلَمْ.",
+     "fixtureStatus": "draft"
+    },
+    {
+     "id": "J05G01L04",
+     "number": 4,
+     "title": "رتّب من اليمين",
+     "source": "يرتّب حروف كلمة كاملة بدءًا من اليمين.",
+     "steps": [
+      {
+       "type": "sequence",
+       "say": "رتّب حروف قَارِبْ على اللافتة، وابدأ من اليمين. ثم مرّر الإصبع لتسمعها.",
+       "scene": {
+        "emoji": "⛵",
+        "caption": "لافتة القارب"
+       },
+       "mode": "tray",
+       "length": 4,
+       "tray": [
+        {
+         "id": "ra",
+         "shape": "square",
+         "color": "#FFE5A2",
+         "label": "ر",
+         "say": "رَاءْ"
+        },
+        {
+         "id": "ba",
+         "shape": "square",
+         "color": "#FFE5A2",
+         "label": "ب",
+         "say": "بَاءْ"
+        },
+        {
+         "id": "qaf",
+         "shape": "square",
+         "color": "#FFE5A2",
+         "label": "ق",
+         "say": "قَافْ"
+        },
+        {
+         "id": "alif",
+         "shape": "square",
+         "color": "#FFE5A2",
+         "label": "ا",
+         "say": "أَلِفْ"
+        }
+       ],
+       "goal": {
+        "orders": [
+         [
+          "qaf",
+          "alif",
+          "ra",
+          "ba"
+         ]
+        ]
+       },
+       "run": {
+        "label": "اسمع",
+        "actor": "👆"
+       },
+       "hints": [
+        "أول صوت في قَارِبْ هو قَـ؛ ضع قَافْ في أقصى اليمين.",
+        "بعد القاف ألف، ثم راء، ثم باء في آخر اللافتة."
+       ],
+       "solution": [
+        {
+         "token": "qaf",
+         "index": 0
+        },
+        {
+         "token": "alif",
+         "index": 1
+        },
+        {
+         "token": "ra",
+         "index": 2
+        },
+        {
+         "token": "ba",
+         "index": 3
+        }
+       ]
+      }
+     ],
+     "success": "مرّ الإصبع على اللافتة من اليمين فقالت: قَارِبْ.",
+     "fixtureStatus": "draft"
+    },
+    {
+     "id": "J05G01L05",
+     "number": 5,
+     "title": "لافتتان تبادلتا",
+     "source": "يصلح لافتتين تبادلتا حرفًا.",
+     "steps": [
+      {
+       "type": "place",
+       "say": "تبادلت لافتة شَمْسْ ولافتة قَمَرْ حرفيهما الأخيرين، فقفز الحرفان إلى الصينية. أعد كل حرف إلى لافتته.",
+       "layout": "grid",
+       "scene": {
+        "emoji": "🪧",
+        "caption": "لافتتان تبادلتا حرفًا"
+       },
+       "board": {
+        "rows": 2,
+        "cols": 4,
+        "axis": "none",
+        "cells": [
+         {
+          "r": 0,
+          "c": 3,
+          "token": {
+           "id": "sun",
+           "emoji": "☀️"
+          }
+         },
+         {
+          "r": 0,
+          "c": 2,
+          "color": "#FFE5A2",
+          "token": {
+           "id": "sh",
+           "label": "ش"
+          }
+         },
+         {
+          "r": 0,
+          "c": 1,
+          "color": "#FFE5A2",
+          "token": {
+           "id": "m1",
+           "label": "م"
+          }
+         },
+         {
+          "r": 1,
+          "c": 3,
+          "token": {
+           "id": "moon",
+           "emoji": "🌙"
+          }
+         },
+         {
+          "r": 1,
+          "c": 2,
+          "color": "#FFE5A2",
+          "token": {
+           "id": "q",
+           "label": "ق"
+          }
+         },
+         {
+          "r": 1,
+          "c": 1,
+          "color": "#FFE5A2",
+          "token": {
+           "id": "m2",
+           "label": "م"
+          }
+         }
+        ]
+       },
+       "slots": [
+        {
+         "id": "sunEnd",
+         "r": 0,
+         "c": 0,
+         "accepts": {
+          "tags": [
+           "sin"
+          ]
+         }
+        },
+        {
+         "id": "moonEnd",
+         "r": 1,
+         "c": 0,
+         "accepts": {
+          "tags": [
+           "ra"
+          ]
+         }
+        }
+       ],
+       "tray": [
+        {
+         "id": "ra",
+         "shape": "square",
+         "color": "#FFE5A2",
+         "label": "ر",
+         "say": "رَاءْ",
+         "tags": [
+          "ra"
+         ]
+        },
+        {
+         "id": "sin",
+         "shape": "square",
+         "color": "#FFE5A2",
+         "label": "س",
+         "say": "سِينْ",
+         "tags": [
+          "sin"
+         ]
+        },
+        {
+         "id": "nun",
+         "shape": "square",
+         "color": "#FFE5A2",
+         "label": "ن",
+         "say": "نُونْ",
+         "tags": [
+          "nun"
+         ],
+         "distractor": true
+        }
+       ],
+       "goal": {
+        "type": "allSlots"
+       },
+       "hints": [
+        "اسمع آخر صوت في شَمْسْ، ثم آخر صوت في قَمَرْ.",
+        "سِينْ لآخر لافتة الشمس، ورَاءْ لآخر لافتة القمر."
+       ],
+       "solution": [
+        {
+         "token": "sin",
+         "slot": "sunEnd"
+        },
+        {
+         "token": "ra",
+         "slot": "moonEnd"
+        }
+       ]
+      }
+     ],
+     "success": "عادت كل لافتة كاملة: شَمْسْ وقَمَرْ.",
+     "adaptation": "يرى الطفل الحرفين المتبادلين في الصينية ويعيد كلًّا منهما إلى لافتته، لأن المحرك لا يبدأ بحروف متحركة موضوعة في غير مكانها.",
+     "fixtureStatus": "draft"
+    }
+   ]
+  },
+  {
+   "id": "J05G02",
+   "journeyId": "J05",
+   "number": 2,
+   "title": "عِقد اللؤلؤ الناطق",
+   "skill": "الوعي الصوتي والتسلسل",
+   "icon": "📿",
+   "summary": "يصل الطفل لآلئ ناطقة في عِقد، كل كلمة تبدأ بالصوت الذي انتهت به الكلمة قبلها.",
+   "origin": "source",
+   "ideaStatus": "idea_approved",
+   "levels": [
+    {
+     "id": "J05G02L01",
+     "number": 1,
+     "title": "أضف لؤلؤة",
+     "source": "أضف لؤلؤة. بعد «حوت»، يسمع «تاج» و«قارب». يصل «تاج» بالخيط. يتيح زر الاستماع إعادة كل كلمة وحدها.",
+     "steps": [
+      {
+       "type": "sequence",
+       "say": "أي لؤلؤة تبدأ بالصوت الذي انتهت به حُوتْ؟ صِلها بالخيط.",
+       "mode": "tray",
+       "length": 2,
+       "fixed": [
+        {
+         "index": 0,
+         "token": {
+          "id": "whale",
+          "emoji": "🐋",
+          "color": "#EDE6F7",
+          "say": "حُوتْ"
+         }
+        }
+       ],
+       "tray": [
+        {
+         "id": "boat",
+         "emoji": "⛵",
+         "color": "#EDE6F7",
+         "say": "قَارِبْ"
+        },
+        {
+         "id": "taj",
+         "emoji": "👑",
+         "color": "#EDE6F7",
+         "say": "تَاجْ"
+        }
+       ],
+       "goal": {
+        "orders": [
+         [
+          "whale",
+          "taj"
+         ]
+        ]
+       },
+       "run": {
+        "label": "اسمع",
+        "actor": "✨"
+       },
+       "hints": [
+        "آخر صوت في حُوتْ هو تْ. المس كل لؤلؤة واسمع أولها.",
+        "تَاجْ تبدأ بـ تَـ مثل آخر حُوتْ."
+       ],
+       "solution": [
+        {
+         "token": "taj",
+         "index": 1
+        }
+       ]
+      }
+     ],
+     "success": "أضاء الخيط بين اللؤلؤتين: حُوتْ… تَاجْ.",
+     "fixtureStatus": "draft"
+    },
+    {
+     "id": "J05G02L02",
+     "number": 2,
+     "title": "أكمل العِقد",
+     "source": "أكمل العِقد. يبدأ بـ«حوت» وينتهي بـ«جرس». يختار من «تاج» و«تمر» لملء الفراغ. يطابق «تاج» الطرفين معًا.",
+     "steps": [
+      {
+       "type": "sequence",
+       "say": "العِقد يبدأ بـ حُوتْ وينتهي بـ جَرَسْ. اختر اللؤلؤة التي تصل بينهما.",
+       "mode": "tray",
+       "length": 3,
+       "fixed": [
+        {
+         "index": 0,
+         "token": {
+          "id": "whale",
+          "emoji": "🐋",
+          "color": "#EDE6F7",
+          "say": "حُوتْ"
+         }
+        },
+        {
+         "index": 2,
+         "token": {
+          "id": "bell",
+          "emoji": "🔔",
+          "color": "#EDE6F7",
+          "say": "جَرَسْ"
+         }
+        }
+       ],
+       "tray": [
+        {
+         "id": "tamr",
+         "emoji": "🌴",
+         "color": "#EDE6F7",
+         "say": "تَمْرْ"
+        },
+        {
+         "id": "taj",
+         "emoji": "👑",
+         "color": "#EDE6F7",
+         "say": "تَاجْ"
+        }
+       ],
+       "goal": {
+        "orders": [
+         [
+          "whale",
+          "taj",
+          "bell"
+         ]
+        ]
+       },
+       "run": {
+        "label": "اسمع",
+        "actor": "✨"
+       },
+       "hints": [
+        "اللؤلؤة الوسطى تبدأ بآخر حُوتْ وتنتهي بأول جَرَسْ.",
+        "تَمْرْ تنتهي بـ رْ، وتَاجْ تنتهي بـ جْ مثل أول جَرَسْ."
+       ],
+       "solution": [
+        {
+         "token": "taj",
+         "index": 1
+        }
+       ]
+      }
+     ],
+     "success": "اتصل العِقد كله: حُوتْ، تَاجْ، جَرَسْ.",
+     "fixtureStatus": "draft"
+    },
+    {
+     "id": "J05G02L03",
+     "number": 3,
+     "title": "اكتشف احتمالين",
+     "source": "اكتشف احتمالين. تعرض المعاينة حوتًا وتاجًا وتفاحة وقاربًا. يجرّب كل لؤلؤة تصلح بعد «حوت». تُقبل «تاج» و«تفاحة»، ويمكن إعادة اللؤلؤة إلى الصينية لتجربة الأخرى.",
+     "steps": [
+      {
+       "type": "sequence",
+       "say": "أكثر من لؤلؤة تصلح بعد حُوتْ. جرّب واحدة وصِلها بالخيط.",
+       "mode": "tray",
+       "length": 2,
+       "fixed": [
+        {
+         "index": 0,
+         "token": {
+          "id": "whale",
+          "emoji": "🐋",
+          "color": "#EDE6F7",
+          "say": "حُوتْ"
+         }
+        }
+       ],
+       "tray": [
+        {
+         "id": "taj",
+         "emoji": "👑",
+         "color": "#EDE6F7",
+         "say": "تَاجْ"
+        },
+        {
+         "id": "boat",
+         "emoji": "⛵",
+         "color": "#EDE6F7",
+         "say": "قَارِبْ"
+        },
+        {
+         "id": "apple",
+         "emoji": "🍎",
+         "color": "#EDE6F7",
+         "say": "تُفَّاحَهْ"
+        }
+       ],
+       "goal": {
+        "orders": [
+         [
+          "whale",
+          "taj"
+         ],
+         [
+          "whale",
+          "apple"
+         ]
+        ]
+       },
+       "run": {
+        "label": "اسمع",
+        "actor": "✨"
+       },
+       "hints": [
+        "ابحث عن لؤلؤة تبدأ بـ تَـ، آخر صوت في حُوتْ.",
+        "تَاجْ وتُفَّاحَهْ تبدآن بـ تَـ؛ اختر واحدة منهما."
+       ],
+       "solution": [
+        {
+         "token": "apple",
+         "index": 1
+        }
+       ]
+      },
+      {
+       "type": "choose",
+       "say": "هل تصلح لؤلؤة أخرى بعد حُوتْ؟ اختر كل لؤلؤة تصلح، ثم اضغط تمّ.",
+       "multi": true,
+       "prompt": {
+        "tokens": [
+         {
+          "id": "whale",
+          "emoji": "🐋",
+          "color": "#EDE6F7",
+          "say": "حُوتْ"
+         }
+        ]
+       },
+       "options": [
+        {
+         "id": "taj",
+         "token": {
+          "id": "taj",
+          "emoji": "👑",
+          "color": "#EDE6F7",
+          "say": "تَاجْ"
+         },
+         "say": "تَاجْ"
+        },
+        {
+         "id": "boat",
+         "token": {
+          "id": "boat",
+          "emoji": "⛵",
+          "color": "#EDE6F7",
+          "say": "قَارِبْ"
+         },
+         "say": "قَارِبْ",
+         "reveal": "قَارِبْ تبدأ بـ قَـ، لا بـ تَـ."
+        },
+        {
+         "id": "apple",
+         "token": {
+          "id": "apple",
+          "emoji": "🍎",
+          "color": "#EDE6F7",
+          "say": "تُفَّاحَهْ"
+         },
+         "say": "تُفَّاحَهْ"
+        }
+       ],
+       "answer": [
+        "taj",
+        "apple"
+       ],
+       "hints": [
+        "المس كل لؤلؤة واسمع أول صوت فيها.",
+        "اللؤلؤتان اللتان تبدآن بـ تَـ تصلحان معًا."
+       ],
+       "solution": [
+        {
+         "toggle": "taj"
+        },
+        {
+         "toggle": "apple"
+        },
+        {
+         "submit": true
+        }
+       ]
+      }
+     ],
+     "success": "أضاءت لؤلؤتان تصلحان بعد الحوت: تَاجْ وتُفَّاحَهْ.",
+     "fixtureStatus": "draft"
+    },
+    {
+     "id": "J05G02L04",
+     "number": 4,
+     "title": "أصلح وصلة",
+     "source": "أصلح وصلة. يسمع بالترتيب «حوت، تمر، شمس». يختار من «ريش» و«جرس» ما يضعه بين التمر والشمس. يسمع الوصلتين عند إدراج «ريش».",
+     "steps": [
+      {
+       "type": "sequence",
+       "say": "في العِقد حُوتْ، تَمْرْ، شَمْسْ، والوصلة بين التمر والشمس مقطوعة. أصلحها بلؤلؤة.",
+       "mode": "tray",
+       "length": 4,
+       "fixed": [
+        {
+         "index": 0,
+         "token": {
+          "id": "whale",
+          "emoji": "🐋",
+          "color": "#EDE6F7",
+          "say": "حُوتْ"
+         }
+        },
+        {
+         "index": 1,
+         "token": {
+          "id": "tamr",
+          "emoji": "🌴",
+          "color": "#EDE6F7",
+          "say": "تَمْرْ"
+         }
+        },
+        {
+         "index": 3,
+         "token": {
+          "id": "sun",
+          "emoji": "☀️",
+          "color": "#EDE6F7",
+          "say": "شَمْسْ"
+         }
+        }
+       ],
+       "tray": [
+        {
+         "id": "bell",
+         "emoji": "🔔",
+         "color": "#EDE6F7",
+         "say": "جَرَسْ"
+        },
+        {
+         "id": "feather",
+         "emoji": "🪶",
+         "color": "#EDE6F7",
+         "say": "رِيشْ"
+        }
+       ],
+       "goal": {
+        "orders": [
+         [
+          "whale",
+          "tamr",
+          "feather",
+          "sun"
+         ]
+        ]
+       },
+       "run": {
+        "label": "اسمع",
+        "actor": "✨"
+       },
+       "hints": [
+        "اللؤلؤة الجديدة تبدأ بآخر تَمْرْ وتنتهي بأول شَمْسْ.",
+        "رِيشْ تبدأ بـ رِ وتنتهي بـ شْ."
+       ],
+       "solution": [
+        {
+         "token": "feather",
+         "index": 2
+        }
+       ]
+      }
+     ],
+     "success": "عادت الوصلتان تضيئان: تَمْرْ… رِيشْ… شَمْسْ.",
+     "fixtureStatus": "draft"
+    },
+    {
+     "id": "J05G02L05",
+     "number": 5,
+     "title": "ابتكر طريقين",
+     "source": "ابتكر طريقين. يبدأ من «حوت» ويصل إلى «سمك» بعِقدين مختلفين. من الحلول «حوت، تاج، جرس، سمك» و«حوت، تمر، ريش، شمس، سمك». تقبل اللعبة كل سلسلة صحيحة من اللآلئ المتاحة دون تكرار لؤلؤة في العِقد الواحد.",
+     "steps": [
+      {
+       "type": "sequence",
+       "say": "اصنع عِقدًا من حُوتْ إلى سَمَكْ بأربع لآلئ.",
+       "mode": "tray",
+       "length": 4,
+       "fixed": [
+        {
+         "index": 0,
+         "token": {
+          "id": "whale",
+          "emoji": "🐋",
+          "color": "#EDE6F7",
+          "say": "حُوتْ"
+         }
+        },
+        {
+         "index": 3,
+         "token": {
+          "id": "fish",
+          "emoji": "🐟",
+          "color": "#EDE6F7",
+          "say": "سَمَكْ"
+         }
+        }
+       ],
+       "tray": [
+        {
+         "id": "tamr",
+         "emoji": "🌴",
+         "color": "#EDE6F7",
+         "say": "تَمْرْ"
+        },
+        {
+         "id": "bell",
+         "emoji": "🔔",
+         "color": "#EDE6F7",
+         "say": "جَرَسْ"
+        },
+        {
+         "id": "taj",
+         "emoji": "👑",
+         "color": "#EDE6F7",
+         "say": "تَاجْ"
+        },
+        {
+         "id": "sun",
+         "emoji": "☀️",
+         "color": "#EDE6F7",
+         "say": "شَمْسْ"
+        },
+        {
+         "id": "apple",
+         "emoji": "🍎",
+         "color": "#EDE6F7",
+         "say": "تُفَّاحَهْ"
+        },
+        {
+         "id": "feather",
+         "emoji": "🪶",
+         "color": "#EDE6F7",
+         "say": "رِيشْ"
+        }
+       ],
+       "goal": {
+        "orders": [
+         [
+          "whale",
+          "taj",
+          "bell",
+          "fish"
+         ]
+        ]
+       },
+       "run": {
+        "label": "اسمع",
+        "actor": "✨"
+       },
+       "hints": [
+        "بعد حُوتْ لؤلؤة تبدأ بـ تَـ، وقبل سَمَكْ لؤلؤة تنتهي بـ سْ.",
+        "جرّب: حُوتْ، تَاجْ، جَرَسْ، سَمَكْ."
+       ],
+       "solution": [
+        {
+         "token": "taj",
+         "index": 1
+        },
+        {
+         "token": "bell",
+         "index": 2
+        }
+       ]
+      },
+      {
+       "type": "sequence",
+       "say": "اصنع عِقدًا آخر من حُوتْ إلى سَمَكْ، أطول بلؤلؤة.",
+       "mode": "tray",
+       "length": 5,
+       "fixed": [
+        {
+         "index": 0,
+         "token": {
+          "id": "whale",
+          "emoji": "🐋",
+          "color": "#EDE6F7",
+          "say": "حُوتْ"
+         }
+        },
+        {
+         "index": 4,
+         "token": {
+          "id": "fish",
+          "emoji": "🐟",
+          "color": "#EDE6F7",
+          "say": "سَمَكْ"
+         }
+        }
+       ],
+       "tray": [
+        {
+         "id": "tamr",
+         "emoji": "🌴",
+         "color": "#EDE6F7",
+         "say": "تَمْرْ"
+        },
+        {
+         "id": "bell",
+         "emoji": "🔔",
+         "color": "#EDE6F7",
+         "say": "جَرَسْ"
+        },
+        {
+         "id": "taj",
+         "emoji": "👑",
+         "color": "#EDE6F7",
+         "say": "تَاجْ"
+        },
+        {
+         "id": "sun",
+         "emoji": "☀️",
+         "color": "#EDE6F7",
+         "say": "شَمْسْ"
+        },
+        {
+         "id": "apple",
+         "emoji": "🍎",
+         "color": "#EDE6F7",
+         "say": "تُفَّاحَهْ"
+        },
+        {
+         "id": "feather",
+         "emoji": "🪶",
+         "color": "#EDE6F7",
+         "say": "رِيشْ"
+        }
+       ],
+       "goal": {
+        "orders": [
+         [
+          "whale",
+          "tamr",
+          "feather",
+          "sun",
+          "fish"
+         ]
+        ]
+       },
+       "run": {
+        "label": "اسمع",
+        "actor": "✨"
+       },
+       "hints": [
+        "هذه المرة ابدأ بعد حُوتْ بـ تَمْرْ، ثم ابحث عمّا يبدأ بآخرها.",
+        "تَمْرْ ثم رِيشْ ثم شَمْسْ ثم سَمَكْ."
+       ],
+       "solution": [
+        {
+         "token": "tamr",
+         "index": 1
+        },
+        {
+         "token": "feather",
+         "index": 2
+        },
+        {
+         "token": "sun",
+         "index": 3
+        }
+       ]
+      }
+     ],
+     "success": "وصل عِقدان مختلفان من الحوت إلى السمك.",
+     "adaptation": "طول العِقد ثابت في كل خطوة في المحرك، فيبني الطفل العِقدين في خطوتين: عِقد من أربع لآلئ ثم عِقد من خمس، وكل منهما السلسلة الصحيحة الوحيدة بطوله.",
+     "fixtureStatus": "draft"
+    }
+   ]
+  },
+  {
+   "id": "J05G03",
+   "journeyId": "J05",
+   "number": 3,
+   "title": "ربّان الضباب",
+   "skill": "فهم التوجيه المكاني",
+   "icon": "🧭",
+   "summary": "يقود الطفل المركب في الضباب مستعينًا برسالة تصف معالم الطريق.",
+   "origin": "source",
+   "ideaStatus": "idea_approved",
+   "levels": [
+    {
+     "id": "J05G03L01",
+     "number": 1,
+     "title": "معلم واحد",
+     "source": "يتبع توجيهًا فيه مَعْلَم واحد.",
+     "steps": [
+      {
+       "type": "place",
+       "say": "تقول الرسالة في الضباب: توقّف بجانب الصخرة. ضع المركب في المكان الصحيح.",
+       "layout": "grid",
+       "board": {
+        "rows": 3,
+        "cols": 4,
+        "axis": "none",
+        "cells": [
+         {
+          "r": 0,
+          "c": 0,
+          "color": "#BFE0F7",
+          "token": {
+           "id": "palm",
+           "emoji": "🌴"
+          }
+         },
+         {
+          "r": 0,
+          "c": 1,
+          "color": "#BFE0F7"
+         },
+         {
+          "r": 0,
+          "c": 2,
+          "color": "#BFE0F7"
+         },
+         {
+          "r": 0,
+          "c": 3,
+          "color": "#BFE0F7",
+          "token": {
+           "id": "hill",
+           "emoji": "⛰️"
+          }
+         },
+         {
+          "r": 1,
+          "c": 0,
+          "color": "#BFE0F7"
+         },
+         {
+          "r": 1,
+          "c": 1,
+          "color": "#BFE0F7"
+         },
+         {
+          "r": 1,
+          "c": 2,
+          "color": "#BFE0F7"
+         },
+         {
+          "r": 1,
+          "c": 3,
+          "color": "#BFE0F7"
+         },
+         {
+          "r": 2,
+          "c": 0,
+          "color": "#BFE0F7"
+         },
+         {
+          "r": 2,
+          "c": 1,
+          "color": "#BFE0F7",
+          "token": {
+           "id": "rock",
+           "emoji": "🪨"
+          }
+         },
+         {
+          "r": 2,
+          "c": 2,
+          "color": "#BFE0F7"
+         },
+         {
+          "r": 2,
+          "c": 3,
+          "color": "#BFE0F7"
+         }
+        ]
+       },
+       "slots": [
+        {
+         "id": "byPalm",
+         "r": 1,
+         "c": 0,
+         "accepts": {
+          "ids": []
+         },
+         "required": false
+        },
+        {
+         "id": "byRock",
+         "r": 2,
+         "c": 2,
+         "accepts": {
+          "ids": [
+           "boat"
+          ]
+         },
+         "required": false
+        },
+        {
+         "id": "byHill",
+         "r": 1,
+         "c": 3,
+         "accepts": {
+          "ids": []
+         },
+         "required": false
+        }
+       ],
+       "tray": [
+        {
+         "id": "boat",
+         "emoji": "⛵",
+         "say": "الْمَرْكَبْ"
+        }
+       ],
+       "goal": {
+        "type": "allTokens"
+       },
+       "hints": [
+        "اسمع الرسالة مرة أخرى: بجانب أي معلم يتوقف المركب؟",
+        "ابحث عن الصخرة الرمادية، وضع المركب في الماء بجانبها."
+       ],
+       "solution": [
+        {
+         "token": "boat",
+         "slot": "byRock"
+        }
+       ]
+      }
+     ],
+     "success": "توقّف المركب بجانب الصخرة كما قالت الرسالة.",
+     "adaptation": "يضع الطفل المركب بجانب المعلم الموصوف على خريطة صغيرة بدل قيادته خطوة بخطوة، ليكون المعلم الواحد هو الدليل.",
+     "fixtureStatus": "draft"
+    },
+    {
+     "id": "J05G03L02",
+     "number": 2,
+     "title": "قبل الجسر وبعده",
+     "source": "يميّز الموضع قبل الجسر أو بعده.",
+     "steps": [
+      {
+       "type": "place",
+       "say": "يبحر المركب من البيت نحو الجزيرة. تقول الرسالة: توقّف قبل الجسر.",
+       "layout": "grid",
+       "board": {
+        "rows": 1,
+        "cols": 5,
+        "axis": "none",
+        "cells": [
+         {
+          "r": 0,
+          "c": 0,
+          "color": "#BFE0F7",
+          "token": {
+           "id": "isle",
+           "emoji": "🏝️"
+          }
+         },
+         {
+          "r": 0,
+          "c": 1,
+          "color": "#BFE0F7"
+         },
+         {
+          "r": 0,
+          "c": 2,
+          "color": "#BFE0F7",
+          "token": {
+           "id": "bridge",
+           "emoji": "🌉"
+          }
+         },
+         {
+          "r": 0,
+          "c": 3,
+          "color": "#BFE0F7"
+         },
+         {
+          "r": 0,
+          "c": 4,
+          "color": "#BFE0F7",
+          "token": {
+           "id": "home",
+           "emoji": "🏠"
+          }
+         }
+        ]
+       },
+       "slots": [
+        {
+         "id": "w3",
+         "r": 0,
+         "c": 3,
+         "accepts": {
+          "ids": [
+           "boat"
+          ]
+         },
+         "required": false
+        },
+        {
+         "id": "w1",
+         "r": 0,
+         "c": 1,
+         "accepts": {
+          "ids": []
+         },
+         "required": false
+        }
+       ],
+       "tray": [
+        {
+         "id": "boat",
+         "emoji": "⛵",
+         "say": "الْمَرْكَبْ"
+        }
+       ],
+       "goal": {
+        "type": "allTokens"
+       },
+       "hints": [
+        "ابدأ من البيت وامشِ بإصبعك نحو الجزيرة. ماذا تلقى أولًا؟",
+        "قبل الجسر يعني بين البيت والجسر."
+       ],
+       "solution": [
+        {
+         "token": "boat",
+         "slot": "w3"
+        }
+       ]
+      },
+      {
+       "type": "place",
+       "say": "والآن تقول الرسالة: توقّف بعد الجسر.",
+       "layout": "grid",
+       "board": {
+        "rows": 1,
+        "cols": 5,
+        "axis": "none",
+        "cells": [
+         {
+          "r": 0,
+          "c": 0,
+          "color": "#BFE0F7",
+          "token": {
+           "id": "isle",
+           "emoji": "🏝️"
+          }
+         },
+         {
+          "r": 0,
+          "c": 1,
+          "color": "#BFE0F7"
+         },
+         {
+          "r": 0,
+          "c": 2,
+          "color": "#BFE0F7",
+          "token": {
+           "id": "bridge",
+           "emoji": "🌉"
+          }
+         },
+         {
+          "r": 0,
+          "c": 3,
+          "color": "#BFE0F7"
+         },
+         {
+          "r": 0,
+          "c": 4,
+          "color": "#BFE0F7",
+          "token": {
+           "id": "home",
+           "emoji": "🏠"
+          }
+         }
+        ]
+       },
+       "slots": [
+        {
+         "id": "w3",
+         "r": 0,
+         "c": 3,
+         "accepts": {
+          "ids": []
+         },
+         "required": false
+        },
+        {
+         "id": "w1",
+         "r": 0,
+         "c": 1,
+         "accepts": {
+          "ids": [
+           "boat"
+          ]
+         },
+         "required": false
+        }
+       ],
+       "tray": [
+        {
+         "id": "boat",
+         "emoji": "⛵",
+         "say": "الْمَرْكَبْ"
+        }
+       ],
+       "goal": {
+        "type": "allTokens"
+       },
+       "hints": [
+        "اعبر الجسر بإصبعك من جهة البيت. أين صرت؟",
+        "بعد الجسر يعني بين الجسر والجزيرة."
+       ],
+       "solution": [
+        {
+         "token": "boat",
+         "slot": "w1"
+        }
+       ]
+      }
+     ],
+     "success": "توقّف المركب قبل الجسر، ثم عبره إلى الماء بعده.",
+     "fixtureStatus": "draft"
+    },
+    {
+     "id": "J05G03L03",
+     "number": 3,
+     "title": "توجيهان بالترتيب",
+     "source": "ينفّذ توجيهين بالترتيب.",
+     "steps": [
+      {
+       "type": "path",
+       "say": "تقول الرسالة: أبحِر إلى اليمين حتى العلامة، ثم اصعد إلى الأعلى حتى المرسى. رتّب الأسهم ثم اضغط شغّل.",
+       "rows": 3,
+       "cols": 4,
+       "start": {
+        "r": 2,
+        "c": 0
+       },
+       "target": {
+        "r": 0,
+        "c": 3
+       },
+       "walls": [
+        {
+         "r": 1,
+         "c": 1
+        }
+       ],
+       "checkpoints": [
+        {
+         "r": 2,
+         "c": 3
+        }
+       ],
+       "maxCommands": 7,
+       "actor": "⛵",
+       "targetToken": {
+        "emoji": "⚓"
+       },
+       "palette": [
+        "up",
+        "down",
+        "left",
+        "right"
+       ],
+       "stepButton": true,
+       "hints": [
+        "التوجيه الأول: إلى اليمين حتى العلامة. كم سهمًا يلزم؟",
+        "ثلاثة أسهم إلى اليمين، ثم سهمان إلى الأعلى."
+       ],
+       "solution": [
+        {
+         "append": "right"
+        },
+        {
+         "append": "right"
+        },
+        {
+         "append": "right"
+        },
+        {
+         "append": "up"
+        },
+        {
+         "append": "up"
+        }
+       ]
+      }
+     ],
+     "success": "مرّ المركب بالعلامة ثم رسا عند المرسى.",
+     "fixtureStatus": "draft"
+    },
+    {
+     "id": "J05G03L04",
+     "number": 4,
+     "title": "بين الصخرتين",
+     "source": "يمرّ بالطريق الموصوف بين الصخرتين.",
+     "steps": [
+      {
+       "type": "path",
+       "say": "تقول الرسالة: مُرّ بين الصخرتين، ثم اتجه إلى المرسى.",
+       "rows": 4,
+       "cols": 5,
+       "start": {
+        "r": 3,
+        "c": 0
+       },
+       "target": {
+        "r": 0,
+        "c": 4
+       },
+       "walls": [
+        {
+         "r": 1,
+         "c": 1
+        },
+        {
+         "r": 1,
+         "c": 3
+        }
+       ],
+       "checkpoints": [
+        {
+         "r": 1,
+         "c": 2
+        }
+       ],
+       "maxCommands": 9,
+       "actor": "⛵",
+       "targetToken": {
+        "emoji": "⚓"
+       },
+       "palette": [
+        "up",
+        "down",
+        "left",
+        "right"
+       ],
+       "stepButton": true,
+       "hints": [
+        "انظر إلى الفتحة الضيقة بين الصخرتين. كيف يصل المركب إليها؟",
+        "اصعد ثم اتجه يمينًا حتى تحت الفتحة، واصعد بين الصخرتين."
+       ],
+       "solution": [
+        {
+         "append": "up"
+        },
+        {
+         "append": "right"
+        },
+        {
+         "append": "right"
+        },
+        {
+         "append": "up"
+        },
+        {
+         "append": "up"
+        },
+        {
+         "append": "right"
+        },
+        {
+         "append": "right"
+        }
+       ]
+      }
+     ],
+     "success": "عبر المركب الفتحة بين الصخرتين ورسا بأمان.",
+     "fixtureStatus": "draft"
+    },
+    {
+     "id": "J05G03L05",
+     "number": 5,
+     "title": "رسالة إلى الربّان",
+     "source": "يؤلّف رسالة ترشد الربّان إلى مرسى مخفي.",
+     "steps": [
+      {
+       "type": "path",
+       "say": "المرسى مخفي في الضباب والربّان لا يراه، وأنت ترى مكانه. ألّف له رسالة من الأسهم ترشده إليه.",
+       "rows": 4,
+       "cols": 5,
+       "start": {
+        "r": 3,
+        "c": 4
+       },
+       "target": {
+        "r": 0,
+        "c": 0
+       },
+       "walls": [
+        {
+         "r": 2,
+         "c": 1
+        },
+        {
+         "r": 2,
+         "c": 2
+        },
+        {
+         "r": 2,
+         "c": 3
+        },
+        {
+         "r": 0,
+         "c": 2
+        }
+       ],
+       "maxCommands": 9,
+       "actor": "⛵",
+       "targetToken": {
+        "emoji": "⚓"
+       },
+       "palette": [
+        "up",
+        "down",
+        "left",
+        "right"
+       ],
+       "stepButton": true,
+       "hints": [
+        "ابدأ من المركب، وابحث عن طريق لا تصطدم فيه بصخرة.",
+        "اصعد أولًا حتى تتجاوز الصخور، ثم اتجه يسارًا."
+       ],
+       "solution": [
+        {
+         "append": "up"
+        },
+        {
+         "append": "up"
+        },
+        {
+         "append": "left"
+        },
+        {
+         "append": "left"
+        },
+        {
+         "append": "left"
+        },
+        {
+         "append": "left"
+        },
+        {
+         "append": "up"
+        }
+       ]
+      }
+     ],
+     "success": "تبع الربّان رسالتك فوجد المرسى المخفي.",
+     "adaptation": "يؤلّف الطفل الرسالة من أسهم بدل الكلمات لأنه لا يكتب، ويقبل المحرك كل رسالة توصل المركب دون اصطدام.",
+     "fixtureStatus": "draft"
+    }
+   ]
+  },
+  {
+   "id": "J05G04",
+   "journeyId": "J05",
+   "number": 4,
+   "title": "غوّاصة الصوت الواحد",
+   "skill": "التمييز الصوتي",
+   "icon": "🤿",
+   "summary": "يستمع الطفل إلى كلمتين في محطة الغوّاصة ويكتشف الصوت الذي تغيّر بينهما.",
+   "origin": "source",
+   "ideaStatus": "idea_approved",
+   "levels": [
+    {
+     "id": "J05G04L01",
+     "number": 1,
+     "title": "هل تغيّر صوت؟",
+     "source": "يسمع كلمتين ويلحظ التغيّر بينهما.",
+     "steps": [
+      {
+       "type": "choose",
+       "say": "في محطة الغوّاصة كلمتان. اسمعهما: هل تغيّر صوت أم بقيت الكلمة نفسها؟",
+       "prompt": {
+        "sound": {
+         "say": "كَلْبْ… كَلْبْ"
+        }
+       },
+       "options": [
+        {
+         "id": "same",
+         "token": {
+          "shape": "circle",
+          "color": "#7FB8E0",
+          "label": "="
+         },
+         "say": "الكلمتان متشابهتان"
+        },
+        {
+         "id": "diff",
+         "token": {
+          "shape": "circle",
+          "color": "#F2B33D",
+          "label": "≠"
+         },
+         "say": "تغيّر صوت",
+         "reveal": "اسمع مرة أخرى: الكلمتان كَلْبْ وكَلْبْ."
+        }
+       ],
+       "answer": [
+        "same"
+       ],
+       "hints": [
+        "اسمع مرة أخرى، وانتبه لأول صوت في كل كلمة.",
+        "إذا سمعت الكلمة نفسها مرتين فاختر علامة التشابه."
+       ],
+       "solution": [
+        {
+         "pick": "same"
+        }
+       ]
+      },
+      {
+       "type": "choose",
+       "say": "اسمع كلمتين جديدتين: هل تغيّر صوت هذه المرة؟",
+       "prompt": {
+        "sound": {
+         "say": "كَلْبْ… قَلْبْ"
+        }
+       },
+       "options": [
+        {
+         "id": "same",
+         "token": {
+          "shape": "circle",
+          "color": "#7FB8E0",
+          "label": "="
+         },
+         "say": "الكلمتان متشابهتان",
+         "reveal": "اسمع أول الكلمتين: كَلْبْ ثم قَلْبْ."
+        },
+        {
+         "id": "diff",
+         "token": {
+          "shape": "circle",
+          "color": "#F2B33D",
+          "label": "≠"
+         },
+         "say": "تغيّر صوت"
+        }
+       ],
+       "answer": [
+        "diff"
+       ],
+       "hints": [
+        "اسمع أول صوت في الكلمة الأولى ثم في الثانية.",
+        "كَلْبْ تبدأ بـ كَـ، وقَلْبْ تبدأ بـ قَـ."
+       ],
+       "solution": [
+        {
+         "pick": "diff"
+        }
+       ]
+      }
+     ],
+     "success": "أضاءت محطة الغوّاصة: لاحظت متى بقيت الكلمة ومتى تغيّر صوتها.",
+     "fixtureStatus": "draft"
+    },
+    {
+     "id": "J05G04L02",
+     "number": 2,
+     "title": "حُوتْ وتُوتْ",
+     "source": "يقارن «حُوت» و«تُوت».",
+     "steps": [
+      {
+       "type": "choose",
+       "say": "اسمع: حُوتْ… تُوتْ، تغيّر فيهما صوت واحد. المس الحرف الذي تغيّر في حُوتْ.",
+       "prompt": {
+        "sound": {
+         "say": "حُوتْ… تُوتْ"
+        },
+        "tokens": [
+         {
+          "id": "whale",
+          "emoji": "🐋",
+          "say": "حُوتْ"
+         },
+         {
+          "id": "berry",
+          "emoji": "🫐",
+          "say": "تُوتْ"
+         }
+        ]
+       },
+       "options": [
+        {
+         "id": "o0",
+         "token": {
+          "shape": "square",
+          "color": "#FFE5A2",
+          "label": "ح"
+         },
+         "say": "حَاءْ"
+        },
+        {
+         "id": "o1",
+         "token": {
+          "shape": "square",
+          "color": "#FFE5A2",
+          "label": "و"
+         },
+         "say": "وَاوْ",
+         "reveal": "الواو باقية في الكلمتين."
+        },
+        {
+         "id": "o2",
+         "token": {
+          "shape": "square",
+          "color": "#FFE5A2",
+          "label": "ت"
+         },
+         "say": "تَاءْ",
+         "reveal": "التاء الأخيرة باقية في الكلمتين."
+        }
+       ],
+       "answer": [
+        "o0"
+       ],
+       "hints": [
+        "قل الكلمتين ببطء: حُـ وتْ، تُـ وتْ. أين الاختلاف؟",
+        "آخر الكلمتين واحد؛ انظر إلى أولهما."
+       ],
+       "solution": [
+        {
+         "pick": "o0"
+        }
+       ]
+      },
+      {
+       "type": "place",
+       "say": "اجعل حُوتْ تصير تُوتْ: ضع الصوت الجديد في أول الكلمة.",
+       "layout": "grid",
+       "scene": {
+        "emoji": "🫐",
+        "caption": "تُوتْ"
+       },
+       "board": {
+        "rows": 1,
+        "cols": 3,
+        "axis": "none",
+        "cells": [
+         {
+          "r": 0,
+          "c": 1,
+          "color": "#FFE5A2",
+          "token": {
+           "id": "r0l1",
+           "label": "و"
+          }
+         },
+         {
+          "r": 0,
+          "c": 0,
+          "color": "#FFE5A2",
+          "token": {
+           "id": "r0l2",
+           "label": "ت"
+          }
+         }
+        ]
+       },
+       "slots": [
+        {
+         "id": "first",
+         "r": 0,
+         "c": 2,
+         "accepts": {
+          "tags": [
+           "ta"
+          ]
+         }
+        }
+       ],
+       "tray": [
+        {
+         "id": "ha",
+         "shape": "square",
+         "color": "#FFE5A2",
+         "label": "ح",
+         "say": "حَاءْ",
+         "tags": [
+          "ha"
+         ]
+        },
+        {
+         "id": "ta",
+         "shape": "square",
+         "color": "#FFE5A2",
+         "label": "ت",
+         "say": "تَاءْ",
+         "tags": [
+          "ta"
+         ]
+        },
+        {
+         "id": "ba",
+         "shape": "square",
+         "color": "#FFE5A2",
+         "label": "ب",
+         "say": "بَاءْ",
+         "tags": [
+          "ba"
+         ]
+        }
+       ],
+       "goal": {
+        "type": "allSlots"
+       },
+       "hints": [
+        "أول صوت في تُوتْ هو تُـ.",
+        "اسحب تَاءْ إلى أقصى اليمين."
+       ],
+       "solution": [
+        {
+         "token": "ta",
+         "slot": "first"
+        }
+       ]
+      }
+     ],
+     "success": "صار الحوت توتًا بتغيير صوت واحد: حُوتْ… تُوتْ.",
+     "fixtureStatus": "draft"
+    },
+    {
+     "id": "J05G04L03",
+     "number": 3,
+     "title": "جَمَلْ وجَبَلْ",
+     "source": "يقارن «جَمَل» و«جَبَل».",
+     "steps": [
+      {
+       "type": "choose",
+       "say": "اسمع: جَمَلْ… جَبَلْ. المس الحرف الذي تغيّر في جَمَلْ.",
+       "prompt": {
+        "sound": {
+         "say": "جَمَلْ… جَبَلْ"
+        },
+        "tokens": [
+         {
+          "id": "camel",
+          "emoji": "🐪",
+          "say": "جَمَلْ"
+         },
+         {
+          "id": "mount",
+          "emoji": "⛰️",
+          "say": "جَبَلْ"
+         }
+        ]
+       },
+       "options": [
+        {
+         "id": "o0",
+         "token": {
+          "shape": "square",
+          "color": "#FFE5A2",
+          "label": "ج"
+         },
+         "say": "جِيمْ",
+         "reveal": "الجيم باقية في أول الكلمتين."
+        },
+        {
+         "id": "o1",
+         "token": {
+          "shape": "square",
+          "color": "#FFE5A2",
+          "label": "م"
+         },
+         "say": "مِيمْ"
+        },
+        {
+         "id": "o2",
+         "token": {
+          "shape": "square",
+          "color": "#FFE5A2",
+          "label": "ل"
+         },
+         "say": "لَامْ",
+         "reveal": "اللام باقية في آخر الكلمتين."
+        }
+       ],
+       "answer": [
+        "o1"
+       ],
+       "hints": [
+        "أول الكلمتين جَـ وآخرهما لْ. اسمع الوسط.",
+        "في الوسط: مَـ في جَمَلْ، وبَـ في جَبَلْ."
+       ],
+       "solution": [
+        {
+         "pick": "o1"
+        }
+       ]
+      },
+      {
+       "type": "place",
+       "say": "اجعل جَمَلْ تصير جَبَلْ: ضع الصوت الجديد في وسط الكلمة.",
+       "layout": "grid",
+       "scene": {
+        "emoji": "⛰️",
+        "caption": "جَبَلْ"
+       },
+       "board": {
+        "rows": 1,
+        "cols": 3,
+        "axis": "none",
+        "cells": [
+         {
+          "r": 0,
+          "c": 2,
+          "color": "#FFE5A2",
+          "token": {
+           "id": "r0l0",
+           "label": "ج"
+          }
+         },
+         {
+          "r": 0,
+          "c": 0,
+          "color": "#FFE5A2",
+          "token": {
+           "id": "r0l2",
+           "label": "ل"
+          }
+         }
+        ]
+       },
+       "slots": [
+        {
+         "id": "mid",
+         "r": 0,
+         "c": 1,
+         "accepts": {
+          "tags": [
+           "ba"
+          ]
+         }
+        }
+       ],
+       "tray": [
+        {
+         "id": "mim",
+         "shape": "square",
+         "color": "#FFE5A2",
+         "label": "م",
+         "say": "مِيمْ",
+         "tags": [
+          "mim"
+         ]
+        },
+        {
+         "id": "nun",
+         "shape": "square",
+         "color": "#FFE5A2",
+         "label": "ن",
+         "say": "نُونْ",
+         "tags": [
+          "nun"
+         ]
+        },
+        {
+         "id": "ba",
+         "shape": "square",
+         "color": "#FFE5A2",
+         "label": "ب",
+         "say": "بَاءْ",
+         "tags": [
+          "ba"
+         ]
+        }
+       ],
+       "goal": {
+        "type": "allSlots"
+       },
+       "hints": [
+        "الصوت في وسط جَبَلْ هو بَـ.",
+        "اسحب بَاءْ إلى الخانة الوسطى."
+       ],
+       "solution": [
+        {
+         "token": "ba",
+         "slot": "mid"
+        }
+       ]
+      }
+     ],
+     "success": "صار الجمل جبلًا بتغيير الصوت الذي في الوسط.",
+     "fixtureStatus": "draft"
+    },
+    {
+     "id": "J05G04L04",
+     "number": 4,
+     "title": "أين التغيّر؟",
+     "source": "يقارن «سار» و«سال» ويحدّد موضع التغيّر.",
+     "steps": [
+      {
+       "type": "place",
+       "say": "اسمع: سَارْ… سَالْ. ضع مصباح الغوّاصة تحت المكان الذي تغيّر فيه الصوت.",
+       "layout": "grid",
+       "board": {
+        "rows": 3,
+        "cols": 3,
+        "axis": "none",
+        "cells": [
+         {
+          "r": 0,
+          "c": 2,
+          "color": "#FFE5A2",
+          "token": {
+           "id": "r0l0",
+           "label": "س"
+          }
+         },
+         {
+          "r": 0,
+          "c": 1,
+          "color": "#FFE5A2",
+          "token": {
+           "id": "r0l1",
+           "label": "ا"
+          }
+         },
+         {
+          "r": 0,
+          "c": 0,
+          "color": "#FFE5A2",
+          "token": {
+           "id": "r0l2",
+           "label": "ر"
+          }
+         },
+         {
+          "r": 1,
+          "c": 2,
+          "color": "#FFE5A2",
+          "token": {
+           "id": "r1l0",
+           "label": "س"
+          }
+         },
+         {
+          "r": 1,
+          "c": 1,
+          "color": "#FFE5A2",
+          "token": {
+           "id": "r1l1",
+           "label": "ا"
+          }
+         },
+         {
+          "r": 1,
+          "c": 0,
+          "color": "#FFE5A2",
+          "token": {
+           "id": "r1l2",
+           "label": "ل"
+          }
+         }
+        ]
+       },
+       "slots": [
+        {
+         "id": "under2",
+         "r": 2,
+         "c": 2,
+         "accepts": {
+          "ids": []
+         },
+         "required": false
+        },
+        {
+         "id": "under1",
+         "r": 2,
+         "c": 1,
+         "accepts": {
+          "ids": []
+         },
+         "required": false
+        },
+        {
+         "id": "under0",
+         "r": 2,
+         "c": 0,
+         "accepts": {
+          "ids": [
+           "lamp"
+          ]
+         },
+         "required": false
+        }
+       ],
+       "tray": [
+        {
+         "id": "lamp",
+         "emoji": "🔦",
+         "say": "مِصْبَاحْ"
+        }
+       ],
+       "goal": {
+        "type": "allTokens"
+       },
+       "hints": [
+        "قل الكلمتين ببطء. هل تغيّر أولهما أم وسطهما أم آخرهما؟",
+        "سَا في أول الكلمتين؛ انظر إلى آخر حرف."
+       ],
+       "solution": [
+        {
+         "token": "lamp",
+         "slot": "under0"
+        }
+       ]
+      }
+     ],
+     "success": "أضاء المصباح آخر الكلمتين: هناك صار سَارْ سَالْ.",
+     "fixtureStatus": "draft"
+    },
+    {
+     "id": "J05G04L05",
+     "number": 5,
+     "title": "من طار إلى سال",
+     "source": "يتتبّع تغيّر صوت واحد في كل خطوة من «طار» إلى «سار» إلى «سال».",
+     "steps": [
+      {
+       "type": "tap",
+       "say": "اسمع: طَارْ، سَارْ، سَالْ، يتغيّر في كل خطوة صوت واحد. المس الحرف الجديد في كل كلمة ليضيء.",
+       "layout": "grid",
+       "cols": 4,
+       "items": [
+        {
+         "id": "p0",
+         "states": [
+          {
+           "emoji": "🐦"
+          }
+         ],
+         "r": 0,
+         "c": 3,
+         "locked": true
+        },
+        {
+         "id": "w0c2",
+         "r": 0,
+         "c": 2,
+         "locked": true,
+         "start": 0,
+         "states": [
+          {
+           "shape": "square",
+           "color": "#FFF8E7",
+           "label": "ط"
+          },
+          {
+           "shape": "square",
+           "color": "#FFC94D",
+           "label": "ط"
+          }
+         ]
+        },
+        {
+         "id": "w0c1",
+         "r": 0,
+         "c": 1,
+         "locked": true,
+         "start": 0,
+         "states": [
+          {
+           "shape": "square",
+           "color": "#FFF8E7",
+           "label": "ا"
+          },
+          {
+           "shape": "square",
+           "color": "#FFC94D",
+           "label": "ا"
+          }
+         ]
+        },
+        {
+         "id": "w0c0",
+         "r": 0,
+         "c": 0,
+         "locked": true,
+         "start": 0,
+         "states": [
+          {
+           "shape": "square",
+           "color": "#FFF8E7",
+           "label": "ر"
+          },
+          {
+           "shape": "square",
+           "color": "#FFC94D",
+           "label": "ر"
+          }
+         ]
+        },
+        {
+         "id": "p1",
+         "states": [
+          {
+           "emoji": "🚶"
+          }
+         ],
+         "r": 1,
+         "c": 3,
+         "locked": true
+        },
+        {
+         "id": "w1c2",
+         "r": 1,
+         "c": 2,
+         "locked": false,
+         "start": 0,
+         "states": [
+          {
+           "shape": "square",
+           "color": "#FFF8E7",
+           "label": "س"
+          },
+          {
+           "shape": "square",
+           "color": "#FFC94D",
+           "label": "س"
+          }
+         ]
+        },
+        {
+         "id": "w1c1",
+         "r": 1,
+         "c": 1,
+         "locked": false,
+         "start": 0,
+         "states": [
+          {
+           "shape": "square",
+           "color": "#FFF8E7",
+           "label": "ا"
+          },
+          {
+           "shape": "square",
+           "color": "#FFC94D",
+           "label": "ا"
+          }
+         ]
+        },
+        {
+         "id": "w1c0",
+         "r": 1,
+         "c": 0,
+         "locked": false,
+         "start": 0,
+         "states": [
+          {
+           "shape": "square",
+           "color": "#FFF8E7",
+           "label": "ر"
+          },
+          {
+           "shape": "square",
+           "color": "#FFC94D",
+           "label": "ر"
+          }
+         ]
+        },
+        {
+         "id": "p2",
+         "states": [
+          {
+           "emoji": "💧"
+          }
+         ],
+         "r": 2,
+         "c": 3,
+         "locked": true
+        },
+        {
+         "id": "w2c2",
+         "r": 2,
+         "c": 2,
+         "locked": false,
+         "start": 0,
+         "states": [
+          {
+           "shape": "square",
+           "color": "#FFF8E7",
+           "label": "س"
+          },
+          {
+           "shape": "square",
+           "color": "#FFC94D",
+           "label": "س"
+          }
+         ]
+        },
+        {
+         "id": "w2c1",
+         "r": 2,
+         "c": 1,
+         "locked": false,
+         "start": 0,
+         "states": [
+          {
+           "shape": "square",
+           "color": "#FFF8E7",
+           "label": "ا"
+          },
+          {
+           "shape": "square",
+           "color": "#FFC94D",
+           "label": "ا"
+          }
+         ]
+        },
+        {
+         "id": "w2c0",
+         "r": 2,
+         "c": 0,
+         "locked": false,
+         "start": 0,
+         "states": [
+          {
+           "shape": "square",
+           "color": "#FFF8E7",
+           "label": "ل"
+          },
+          {
+           "shape": "square",
+           "color": "#FFC94D",
+           "label": "ل"
+          }
+         ]
+        }
+       ],
+       "goal": {
+        "states": {
+         "w1c0": 0,
+         "w1c1": 0,
+         "w1c2": 1,
+         "w2c0": 1,
+         "w2c1": 0,
+         "w2c2": 0
+        }
+       },
+       "hints": [
+        "قارن طَارْ وسَارْ أولًا، ثم قارن سَارْ وسَالْ.",
+        "في سَارْ تغيّر أول صوت، وفي سَالْ تغيّر آخر صوت."
+       ],
+       "solution": [
+        {
+         "tap": "w1c2"
+        },
+        {
+         "tap": "w2c0"
+        }
+       ]
+      }
+     ],
+     "success": "أضاء صوت جديد في كل خطوة: طَارْ ثم سَارْ ثم سَالْ.",
+     "adaptation": "يلمس الطفل الحرف الذي تغيّر في كل كلمة على لوح ثابت بدل تتبّع التحوّل متحركًا، لأن الكلمات الثلاث تعرض معًا في المحرك.",
+     "fixtureStatus": "draft"
+    }
+   ]
+  },
+  {
+   "id": "J05G05",
+   "journeyId": "J05",
+   "number": 5,
+   "title": "دكّان الوصف العجيب",
+   "skill": "الوصف الدقيق",
+   "icon": "🏪",
+   "summary": "يتأمّل الطفل بضاعة الدكّان ويختار أو يصوغ وصفًا يدلّ برقًا على الغرض المقصود.",
+   "origin": "source",
+   "ideaStatus": "idea_approved",
+   "levels": [
+    {
+     "id": "J05G05L01",
+     "number": 1,
+     "title": "صفة واحدة",
+     "source": "يختار غرضًا بصفة واحدة.",
+     "steps": [
+      {
+       "type": "choose",
+       "say": "يبحث برق عن الغرض الأزرق. المسه ليضيء.",
+       "options": [
+        {
+         "id": "star",
+         "token": {
+          "id": "s",
+          "shape": "star",
+          "color": "#E2484F",
+          "say": "نَجْمَةْ"
+         },
+         "say": "نَجْمَةٌ حَمْرَاءْ",
+         "reveal": "هذه حمراء."
+        },
+        {
+         "id": "ball",
+         "token": {
+          "id": "b",
+          "shape": "circle",
+          "color": "#4C9FD8",
+          "say": "كُرَةْ"
+         },
+         "say": "كُرَةٌ زَرْقَاءْ"
+        },
+        {
+         "id": "heart",
+         "token": {
+          "id": "h",
+          "shape": "heart",
+          "color": "#F2C94C",
+          "say": "قَلْبْ"
+         },
+         "say": "قَلْبٌ أَصْفَرْ",
+         "reveal": "هذا أصفر."
+        }
+       ],
+       "answer": [
+        "ball"
+       ],
+       "hints": [
+        "انظر إلى ألوان البضاعة.",
+        "الأزرق لون السماء الصافية."
+       ],
+       "solution": [
+        {
+         "pick": "ball"
+        }
+       ]
+      },
+      {
+       "type": "choose",
+       "say": "والآن يبحث برق عن النجمة الكبيرة. المسها.",
+       "options": [
+        {
+         "id": "small1",
+         "token": {
+          "id": "a",
+          "shape": "star",
+          "color": "#F2C94C",
+          "say": "نَجْمَةْ",
+          "size": 0.7
+         },
+         "say": "نَجْمَةٌ صَغِيرَةْ",
+         "reveal": "هذه صغيرة."
+        },
+        {
+         "id": "big",
+         "token": {
+          "id": "b",
+          "shape": "star",
+          "color": "#F2C94C",
+          "say": "نَجْمَةْ",
+          "size": 1.4
+         },
+         "say": "نَجْمَةٌ كَبِيرَةْ"
+        },
+        {
+         "id": "small2",
+         "token": {
+          "id": "c",
+          "shape": "star",
+          "color": "#F2C94C",
+          "say": "نَجْمَةْ",
+          "size": 0.7
+         },
+         "say": "نَجْمَةٌ صَغِيرَةْ",
+         "reveal": "هذه صغيرة أيضًا."
+        }
+       ],
+       "answer": [
+        "big"
+       ],
+       "hints": [
+        "النجوم كلها صفراء؛ انظر إلى حجمها.",
+        "الكبيرة أكبر من أخواتها."
+       ],
+       "solution": [
+        {
+         "pick": "big"
+        }
+       ]
+      }
+     ],
+     "success": "أضاء الغرض الذي وصفته صفة واحدة.",
+     "fixtureStatus": "draft"
+    },
+    {
+     "id": "J05G05L02",
+     "number": 2,
+     "title": "صفتان معًا",
+     "source": "يجمع صفتين لتحديد الغرض.",
+     "steps": [
+      {
+       "type": "place",
+       "say": "أنت ترى الغرض على الخلفية الذهبية، وبرق لا يراه. صِفه لبرق ببطاقتين.",
+       "layout": "grid",
+       "board": {
+        "rows": 2,
+        "cols": 4,
+        "axis": "none",
+        "cells": [
+         {
+          "r": 0,
+          "c": 0,
+          "color": "#F3E9D2",
+          "token": {
+           "id": "i0",
+           "shape": "star",
+           "color": "#4C9FD8",
+           "say": "نَجْمَةْ"
+          }
+         },
+         {
+          "r": 0,
+          "c": 1,
+          "color": "#F3E9D2",
+          "token": {
+           "id": "i1",
+           "shape": "circle",
+           "color": "#E2484F",
+           "say": "كُرَةْ"
+          }
+         },
+         {
+          "r": 0,
+          "c": 2,
+          "color": "#FFC94D",
+          "token": {
+           "id": "i2",
+           "shape": "star",
+           "color": "#E2484F",
+           "say": "نَجْمَةْ"
+          }
+         },
+         {
+          "r": 0,
+          "c": 3,
+          "color": "#F3E9D2",
+          "token": {
+           "id": "i3",
+           "shape": "circle",
+           "color": "#4C9FD8",
+           "say": "كُرَةْ"
+          }
+         }
+        ]
+       },
+       "slots": [
+        {
+         "id": "d1",
+         "r": 1,
+         "c": 2,
+         "accepts": {
+          "tags": [
+           "t"
+          ]
+         }
+        },
+        {
+         "id": "d2",
+         "r": 1,
+         "c": 1,
+         "accepts": {
+          "tags": [
+           "t"
+          ]
+         }
+        }
+       ],
+       "tray": [
+        {
+         "id": "blue",
+         "shape": "drop",
+         "color": "#4C9FD8",
+         "say": "أَزْرَقْ",
+         "tags": [
+          "c"
+         ]
+        },
+        {
+         "id": "red",
+         "shape": "drop",
+         "color": "#E2484F",
+         "say": "أَحْمَرْ",
+         "tags": [
+          "c",
+          "t"
+         ]
+        },
+        {
+         "id": "circle",
+         "shape": "circle",
+         "color": "#9AA0A6",
+         "say": "كُرَةْ",
+         "tags": [
+          "s"
+         ]
+        },
+        {
+         "id": "star",
+         "shape": "star",
+         "color": "#9AA0A6",
+         "say": "نَجْمَةْ",
+         "tags": [
+          "s",
+          "t"
+         ]
+        }
+       ],
+       "goal": {
+        "type": "allSlots"
+       },
+       "hints": [
+        "في الرف نجمتان وشيئان أحمران. بطاقة واحدة لا تكفي.",
+        "اجمع بطاقة اللون الأحمر مع بطاقة النجمة."
+       ],
+       "solution": [
+        {
+         "token": "red",
+         "slot": "d1"
+        },
+        {
+         "token": "star",
+         "slot": "d2"
+        }
+       ]
+      }
+     ],
+     "success": "أضاءت النجمة الحمراء وحدها على الرف.",
+     "fixtureStatus": "draft"
+    },
+    {
+     "id": "J05G05L03",
+     "number": 3,
+     "title": "ما ينقص الوصف؟",
+     "source": "يكتشف ما ينقص وصفًا أضاء غرضين.",
+     "steps": [
+      {
+       "type": "place",
+       "say": "قال الوصف: كُرَةٌ حَمْرَاءْ، فأضاءت كرتان. أضف بطاقة حتى تضيء الكرة الذهبية وحدها.",
+       "layout": "grid",
+       "board": {
+        "rows": 2,
+        "cols": 4,
+        "axis": "none",
+        "cells": [
+         {
+          "r": 0,
+          "c": 0,
+          "color": "#FFC94D",
+          "token": {
+           "id": "i0",
+           "shape": "circle",
+           "color": "#E2484F",
+           "say": "كُرَةْ",
+           "size": 1.4
+          }
+         },
+         {
+          "r": 0,
+          "c": 1,
+          "color": "#F3E9D2",
+          "token": {
+           "id": "i1",
+           "shape": "circle",
+           "color": "#E2484F",
+           "say": "كُرَةْ",
+           "size": 0.7
+          }
+         },
+         {
+          "r": 0,
+          "c": 2,
+          "color": "#F3E9D2",
+          "token": {
+           "id": "i2",
+           "shape": "circle",
+           "color": "#4C9FD8",
+           "say": "كُرَةْ",
+           "size": 1.4
+          }
+         },
+         {
+          "r": 0,
+          "c": 3,
+          "color": "#F3E9D2",
+          "token": {
+           "id": "i3",
+           "shape": "star",
+           "color": "#E2484F",
+           "say": "نَجْمَةْ",
+           "size": 1.4
+          }
+         }
+        ]
+       },
+       "slots": [
+        {
+         "id": "d1",
+         "r": 1,
+         "c": 3
+        },
+        {
+         "id": "d2",
+         "r": 1,
+         "c": 2
+        },
+        {
+         "id": "d3",
+         "r": 1,
+         "c": 1,
+         "accepts": {
+          "tags": [
+           "big"
+          ]
+         }
+        }
+       ],
+       "fixed": [
+        {
+         "slot": "d1",
+         "token": {
+          "id": "fRed",
+          "shape": "drop",
+          "color": "#E2484F",
+          "say": "أَحْمَرْ",
+          "tags": [
+           "c"
+          ]
+         }
+        },
+        {
+         "slot": "d2",
+         "token": {
+          "id": "fCircle",
+          "shape": "circle",
+          "color": "#9AA0A6",
+          "say": "كُرَةْ",
+          "tags": [
+           "s"
+          ]
+         }
+        }
+       ],
+       "tray": [
+        {
+         "id": "small",
+         "emoji": "🐜",
+         "say": "صَغِيرْ",
+         "tags": [
+          "small"
+         ]
+        },
+        {
+         "id": "blue",
+         "shape": "drop",
+         "color": "#4C9FD8",
+         "say": "أَزْرَقْ",
+         "tags": [
+          "c"
+         ]
+        },
+        {
+         "id": "big",
+         "emoji": "🐘",
+         "say": "كَبِيرْ",
+         "tags": [
+          "big"
+         ]
+        },
+        {
+         "id": "star",
+         "shape": "star",
+         "color": "#9AA0A6",
+         "say": "نَجْمَةْ",
+         "tags": [
+          "s"
+         ]
+        }
+       ],
+       "goal": {
+        "type": "allSlots"
+       },
+       "hints": [
+        "قارن الكرتين الحمراوين: بماذا تختلفان؟",
+        "الكرة الذهبية هي الكبيرة؛ أضف بطاقة الفيل."
+       ],
+       "solution": [
+        {
+         "token": "big",
+         "slot": "d3"
+        }
+       ]
+      }
+     ],
+     "success": "انطفأت الكرة الصغيرة، وبقيت الكرة الكبيرة مضيئة وحدها.",
+     "fixtureStatus": "draft"
+    },
+    {
+     "id": "J05G05L04",
+     "number": 4,
+     "title": "وصفان صحيحان",
+     "source": "يصف الغرض بطريقتين صحيحتين.",
+     "steps": [
+      {
+       "type": "place",
+       "say": "صِف الغرض الذهبي لبرق ببطاقتين من بطاقات اللون والشكل.",
+       "layout": "grid",
+       "board": {
+        "rows": 2,
+        "cols": 4,
+        "axis": "none",
+        "cells": [
+         {
+          "r": 0,
+          "c": 0,
+          "color": "#F3E9D2",
+          "token": {
+           "id": "i0",
+           "shape": "heart",
+           "color": "#4C9FD8",
+           "say": "قَلْبْ",
+           "size": 0.7
+          }
+         },
+         {
+          "r": 0,
+          "c": 1,
+          "color": "#F3E9D2",
+          "token": {
+           "id": "i1",
+           "shape": "heart",
+           "color": "#E2484F",
+           "say": "قَلْبْ",
+           "size": 1.4
+          }
+         },
+         {
+          "r": 0,
+          "c": 2,
+          "color": "#FFC94D",
+          "token": {
+           "id": "i2",
+           "shape": "star",
+           "color": "#4C9FD8",
+           "say": "نَجْمَةْ",
+           "size": 1.4
+          }
+         },
+         {
+          "r": 0,
+          "c": 3,
+          "color": "#F3E9D2",
+          "token": {
+           "id": "i3",
+           "shape": "star",
+           "color": "#E2484F",
+           "say": "نَجْمَةْ",
+           "size": 0.7
+          }
+         }
+        ]
+       },
+       "slots": [
+        {
+         "id": "d1",
+         "r": 1,
+         "c": 2,
+         "accepts": {
+          "tags": [
+           "t"
+          ]
+         }
+        },
+        {
+         "id": "d2",
+         "r": 1,
+         "c": 1,
+         "accepts": {
+          "tags": [
+           "t"
+          ]
+         }
+        }
+       ],
+       "tray": [
+        {
+         "id": "red",
+         "shape": "drop",
+         "color": "#E2484F",
+         "say": "أَحْمَرْ",
+         "tags": [
+          "c"
+         ]
+        },
+        {
+         "id": "blue",
+         "shape": "drop",
+         "color": "#4C9FD8",
+         "say": "أَزْرَقْ",
+         "tags": [
+          "c",
+          "t"
+         ]
+        },
+        {
+         "id": "heart",
+         "shape": "heart",
+         "color": "#9AA0A6",
+         "say": "قَلْبْ",
+         "tags": [
+          "s"
+         ]
+        },
+        {
+         "id": "star",
+         "shape": "star",
+         "color": "#9AA0A6",
+         "say": "نَجْمَةْ",
+         "tags": [
+          "s",
+          "t"
+         ]
+        }
+       ],
+       "goal": {
+        "type": "allSlots"
+       },
+       "hints": [
+        "في الرف شيئان أزرقان ونجمتان. ما الذي يجمعهما في الغرض الذهبي؟",
+        "اللون الأزرق مع النجمة يدلّان عليه وحده."
+       ],
+       "solution": [
+        {
+         "token": "blue",
+         "slot": "d1"
+        },
+        {
+         "token": "star",
+         "slot": "d2"
+        }
+       ]
+      },
+      {
+       "type": "place",
+       "say": "صِفه الآن بطريقة ثانية، دون بطاقات الألوان.",
+       "layout": "grid",
+       "board": {
+        "rows": 2,
+        "cols": 4,
+        "axis": "none",
+        "cells": [
+         {
+          "r": 0,
+          "c": 0,
+          "color": "#F3E9D2",
+          "token": {
+           "id": "i0",
+           "shape": "heart",
+           "color": "#4C9FD8",
+           "say": "قَلْبْ",
+           "size": 0.7
+          }
+         },
+         {
+          "r": 0,
+          "c": 1,
+          "color": "#F3E9D2",
+          "token": {
+           "id": "i1",
+           "shape": "heart",
+           "color": "#E2484F",
+           "say": "قَلْبْ",
+           "size": 1.4
+          }
+         },
+         {
+          "r": 0,
+          "c": 2,
+          "color": "#FFC94D",
+          "token": {
+           "id": "i2",
+           "shape": "star",
+           "color": "#4C9FD8",
+           "say": "نَجْمَةْ",
+           "size": 1.4
+          }
+         },
+         {
+          "r": 0,
+          "c": 3,
+          "color": "#F3E9D2",
+          "token": {
+           "id": "i3",
+           "shape": "star",
+           "color": "#E2484F",
+           "say": "نَجْمَةْ",
+           "size": 0.7
+          }
+         }
+        ]
+       },
+       "slots": [
+        {
+         "id": "d1",
+         "r": 1,
+         "c": 2,
+         "accepts": {
+          "tags": [
+           "t"
+          ]
+         }
+        },
+        {
+         "id": "d2",
+         "r": 1,
+         "c": 1,
+         "accepts": {
+          "tags": [
+           "t"
+          ]
+         }
+        }
+       ],
+       "tray": [
+        {
+         "id": "small",
+         "emoji": "🐜",
+         "say": "صَغِيرْ",
+         "tags": [
+          "z"
+         ]
+        },
+        {
+         "id": "heart",
+         "shape": "heart",
+         "color": "#9AA0A6",
+         "say": "قَلْبْ",
+         "tags": [
+          "s"
+         ]
+        },
+        {
+         "id": "big",
+         "emoji": "🐘",
+         "say": "كَبِيرْ",
+         "tags": [
+          "z",
+          "t"
+         ]
+        },
+        {
+         "id": "star",
+         "shape": "star",
+         "color": "#9AA0A6",
+         "say": "نَجْمَةْ",
+         "tags": [
+          "s",
+          "t"
+         ]
+        }
+       ],
+       "goal": {
+        "type": "allSlots"
+       },
+       "hints": [
+        "في الرف شيئان كبيران. أيهما نجمة؟",
+        "بطاقة الفيل مع بطاقة النجمة تدلّان عليه أيضًا."
+       ],
+       "solution": [
+        {
+         "token": "big",
+         "slot": "d1"
+        },
+        {
+         "token": "star",
+         "slot": "d2"
+        }
+       ]
+      }
+     ],
+     "success": "وجد برق النجمة الزرقاء الكبيرة بوصفين مختلفين.",
+     "fixtureStatus": "draft"
+    },
+    {
+     "id": "J05G05L05",
+     "number": 5,
+     "title": "أقصر وصف",
+     "source": "يختار غرضًا سرًّا ويصوغ أقصر وصف يمكّن برقًا من العثور عليه.",
+     "steps": [
+      {
+       "type": "choose",
+       "say": "اختر غرضًا سرًّا من الرف، ولا تخبر برقًا به.",
+       "graded": false,
+       "options": [
+        {
+         "id": "o0",
+         "token": {
+          "id": "i0",
+          "shape": "star",
+          "color": "#E2484F",
+          "say": "نَجْمَةْ"
+         },
+         "say": "هٰذَا سِرِّي"
+        },
+        {
+         "id": "o1",
+         "token": {
+          "id": "i1",
+          "shape": "heart",
+          "color": "#4C9FD8",
+          "say": "قَلْبْ"
+         },
+         "say": "هٰذَا سِرِّي"
+        },
+        {
+         "id": "o2",
+         "token": {
+          "id": "i2",
+          "shape": "heart",
+          "color": "#E2484F",
+          "say": "قَلْبْ"
+         },
+         "say": "هٰذَا سِرِّي"
+        },
+        {
+         "id": "o3",
+         "token": {
+          "id": "i3",
+          "shape": "star",
+          "color": "#4C9FD8",
+          "say": "نَجْمَةْ"
+         },
+         "say": "هٰذَا سِرِّي"
+        }
+       ],
+       "hints": [
+        "كل غرض يصلح سرًّا.",
+        "المس الغرض الذي يعجبك."
+       ],
+       "solution": [
+        {
+         "pick": "o2"
+        }
+       ]
+      },
+      {
+       "type": "place",
+       "say": "صِف غرضك السري لبرق بأقصر وصف يكفي ليجده: بطاقة في خانة الألوان وبطاقة في خانة الأشكال.",
+       "layout": "grid",
+       "board": {
+        "rows": 2,
+        "cols": 4,
+        "axis": "none",
+        "cells": [
+         {
+          "r": 0,
+          "c": 0,
+          "color": "#F3E9D2",
+          "token": {
+           "id": "i0",
+           "shape": "star",
+           "color": "#E2484F",
+           "say": "نَجْمَةْ"
+          }
+         },
+         {
+          "r": 0,
+          "c": 1,
+          "color": "#F3E9D2",
+          "token": {
+           "id": "i1",
+           "shape": "heart",
+           "color": "#4C9FD8",
+           "say": "قَلْبْ"
+          }
+         },
+         {
+          "r": 0,
+          "c": 2,
+          "color": "#F3E9D2",
+          "token": {
+           "id": "i2",
+           "shape": "heart",
+           "color": "#E2484F",
+           "say": "قَلْبْ"
+          }
+         },
+         {
+          "r": 0,
+          "c": 3,
+          "color": "#F3E9D2",
+          "token": {
+           "id": "i3",
+           "shape": "star",
+           "color": "#4C9FD8",
+           "say": "نَجْمَةْ"
+          }
+         }
+        ]
+       },
+       "slots": [
+        {
+         "id": "colorSlot",
+         "r": 1,
+         "c": 2,
+         "label": "🎨",
+         "accepts": {
+          "tags": [
+           "c"
+          ]
+         }
+        },
+        {
+         "id": "shapeSlot",
+         "r": 1,
+         "c": 1,
+         "label": "🔷",
+         "accepts": {
+          "tags": [
+           "s"
+          ]
+         }
+        }
+       ],
+       "tray": [
+        {
+         "id": "red",
+         "shape": "drop",
+         "color": "#E2484F",
+         "say": "أَحْمَرْ",
+         "tags": [
+          "c"
+         ]
+        },
+        {
+         "id": "blue",
+         "shape": "drop",
+         "color": "#4C9FD8",
+         "say": "أَزْرَقْ",
+         "tags": [
+          "c"
+         ]
+        },
+        {
+         "id": "star",
+         "shape": "star",
+         "color": "#9AA0A6",
+         "say": "نَجْمَةْ",
+         "tags": [
+          "s"
+         ]
+        },
+        {
+         "id": "heart",
+         "shape": "heart",
+         "color": "#9AA0A6",
+         "say": "قَلْبْ",
+         "tags": [
+          "s"
+         ]
+        },
+        {
+         "id": "big",
+         "emoji": "🐘",
+         "say": "كَبِيرْ",
+         "tags": [
+          "z"
+         ]
+        },
+        {
+         "id": "small",
+         "emoji": "🐜",
+         "say": "صَغِيرْ",
+         "tags": [
+          "z"
+         ]
+        }
+       ],
+       "goal": {
+        "type": "allSlots"
+       },
+       "hints": [
+        "كل الأغراض بحجم واحد، فبطاقتا الحجم لا تساعدان.",
+        "في الرف نجمتان حمراء وزرقاء، وقلبان مثلهما؛ اللون مع الشكل يدلّ على غرض واحد."
+       ],
+       "solution": [
+        {
+         "token": "red",
+         "slot": "colorSlot"
+        },
+        {
+         "token": "heart",
+         "slot": "shapeSlot"
+        }
+       ]
+      }
+     ],
+     "success": "وجد برق غرضًا واحدًا ببطاقتين فقط.",
+     "adaptation": "لا يتذكّر المحرك الغرض السري، فيقبل أي بطاقة لون مع بطاقة شكل لأن كل وصف كهذا يدل على غرض واحد في الرف، وهذا أقصر وصف ممكن فيه.",
+     "fixtureStatus": "draft"
+    }
+   ]
+  }
+ ]
+}
