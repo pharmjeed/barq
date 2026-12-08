@@ -1,0 +1,4143 @@
+{
+ "journey": {
+  "id": "J10",
+  "number": 10,
+  "title": "بستان الذاكرة",
+  "guides": [
+   "lamah",
+   "tayf"
+  ],
+  "color": "#8DBF5A",
+  "icon": "🍎",
+  "story": "حين خفت نور برق تبعثرت علامات البستان وصناديقه. تساعدك لمعة وطيف على الاستعانة بالصور والعلامات لتتذكر وتنتبه، على مهلك ودون سباق. كلما أعدت شيئًا إلى مكانه عاد إلى برق بعض نوره.",
+  "skillSummary": "الذاكرة العاملة والانتباه والتحكم دون اختبار ذكاء",
+  "origin": "proposed"
+ },
+ "games": [
+  {
+   "id": "J10G01",
+   "journeyId": "J10",
+   "number": 1,
+   "title": "صندوق النزهة",
+   "skill": "ذاكرة العناصر والاستعانة بالعلامات",
+   "icon": "🧺",
+   "summary": "يرى الطفل قائمة حاجات النزهة ثم يجمعها من الرف في السلة، ويعيد فتح القائمة متى شاء دون عقوبة.",
+   "origin": "proposed",
+   "ideaStatus": "proposed",
+   "levels": [
+    {
+     "id": "J10G01L01",
+     "number": 1,
+     "title": "غرض واحد",
+     "source": "ضع غرضًا واحدًا مطابقًا للصورة في السلة.",
+     "steps": [
+      {
+       "type": "place",
+       "say": "برق يريد هذا الغرض للنزهة. انظر إلى الصورة، وضع مثله في السلة.",
+       "layout": "bins",
+       "scene": {
+        "emoji": "🍎",
+        "caption": "صورة الغرض الذي يريده برق"
+       },
+       "legend": [
+        {
+         "left": {
+          "shape": "circle",
+          "color": "#FFE5A2",
+          "label": "١"
+         },
+         "right": {
+          "emoji": "🍎",
+          "say": "تفاحة"
+         }
+        }
+       ],
+       "slots": [
+        {
+         "id": "basket",
+         "label": "السلة",
+         "color": "#E8C9A0",
+         "capacity": 1,
+         "fillTo": 1,
+         "accepts": {
+          "tags": [
+           "list"
+          ]
+         }
+        }
+       ],
+       "tray": [
+        {
+         "id": "apple",
+         "emoji": "🍎",
+         "say": "تفاحة",
+         "tags": [
+          "list"
+         ]
+        },
+        {
+         "id": "cup",
+         "emoji": "🥤",
+         "say": "كوب",
+         "tags": [],
+         "distractor": true
+        },
+        {
+         "id": "hat",
+         "emoji": "🧢",
+         "say": "قبعة",
+         "tags": [],
+         "distractor": true
+        }
+       ],
+       "goal": {
+        "type": "allSlots"
+       },
+       "hints": [
+        "انظر إلى الصورة في البطاقة: ماذا فيها؟",
+        "ابحث في الرف عن التفاحة وضعها في السلة."
+       ],
+       "solution": [
+        {
+         "token": "apple",
+         "slot": "basket"
+        }
+       ]
+      }
+     ],
+     "success": "صارت التفاحة في السلة كما في الصورة.",
+     "fixtureStatus": "draft"
+    },
+    {
+     "id": "J10G01L02",
+     "number": 2,
+     "title": "قائمة من غرضين",
+     "source": "ضع غرضين مختلفين من قائمة مصورة بعد إغلاقها؛ يمكن فتحها ثانية.",
+     "steps": [
+      {
+       "type": "place",
+       "say": "أغلق برق القائمة. ضع في السلة الغرضين اللذين كانا فيها، ويمكنك فتح القائمة متى شئت.",
+       "layout": "bins",
+       "legend": [
+        {
+         "left": {
+          "shape": "circle",
+          "color": "#FFE5A2",
+          "label": "١"
+         },
+         "right": {
+          "emoji": "🥪",
+          "say": "شطيرة"
+         }
+        },
+        {
+         "left": {
+          "shape": "circle",
+          "color": "#FFE5A2",
+          "label": "٢"
+         },
+         "right": {
+          "emoji": "🍌",
+          "say": "موزة"
+         }
+        }
+       ],
+       "slots": [
+        {
+         "id": "basket",
+         "label": "السلة",
+         "color": "#E8C9A0",
+         "capacity": 2,
+         "fillTo": 2,
+         "accepts": {
+          "tags": [
+           "list"
+          ]
+         }
+        }
+       ],
+       "tray": [
+        {
+         "id": "sandwich",
+         "emoji": "🥪",
+         "say": "شطيرة",
+         "tags": [
+          "list"
+         ]
+        },
+        {
+         "id": "ball",
+         "emoji": "⚽",
+         "say": "كرة",
+         "tags": [],
+         "distractor": true
+        },
+        {
+         "id": "banana",
+         "emoji": "🍌",
+         "say": "موزة",
+         "tags": [
+          "list"
+         ]
+        },
+        {
+         "id": "teddy",
+         "emoji": "🧸",
+         "say": "دبدوب",
+         "tags": [],
+         "distractor": true
+        },
+        {
+         "id": "cup",
+         "emoji": "🥤",
+         "say": "كوب",
+         "tags": [],
+         "distractor": true
+        }
+       ],
+       "goal": {
+        "type": "allSlots"
+       },
+       "hints": [
+        "افتح القائمة وانظر إلى صورتيها.",
+        "في القائمة شطيرة وموزة."
+       ],
+       "solution": [
+        {
+         "token": "sandwich",
+         "slot": "basket"
+        },
+        {
+         "token": "banana",
+         "slot": "basket"
+        }
+       ]
+      }
+     ],
+     "success": "في السلة الشطيرة والموزة كما في القائمة.",
+     "fixtureStatus": "draft",
+     "adaptation": "القائمة بطاقة مرجعية يفتحها الطفل متى شاء ولا يغلقها المحرك بعد مدة، فتبقى المراجعة بلا عقوبة بدل العرض ثم الإغلاق."
+    },
+    {
+     "id": "J10G01L03",
+     "number": 3,
+     "title": "ثلاثة من أربعة",
+     "source": "اجمع ثلاثة أغراض من أربعة، مع اختيار ترتيبك؛ تُقبل المجموعة الصحيحة بأي ترتيب.",
+     "steps": [
+      {
+       "type": "place",
+       "say": "في القائمة ثلاثة أغراض، وعلى الرف أربعة. اجمع الثلاثة في السلة بالترتيب الذي تحبه.",
+       "layout": "bins",
+       "legend": [
+        {
+         "left": {
+          "shape": "circle",
+          "color": "#FFE5A2",
+          "label": "١"
+         },
+         "right": {
+          "emoji": "🍎",
+          "say": "تفاحة"
+         }
+        },
+        {
+         "left": {
+          "shape": "circle",
+          "color": "#FFE5A2",
+          "label": "٢"
+         },
+         "right": {
+          "emoji": "🥤",
+          "say": "كوب"
+         }
+        },
+        {
+         "left": {
+          "shape": "circle",
+          "color": "#FFE5A2",
+          "label": "٣"
+         },
+         "right": {
+          "emoji": "🧢",
+          "say": "قبعة"
+         }
+        }
+       ],
+       "slots": [
+        {
+         "id": "basket",
+         "label": "السلة",
+         "color": "#E8C9A0",
+         "capacity": 3,
+         "fillTo": 3,
+         "accepts": {
+          "tags": [
+           "list"
+          ]
+         }
+        }
+       ],
+       "tray": [
+        {
+         "id": "kite",
+         "emoji": "🪁",
+         "say": "طائرة ورقية",
+         "tags": [],
+         "distractor": true
+        },
+        {
+         "id": "apple",
+         "emoji": "🍎",
+         "say": "تفاحة",
+         "tags": [
+          "list"
+         ]
+        },
+        {
+         "id": "hat",
+         "emoji": "🧢",
+         "say": "قبعة",
+         "tags": [
+          "list"
+         ]
+        },
+        {
+         "id": "cup",
+         "emoji": "🥤",
+         "say": "كوب",
+         "tags": [
+          "list"
+         ]
+        }
+       ],
+       "goal": {
+        "type": "allSlots"
+       },
+       "hints": [
+        "افتح القائمة وعُدّ صورها.",
+        "على الرف غرض واحد ليس في القائمة؛ اتركه مكانه."
+       ],
+       "solution": [
+        {
+         "token": "hat",
+         "slot": "basket"
+        },
+        {
+         "token": "apple",
+         "slot": "basket"
+        },
+        {
+         "token": "cup",
+         "slot": "basket"
+        }
+       ]
+      }
+     ],
+     "success": "جمعت الأغراض الثلاثة، وبقيت الطائرة الورقية على الرف.",
+     "fixtureStatus": "draft",
+     "adaptation": "القائمة بطاقة مرجعية يفتحها الطفل متى شاء ولا يغلقها المحرك بعد مدة، فتبقى المراجعة بلا عقوبة بدل العرض ثم الإغلاق."
+    },
+    {
+     "id": "J10G01L04",
+     "number": 4,
+     "title": "القبعة بدل الكوب",
+     "source": "عدّل القائمة باستبدال كوب بقبعة، وأصلح محتوى السلة دون المساس بالباقي.",
+     "steps": [
+      {
+       "type": "place",
+       "say": "هذه قائمة النزهة. ضع أغراضها الثلاثة في السلة.",
+       "layout": "bins",
+       "legend": [
+        {
+         "left": {
+          "shape": "circle",
+          "color": "#FFE5A2",
+          "label": "١"
+         },
+         "right": {
+          "emoji": "🥪",
+          "say": "شطيرة"
+         }
+        },
+        {
+         "left": {
+          "shape": "circle",
+          "color": "#FFE5A2",
+          "label": "٢"
+         },
+         "right": {
+          "emoji": "🍌",
+          "say": "موزة"
+         }
+        },
+        {
+         "left": {
+          "shape": "circle",
+          "color": "#FFE5A2",
+          "label": "٣"
+         },
+         "right": {
+          "emoji": "🥤",
+          "say": "كوب"
+         }
+        }
+       ],
+       "slots": [
+        {
+         "id": "basket",
+         "label": "السلة",
+         "color": "#E8C9A0",
+         "capacity": 3,
+         "fillTo": 3,
+         "accepts": {
+          "tags": [
+           "list"
+          ]
+         }
+        }
+       ],
+       "tray": [
+        {
+         "id": "sandwich",
+         "emoji": "🥪",
+         "say": "شطيرة",
+         "tags": [
+          "list"
+         ]
+        },
+        {
+         "id": "hat",
+         "emoji": "🧢",
+         "say": "قبعة",
+         "tags": [],
+         "distractor": true
+        },
+        {
+         "id": "banana",
+         "emoji": "🍌",
+         "say": "موزة",
+         "tags": [
+          "list"
+         ]
+        },
+        {
+         "id": "cup",
+         "emoji": "🥤",
+         "say": "كوب",
+         "tags": [
+          "list"
+         ]
+        },
+        {
+         "id": "ball",
+         "emoji": "⚽",
+         "say": "كرة",
+         "tags": [],
+         "distractor": true
+        }
+       ],
+       "goal": {
+        "type": "allSlots"
+       },
+       "hints": [
+        "افتح القائمة وانظر إلى صورها.",
+        "في القائمة شطيرة وموزة وكوب."
+       ],
+       "solution": [
+        {
+         "token": "sandwich",
+         "slot": "basket"
+        },
+        {
+         "token": "banana",
+         "slot": "basket"
+        },
+        {
+         "token": "cup",
+         "slot": "basket"
+        }
+       ]
+      },
+      {
+       "type": "tap",
+       "say": "تغيّرت القائمة: القبعة بدل الكوب. المس الكوب في السلة ليصير قبعة، ولا تغيّر الباقي.",
+       "layout": "row",
+       "cols": 3,
+       "legend": [
+        {
+         "left": {
+          "shape": "circle",
+          "color": "#FFE5A2",
+          "label": "١"
+         },
+         "right": {
+          "emoji": "🥪",
+          "say": "شطيرة"
+         }
+        },
+        {
+         "left": {
+          "shape": "circle",
+          "color": "#FFE5A2",
+          "label": "٢"
+         },
+         "right": {
+          "emoji": "🍌",
+          "say": "موزة"
+         }
+        },
+        {
+         "left": {
+          "shape": "circle",
+          "color": "#FFE5A2",
+          "label": "٣"
+         },
+         "right": {
+          "emoji": "🧢",
+          "say": "قبعة"
+         }
+        }
+       ],
+       "items": [
+        {
+         "id": "b1",
+         "start": 0,
+         "states": [
+          {
+           "emoji": "🥪",
+           "say": "شطيرة"
+          },
+          {
+           "emoji": "🧢",
+           "say": "قبعة"
+          }
+         ]
+        },
+        {
+         "id": "b2",
+         "start": 0,
+         "states": [
+          {
+           "emoji": "🍌",
+           "say": "موزة"
+          },
+          {
+           "emoji": "🧢",
+           "say": "قبعة"
+          }
+         ]
+        },
+        {
+         "id": "b3",
+         "start": 0,
+         "states": [
+          {
+           "emoji": "🥤",
+           "say": "كوب"
+          },
+          {
+           "emoji": "🧢",
+           "say": "قبعة"
+          }
+         ]
+        }
+       ],
+       "goal": {
+        "states": {
+         "b1": 0,
+         "b2": 0,
+         "b3": 1
+        }
+       },
+       "hints": [
+        "قارن السلة بالقائمة الجديدة: أي غرض لم يعد فيها؟",
+        "المس الكوب وحده مرة واحدة."
+       ],
+       "solution": [
+        {
+         "tap": "b3"
+        }
+       ]
+      }
+     ],
+     "success": "صار في السلة قبعة بدل الكوب، وبقيت الشطيرة والموزة مكانهما.",
+     "fixtureStatus": "draft",
+     "adaptation": "يُستبدل الكوب بلمسه في السلة فيصير قبعة بدل إخراجه وإدخال القبعة سحبًا، لأن السلة لا تبدأ بأغراض متحركة موضوعة فيها."
+    },
+    {
+     "id": "J10G01L05",
+     "number": 5,
+     "title": "قائمتي أنا",
+     "source": "ابتكر قائمة ثلاثة أغراض لنزهة مرسومة، ثم غطّها وجمعها؛ يطابق المحتوى القائمة التي اختارها بنفسه.",
+     "steps": [
+      {
+       "type": "place",
+       "say": "نزهة على الشاطئ! اصنع قائمتك: اختر ثلاثة أغراض تناسب الشاطئ وضعها في القائمة.",
+       "layout": "bins",
+       "scene": {
+        "emoji": "🏖️",
+        "caption": "نزهة على الشاطئ"
+       },
+       "slots": [
+        {
+         "id": "basket",
+         "label": "قائمتي",
+         "color": "#E8C9A0",
+         "capacity": 3,
+         "fillTo": 3,
+         "accepts": {
+          "tags": [
+           "beach"
+          ]
+         }
+        }
+       ],
+       "tray": [
+        {
+         "id": "hat",
+         "emoji": "🧢",
+         "say": "قبعة",
+         "tags": [
+          "beach"
+         ]
+        },
+        {
+         "id": "scarf",
+         "emoji": "🧣",
+         "say": "وشاح",
+         "tags": [],
+         "distractor": true
+        },
+        {
+         "id": "glasses",
+         "emoji": "🕶️",
+         "say": "نظارة شمسية",
+         "tags": [
+          "beach"
+         ]
+        },
+        {
+         "id": "umbrella",
+         "emoji": "⛱️",
+         "say": "مظلة الشاطئ",
+         "tags": [
+          "beach"
+         ]
+        },
+        {
+         "id": "gloves",
+         "emoji": "🧤",
+         "say": "قفازان",
+         "tags": [],
+         "distractor": true
+        },
+        {
+         "id": "bucket",
+         "emoji": "🪣",
+         "say": "دلو",
+         "tags": [
+          "beach"
+         ]
+        },
+        {
+         "id": "cup",
+         "emoji": "🥤",
+         "say": "كوب",
+         "tags": [
+          "beach"
+         ]
+        }
+       ],
+       "goal": {
+        "type": "allSlots"
+       },
+       "hints": [
+        "فكّر: ماذا نحتاج تحت الشمس وعلى الرمل؟",
+        "الوشاح والقفازان للبرد؛ اختر من الباقي ما تريد."
+       ],
+       "solution": [
+        {
+         "token": "hat",
+         "slot": "basket"
+        },
+        {
+         "token": "glasses",
+         "slot": "basket"
+        },
+        {
+         "token": "bucket",
+         "slot": "basket"
+        }
+       ]
+      },
+      {
+       "type": "place",
+       "say": "غطّى برق قائمتك. اجمع أغراضها الثلاثة في السلة.",
+       "layout": "bins",
+       "scene": {
+        "emoji": "🏖️",
+        "caption": "قائمتك مغطاة"
+       },
+       "slots": [
+        {
+         "id": "basket",
+         "label": "السلة",
+         "color": "#E8C9A0",
+         "capacity": 3,
+         "fillTo": 3,
+         "accepts": {
+          "tags": [
+           "beach"
+          ]
+         }
+        }
+       ],
+       "tray": [
+        {
+         "id": "hat",
+         "emoji": "🧢",
+         "say": "قبعة",
+         "tags": [
+          "beach"
+         ]
+        },
+        {
+         "id": "scarf",
+         "emoji": "🧣",
+         "say": "وشاح",
+         "tags": [],
+         "distractor": true
+        },
+        {
+         "id": "glasses",
+         "emoji": "🕶️",
+         "say": "نظارة شمسية",
+         "tags": [
+          "beach"
+         ]
+        },
+        {
+         "id": "umbrella",
+         "emoji": "⛱️",
+         "say": "مظلة الشاطئ",
+         "tags": [
+          "beach"
+         ]
+        },
+        {
+         "id": "gloves",
+         "emoji": "🧤",
+         "say": "قفازان",
+         "tags": [],
+         "distractor": true
+        },
+        {
+         "id": "bucket",
+         "emoji": "🪣",
+         "say": "دلو",
+         "tags": [
+          "beach"
+         ]
+        },
+        {
+         "id": "cup",
+         "emoji": "🥤",
+         "say": "كوب",
+         "tags": [
+          "beach"
+         ]
+        }
+       ],
+       "goal": {
+        "type": "allSlots"
+       },
+       "hints": [
+        "تذكّر الأغراض التي وضعتها في قائمتك قبل قليل.",
+        "اختر ثلاثة أغراض للشاطئ كما في قائمتك."
+       ],
+       "solution": [
+        {
+         "token": "hat",
+         "slot": "basket"
+        },
+        {
+         "token": "glasses",
+         "slot": "basket"
+        },
+        {
+         "token": "bucket",
+         "slot": "basket"
+        }
+       ]
+      }
+     ],
+     "success": "امتلأت سلة الشاطئ بالأغراض الثلاثة التي اخترتها.",
+     "fixtureStatus": "draft",
+     "adaptation": "لا يحفظ المحرك القائمة التي صنعها الطفل، فتقبل السلة أي ثلاثة أغراض مناسبة للشاطئ، وتبقى مطابقتها لقائمته بين الطفل ومرافقه."
+    }
+   ]
+  },
+  {
+   "id": "J10G02",
+   "journeyId": "J10",
+   "number": 2,
+   "title": "حارس الإشارات",
+   "skill": "كبح الاستجابة وتبديل القاعدة",
+   "icon": "🌉",
+   "summary": "يرسل الطفل كل صديق على الجسر الآمن إلى «مرّ» أو «انتظر» بحسب الرمز الظاهر عليه، على مهله ودون سرعة.",
+   "origin": "proposed",
+   "ideaStatus": "proposed",
+   "levels": [
+    {
+     "id": "J10G02L01",
+     "number": 1,
+     "title": "مرّ أو انتظر",
+     "source": "مرّر حامل رمز الورقة عند ظهوره وانتظر حامل رمز الحجر؛ جولتان بالقاعدة الظاهرة.",
+     "steps": [
+      {
+       "type": "place",
+       "say": "المفتاح يقول: الورقة تمر والحجر ينتظر. انظر إلى رمز البطاقة، وضعها في «مرّ» أو «انتظر».",
+       "layout": "bins",
+       "scene": {
+        "emoji": "🌉",
+        "caption": "جسر آمن يعبره الأصدقاء على مهل"
+       },
+       "legend": [
+        {
+         "left": {
+          "emoji": "📄"
+         },
+         "right": {
+          "emoji": "🚶",
+          "color": "#BFE3C8",
+          "say": "مرّ"
+         }
+        },
+        {
+         "left": {
+          "emoji": "🪨"
+         },
+         "right": {
+          "emoji": "✋",
+          "color": "#F6D3A8",
+          "say": "انتظر"
+         }
+        }
+       ],
+       "slots": [
+        {
+         "id": "pass",
+         "label": "مرّ",
+         "color": "#BFE3C8",
+         "capacity": 4,
+         "accepts": {
+          "tags": [
+           "paper"
+          ]
+         }
+        },
+        {
+         "id": "wait",
+         "label": "انتظر",
+         "color": "#F6D3A8",
+         "capacity": 4,
+         "accepts": {
+          "tags": [
+           "stone"
+          ]
+         }
+        }
+       ],
+       "tray": [
+        {
+         "id": "p1",
+         "emoji": "📄",
+         "color": "#FFF8E7",
+         "tags": [
+          "paper"
+         ],
+         "say": "بطاقة الورقة"
+        }
+       ],
+       "goal": {
+        "type": "allTokens"
+       },
+       "hints": [
+        "انظر إلى المفتاح: ماذا تفعل الورقة؟",
+        "الورقة تذهب إلى «مرّ» الأخضر."
+       ],
+       "solution": [
+        {
+         "token": "p1",
+         "slot": "pass"
+        }
+       ]
+      },
+      {
+       "type": "place",
+       "say": "جولة ثانية: انظر إلى رمز البطاقة الجديدة، وارجع إلى المفتاح إن أردت.",
+       "layout": "bins",
+       "scene": {
+        "emoji": "🌉",
+        "caption": "جسر آمن يعبره الأصدقاء على مهل"
+       },
+       "legend": [
+        {
+         "left": {
+          "emoji": "📄"
+         },
+         "right": {
+          "emoji": "🚶",
+          "color": "#BFE3C8",
+          "say": "مرّ"
+         }
+        },
+        {
+         "left": {
+          "emoji": "🪨"
+         },
+         "right": {
+          "emoji": "✋",
+          "color": "#F6D3A8",
+          "say": "انتظر"
+         }
+        }
+       ],
+       "slots": [
+        {
+         "id": "pass",
+         "label": "مرّ",
+         "color": "#BFE3C8",
+         "capacity": 4,
+         "accepts": {
+          "tags": [
+           "paper"
+          ]
+         }
+        },
+        {
+         "id": "wait",
+         "label": "انتظر",
+         "color": "#F6D3A8",
+         "capacity": 4,
+         "accepts": {
+          "tags": [
+           "stone"
+          ]
+         }
+        }
+       ],
+       "tray": [
+        {
+         "id": "s1",
+         "emoji": "🪨",
+         "color": "#E6E1D3",
+         "tags": [
+          "stone"
+         ],
+         "say": "بطاقة الحجر"
+        }
+       ],
+       "goal": {
+        "type": "allTokens"
+       },
+       "hints": [
+        "انظر إلى المفتاح: ماذا يفعل الحجر؟",
+        "الحجر ينتظر؛ ضعه في «انتظر» البرتقالي."
+       ],
+       "solution": [
+        {
+         "token": "s1",
+         "slot": "wait"
+        }
+       ]
+      }
+     ],
+     "success": "عبر صاحب الورقة الجسر، وانتظر صاحب الحجر دوره.",
+     "fixtureStatus": "draft"
+    },
+    {
+     "id": "J10G02L02",
+     "number": 2,
+     "title": "أربع بطاقات",
+     "source": "اتبع القاعدة نفسها في أربع بطاقات، ويمكن مراجعة الإشارة قبل كل قرار.",
+     "steps": [
+      {
+       "type": "place",
+       "say": "القاعدة نفسها لأربع بطاقات. خذ وقتك، وانظر إلى المفتاح قبل كل قرار.",
+       "layout": "bins",
+       "scene": {
+        "emoji": "🌉",
+        "caption": "جسر آمن يعبره الأصدقاء على مهل"
+       },
+       "legend": [
+        {
+         "left": {
+          "emoji": "📄"
+         },
+         "right": {
+          "emoji": "🚶",
+          "color": "#BFE3C8",
+          "say": "مرّ"
+         }
+        },
+        {
+         "left": {
+          "emoji": "🪨"
+         },
+         "right": {
+          "emoji": "✋",
+          "color": "#F6D3A8",
+          "say": "انتظر"
+         }
+        }
+       ],
+       "slots": [
+        {
+         "id": "pass",
+         "label": "مرّ",
+         "color": "#BFE3C8",
+         "capacity": 4,
+         "accepts": {
+          "tags": [
+           "paper"
+          ]
+         }
+        },
+        {
+         "id": "wait",
+         "label": "انتظر",
+         "color": "#F6D3A8",
+         "capacity": 4,
+         "accepts": {
+          "tags": [
+           "stone"
+          ]
+         }
+        }
+       ],
+       "tray": [
+        {
+         "id": "p1",
+         "emoji": "📄",
+         "color": "#FFF8E7",
+         "tags": [
+          "paper"
+         ],
+         "say": "بطاقة الورقة"
+        },
+        {
+         "id": "s1",
+         "emoji": "🪨",
+         "color": "#E6E1D3",
+         "tags": [
+          "stone"
+         ],
+         "say": "بطاقة الحجر"
+        },
+        {
+         "id": "s2",
+         "emoji": "🪨",
+         "color": "#E6E1D3",
+         "tags": [
+          "stone"
+         ],
+         "say": "بطاقة الحجر"
+        },
+        {
+         "id": "p2",
+         "emoji": "📄",
+         "color": "#FFF8E7",
+         "tags": [
+          "paper"
+         ],
+         "say": "بطاقة الورقة"
+        }
+       ],
+       "goal": {
+        "type": "allTokens"
+       },
+       "hints": [
+        "انظر إلى رمز كل بطاقة ثم إلى المفتاح.",
+        "الأوراق إلى «مرّ»، والأحجار إلى «انتظر»."
+       ],
+       "solution": [
+        {
+         "token": "p1",
+         "slot": "pass"
+        },
+        {
+         "token": "s1",
+         "slot": "wait"
+        },
+        {
+         "token": "s2",
+         "slot": "wait"
+        },
+        {
+         "token": "p2",
+         "slot": "pass"
+        }
+       ]
+      }
+     ],
+     "success": "عبرت الأوراق الجسر، وانتظرت الأحجار.",
+     "fixtureStatus": "draft"
+    },
+    {
+     "id": "J10G02L03",
+     "number": 3,
+     "title": "القاعدة تبدّلت",
+     "source": "بدّل القاعدة المعلنة: الحجر يمر والورقة تنتظر؛ ثلاث بطاقات مع بقاء المفتاح ظاهرًا.",
+     "steps": [
+      {
+       "type": "place",
+       "say": "قاعدة جديدة: الحجر يمر والورقة تنتظر. المفتاح ظاهر أمامك.",
+       "layout": "bins",
+       "scene": {
+        "emoji": "🔄",
+        "caption": "قاعدة جديدة"
+       },
+       "legend": [
+        {
+         "left": {
+          "emoji": "🪨"
+         },
+         "right": {
+          "emoji": "🚶",
+          "color": "#BFE3C8",
+          "say": "مرّ"
+         }
+        },
+        {
+         "left": {
+          "emoji": "📄"
+         },
+         "right": {
+          "emoji": "✋",
+          "color": "#F6D3A8",
+          "say": "انتظر"
+         }
+        }
+       ],
+       "slots": [
+        {
+         "id": "pass",
+         "label": "مرّ",
+         "color": "#BFE3C8",
+         "capacity": 4,
+         "accepts": {
+          "tags": [
+           "stone"
+          ]
+         }
+        },
+        {
+         "id": "wait",
+         "label": "انتظر",
+         "color": "#F6D3A8",
+         "capacity": 4,
+         "accepts": {
+          "tags": [
+           "paper"
+          ]
+         }
+        }
+       ],
+       "tray": [
+        {
+         "id": "s1",
+         "emoji": "🪨",
+         "color": "#E6E1D3",
+         "tags": [
+          "stone"
+         ],
+         "say": "بطاقة الحجر"
+        },
+        {
+         "id": "p1",
+         "emoji": "📄",
+         "color": "#FFF8E7",
+         "tags": [
+          "paper"
+         ],
+         "say": "بطاقة الورقة"
+        },
+        {
+         "id": "s2",
+         "emoji": "🪨",
+         "color": "#E6E1D3",
+         "tags": [
+          "stone"
+         ],
+         "say": "بطاقة الحجر"
+        }
+       ],
+       "goal": {
+        "type": "allTokens"
+       },
+       "hints": [
+        "انظر إلى المفتاح الجديد: أي رمز يمر الآن؟",
+        "الحجر إلى «مرّ»، والورقة إلى «انتظر»."
+       ],
+       "solution": [
+        {
+         "token": "s1",
+         "slot": "pass"
+        },
+        {
+         "token": "p1",
+         "slot": "wait"
+        },
+        {
+         "token": "s2",
+         "slot": "pass"
+        }
+       ]
+      }
+     ],
+     "success": "بالقاعدة الجديدة عبرت الأحجار وانتظرت الورقة.",
+     "fixtureStatus": "draft"
+    },
+    {
+     "id": "J10G02L04",
+     "number": 4,
+     "title": "محطة جديدة",
+     "source": "تبدّل القاعدة مرة أخرى في محطة جديدة بعد لوحة تنبيه؛ صحح قرارًا واحدًا إذا لزم.",
+     "steps": [
+      {
+       "type": "place",
+       "say": "المحطة الأولى: الورقة تمر والحجر ينتظر.",
+       "layout": "bins",
+       "scene": {
+        "emoji": "🌉",
+        "caption": "جسر آمن يعبره الأصدقاء على مهل"
+       },
+       "legend": [
+        {
+         "left": {
+          "emoji": "📄"
+         },
+         "right": {
+          "emoji": "🚶",
+          "color": "#BFE3C8",
+          "say": "مرّ"
+         }
+        },
+        {
+         "left": {
+          "emoji": "🪨"
+         },
+         "right": {
+          "emoji": "✋",
+          "color": "#F6D3A8",
+          "say": "انتظر"
+         }
+        }
+       ],
+       "slots": [
+        {
+         "id": "pass",
+         "label": "مرّ",
+         "color": "#BFE3C8",
+         "capacity": 4,
+         "accepts": {
+          "tags": [
+           "paper"
+          ]
+         }
+        },
+        {
+         "id": "wait",
+         "label": "انتظر",
+         "color": "#F6D3A8",
+         "capacity": 4,
+         "accepts": {
+          "tags": [
+           "stone"
+          ]
+         }
+        }
+       ],
+       "tray": [
+        {
+         "id": "p1",
+         "emoji": "📄",
+         "color": "#FFF8E7",
+         "tags": [
+          "paper"
+         ],
+         "say": "بطاقة الورقة"
+        },
+        {
+         "id": "s1",
+         "emoji": "🪨",
+         "color": "#E6E1D3",
+         "tags": [
+          "stone"
+         ],
+         "say": "بطاقة الحجر"
+        }
+       ],
+       "goal": {
+        "type": "allTokens"
+       },
+       "hints": [
+        "انظر إلى المفتاح قبل كل بطاقة.",
+        "الورقة إلى «مرّ»، والحجر إلى «انتظر»."
+       ],
+       "solution": [
+        {
+         "token": "p1",
+         "slot": "pass"
+        },
+        {
+         "token": "s1",
+         "slot": "wait"
+        }
+       ]
+      },
+      {
+       "type": "choose",
+       "say": "لوحة تنبيه: في المحطة الجديدة تغيّرت القاعدة. انظر إلى المفتاح الجديد، أي رمز يمر الآن؟",
+       "scene": {
+        "emoji": "⚠️",
+        "caption": "لوحة تنبيه: تغيّرت القاعدة"
+       },
+       "legend": [
+        {
+         "left": {
+          "emoji": "🪨"
+         },
+         "right": {
+          "emoji": "🚶",
+          "color": "#BFE3C8",
+          "say": "مرّ"
+         }
+        },
+        {
+         "left": {
+          "emoji": "📄"
+         },
+         "right": {
+          "emoji": "✋",
+          "color": "#F6D3A8",
+          "say": "انتظر"
+         }
+        }
+       ],
+       "options": [
+        {
+         "id": "paper",
+         "token": {
+          "emoji": "📄"
+         },
+         "say": "الورقة",
+         "reveal": "في المفتاح الجديد تنتظر الورقة."
+        },
+        {
+         "id": "stone",
+         "token": {
+          "emoji": "🪨"
+         },
+         "say": "الحجر"
+        }
+       ],
+       "answer": [
+        "stone"
+       ],
+       "hints": [
+        "انظر إلى المفتاح الجديد: أي رمز بجانب الماشي؟",
+        "في المحطة الجديدة يمر الحجر."
+       ],
+       "solution": [
+        {
+         "pick": "stone"
+        }
+       ]
+      },
+      {
+       "type": "place",
+       "say": "المحطة الجديدة: أرسل البطاقات بحسب المفتاح الجديد. إن احتاجت بطاقة إلى تصحيح فانقلها.",
+       "layout": "bins",
+       "scene": {
+        "emoji": "🔄",
+        "caption": "المحطة الجديدة"
+       },
+       "legend": [
+        {
+         "left": {
+          "emoji": "🪨"
+         },
+         "right": {
+          "emoji": "🚶",
+          "color": "#BFE3C8",
+          "say": "مرّ"
+         }
+        },
+        {
+         "left": {
+          "emoji": "📄"
+         },
+         "right": {
+          "emoji": "✋",
+          "color": "#F6D3A8",
+          "say": "انتظر"
+         }
+        }
+       ],
+       "slots": [
+        {
+         "id": "pass",
+         "label": "مرّ",
+         "color": "#BFE3C8",
+         "capacity": 4,
+         "accepts": {
+          "tags": [
+           "stone"
+          ]
+         }
+        },
+        {
+         "id": "wait",
+         "label": "انتظر",
+         "color": "#F6D3A8",
+         "capacity": 4,
+         "accepts": {
+          "tags": [
+           "paper"
+          ]
+         }
+        }
+       ],
+       "tray": [
+        {
+         "id": "s1",
+         "emoji": "🪨",
+         "color": "#E6E1D3",
+         "tags": [
+          "stone"
+         ],
+         "say": "بطاقة الحجر"
+        },
+        {
+         "id": "p1",
+         "emoji": "📄",
+         "color": "#FFF8E7",
+         "tags": [
+          "paper"
+         ],
+         "say": "بطاقة الورقة"
+        },
+        {
+         "id": "p2",
+         "emoji": "📄",
+         "color": "#FFF8E7",
+         "tags": [
+          "paper"
+         ],
+         "say": "بطاقة الورقة"
+        }
+       ],
+       "goal": {
+        "type": "allTokens"
+       },
+       "hints": [
+        "انظر إلى المفتاح الجديد قبل كل بطاقة.",
+        "الحجر إلى «مرّ»، والورقة إلى «انتظر»."
+       ],
+       "solution": [
+        {
+         "token": "s1",
+         "slot": "pass"
+        },
+        {
+         "token": "p1",
+         "slot": "wait"
+        },
+        {
+         "token": "p2",
+         "slot": "wait"
+        }
+       ]
+      }
+     ],
+     "success": "في المحطة الجديدة عبرت الأحجار وانتظرت الأوراق، كما يقول المفتاح.",
+     "fixtureStatus": "draft"
+    },
+    {
+     "id": "J10G02L05",
+     "number": 5,
+     "title": "رمزي أنا",
+     "source": "اختر رمز المرور بنفسك من رمزين وأرسل أربع بطاقات وفق مفتاحك؛ نجاح كل قرارات المجموعة بعد التصحيح.",
+     "steps": [
+      {
+       "type": "choose",
+       "say": "اختر رمز المرور بنفسك: الورقة أم الحجر؟",
+       "graded": false,
+       "options": [
+        {
+         "id": "paper",
+         "token": {
+          "emoji": "📄"
+         },
+         "say": "الورقة"
+        },
+        {
+         "id": "stone",
+         "token": {
+          "emoji": "🪨"
+         },
+         "say": "الحجر"
+        }
+       ],
+       "hints": [
+        "لا يوجد اختيار خاطئ هنا.",
+        "اختر الرمز الذي تحب أن يعبر الجسر."
+       ],
+       "solution": [
+        {
+         "pick": "paper"
+        }
+       ]
+      },
+      {
+       "type": "place",
+       "say": "لنجرّب مفتاح الورقة: الورقة تمر والحجر ينتظر. أرسل البطاقات الأربع.",
+       "layout": "bins",
+       "scene": {
+        "emoji": "🌉",
+        "caption": "جسر آمن يعبره الأصدقاء على مهل"
+       },
+       "legend": [
+        {
+         "left": {
+          "emoji": "📄"
+         },
+         "right": {
+          "emoji": "🚶",
+          "color": "#BFE3C8",
+          "say": "مرّ"
+         }
+        },
+        {
+         "left": {
+          "emoji": "🪨"
+         },
+         "right": {
+          "emoji": "✋",
+          "color": "#F6D3A8",
+          "say": "انتظر"
+         }
+        }
+       ],
+       "slots": [
+        {
+         "id": "pass",
+         "label": "مرّ",
+         "color": "#BFE3C8",
+         "capacity": 4,
+         "accepts": {
+          "tags": [
+           "paper"
+          ]
+         }
+        },
+        {
+         "id": "wait",
+         "label": "انتظر",
+         "color": "#F6D3A8",
+         "capacity": 4,
+         "accepts": {
+          "tags": [
+           "stone"
+          ]
+         }
+        }
+       ],
+       "tray": [
+        {
+         "id": "p1",
+         "emoji": "📄",
+         "color": "#FFF8E7",
+         "tags": [
+          "paper"
+         ],
+         "say": "بطاقة الورقة"
+        },
+        {
+         "id": "s1",
+         "emoji": "🪨",
+         "color": "#E6E1D3",
+         "tags": [
+          "stone"
+         ],
+         "say": "بطاقة الحجر"
+        },
+        {
+         "id": "s2",
+         "emoji": "🪨",
+         "color": "#E6E1D3",
+         "tags": [
+          "stone"
+         ],
+         "say": "بطاقة الحجر"
+        },
+        {
+         "id": "p2",
+         "emoji": "📄",
+         "color": "#FFF8E7",
+         "tags": [
+          "paper"
+         ],
+         "say": "بطاقة الورقة"
+        }
+       ],
+       "goal": {
+        "type": "allTokens"
+       },
+       "hints": [
+        "انظر إلى المفتاح قبل كل بطاقة.",
+        "الأوراق إلى «مرّ»، والأحجار إلى «انتظر»."
+       ],
+       "solution": [
+        {
+         "token": "p1",
+         "slot": "pass"
+        },
+        {
+         "token": "s1",
+         "slot": "wait"
+        },
+        {
+         "token": "s2",
+         "slot": "wait"
+        },
+        {
+         "token": "p2",
+         "slot": "pass"
+        }
+       ]
+      },
+      {
+       "type": "place",
+       "say": "والآن مفتاح الحجر: الحجر يمر والورقة تنتظر. أرسل البطاقات الأربع.",
+       "layout": "bins",
+       "scene": {
+        "emoji": "🔄",
+        "caption": "مفتاح الحجر"
+       },
+       "legend": [
+        {
+         "left": {
+          "emoji": "🪨"
+         },
+         "right": {
+          "emoji": "🚶",
+          "color": "#BFE3C8",
+          "say": "مرّ"
+         }
+        },
+        {
+         "left": {
+          "emoji": "📄"
+         },
+         "right": {
+          "emoji": "✋",
+          "color": "#F6D3A8",
+          "say": "انتظر"
+         }
+        }
+       ],
+       "slots": [
+        {
+         "id": "pass",
+         "label": "مرّ",
+         "color": "#BFE3C8",
+         "capacity": 4,
+         "accepts": {
+          "tags": [
+           "stone"
+          ]
+         }
+        },
+        {
+         "id": "wait",
+         "label": "انتظر",
+         "color": "#F6D3A8",
+         "capacity": 4,
+         "accepts": {
+          "tags": [
+           "paper"
+          ]
+         }
+        }
+       ],
+       "tray": [
+        {
+         "id": "p1",
+         "emoji": "📄",
+         "color": "#FFF8E7",
+         "tags": [
+          "paper"
+         ],
+         "say": "بطاقة الورقة"
+        },
+        {
+         "id": "s1",
+         "emoji": "🪨",
+         "color": "#E6E1D3",
+         "tags": [
+          "stone"
+         ],
+         "say": "بطاقة الحجر"
+        },
+        {
+         "id": "s2",
+         "emoji": "🪨",
+         "color": "#E6E1D3",
+         "tags": [
+          "stone"
+         ],
+         "say": "بطاقة الحجر"
+        },
+        {
+         "id": "p2",
+         "emoji": "📄",
+         "color": "#FFF8E7",
+         "tags": [
+          "paper"
+         ],
+         "say": "بطاقة الورقة"
+        }
+       ],
+       "goal": {
+        "type": "allTokens"
+       },
+       "hints": [
+        "المفتاح تغيّر؛ انظر إليه من جديد.",
+        "الأحجار إلى «مرّ»، والأوراق إلى «انتظر»."
+       ],
+       "solution": [
+        {
+         "token": "p1",
+         "slot": "wait"
+        },
+        {
+         "token": "s1",
+         "slot": "pass"
+        },
+        {
+         "token": "s2",
+         "slot": "pass"
+        },
+        {
+         "token": "p2",
+         "slot": "wait"
+        }
+       ]
+      }
+     ],
+     "success": "أُرسلت البطاقات كلها وفق المفتاحين، ورمزك عبر الجسر.",
+     "fixtureStatus": "draft",
+     "adaptation": "لا يربط المحرك الفرز بالرمز الذي يختاره الطفل، فيختار رمزه ثم يرسل البطاقات بالمفتاحين واحدًا بعد الآخر، فيكون مفتاحه أحدهما."
+    }
+   ]
+  },
+  {
+   "id": "J10G03",
+   "journeyId": "J10",
+   "number": 3,
+   "title": "رفوف الحكاية",
+   "skill": "الذاكرة التسلسلية وتنظيم الحدث",
+   "icon": "🎞️",
+   "summary": "يرتب الطفل صور الحكاية على شريط من اليمين إلى اليسار ثم يشغّله ليرى الحدث، ويعيد سماع الحكاية متى شاء.",
+   "origin": "proposed",
+   "ideaStatus": "proposed",
+   "levels": [
+    {
+     "id": "J10G03L01",
+     "number": 1,
+     "title": "بذرة ثم برعم",
+     "source": "رتّب صورتين لبذرة ثم برعم بعد مشاهدة المشهد.",
+     "steps": [
+      {
+       "type": "sequence",
+       "say": "شاهدنا بذرة صار منها برعم. رتّب الصورتين على الشريط من اليمين، ثم اضغط شغّل.",
+       "mode": "tray",
+       "length": 2,
+       "tray": [
+        {
+         "id": "sprout",
+         "emoji": "🌱",
+         "say": "برعم"
+        },
+        {
+         "id": "seed",
+         "emoji": "🌰",
+         "say": "بذرة"
+        }
+       ],
+       "goal": {
+        "orders": [
+         [
+          "seed",
+          "sprout"
+         ]
+        ]
+       },
+       "run": {
+        "label": "شغّل",
+        "actor": "🐞"
+       },
+       "hints": [
+        "ما الذي جاء أولًا: البذرة أم البرعم؟",
+        "ضع البذرة في أول الشريط من اليمين، ثم البرعم."
+       ],
+       "solution": [
+        {
+         "token": "seed",
+         "index": 0
+        },
+        {
+         "token": "sprout",
+         "index": 1
+        }
+       ]
+      }
+     ],
+     "success": "جرى الشريط: البذرة ثم البرعم.",
+     "fixtureStatus": "draft"
+    },
+    {
+     "id": "J10G03L02",
+     "number": 2,
+     "title": "غسل وتقشير وأكل",
+     "source": "رتّب ثلاث صور لغسل ثم تقشير ثم أكل ثمرة في قصة محددة.",
+     "steps": [
+      {
+       "type": "sequence",
+       "say": "اسمع الحكاية: غسلت ليلى البرتقالة، ثم قشّرتها، ثم أكلتها. رتّب الصور الثلاث ثم اضغط شغّل.",
+       "mode": "tray",
+       "length": 3,
+       "tray": [
+        {
+         "id": "peel",
+         "emoji": "🍊",
+         "say": "تقشير البرتقالة"
+        },
+        {
+         "id": "eat",
+         "emoji": "🍽️",
+         "say": "أكل البرتقالة"
+        },
+        {
+         "id": "wash",
+         "emoji": "💦",
+         "color": "#FFD8A8",
+         "say": "غسل البرتقالة"
+        }
+       ],
+       "goal": {
+        "orders": [
+         [
+          "wash",
+          "peel",
+          "eat"
+         ]
+        ]
+       },
+       "run": {
+        "label": "شغّل",
+        "actor": "🐞"
+       },
+       "hints": [
+        "ماذا فعلت ليلى أولًا بالبرتقالة؟",
+        "الغسل أولًا، ثم التقشير، ثم الأكل."
+       ],
+       "solution": [
+        {
+         "token": "wash",
+         "index": 0
+        },
+        {
+         "token": "peel",
+         "index": 1
+        },
+        {
+         "token": "eat",
+         "index": 2
+        }
+       ]
+      }
+     ],
+     "success": "جرت الحكاية: غُسلت البرتقالة، ثم قُشّرت، ثم أُكلت.",
+     "fixtureStatus": "draft"
+    },
+    {
+     "id": "J10G03L03",
+     "number": 3,
+     "title": "الصورة الوسطى",
+     "source": "اختر الصورة الوسطى المفقودة من قصة مرئية من ثلاث صور.",
+     "steps": [
+      {
+       "type": "sequence",
+       "say": "في القصة ثلاث صور، والوسطى مفقودة. اختر الصورة التي تكمل القصة ثم اضغط شغّل.",
+       "mode": "tray",
+       "length": 3,
+       "tray": [
+        {
+         "id": "hen",
+         "emoji": "🐔",
+         "say": "دجاجة"
+        },
+        {
+         "id": "hatch",
+         "emoji": "🐣",
+         "say": "بيضة تفقس"
+        },
+        {
+         "id": "duck",
+         "emoji": "🦆",
+         "say": "بطة"
+        }
+       ],
+       "goal": {
+        "orders": [
+         [
+          "egg",
+          "hatch",
+          "chick"
+         ]
+        ]
+       },
+       "run": {
+        "label": "شغّل",
+        "actor": "🐞"
+       },
+       "fixed": [
+        {
+         "index": 0,
+         "token": {
+          "id": "egg",
+          "emoji": "🥚",
+          "say": "بيضة"
+         }
+        },
+        {
+         "index": 2,
+         "token": {
+          "id": "chick",
+          "emoji": "🐥",
+          "say": "كتكوت"
+         }
+        }
+       ],
+       "hints": [
+        "ما الذي يحدث بين البيضة والكتكوت؟",
+        "الكتكوت يخرج من البيضة قبل أن يمشي."
+       ],
+       "solution": [
+        {
+         "token": "hatch",
+         "index": 1
+        }
+       ]
+      }
+     ],
+     "success": "اكتملت القصة: بيضة، ففقس، فكتكوت يمشي.",
+     "fixtureStatus": "draft"
+    },
+    {
+     "id": "J10G03L04",
+     "number": 4,
+     "title": "صورتان تبدّلتا",
+     "source": "أصلح صورتين تبدلتا في تسلسل أربع صور، ثم شغّل القصة من جديد.",
+     "steps": [
+      {
+       "type": "choose",
+       "say": "انظر إلى شريط القصة: صورتان تبدّل مكانهما. اختر الصورتين ثم اضغط زر التأكيد.",
+       "multi": true,
+       "prompt": {
+        "tokens": [
+         {
+          "id": "t1",
+          "emoji": "🌱"
+         },
+         {
+          "id": "t2",
+          "emoji": "🍎"
+         },
+         {
+          "id": "t3",
+          "emoji": "🌸"
+         },
+         {
+          "id": "t4",
+          "emoji": "🧺"
+         }
+        ]
+       },
+       "options": [
+        {
+         "id": "sprout",
+         "token": {
+          "emoji": "🌱"
+         },
+         "say": "البرعم",
+         "reveal": "البرعم في مكانه: هو بداية القصة."
+        },
+        {
+         "id": "apple",
+         "token": {
+          "emoji": "🍎"
+         },
+         "say": "التفاحة"
+        },
+        {
+         "id": "flower",
+         "token": {
+          "emoji": "🌸"
+         },
+         "say": "الزهرة"
+        },
+        {
+         "id": "basket",
+         "token": {
+          "emoji": "🧺"
+         },
+         "say": "السلة",
+         "reveal": "السلة في مكانها: هي نهاية القصة."
+        }
+       ],
+       "answer": [
+        "apple",
+        "flower"
+       ],
+       "hints": [
+        "القصة: برعم ينمو، ثم يزهر، ثم يثمر، ثم نقطف الثمر. أين انقطعت؟",
+        "الزهرة والتفاحة في غير مكانهما."
+       ],
+       "solution": [
+        {
+         "toggle": "flower"
+        },
+        {
+         "toggle": "apple"
+        },
+        {
+         "submit": true
+        }
+       ]
+      },
+      {
+       "type": "sequence",
+       "say": "أعد الصورتين إلى مكانيهما، ثم شغّل القصة من جديد.",
+       "mode": "tray",
+       "length": 4,
+       "tray": [
+        {
+         "id": "apple",
+         "emoji": "🍎",
+         "say": "تفاحة"
+        },
+        {
+         "id": "flower",
+         "emoji": "🌸",
+         "say": "زهرة"
+        }
+       ],
+       "goal": {
+        "orders": [
+         [
+          "sprout",
+          "flower",
+          "apple",
+          "basket"
+         ]
+        ]
+       },
+       "run": {
+        "label": "شغّل",
+        "actor": "🐞"
+       },
+       "fixed": [
+        {
+         "index": 0,
+         "token": {
+          "id": "sprout",
+          "emoji": "🌱",
+          "say": "برعم"
+         }
+        },
+        {
+         "index": 3,
+         "token": {
+          "id": "basket",
+          "emoji": "🧺",
+          "say": "سلة"
+         }
+        }
+       ],
+       "hints": [
+        "ماذا يظهر أولًا على الشجرة: الزهرة أم التفاحة؟",
+        "الزهرة قبل التفاحة."
+       ],
+       "solution": [
+        {
+         "token": "flower",
+         "index": 1
+        },
+        {
+         "token": "apple",
+         "index": 2
+        }
+       ]
+      }
+     ],
+     "success": "جرت القصة بترتيبها: برعم، فزهرة، فتفاحة، فسلة.",
+     "fixtureStatus": "draft",
+     "adaptation": "يبدأ شريط الإصلاح بالصورتين الثابتتين في طرفيه والصورتين المتبادلتين في الصينية، لأن الشريط لا يبدأ بصور متحركة موضوعة."
+    },
+    {
+     "id": "J10G03L05",
+     "number": 5,
+     "title": "حكايتي",
+     "source": "أنشئ حدثًا من ثلاث صور متوافقة متاح لها أكثر من تسلسل منطقي، ثم أعد بناء الشريط بعد تغطيته؛ يطابق شريطه المحفوظ.",
+     "steps": [
+      {
+       "type": "sequence",
+       "say": "اصنع حكاية من ثلاث صور عن الاستعداد للنزهة. أكثر من ترتيب يصلح، فاختر ترتيبك ثم اضغط شغّل.",
+       "mode": "tray",
+       "length": 3,
+       "tray": [
+        {
+         "id": "sock",
+         "emoji": "🧦",
+         "say": "جورب"
+        },
+        {
+         "id": "bed",
+         "emoji": "🛏️",
+         "say": "سرير"
+        },
+        {
+         "id": "shoe",
+         "emoji": "👟",
+         "say": "حذاء"
+        },
+        {
+         "id": "cap",
+         "emoji": "🧢",
+         "say": "قبعة"
+        }
+       ],
+       "goal": {
+        "orders": [
+         [
+          "sock",
+          "shoe",
+          "cap"
+         ],
+         [
+          "sock",
+          "cap",
+          "shoe"
+         ],
+         [
+          "cap",
+          "sock",
+          "shoe"
+         ]
+        ]
+       },
+       "run": {
+        "label": "شغّل",
+        "actor": "🐞"
+       },
+       "hints": [
+        "أي الصور تناسب الخروج إلى النزهة؟",
+        "الجورب قبل الحذاء، والقبعة متى شئت."
+       ],
+       "solution": [
+        {
+         "token": "sock",
+         "index": 0
+        },
+        {
+         "token": "shoe",
+         "index": 1
+        },
+        {
+         "token": "cap",
+         "index": 2
+        }
+       ]
+      },
+      {
+       "type": "sequence",
+       "say": "غطّى برق شريطك. أعد بناءه كما صنعته، ثم اضغط شغّل.",
+       "mode": "tray",
+       "length": 3,
+       "tray": [
+        {
+         "id": "sock",
+         "emoji": "🧦",
+         "say": "جورب"
+        },
+        {
+         "id": "bed",
+         "emoji": "🛏️",
+         "say": "سرير"
+        },
+        {
+         "id": "shoe",
+         "emoji": "👟",
+         "say": "حذاء"
+        },
+        {
+         "id": "cap",
+         "emoji": "🧢",
+         "say": "قبعة"
+        }
+       ],
+       "goal": {
+        "orders": [
+         [
+          "sock",
+          "shoe",
+          "cap"
+         ],
+         [
+          "sock",
+          "cap",
+          "shoe"
+         ],
+         [
+          "cap",
+          "sock",
+          "shoe"
+         ]
+        ]
+       },
+       "run": {
+        "label": "شغّل",
+        "actor": "🐞"
+       },
+       "hints": [
+        "تذكّر: بأي صورة بدأت حكايتك؟",
+        "الجورب قبل الحذاء، وضع القبعة حيث وضعتها أول مرة."
+       ],
+       "solution": [
+        {
+         "token": "sock",
+         "index": 0
+        },
+        {
+         "token": "shoe",
+         "index": 1
+        },
+        {
+         "token": "cap",
+         "index": 2
+        }
+       ]
+      }
+     ],
+     "success": "أعدت بناء حكايتك: لبست ما يلزم وخرجت إلى النزهة.",
+     "fixtureStatus": "draft",
+     "adaptation": "لا يحفظ المحرك ترتيب الطفل نفسه، فيقبل عند إعادة البناء كل ترتيب منطقي بدل مطابقة شريطه المحفوظ."
+    }
+   ]
+  },
+  {
+   "id": "J10G04",
+   "journeyId": "J10",
+   "number": 4,
+   "title": "أثر المفتاح",
+   "skill": "تتبع موضع متغير واستخدام دليل",
+   "icon": "🔑",
+   "summary": "يتتبع الطفل الصندوق الذي دخله المفتاح بينما تتبادل الصناديق أماكنها ببطء، ويعيد المشهد أو يضع علامة متى شاء.",
+   "origin": "proposed",
+   "ideaStatus": "proposed",
+   "levels": [
+    {
+     "id": "J10G04L01",
+     "number": 1,
+     "title": "أين المفتاح؟",
+     "source": "اكشف الصندوق الذي وضع فيه المفتاح دون تحريك الصناديق.",
+     "steps": [
+      {
+       "type": "tap",
+       "say": "وضعت لمعة المفتاح في الصندوق الذي عند الزهرة، ثم أغلقته. افتح الصندوق الذي فيه المفتاح.",
+       "layout": "grid",
+       "cols": 3,
+       "items": [
+        {
+         "id": "box0",
+         "start": 0,
+         "r": 0,
+         "c": 0,
+         "states": [
+          {
+           "emoji": "📦",
+           "say": "صندوق مغلق"
+          },
+          {
+           "shape": "square",
+           "color": "#E8DCC8",
+           "say": "صندوق فارغ"
+          }
+         ]
+        },
+        {
+         "id": "box1",
+         "start": 0,
+         "r": 0,
+         "c": 1,
+         "states": [
+          {
+           "emoji": "📦",
+           "say": "صندوق مغلق"
+          },
+          {
+           "emoji": "🔑",
+           "color": "#FFE5A2",
+           "say": "المفتاح"
+          }
+         ]
+        },
+        {
+         "id": "box2",
+         "start": 0,
+         "r": 0,
+         "c": 2,
+         "states": [
+          {
+           "emoji": "📦",
+           "say": "صندوق مغلق"
+          },
+          {
+           "shape": "square",
+           "color": "#E8DCC8",
+           "say": "صندوق فارغ"
+          }
+         ]
+        },
+        {
+         "id": "tree",
+         "start": 0,
+         "r": 1,
+         "c": 0,
+         "locked": true,
+         "states": [
+          {
+           "emoji": "🌳"
+          }
+         ]
+        },
+        {
+         "id": "flower",
+         "start": 0,
+         "r": 1,
+         "c": 1,
+         "locked": true,
+         "states": [
+          {
+           "emoji": "🌼"
+          }
+         ]
+        },
+        {
+         "id": "mush",
+         "start": 0,
+         "r": 1,
+         "c": 2,
+         "locked": true,
+         "states": [
+          {
+           "emoji": "🍄"
+          }
+         ]
+        }
+       ],
+       "goal": {
+        "states": {
+         "box1": 1
+        }
+       },
+       "scene": {
+        "emoji": "🔑",
+        "caption": "ثلاثة صناديق فوق شجرة وزهرة وفطر"
+       },
+       "hints": [
+        "اسمع الحكاية مرة أخرى: عند أي علامة وضعت لمعة المفتاح؟",
+        "المفتاح في الصندوق الذي فوق الزهرة."
+       ],
+       "solution": [
+        {
+         "tap": "box1"
+        }
+       ]
+      }
+     ],
+     "success": "انفتح الصندوق الذي عند الزهرة، وفيه المفتاح.",
+     "fixtureStatus": "draft",
+     "adaptation": "تُروى حركة المفتاح والصناديق بالصوت وتُعاد بزر اسمع، لأن المحرك لا يحرك الصناديق أمام الطفل."
+    },
+    {
+     "id": "J10G04L02",
+     "number": 2,
+     "title": "تبديل واحد",
+     "source": "تتبع الصندوق بعد تبادل مكانين مرة واحدة.",
+     "steps": [
+      {
+       "type": "tap",
+       "say": "المفتاح في الصندوق الذي عند الفطر، ثم تبادل صندوق الفطر وصندوق الزهرة مكانيهما ببطء. افتح صندوق المفتاح الآن.",
+       "layout": "grid",
+       "cols": 3,
+       "items": [
+        {
+         "id": "box0",
+         "start": 0,
+         "r": 0,
+         "c": 0,
+         "states": [
+          {
+           "emoji": "📦",
+           "say": "صندوق مغلق"
+          },
+          {
+           "shape": "square",
+           "color": "#E8DCC8",
+           "say": "صندوق فارغ"
+          }
+         ]
+        },
+        {
+         "id": "box1",
+         "start": 0,
+         "r": 0,
+         "c": 1,
+         "states": [
+          {
+           "emoji": "📦",
+           "say": "صندوق مغلق"
+          },
+          {
+           "emoji": "🔑",
+           "color": "#FFE5A2",
+           "say": "المفتاح"
+          }
+         ]
+        },
+        {
+         "id": "box2",
+         "start": 0,
+         "r": 0,
+         "c": 2,
+         "states": [
+          {
+           "emoji": "📦",
+           "say": "صندوق مغلق"
+          },
+          {
+           "shape": "square",
+           "color": "#E8DCC8",
+           "say": "صندوق فارغ"
+          }
+         ]
+        },
+        {
+         "id": "tree",
+         "start": 0,
+         "r": 1,
+         "c": 0,
+         "locked": true,
+         "states": [
+          {
+           "emoji": "🌳"
+          }
+         ]
+        },
+        {
+         "id": "flower",
+         "start": 0,
+         "r": 1,
+         "c": 1,
+         "locked": true,
+         "states": [
+          {
+           "emoji": "🌼"
+          }
+         ]
+        },
+        {
+         "id": "mush",
+         "start": 0,
+         "r": 1,
+         "c": 2,
+         "locked": true,
+         "states": [
+          {
+           "emoji": "🍄"
+          }
+         ]
+        }
+       ],
+       "goal": {
+        "states": {
+         "box1": 1
+        }
+       },
+       "hints": [
+        "تتبّع صندوق المفتاح: إلى أين انتقل؟",
+        "صندوق الفطر انتقل إلى مكان الزهرة."
+       ],
+       "solution": [
+        {
+         "tap": "box1"
+        }
+       ]
+      }
+     ],
+     "success": "وجدت المفتاح عند الزهرة بعد أن تبادل الصندوقان مكانيهما.",
+     "fixtureStatus": "draft",
+     "adaptation": "تُروى حركة المفتاح والصناديق بالصوت وتُعاد بزر اسمع، لأن المحرك لا يحرك الصناديق أمام الطفل."
+    },
+    {
+     "id": "J10G04L03",
+     "number": 3,
+     "title": "انتقالان",
+     "source": "تتبع انتقالين متتاليين مع خيار إيقاف المشهد.",
+     "steps": [
+      {
+       "type": "tap",
+       "say": "المفتاح في الصندوق الذي عند الشجرة، ثم تبادل صندوق الشجرة وصندوق الزهرة مكانيهما وتوقف المشهد. أين المفتاح الآن؟",
+       "layout": "grid",
+       "cols": 3,
+       "items": [
+        {
+         "id": "box0",
+         "start": 0,
+         "r": 0,
+         "c": 0,
+         "states": [
+          {
+           "emoji": "📦",
+           "say": "صندوق مغلق"
+          },
+          {
+           "shape": "square",
+           "color": "#E8DCC8",
+           "say": "صندوق فارغ"
+          }
+         ]
+        },
+        {
+         "id": "box1",
+         "start": 0,
+         "r": 0,
+         "c": 1,
+         "states": [
+          {
+           "emoji": "📦",
+           "say": "صندوق مغلق"
+          },
+          {
+           "emoji": "🔑",
+           "color": "#FFE5A2",
+           "say": "المفتاح"
+          }
+         ]
+        },
+        {
+         "id": "box2",
+         "start": 0,
+         "r": 0,
+         "c": 2,
+         "states": [
+          {
+           "emoji": "📦",
+           "say": "صندوق مغلق"
+          },
+          {
+           "shape": "square",
+           "color": "#E8DCC8",
+           "say": "صندوق فارغ"
+          }
+         ]
+        },
+        {
+         "id": "tree",
+         "start": 0,
+         "r": 1,
+         "c": 0,
+         "locked": true,
+         "states": [
+          {
+           "emoji": "🌳"
+          }
+         ]
+        },
+        {
+         "id": "flower",
+         "start": 0,
+         "r": 1,
+         "c": 1,
+         "locked": true,
+         "states": [
+          {
+           "emoji": "🌼"
+          }
+         ]
+        },
+        {
+         "id": "mush",
+         "start": 0,
+         "r": 1,
+         "c": 2,
+         "locked": true,
+         "states": [
+          {
+           "emoji": "🍄"
+          }
+         ]
+        }
+       ],
+       "goal": {
+        "states": {
+         "box1": 1
+        }
+       },
+       "hints": [
+        "تتبّع صندوق المفتاح في هذه الحركة وحدها.",
+        "صندوق الشجرة انتقل إلى مكان الزهرة."
+       ],
+       "solution": [
+        {
+         "tap": "box1"
+        }
+       ]
+      },
+      {
+       "type": "tap",
+       "say": "تابع المشهد: تبادل صندوق الزهرة وصندوق الفطر مكانيهما. أين المفتاح الآن؟",
+       "layout": "grid",
+       "cols": 3,
+       "items": [
+        {
+         "id": "box0",
+         "start": 0,
+         "r": 0,
+         "c": 0,
+         "states": [
+          {
+           "emoji": "📦",
+           "say": "صندوق مغلق"
+          },
+          {
+           "shape": "square",
+           "color": "#E8DCC8",
+           "say": "صندوق فارغ"
+          }
+         ]
+        },
+        {
+         "id": "box1",
+         "start": 0,
+         "r": 0,
+         "c": 1,
+         "states": [
+          {
+           "emoji": "📦",
+           "say": "صندوق مغلق"
+          },
+          {
+           "shape": "square",
+           "color": "#E8DCC8",
+           "say": "صندوق فارغ"
+          }
+         ]
+        },
+        {
+         "id": "box2",
+         "start": 0,
+         "r": 0,
+         "c": 2,
+         "states": [
+          {
+           "emoji": "📦",
+           "say": "صندوق مغلق"
+          },
+          {
+           "emoji": "🔑",
+           "color": "#FFE5A2",
+           "say": "المفتاح"
+          }
+         ]
+        },
+        {
+         "id": "tree",
+         "start": 0,
+         "r": 1,
+         "c": 0,
+         "locked": true,
+         "states": [
+          {
+           "emoji": "🌳"
+          }
+         ]
+        },
+        {
+         "id": "flower",
+         "start": 0,
+         "r": 1,
+         "c": 1,
+         "locked": true,
+         "states": [
+          {
+           "emoji": "🌼"
+          }
+         ]
+        },
+        {
+         "id": "mush",
+         "start": 0,
+         "r": 1,
+         "c": 2,
+         "locked": true,
+         "states": [
+          {
+           "emoji": "🍄"
+          }
+         ]
+        }
+       ],
+       "goal": {
+        "states": {
+         "box2": 1
+        }
+       },
+       "hints": [
+        "كان المفتاح عند الزهرة. إلى أين ذهب صندوقه الآن؟",
+        "صندوق الزهرة انتقل إلى مكان الفطر."
+       ],
+       "solution": [
+        {
+         "tap": "box2"
+        }
+       ]
+      }
+     ],
+     "success": "تتبعت المفتاح في حركتين حتى وجدته عند الفطر.",
+     "fixtureStatus": "draft",
+     "adaptation": "تُروى حركة المفتاح والصناديق بالصوت وتُعاد بزر اسمع، لأن المحرك لا يحرك الصناديق أمام الطفل."
+    },
+    {
+     "id": "J10G04L04",
+     "number": 4,
+     "title": "ملصق للتتبع",
+     "source": "استعن بملصق يختاره الطفل لتتبع صندوق وسط ثلاثة متشابهة؛ اكشف المفتاح بعد تبديلين.",
+     "steps": [
+      {
+       "type": "place",
+       "say": "المفتاح في الصندوق الذي عند الفطر، والصناديق متشابهة. اختر ملصقًا يعجبك وضعه على صندوق المفتاح.",
+       "layout": "grid",
+       "board": {
+        "rows": 2,
+        "cols": 3,
+        "axis": "none",
+        "cells": [
+         {
+          "r": 0,
+          "c": 0,
+          "token": {
+           "emoji": "📦"
+          }
+         },
+         {
+          "r": 0,
+          "c": 1,
+          "token": {
+           "emoji": "📦"
+          }
+         },
+         {
+          "r": 0,
+          "c": 2,
+          "color": "#FFE5A2",
+          "token": {
+           "emoji": "🔑"
+          }
+         },
+         {
+          "r": 1,
+          "c": 0,
+          "token": {
+           "emoji": "🌳"
+          }
+         },
+         {
+          "r": 1,
+          "c": 1,
+          "token": {
+           "emoji": "🌼"
+          }
+         },
+         {
+          "r": 1,
+          "c": 2,
+          "token": {
+           "emoji": "🍄"
+          }
+         }
+        ]
+       },
+       "slots": [
+        {
+         "id": "s0",
+         "r": 0,
+         "c": 0,
+         "required": false,
+         "accepts": {
+          "tags": [
+           "keybox"
+          ]
+         }
+        },
+        {
+         "id": "s1",
+         "r": 0,
+         "c": 1,
+         "required": false,
+         "accepts": {
+          "tags": [
+           "keybox"
+          ]
+         }
+        },
+        {
+         "id": "s2",
+         "r": 0,
+         "c": 2,
+         "accepts": {
+          "tags": [
+           "sticker"
+          ]
+         }
+        }
+       ],
+       "tray": [
+        {
+         "id": "star",
+         "emoji": "⭐",
+         "tags": [
+          "sticker"
+         ],
+         "say": "ملصق نجمة"
+        },
+        {
+         "id": "heart",
+         "emoji": "❤️",
+         "tags": [
+          "sticker"
+         ],
+         "say": "ملصق قلب"
+        },
+        {
+         "id": "moon",
+         "emoji": "🌙",
+         "tags": [
+          "sticker"
+         ],
+         "say": "ملصق قمر"
+        }
+       ],
+       "goal": {
+        "type": "allSlots"
+       },
+       "hints": [
+        "انظر: فوق أي صندوق يظهر المفتاح؟",
+        "ضع أي ملصق على الصندوق الذي عند الفطر."
+       ],
+       "solution": [
+        {
+         "token": "star",
+         "slot": "s2"
+        }
+       ]
+      },
+      {
+       "type": "tap",
+       "say": "تبادلت الصناديق مرتين ببطء. ابحث عن صندوقك الذي عليه الملصق، وافتحه.",
+       "layout": "grid",
+       "cols": 3,
+       "items": [
+        {
+         "id": "box0",
+         "start": 0,
+         "r": 0,
+         "c": 0,
+         "states": [
+          {
+           "emoji": "📦",
+           "color": "#FFC94D",
+           "say": "صندوق عليه ملصقك"
+          },
+          {
+           "emoji": "🔑",
+           "color": "#FFE5A2",
+           "say": "المفتاح"
+          }
+         ]
+        },
+        {
+         "id": "box1",
+         "start": 0,
+         "r": 0,
+         "c": 1,
+         "states": [
+          {
+           "emoji": "📦",
+           "say": "صندوق مغلق"
+          },
+          {
+           "shape": "square",
+           "color": "#E8DCC8",
+           "say": "صندوق فارغ"
+          }
+         ]
+        },
+        {
+         "id": "box2",
+         "start": 0,
+         "r": 0,
+         "c": 2,
+         "states": [
+          {
+           "emoji": "📦",
+           "say": "صندوق مغلق"
+          },
+          {
+           "shape": "square",
+           "color": "#E8DCC8",
+           "say": "صندوق فارغ"
+          }
+         ]
+        },
+        {
+         "id": "tree",
+         "start": 0,
+         "r": 1,
+         "c": 0,
+         "locked": true,
+         "states": [
+          {
+           "emoji": "🌳"
+          }
+         ]
+        },
+        {
+         "id": "flower",
+         "start": 0,
+         "r": 1,
+         "c": 1,
+         "locked": true,
+         "states": [
+          {
+           "emoji": "🌼"
+          }
+         ]
+        },
+        {
+         "id": "mush",
+         "start": 0,
+         "r": 1,
+         "c": 2,
+         "locked": true,
+         "states": [
+          {
+           "emoji": "🍄"
+          }
+         ]
+        }
+       ],
+       "goal": {
+        "states": {
+         "box0": 1
+        }
+       },
+       "hints": [
+        "ابحث عن الصندوق الذي عليه علامة ملصقك.",
+        "الملصق انتقل مع صندوقه إلى عند الشجرة."
+       ],
+       "solution": [
+        {
+         "tap": "box0"
+        }
+       ]
+      }
+     ],
+     "success": "وجدت المفتاح بفضل ملصقك بعد تبديلين.",
+     "fixtureStatus": "draft",
+     "adaptation": "يظهر الملصق في خطوة التتبع علامة ذهبية موحدة، لأن المحرك لا ينقل الملصق الذي اختاره الطفل بين الخطوتين ولا يحرك الصناديق أمامه."
+    },
+    {
+     "id": "J10G04L05",
+     "number": 5,
+     "title": "وسيلتي للتذكر",
+     "source": "اختر وسيلة تذكّر (ملصق أو إعادة المشهد) لتتبع المفتاح في ثلاث حركات؛ ينجح العثور عليه ولا يُقاس الزمن.",
+     "steps": [
+      {
+       "type": "choose",
+       "say": "ستتحرك الصناديق ثلاث حركات. أي وسيلة تساعدك على التذكر: ملصق أم إعادة المشهد؟",
+       "graded": false,
+       "options": [
+        {
+         "id": "sticker",
+         "token": {
+          "emoji": "🏷️"
+         },
+         "say": "ملصق"
+        },
+        {
+         "id": "replay",
+         "token": {
+          "emoji": "🔁"
+         },
+         "say": "إعادة المشهد"
+        }
+       ],
+       "hints": [
+        "لا يوجد اختيار خاطئ هنا.",
+        "اختر الوسيلة التي تريحك."
+       ],
+       "solution": [
+        {
+         "pick": "sticker"
+        }
+       ]
+      },
+      {
+       "type": "tap",
+       "say": "كان المفتاح عند الشجرة، ثم تبادلت الصناديق: الشجرة مع الزهرة، فالزهرة مع الفطر، فالشجرة مع الزهرة. أعد المشهد بزر اسمع متى شئت.",
+       "layout": "grid",
+       "cols": 3,
+       "items": [
+        {
+         "id": "box0",
+         "start": 0,
+         "r": 0,
+         "c": 0,
+         "states": [
+          {
+           "emoji": "📦",
+           "say": "صندوق مغلق"
+          },
+          {
+           "shape": "square",
+           "color": "#E8DCC8",
+           "say": "صندوق فارغ"
+          }
+         ]
+        },
+        {
+         "id": "box1",
+         "start": 0,
+         "r": 0,
+         "c": 1,
+         "states": [
+          {
+           "emoji": "📦",
+           "say": "صندوق مغلق"
+          },
+          {
+           "shape": "square",
+           "color": "#E8DCC8",
+           "say": "صندوق فارغ"
+          }
+         ]
+        },
+        {
+         "id": "box2",
+         "start": 0,
+         "r": 0,
+         "c": 2,
+         "states": [
+          {
+           "emoji": "📦",
+           "color": "#FFC94D",
+           "say": "صندوق عليه ملصقك"
+          },
+          {
+           "emoji": "🔑",
+           "color": "#FFE5A2",
+           "say": "المفتاح"
+          }
+         ]
+        },
+        {
+         "id": "tree",
+         "start": 0,
+         "r": 1,
+         "c": 0,
+         "locked": true,
+         "states": [
+          {
+           "emoji": "🌳"
+          }
+         ]
+        },
+        {
+         "id": "flower",
+         "start": 0,
+         "r": 1,
+         "c": 1,
+         "locked": true,
+         "states": [
+          {
+           "emoji": "🌼"
+          }
+         ]
+        },
+        {
+         "id": "mush",
+         "start": 0,
+         "r": 1,
+         "c": 2,
+         "locked": true,
+         "states": [
+          {
+           "emoji": "🍄"
+          }
+         ]
+        }
+       ],
+       "goal": {
+        "states": {
+         "box2": 1
+        }
+       },
+       "hints": [
+        "اتبع المفتاح حركة بعد حركة، أو ابحث عن ملصقك.",
+        "في الحركة الأخيرة لم يتحرك صندوق المفتاح؛ إنه عند الفطر."
+       ],
+       "solution": [
+        {
+         "tap": "box2"
+        }
+       ]
+      }
+     ],
+     "success": "وجدت المفتاح عند الفطر بعد ثلاث حركات، على مهلك.",
+     "fixtureStatus": "draft",
+     "adaptation": "تتاح الوسيلتان معًا في خطوة التتبع (علامة الملصق وإعادة المشهد بزر اسمع)، لأن المحرك لا يغيّر الخطوة بحسب اختيار الطفل."
+    }
+   ]
+  },
+  {
+   "id": "J10G05",
+   "journeyId": "J10",
+   "number": 5,
+   "title": "حديقة القاعدتين",
+   "skill": "المرونة الذهنية وتحويل الانتباه",
+   "icon": "🔀",
+   "summary": "يفرز الطفل بطاقات تجمع شكلًا ولونًا في سلتين، وتتغير علامة القاعدة بوضوح فيعيد الفرز بالقاعدة الجديدة.",
+   "origin": "proposed",
+   "ideaStatus": "proposed",
+   "levels": [
+    {
+     "id": "J10G05L01",
+     "number": 1,
+     "title": "حسب الشكل",
+     "source": "فرز أربع بطاقات بحسب الشكل إلى سلتين.",
+     "steps": [
+      {
+       "type": "place",
+       "say": "علامة القاعدة: الشكل. ضع الدوائر في السلة الخضراء، والمربعات في السلة البنية.",
+       "layout": "bins",
+       "scene": {
+        "emoji": "📐",
+        "caption": "علامة القاعدة: الشكل"
+       },
+       "legend": [
+        {
+         "left": {
+          "shape": "circle",
+          "color": "#B0B0B0"
+         },
+         "right": {
+          "emoji": "🧺",
+          "color": "#C9E7B5",
+          "say": "السلة الخضراء"
+         }
+        },
+        {
+         "left": {
+          "shape": "square",
+          "color": "#B0B0B0"
+         },
+         "right": {
+          "emoji": "🧺",
+          "color": "#E8C9A0",
+          "say": "السلة البنية"
+         }
+        }
+       ],
+       "slots": [
+        {
+         "id": "green",
+         "label": "السلة الخضراء",
+         "color": "#C9E7B5",
+         "capacity": 6,
+         "accepts": {
+          "tags": [
+           "circle"
+          ]
+         }
+        },
+        {
+         "id": "brown",
+         "label": "السلة البنية",
+         "color": "#E8C9A0",
+         "capacity": 6,
+         "accepts": {
+          "tags": [
+           "square"
+          ]
+         }
+        }
+       ],
+       "tray": [
+        {
+         "id": "yc",
+         "emoji": "🟡",
+         "tags": [
+          "circle",
+          "yellow"
+         ],
+         "say": "دائرة صفراء"
+        },
+        {
+         "id": "bs",
+         "emoji": "🟦",
+         "tags": [
+          "square",
+          "blue"
+         ],
+         "say": "مربع أزرق"
+        },
+        {
+         "id": "bc",
+         "emoji": "🔵",
+         "tags": [
+          "circle",
+          "blue"
+         ],
+         "say": "دائرة زرقاء"
+        },
+        {
+         "id": "ys",
+         "emoji": "🟨",
+         "tags": [
+          "square",
+          "yellow"
+         ],
+         "say": "مربع أصفر"
+        }
+       ],
+       "goal": {
+        "type": "allTokens"
+       },
+       "hints": [
+        "انظر إلى شكل كل بطاقة: دائرة أم مربع؟",
+        "اللون لا يهم الآن؛ الدوائر معًا والمربعات معًا."
+       ],
+       "solution": [
+        {
+         "token": "yc",
+         "slot": "green"
+        },
+        {
+         "token": "bs",
+         "slot": "brown"
+        },
+        {
+         "token": "bc",
+         "slot": "green"
+        },
+        {
+         "token": "ys",
+         "slot": "brown"
+        }
+       ]
+      }
+     ],
+     "success": "صارت الدوائر في السلة الخضراء والمربعات في السلة البنية.",
+     "fixtureStatus": "draft"
+    },
+    {
+     "id": "J10G05L02",
+     "number": 2,
+     "title": "حسب اللون",
+     "source": "فرز البطاقات نفسها بحسب النقش إلى سلتين مختلفتين.",
+     "steps": [
+      {
+       "type": "place",
+       "say": "علامة القاعدة: اللون. ضع الأصفر في السلة الخضراء، والأزرق في السلة البنية.",
+       "layout": "bins",
+       "scene": {
+        "emoji": "🎨",
+        "caption": "علامة القاعدة: اللون"
+       },
+       "legend": [
+        {
+         "left": {
+          "shape": "drop",
+          "color": "#F2C94C"
+         },
+         "right": {
+          "emoji": "🧺",
+          "color": "#C9E7B5",
+          "say": "السلة الخضراء"
+         }
+        },
+        {
+         "left": {
+          "shape": "drop",
+          "color": "#4C9FD8"
+         },
+         "right": {
+          "emoji": "🧺",
+          "color": "#E8C9A0",
+          "say": "السلة البنية"
+         }
+        }
+       ],
+       "slots": [
+        {
+         "id": "green",
+         "label": "السلة الخضراء",
+         "color": "#C9E7B5",
+         "capacity": 6,
+         "accepts": {
+          "tags": [
+           "yellow"
+          ]
+         }
+        },
+        {
+         "id": "brown",
+         "label": "السلة البنية",
+         "color": "#E8C9A0",
+         "capacity": 6,
+         "accepts": {
+          "tags": [
+           "blue"
+          ]
+         }
+        }
+       ],
+       "tray": [
+        {
+         "id": "yc",
+         "emoji": "🟡",
+         "tags": [
+          "circle",
+          "yellow"
+         ],
+         "say": "دائرة صفراء"
+        },
+        {
+         "id": "bs",
+         "emoji": "🟦",
+         "tags": [
+          "square",
+          "blue"
+         ],
+         "say": "مربع أزرق"
+        },
+        {
+         "id": "bc",
+         "emoji": "🔵",
+         "tags": [
+          "circle",
+          "blue"
+         ],
+         "say": "دائرة زرقاء"
+        },
+        {
+         "id": "ys",
+         "emoji": "🟨",
+         "tags": [
+          "square",
+          "yellow"
+         ],
+         "say": "مربع أصفر"
+        }
+       ],
+       "goal": {
+        "type": "allTokens"
+       },
+       "hints": [
+        "انظر إلى لون كل بطاقة: أصفر أم أزرق؟",
+        "الشكل لا يهم الآن؛ الأصفر معًا والأزرق معًا."
+       ],
+       "solution": [
+        {
+         "token": "yc",
+         "slot": "green"
+        },
+        {
+         "token": "bs",
+         "slot": "brown"
+        },
+        {
+         "token": "bc",
+         "slot": "brown"
+        },
+        {
+         "token": "ys",
+         "slot": "green"
+        }
+       ]
+      }
+     ],
+     "success": "البطاقات نفسها صارت مفروزة باللون: الأصفر معًا والأزرق معًا.",
+     "fixtureStatus": "draft",
+     "adaptation": "يُستعمل اللون بدل النقش لأن البطاقات في المحرك تُرسم بشكل ولون فقط."
+    },
+    {
+     "id": "J10G05L03",
+     "number": 3,
+     "title": "انقل ما يلزم",
+     "source": "بعد إعلان القاعدة الجديدة، انقل البطاقات التي تحتاج تغييرًا فقط.",
+     "steps": [
+      {
+       "type": "tap",
+       "say": "القاعدة الآن اللون، ولون سلة كل بطاقة يظهر خلفها. المس فقط البطاقات التي تحتاج أن تنتقل إلى السلة الأخرى.",
+       "layout": "row",
+       "cols": 4,
+       "scene": {
+        "emoji": "🎨",
+        "caption": "علامة القاعدة: اللون"
+       },
+       "legend": [
+        {
+         "left": {
+          "shape": "drop",
+          "color": "#F2C94C"
+         },
+         "right": {
+          "emoji": "🧺",
+          "color": "#C9E7B5",
+          "say": "السلة الخضراء"
+         }
+        },
+        {
+         "left": {
+          "shape": "drop",
+          "color": "#4C9FD8"
+         },
+         "right": {
+          "emoji": "🧺",
+          "color": "#E8C9A0",
+          "say": "السلة البنية"
+         }
+        }
+       ],
+       "items": [
+        {
+         "id": "yc",
+         "start": 0,
+         "states": [
+          {
+           "emoji": "🟡",
+           "color": "#C9E7B5",
+           "say": "في السلة الخضراء"
+          },
+          {
+           "emoji": "🟡",
+           "color": "#E8C9A0",
+           "say": "في السلة البنية"
+          }
+         ]
+        },
+        {
+         "id": "bc",
+         "start": 0,
+         "states": [
+          {
+           "emoji": "🔵",
+           "color": "#C9E7B5",
+           "say": "في السلة الخضراء"
+          },
+          {
+           "emoji": "🔵",
+           "color": "#E8C9A0",
+           "say": "في السلة البنية"
+          }
+         ]
+        },
+        {
+         "id": "ys",
+         "start": 1,
+         "states": [
+          {
+           "emoji": "🟨",
+           "color": "#C9E7B5",
+           "say": "في السلة الخضراء"
+          },
+          {
+           "emoji": "🟨",
+           "color": "#E8C9A0",
+           "say": "في السلة البنية"
+          }
+         ]
+        },
+        {
+         "id": "bs",
+         "start": 1,
+         "states": [
+          {
+           "emoji": "🟦",
+           "color": "#C9E7B5",
+           "say": "في السلة الخضراء"
+          },
+          {
+           "emoji": "🟦",
+           "color": "#E8C9A0",
+           "say": "في السلة البنية"
+          }
+         ]
+        }
+       ],
+       "goal": {
+        "states": {
+         "yc": 0,
+         "bc": 1,
+         "ys": 0,
+         "bs": 1
+        }
+       },
+       "hints": [
+        "قارن لون كل بطاقة بسلتها في المفتاح.",
+        "الدائرة الزرقاء والمربع الأصفر في السلة غير المناسبة؛ المسهما."
+       ],
+       "solution": [
+        {
+         "tap": "bc"
+        },
+        {
+         "tap": "ys"
+        }
+       ]
+      }
+     ],
+     "success": "انتقلت بطاقتان فقط، وصار الأصفر في السلة الخضراء والأزرق في السلة البنية.",
+     "fixtureStatus": "draft",
+     "adaptation": "يظهر لون السلة خلف البطاقة واللمسة تنقلها إلى السلة الأخرى، لأن خطوة الفرز لا تبدأ ببطاقات موضوعة في السلال؛ ويُستعمل اللون بدل النقش."
+    },
+    {
+     "id": "J10G05L04",
+     "number": 4,
+     "title": "محطتان",
+     "source": "اتبع قاعدة كل محطة: شكل في الأولى ونقش في الثانية، مع مفتاح دائم.",
+     "steps": [
+      {
+       "type": "place",
+       "say": "المحطة الأولى: قاعدة الشكل. افرز البطاقات، والمفتاح أمامك دائمًا.",
+       "layout": "bins",
+       "scene": {
+        "emoji": "📐",
+        "caption": "علامة القاعدة: الشكل"
+       },
+       "legend": [
+        {
+         "left": {
+          "shape": "circle",
+          "color": "#B0B0B0"
+         },
+         "right": {
+          "emoji": "🧺",
+          "color": "#C9E7B5",
+          "say": "السلة الخضراء"
+         }
+        },
+        {
+         "left": {
+          "shape": "square",
+          "color": "#B0B0B0"
+         },
+         "right": {
+          "emoji": "🧺",
+          "color": "#E8C9A0",
+          "say": "السلة البنية"
+         }
+        }
+       ],
+       "slots": [
+        {
+         "id": "green",
+         "label": "السلة الخضراء",
+         "color": "#C9E7B5",
+         "capacity": 6,
+         "accepts": {
+          "tags": [
+           "circle"
+          ]
+         }
+        },
+        {
+         "id": "brown",
+         "label": "السلة البنية",
+         "color": "#E8C9A0",
+         "capacity": 6,
+         "accepts": {
+          "tags": [
+           "square"
+          ]
+         }
+        }
+       ],
+       "tray": [
+        {
+         "id": "yc",
+         "emoji": "🟡",
+         "tags": [
+          "circle",
+          "yellow"
+         ],
+         "say": "دائرة صفراء"
+        },
+        {
+         "id": "bs",
+         "emoji": "🟦",
+         "tags": [
+          "square",
+          "blue"
+         ],
+         "say": "مربع أزرق"
+        },
+        {
+         "id": "bc",
+         "emoji": "🔵",
+         "tags": [
+          "circle",
+          "blue"
+         ],
+         "say": "دائرة زرقاء"
+        },
+        {
+         "id": "ys",
+         "emoji": "🟨",
+         "tags": [
+          "square",
+          "yellow"
+         ],
+         "say": "مربع أصفر"
+        },
+        {
+         "id": "yc2",
+         "emoji": "🟡",
+         "tags": [
+          "circle",
+          "yellow"
+         ],
+         "say": "دائرة صفراء"
+        },
+        {
+         "id": "bs2",
+         "emoji": "🟦",
+         "tags": [
+          "square",
+          "blue"
+         ],
+         "say": "مربع أزرق"
+        }
+       ],
+       "goal": {
+        "type": "allTokens"
+       },
+       "hints": [
+        "انظر إلى علامة القاعدة ثم إلى شكل كل بطاقة.",
+        "الدوائر إلى الخضراء، والمربعات إلى البنية."
+       ],
+       "solution": [
+        {
+         "token": "yc",
+         "slot": "green"
+        },
+        {
+         "token": "bs",
+         "slot": "brown"
+        },
+        {
+         "token": "bc",
+         "slot": "green"
+        },
+        {
+         "token": "ys",
+         "slot": "brown"
+        },
+        {
+         "token": "yc2",
+         "slot": "green"
+        },
+        {
+         "token": "bs2",
+         "slot": "brown"
+        }
+       ]
+      },
+      {
+       "type": "place",
+       "say": "المحطة الثانية: قاعدة اللون. افرز البطاقات نفسها من جديد.",
+       "layout": "bins",
+       "scene": {
+        "emoji": "🎨",
+        "caption": "علامة القاعدة: اللون"
+       },
+       "legend": [
+        {
+         "left": {
+          "shape": "drop",
+          "color": "#F2C94C"
+         },
+         "right": {
+          "emoji": "🧺",
+          "color": "#C9E7B5",
+          "say": "السلة الخضراء"
+         }
+        },
+        {
+         "left": {
+          "shape": "drop",
+          "color": "#4C9FD8"
+         },
+         "right": {
+          "emoji": "🧺",
+          "color": "#E8C9A0",
+          "say": "السلة البنية"
+         }
+        }
+       ],
+       "slots": [
+        {
+         "id": "green",
+         "label": "السلة الخضراء",
+         "color": "#C9E7B5",
+         "capacity": 6,
+         "accepts": {
+          "tags": [
+           "yellow"
+          ]
+         }
+        },
+        {
+         "id": "brown",
+         "label": "السلة البنية",
+         "color": "#E8C9A0",
+         "capacity": 6,
+         "accepts": {
+          "tags": [
+           "blue"
+          ]
+         }
+        }
+       ],
+       "tray": [
+        {
+         "id": "yc",
+         "emoji": "🟡",
+         "tags": [
+          "circle",
+          "yellow"
+         ],
+         "say": "دائرة صفراء"
+        },
+        {
+         "id": "bs",
+         "emoji": "🟦",
+         "tags": [
+          "square",
+          "blue"
+         ],
+         "say": "مربع أزرق"
+        },
+        {
+         "id": "bc",
+         "emoji": "🔵",
+         "tags": [
+          "circle",
+          "blue"
+         ],
+         "say": "دائرة زرقاء"
+        },
+        {
+         "id": "ys",
+         "emoji": "🟨",
+         "tags": [
+          "square",
+          "yellow"
+         ],
+         "say": "مربع أصفر"
+        },
+        {
+         "id": "yc2",
+         "emoji": "🟡",
+         "tags": [
+          "circle",
+          "yellow"
+         ],
+         "say": "دائرة صفراء"
+        },
+        {
+         "id": "bs2",
+         "emoji": "🟦",
+         "tags": [
+          "square",
+          "blue"
+         ],
+         "say": "مربع أزرق"
+        }
+       ],
+       "goal": {
+        "type": "allTokens"
+       },
+       "hints": [
+        "العلامة تغيّرت؛ انظر إلى لون كل بطاقة الآن.",
+        "الأصفر إلى الخضراء، والأزرق إلى البنية."
+       ],
+       "solution": [
+        {
+         "token": "yc",
+         "slot": "green"
+        },
+        {
+         "token": "bs",
+         "slot": "brown"
+        },
+        {
+         "token": "bc",
+         "slot": "brown"
+        },
+        {
+         "token": "ys",
+         "slot": "green"
+        },
+        {
+         "token": "yc2",
+         "slot": "green"
+        },
+        {
+         "token": "bs2",
+         "slot": "brown"
+        }
+       ]
+      }
+     ],
+     "success": "اتبعت قاعدة كل محطة: بالشكل في الأولى، وباللون في الثانية.",
+     "fixtureStatus": "draft",
+     "adaptation": "يُستعمل اللون بدل النقش لأن البطاقات في المحرك تُرسم بشكل ولون فقط."
+    },
+    {
+     "id": "J10G05L05",
+     "number": 5,
+     "title": "قاعدتي ثم الأخرى",
+     "source": "اختر معيار فرز من اثنين، واصنع تصنيفًا صحيحًا ثم أعد الفرز بالمعيار الآخر؛ تُحفظ الصورتان.",
+     "steps": [
+      {
+       "type": "place",
+       "say": "اختر قاعدة بنفسك: الشكل أو اللون، وافرز البطاقات الأربع بها. المفتاح يذكّرك بالقاعدتين.",
+       "layout": "bins",
+       "legend": [
+        {
+         "left": {
+          "shape": "circle",
+          "color": "#B0B0B0"
+         },
+         "right": {
+          "emoji": "🧺",
+          "color": "#C9E7B5",
+          "say": "السلة الخضراء"
+         }
+        },
+        {
+         "left": {
+          "shape": "square",
+          "color": "#B0B0B0"
+         },
+         "right": {
+          "emoji": "🧺",
+          "color": "#E8C9A0",
+          "say": "السلة البنية"
+         }
+        },
+        {
+         "left": {
+          "shape": "drop",
+          "color": "#F2C94C"
+         },
+         "right": {
+          "emoji": "🧺",
+          "color": "#C9E7B5",
+          "say": "السلة الخضراء"
+         }
+        },
+        {
+         "left": {
+          "shape": "drop",
+          "color": "#4C9FD8"
+         },
+         "right": {
+          "emoji": "🧺",
+          "color": "#E8C9A0",
+          "say": "السلة البنية"
+         }
+        }
+       ],
+       "slots": [
+        {
+         "id": "green",
+         "label": "السلة الخضراء",
+         "color": "#C9E7B5",
+         "capacity": 2,
+         "accepts": {
+          "anyTags": [
+           "circle",
+           "yellow"
+          ]
+         },
+         "fillTo": 2
+        },
+        {
+         "id": "brown",
+         "label": "السلة البنية",
+         "color": "#E8C9A0",
+         "capacity": 2,
+         "accepts": {
+          "anyTags": [
+           "square",
+           "blue"
+          ]
+         },
+         "fillTo": 2
+        }
+       ],
+       "tray": [
+        {
+         "id": "yc",
+         "emoji": "🟡",
+         "tags": [
+          "circle",
+          "yellow"
+         ],
+         "say": "دائرة صفراء"
+        },
+        {
+         "id": "bc",
+         "emoji": "🔵",
+         "tags": [
+          "circle",
+          "blue"
+         ],
+         "say": "دائرة زرقاء"
+        },
+        {
+         "id": "ys",
+         "emoji": "🟨",
+         "tags": [
+          "square",
+          "yellow"
+         ],
+         "say": "مربع أصفر"
+        },
+        {
+         "id": "bs",
+         "emoji": "🟦",
+         "tags": [
+          "square",
+          "blue"
+         ],
+         "say": "مربع أزرق"
+        }
+       ],
+       "goal": {
+        "type": "allSlots"
+       },
+       "hints": [
+        "اختر قاعدة واحدة واتبعها في كل البطاقات.",
+        "بالشكل: الدوائر في الخضراء. باللون: الأصفر في الخضراء."
+       ],
+       "solution": [
+        {
+         "token": "yc",
+         "slot": "green"
+        },
+        {
+         "token": "bc",
+         "slot": "green"
+        },
+        {
+         "token": "ys",
+         "slot": "brown"
+        },
+        {
+         "token": "bs",
+         "slot": "brown"
+        }
+       ]
+      },
+      {
+       "type": "place",
+       "say": "احفظ صورة فرزك في ذاكرتك، ثم أعد فرز البطاقات بالقاعدة الأخرى.",
+       "layout": "bins",
+       "legend": [
+        {
+         "left": {
+          "shape": "circle",
+          "color": "#B0B0B0"
+         },
+         "right": {
+          "emoji": "🧺",
+          "color": "#C9E7B5",
+          "say": "السلة الخضراء"
+         }
+        },
+        {
+         "left": {
+          "shape": "square",
+          "color": "#B0B0B0"
+         },
+         "right": {
+          "emoji": "🧺",
+          "color": "#E8C9A0",
+          "say": "السلة البنية"
+         }
+        },
+        {
+         "left": {
+          "shape": "drop",
+          "color": "#F2C94C"
+         },
+         "right": {
+          "emoji": "🧺",
+          "color": "#C9E7B5",
+          "say": "السلة الخضراء"
+         }
+        },
+        {
+         "left": {
+          "shape": "drop",
+          "color": "#4C9FD8"
+         },
+         "right": {
+          "emoji": "🧺",
+          "color": "#E8C9A0",
+          "say": "السلة البنية"
+         }
+        }
+       ],
+       "slots": [
+        {
+         "id": "green",
+         "label": "السلة الخضراء",
+         "color": "#C9E7B5",
+         "capacity": 2,
+         "accepts": {
+          "anyTags": [
+           "circle",
+           "yellow"
+          ]
+         },
+         "fillTo": 2
+        },
+        {
+         "id": "brown",
+         "label": "السلة البنية",
+         "color": "#E8C9A0",
+         "capacity": 2,
+         "accepts": {
+          "anyTags": [
+           "square",
+           "blue"
+          ]
+         },
+         "fillTo": 2
+        }
+       ],
+       "tray": [
+        {
+         "id": "yc",
+         "emoji": "🟡",
+         "tags": [
+          "circle",
+          "yellow"
+         ],
+         "say": "دائرة صفراء"
+        },
+        {
+         "id": "bc",
+         "emoji": "🔵",
+         "tags": [
+          "circle",
+          "blue"
+         ],
+         "say": "دائرة زرقاء"
+        },
+        {
+         "id": "ys",
+         "emoji": "🟨",
+         "tags": [
+          "square",
+          "yellow"
+         ],
+         "say": "مربع أصفر"
+        },
+        {
+         "id": "bs",
+         "emoji": "🟦",
+         "tags": [
+          "square",
+          "blue"
+         ],
+         "say": "مربع أزرق"
+        }
+       ],
+       "goal": {
+        "type": "allSlots"
+       },
+       "hints": [
+        "إن فرزت بالشكل فافرز الآن باللون، وإن فرزت باللون فافرز بالشكل.",
+        "في كل سلة بطاقتان تتفقان في القاعدة الجديدة."
+       ],
+       "solution": [
+        {
+         "token": "yc",
+         "slot": "green"
+        },
+        {
+         "token": "bc",
+         "slot": "brown"
+        },
+        {
+         "token": "ys",
+         "slot": "green"
+        },
+        {
+         "token": "bs",
+         "slot": "brown"
+        }
+       ]
+      }
+     ],
+     "success": "فرزت البطاقات بقاعدتين مختلفتين، وكل فرز صحيح بقاعدته.",
+     "fixtureStatus": "draft",
+     "adaptation": "لا يتذكر المحرك القاعدة الأولى للطفل، فتقبل كل خطوة الفرز بالشكل أو باللون فقط (لا خليطًا)، ويبقى التبديل إلى القاعدة الأخرى مطلوبًا في التعليمات."
+    }
+   ]
+  }
+ ]
+}

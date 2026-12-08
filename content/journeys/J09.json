@@ -1,0 +1,3408 @@
+{
+ "journey": {
+  "id": "J09",
+  "number": 9,
+  "title": "بحيرة الاكتشافات",
+  "guides": [
+   "judhur",
+   "lamah"
+  ],
+  "color": "#3FA7B5",
+  "icon": "💧",
+  "story": "حين خفت نور برق ركدت مياه البحيرة، وصارت كائناتها تحتاج إلى قنوات ومراكب ونباتات. يجرّب معك جذور ولمعة شيئًا واحدًا في كل مرة، ويبحثان عن الدليل قبل الحكم. كل تجربة عادلة تعيد إلى برق شرارة من نوره.",
+  "skillSummary": "التجربة العادلة والبحث عن دليل",
+  "origin": "proposed"
+ },
+ "games": [
+  {
+   "id": "J09G01",
+   "journeyId": "J09",
+   "number": 1,
+   "title": "قارب الطين",
+   "skill": "أثر الشكل في الطفو ضمن النموذج",
+   "icon": "🛶",
+   "summary": "يشكّل الطفل كتلة طين ثابتة كرةً أو وعاءً أجوف ويضعها في الماء ليرى الطفو أو الغرق ضمن نموذج محدد.",
+   "origin": "proposed",
+   "ideaStatus": "proposed",
+   "levels": [
+    {
+     "id": "J09G01L01",
+     "number": 1,
+     "title": "الكرة والوعاء",
+     "source": "اختبر الكرة والوعاء من كمية الطين نفسها؛ شاهد أيهما يبقى على السطح.",
+     "steps": [
+      {
+       "type": "choose",
+       "say": "صنعنا من الطين نفسه كرة ووعاءً. أيهما تتوقع أن يبقى على سطح الماء؟",
+       "graded": false,
+       "prompt": {
+        "tokens": [
+         {
+          "id": "p1",
+          "shape": "circle",
+          "color": "#A86B3C"
+         },
+         {
+          "id": "p2",
+          "emoji": "🥣",
+          "size": 1.4
+         }
+        ]
+       },
+       "options": [
+        {
+         "id": "ball",
+         "token": {
+          "shape": "circle",
+          "color": "#A86B3C"
+         },
+         "say": "الكرة"
+        },
+        {
+         "id": "bowl",
+         "token": {
+          "emoji": "🥣",
+          "size": 1.4
+         },
+         "say": "الوعاء"
+        }
+       ],
+       "hints": [
+        "لا يوجد توقع خاطئ هنا. اختر ما تظنه.",
+        "انظر إلى الشكلين: أحدهما مصمت والآخر أجوف."
+       ],
+       "solution": [
+        {
+         "pick": "ball"
+        }
+       ]
+      },
+      {
+       "type": "experiment",
+       "say": "ضع كل شكل في الماء بدوره واضغط جرّب. شاهد أين يستقر.",
+       "scene": {
+        "emoji": "🌊",
+        "caption": "حوض ماء صغير عند البحيرة"
+       },
+       "settings": [
+        {
+         "id": "ball",
+         "label": "كرة",
+         "token": {
+          "shape": "circle",
+          "color": "#A86B3C"
+         },
+         "outcome": 0
+        },
+        {
+         "id": "bowl",
+         "label": "وعاء",
+         "token": {
+          "emoji": "🥣",
+          "size": 1.4
+         },
+         "outcome": 1
+        }
+       ],
+       "scale": {
+        "kind": "categories",
+        "min": 0,
+        "max": 1,
+        "categories": [
+         {
+          "value": 0,
+          "label": "يغرق",
+          "token": {
+           "emoji": "⚓"
+          }
+         },
+         {
+          "value": 1,
+          "label": "يطفو",
+          "token": {
+           "emoji": "🦆"
+          }
+         }
+        ]
+       },
+       "actor": {
+        "shape": "circle",
+        "color": "#A86B3C",
+        "size": 0.8
+       },
+       "goal": {
+        "tryAll": true
+       },
+       "hints": [
+        "جرّب الكرة أولًا ثم الوعاء.",
+        "بقي شكل لم تجربه بعد؛ ضعه في الماء."
+       ],
+       "solution": [
+        {
+         "run": "ball"
+        },
+        {
+         "run": "bowl"
+        }
+       ]
+      },
+      {
+       "type": "choose",
+       "say": "أيهما بقي على سطح الماء؟",
+       "options": [
+        {
+         "id": "ball",
+         "token": {
+          "shape": "circle",
+          "color": "#A86B3C"
+         },
+         "say": "الكرة",
+         "reveal": "الكرة نزلت إلى القاع في تجربتنا."
+        },
+        {
+         "id": "bowl",
+         "token": {
+          "emoji": "🥣",
+          "size": 1.4
+         },
+         "say": "الوعاء"
+        }
+       ],
+       "answer": [
+        "bowl"
+       ],
+       "hints": [
+        "انظر إلى العلامتين اللتين تركتهما التجربتان.",
+        "الشكل الذي توقف عند البطة بقي على السطح."
+       ],
+       "solution": [
+        {
+         "pick": "bowl"
+        }
+       ]
+      }
+     ],
+     "success": "طفا الوعاء وغرقت الكرة، مع أن الطين فيهما واحد.",
+     "fixtureStatus": "draft"
+    },
+    {
+     "id": "J09G01L02",
+     "number": 2,
+     "title": "وعاء يطفو",
+     "source": "شكّل وعاءً من خيارات عمق وعرض محددة حتى يطفو دون حمولة.",
+     "steps": [
+      {
+       "type": "experiment",
+       "say": "شكّل الطين وعاءً يطفو دون حمولة. اختر شكلًا ثم اضغط جرّب.",
+       "settings": [
+        {
+         "id": "disk",
+         "label": "قرص مسطح",
+         "token": {
+          "shape": "rect",
+          "color": "#A86B3C",
+          "size": 1.2
+         },
+         "outcome": 0
+        },
+        {
+         "id": "small",
+         "label": "وعاء صغير قليل العمق",
+         "token": {
+          "emoji": "🥣",
+          "size": 0.7
+         },
+         "outcome": 0
+        },
+        {
+         "id": "wide",
+         "label": "وعاء عريض",
+         "token": {
+          "emoji": "🥣",
+          "size": 1.4
+         },
+         "outcome": 1
+        },
+        {
+         "id": "deep",
+         "label": "وعاء عميق",
+         "token": {
+          "emoji": "🪣"
+         },
+         "outcome": 1
+        }
+       ],
+       "scale": {
+        "kind": "categories",
+        "min": 0,
+        "max": 1,
+        "categories": [
+         {
+          "value": 0,
+          "label": "يغرق",
+          "token": {
+           "emoji": "⚓"
+          }
+         },
+         {
+          "value": 1,
+          "label": "يطفو",
+          "token": {
+           "emoji": "🦆"
+          }
+         }
+        ],
+        "zone": {
+         "from": 1,
+         "to": 1,
+         "label": "يطفو"
+        }
+       },
+       "actor": {
+        "shape": "circle",
+        "color": "#A86B3C",
+        "size": 0.8
+       },
+       "goal": {
+        "zone": true
+       },
+       "hints": [
+        "جرّب شكلًا ولاحظ: هل بقي على السطح؟",
+        "جرّب وعاءً جوفه واسع: عريضًا أو عميقًا."
+       ],
+       "solution": [
+        {
+         "run": "disk"
+        },
+        {
+         "run": "wide"
+        }
+       ]
+      }
+     ],
+     "success": "يطفو وعاؤك على الماء، والطين لم يزد ولم ينقص.",
+     "fixtureStatus": "draft"
+    },
+    {
+     "id": "J09G01L03",
+     "number": 3,
+     "title": "حبة في الوعاء",
+     "source": "ضع حبة خرز واحدة داخل وعائك؛ عدّل شكل الوعاء حتى يطفو بها.",
+     "steps": [
+      {
+       "type": "place",
+       "say": "ضع حبة خرز واحدة داخل الوعاء.",
+       "layout": "bins",
+       "slots": [
+        {
+         "id": "bowl",
+         "label": "الوعاء",
+         "color": "#E8DCC8",
+         "capacity": 1,
+         "accepts": {
+          "tags": [
+           "bead"
+          ]
+         }
+        }
+       ],
+       "tray": [
+        {
+         "id": "b1",
+         "shape": "circle",
+         "color": "#E0457B",
+         "size": 0.6,
+         "tags": [
+          "bead"
+         ],
+         "say": "حبة خرز"
+        },
+        {
+         "id": "st",
+         "emoji": "🪨",
+         "say": "حصاة",
+         "distractor": true
+        }
+       ],
+       "goal": {
+        "type": "allSlots"
+       },
+       "hints": [
+        "انظر إلى الصينية: أين حبة الخرز الصغيرة؟",
+        "اسحب الحبة الوردية إلى داخل الوعاء."
+       ],
+       "solution": [
+        {
+         "token": "b1",
+         "slot": "bowl"
+        }
+       ]
+      },
+      {
+       "type": "experiment",
+       "say": "جرّب الوعاء وفيه الحبة. إن غرق فغيّر شكله وجرّب مرة أخرى.",
+       "settings": [
+        {
+         "id": "small",
+         "label": "وعاء صغير",
+         "token": {
+          "emoji": "🥣",
+          "size": 0.7
+         },
+         "outcome": 0
+        },
+        {
+         "id": "deep",
+         "label": "وعاء عميق",
+         "token": {
+          "emoji": "🪣"
+         },
+         "outcome": 1
+        },
+        {
+         "id": "wide",
+         "label": "وعاء عريض",
+         "token": {
+          "emoji": "🥣",
+          "size": 1.4
+         },
+         "outcome": 2
+        }
+       ],
+       "scale": {
+        "kind": "categories",
+        "min": 0,
+        "max": 2,
+        "categories": [
+         {
+          "value": 0,
+          "label": "يغرق",
+          "token": {
+           "emoji": "⚓"
+          }
+         },
+         {
+          "value": 1,
+          "label": "يطفو والماء عند حافته",
+          "token": {
+           "emoji": "🦆",
+           "color": "#F6D3A8"
+          }
+         },
+         {
+          "value": 2,
+          "label": "يطفو عاليًا",
+          "token": {
+           "emoji": "🦆",
+           "color": "#BFE3C8"
+          }
+         }
+        ],
+        "zone": {
+         "from": 1,
+         "to": 2,
+         "label": "يطفو"
+        }
+       },
+       "actor": {
+        "shape": "circle",
+        "color": "#A86B3C",
+        "size": 0.8
+       },
+       "goal": {
+        "zone": true
+       },
+       "hints": [
+        "لاحظ أين توقف الوعاء مع الحبة.",
+        "الوعاء الصغير يحمل قليلًا؛ جرّب وعاءً جوفه أوسع."
+       ],
+       "solution": [
+        {
+         "run": "small"
+        },
+        {
+         "run": "wide"
+        }
+       ]
+      }
+     ],
+     "success": "يحمل الوعاء حبة الخرز ويطفو بها فوق الماء.",
+     "fixtureStatus": "draft"
+    },
+    {
+     "id": "J09G01L04",
+     "number": 4,
+     "title": "حبتان وشكلان",
+     "source": "أضف حبتين مع بقاء الطين نفسه؛ اختبر شكلين وسجّل أيهما يحمل الحبتين.",
+     "steps": [
+      {
+       "type": "place",
+       "say": "ضع حبتين في الوعاء، والطين كما هو.",
+       "layout": "bins",
+       "slots": [
+        {
+         "id": "bowl",
+         "label": "الوعاء",
+         "color": "#E8DCC8",
+         "capacity": 3,
+         "accepts": {
+          "tags": [
+           "bead"
+          ]
+         }
+        }
+       ],
+       "tray": [
+        {
+         "id": "b1",
+         "shape": "circle",
+         "color": "#E0457B",
+         "size": 0.6,
+         "tags": [
+          "bead"
+         ],
+         "say": "حبة خرز"
+        },
+        {
+         "id": "b2",
+         "shape": "circle",
+         "color": "#E0457B",
+         "size": 0.6,
+         "tags": [
+          "bead"
+         ],
+         "say": "حبة خرز"
+        },
+        {
+         "id": "b3",
+         "shape": "circle",
+         "color": "#E0457B",
+         "size": 0.6,
+         "tags": [
+          "bead"
+         ],
+         "say": "حبة خرز"
+        }
+       ],
+       "goal": {
+        "type": "count",
+        "slot": "bowl",
+        "equals": 2
+       },
+       "hints": [
+        "عُدّ الحبات التي في الوعاء.",
+        "نحتاج حبتين فقط: واحدة ثم أخرى."
+       ],
+       "solution": [
+        {
+         "token": "b1",
+         "slot": "bowl"
+        },
+        {
+         "token": "b2",
+         "slot": "bowl"
+        }
+       ]
+      },
+      {
+       "type": "experiment",
+       "say": "اختبر الشكلين، وفي كل منهما حبتان.",
+       "settings": [
+        {
+         "id": "deep",
+         "label": "وعاء عميق",
+         "token": {
+          "emoji": "🪣"
+         },
+         "outcome": 0
+        },
+        {
+         "id": "wide",
+         "label": "وعاء عريض",
+         "token": {
+          "emoji": "🥣",
+          "size": 1.4
+         },
+         "outcome": 1
+        }
+       ],
+       "scale": {
+        "kind": "categories",
+        "min": 0,
+        "max": 2,
+        "categories": [
+         {
+          "value": 0,
+          "label": "يغرق",
+          "token": {
+           "emoji": "⚓"
+          }
+         },
+         {
+          "value": 1,
+          "label": "يطفو والماء عند حافته",
+          "token": {
+           "emoji": "🦆",
+           "color": "#F6D3A8"
+          }
+         },
+         {
+          "value": 2,
+          "label": "يطفو عاليًا",
+          "token": {
+           "emoji": "🦆",
+           "color": "#BFE3C8"
+          }
+         }
+        ]
+       },
+       "actor": {
+        "shape": "circle",
+        "color": "#A86B3C",
+        "size": 0.8
+       },
+       "goal": {
+        "tryAll": true
+       },
+       "hints": [
+        "جرّب الوعاء العميق ثم الوعاء العريض.",
+        "بقي شكل لم تختبره؛ جرّبه وقارن العلامتين."
+       ],
+       "solution": [
+        {
+         "run": "deep"
+        },
+        {
+         "run": "wide"
+        }
+       ]
+      },
+      {
+       "type": "choose",
+       "say": "سجّل النتيجة: أي شكل حمل الحبتين وبقي طافيًا؟",
+       "options": [
+        {
+         "id": "deep",
+         "token": {
+          "emoji": "🪣"
+         },
+         "say": "الوعاء العميق",
+         "reveal": "الوعاء العميق غرق بالحبتين في تجربتنا."
+        },
+        {
+         "id": "wide",
+         "token": {
+          "emoji": "🥣",
+          "size": 1.4
+         },
+         "say": "الوعاء العريض"
+        }
+       ],
+       "answer": [
+        "wide"
+       ],
+       "hints": [
+        "انظر إلى علامتي التجربتين على اللوحة.",
+        "الشكل الذي توقف عند البطة حمل الحبتين."
+       ],
+       "solution": [
+        {
+         "pick": "wide"
+        }
+       ]
+      }
+     ],
+     "success": "سُجّلت النتيجة: الوعاء العريض حمل الحبتين وطفا.",
+     "fixtureStatus": "draft"
+    },
+    {
+     "id": "J09G01L05",
+     "number": 5,
+     "title": "شكلان يطفوان",
+     "source": "اصنع شكلين مختلفين يطفوان بحبتين؛ النجاح تحقق الطفو في الاختبارين، لا تشابه الشكل مع مرجع.",
+     "steps": [
+      {
+       "type": "experiment",
+       "say": "اختبر الأشكال الأربعة، وفي كل منها حبتان.",
+       "settings": [
+        {
+         "id": "ball",
+         "label": "كرة",
+         "token": {
+          "shape": "circle",
+          "color": "#A86B3C"
+         },
+         "outcome": 0
+        },
+        {
+         "id": "deep",
+         "label": "وعاء عميق",
+         "token": {
+          "emoji": "🪣"
+         },
+         "outcome": 0
+        },
+        {
+         "id": "wide",
+         "label": "وعاء عريض",
+         "token": {
+          "emoji": "🥣",
+          "size": 1.4
+         },
+         "outcome": 1
+        },
+        {
+         "id": "boat",
+         "label": "قارب طويل",
+         "token": {
+          "emoji": "🛶"
+         },
+         "outcome": 2
+        }
+       ],
+       "scale": {
+        "kind": "categories",
+        "min": 0,
+        "max": 2,
+        "categories": [
+         {
+          "value": 0,
+          "label": "يغرق",
+          "token": {
+           "emoji": "⚓"
+          }
+         },
+         {
+          "value": 1,
+          "label": "يطفو والماء عند حافته",
+          "token": {
+           "emoji": "🦆",
+           "color": "#F6D3A8"
+          }
+         },
+         {
+          "value": 2,
+          "label": "يطفو عاليًا",
+          "token": {
+           "emoji": "🦆",
+           "color": "#BFE3C8"
+          }
+         }
+        ]
+       },
+       "actor": {
+        "shape": "circle",
+        "color": "#A86B3C",
+        "size": 0.8
+       },
+       "goal": {
+        "tryAll": true
+       },
+       "hints": [
+        "جرّب كل شكل مرة واحدة.",
+        "بقيت أشكال لم تجربها؛ تابع حتى تنتهي."
+       ],
+       "solution": [
+        {
+         "run": "ball"
+        },
+        {
+         "run": "deep"
+        },
+        {
+         "run": "wide"
+        },
+        {
+         "run": "boat"
+        }
+       ]
+      },
+      {
+       "type": "choose",
+       "say": "اختر الشكلين اللذين طفوا بالحبتين، ثم اضغط زر التأكيد.",
+       "multi": true,
+       "options": [
+        {
+         "id": "ball",
+         "token": {
+          "shape": "circle",
+          "color": "#A86B3C"
+         },
+         "say": "الكرة",
+         "reveal": "الكرة غرقت بالحبتين."
+        },
+        {
+         "id": "deep",
+         "token": {
+          "emoji": "🪣"
+         },
+         "say": "الوعاء العميق",
+         "reveal": "الوعاء العميق غرق بالحبتين."
+        },
+        {
+         "id": "wide",
+         "token": {
+          "emoji": "🥣",
+          "size": 1.4
+         },
+         "say": "الوعاء العريض"
+        },
+        {
+         "id": "boat",
+         "token": {
+          "emoji": "🛶"
+         },
+         "say": "القارب الطويل"
+        }
+       ],
+       "answer": [
+        "wide",
+        "boat"
+       ],
+       "hints": [
+        "انظر إلى العلامات: أي الأشكال توقفت عند البطة؟",
+        "شكلان طفوا: أحدهما عريض والآخر طويل."
+       ],
+       "solution": [
+        {
+         "toggle": "wide"
+        },
+        {
+         "toggle": "boat"
+        },
+        {
+         "submit": true
+        }
+       ]
+      }
+     ],
+     "success": "طفا شكلان مختلفان بالحبتين: الوعاء العريض والقارب الطويل.",
+     "fixtureStatus": "draft",
+     "adaptation": "لا يشكّل المحرك الطين بحرية، فيختبر الطفل أربعة أشكال جاهزة ويختار الشكلين اللذين طفوا وفق الاختبار لا وفق شكل مرجعي."
+    }
+   ]
+  },
+  {
+   "id": "J09G02",
+   "journeyId": "J09",
+   "number": 2,
+   "title": "ساقية الحديقة",
+   "skill": "التوجيه وفهم مسار السائل",
+   "icon": "💦",
+   "summary": "يفتح الطفل بوابات القنوات ويغلقها فيسيل الماء في القنوات المفتوحة نحو الأحواض.",
+   "origin": "proposed",
+   "ideaStatus": "proposed",
+   "levels": [
+    {
+     "id": "J09G02L01",
+     "number": 1,
+     "title": "افتح البوابة",
+     "source": "افتح بوابة واحدة ليصل الماء إلى النبتة.",
+     "steps": [
+      {
+       "type": "tap",
+       "say": "الماء ينتظر خلف البوابة. المس البوابة لتفتحها فيصل الماء إلى النبتة.",
+       "layout": "grid",
+       "cols": 3,
+       "scene": {
+        "emoji": "🌱",
+        "caption": "نبتة عطشى في آخر القناة"
+       },
+       "items": [
+        {
+         "id": "src",
+         "states": [
+          {
+           "emoji": "🌊"
+          }
+         ],
+         "start": 0,
+         "r": 0,
+         "c": 0,
+         "locked": true
+        },
+        {
+         "id": "g1",
+         "states": [
+          {
+           "emoji": "🚪",
+           "color": "#D9D9D9"
+          },
+          {
+           "emoji": "💧",
+           "color": "#BFE0F7"
+          }
+         ],
+         "start": 0,
+         "r": 0,
+         "c": 1
+        },
+        {
+         "id": "plant",
+         "states": [
+          {
+           "emoji": "🌱"
+          }
+         ],
+         "start": 0,
+         "r": 0,
+         "c": 2,
+         "locked": true
+        }
+       ],
+       "goal": {
+        "states": {
+         "g1": 1
+        }
+       },
+       "hints": [
+        "انظر: ما الذي يقف بين الماء والنبتة؟",
+        "المس البوابة مرة واحدة لتفتحها."
+       ],
+       "solution": [
+        {
+         "tap": "g1"
+        }
+       ]
+      }
+     ],
+     "success": "سال الماء في القناة وشربت النبتة.",
+     "fixtureStatus": "draft"
+    },
+    {
+     "id": "J09G02L02",
+     "number": 2,
+     "title": "بوابة من اثنتين",
+     "source": "اختر إحدى بوابتين ليصل الماء للنبتة ولا يصل للصندوق الجاف.",
+     "steps": [
+      {
+       "type": "tap",
+       "say": "افتح بوابة واحدة: يصل الماء إلى النبتة، ويبقى الصندوق جافًا.",
+       "layout": "grid",
+       "cols": 3,
+       "items": [
+        {
+         "id": "src",
+         "states": [
+          {
+           "emoji": "🌊"
+          }
+         ],
+         "start": 0,
+         "r": 0,
+         "c": 1,
+         "locked": true
+        },
+        {
+         "id": "gA",
+         "states": [
+          {
+           "emoji": "🚪",
+           "color": "#D9D9D9"
+          },
+          {
+           "emoji": "💧",
+           "color": "#BFE0F7"
+          }
+         ],
+         "start": 0,
+         "r": 1,
+         "c": 0
+        },
+        {
+         "id": "gB",
+         "states": [
+          {
+           "emoji": "🚪",
+           "color": "#D9D9D9"
+          },
+          {
+           "emoji": "💧",
+           "color": "#BFE0F7"
+          }
+         ],
+         "start": 0,
+         "r": 1,
+         "c": 2
+        },
+        {
+         "id": "plant",
+         "states": [
+          {
+           "emoji": "🌱"
+          }
+         ],
+         "start": 0,
+         "r": 2,
+         "c": 0,
+         "locked": true
+        },
+        {
+         "id": "box",
+         "states": [
+          {
+           "emoji": "📦"
+          }
+         ],
+         "start": 0,
+         "r": 2,
+         "c": 2,
+         "locked": true
+        }
+       ],
+       "goal": {
+        "states": {
+         "gA": 1,
+         "gB": 0
+        }
+       },
+       "hints": [
+        "تتبّع القناتين بإصبعك: أيهما تنتهي عند النبتة؟",
+        "افتح البوابة التي فوق النبتة، واترك الأخرى مغلقة."
+       ],
+       "solution": [
+        {
+         "tap": "gA"
+        }
+       ]
+      }
+     ],
+     "success": "وصل الماء إلى النبتة وبقي الصندوق جافًا.",
+     "fixtureStatus": "draft"
+    },
+    {
+     "id": "J09G02L03",
+     "number": 3,
+     "title": "حول الصخرة",
+     "source": "افتح بوابتين متتاليتين لتمرير الماء حول صخرة إلى حوض.",
+     "steps": [
+      {
+       "type": "tap",
+       "say": "صخرة تسد القناة العليا. افتح البوابتين المتتاليتين في القناة السفلى ليدور الماء حول الصخرة إلى الحوض.",
+       "layout": "grid",
+       "cols": 4,
+       "scene": {
+        "emoji": "🪨",
+        "caption": "صخرة في القناة العليا، وتحتها قناة ببوابتين"
+       },
+       "items": [
+        {
+         "id": "src",
+         "states": [
+          {
+           "emoji": "🌊"
+          }
+         ],
+         "start": 0,
+         "r": 0,
+         "c": 0,
+         "locked": true
+        },
+        {
+         "id": "gC",
+         "states": [
+          {
+           "emoji": "🚪",
+           "color": "#D9D9D9"
+          },
+          {
+           "emoji": "💧",
+           "color": "#BFE0F7"
+          }
+         ],
+         "start": 0,
+         "r": 0,
+         "c": 1
+        },
+        {
+         "id": "rock",
+         "states": [
+          {
+           "emoji": "🪨"
+          }
+         ],
+         "start": 0,
+         "r": 0,
+         "c": 2,
+         "locked": true
+        },
+        {
+         "id": "bed",
+         "states": [
+          {
+           "emoji": "🌷"
+          }
+         ],
+         "start": 0,
+         "r": 0,
+         "c": 3,
+         "locked": true
+        },
+        {
+         "id": "gA",
+         "states": [
+          {
+           "emoji": "🚪",
+           "color": "#D9D9D9"
+          },
+          {
+           "emoji": "💧",
+           "color": "#BFE0F7"
+          }
+         ],
+         "start": 0,
+         "r": 1,
+         "c": 1
+        },
+        {
+         "id": "gB",
+         "states": [
+          {
+           "emoji": "🚪",
+           "color": "#D9D9D9"
+          },
+          {
+           "emoji": "💧",
+           "color": "#BFE0F7"
+          }
+         ],
+         "start": 0,
+         "r": 1,
+         "c": 2
+        }
+       ],
+       "goal": {
+        "states": {
+         "gA": 1,
+         "gB": 1
+        }
+       },
+       "hints": [
+        "انظر: أين الصخرة؟ وأي قناة تدور حولها؟",
+        "في القناة السفلى بوابتان؛ افتح الأولى ثم الثانية."
+       ],
+       "solution": [
+        {
+         "tap": "gA"
+        },
+        {
+         "tap": "gB"
+        }
+       ]
+      }
+     ],
+     "success": "دار الماء حول الصخرة عبر البوابتين وامتلأ الحوض.",
+     "fixtureStatus": "draft"
+    },
+    {
+     "id": "J09G02L04",
+     "number": 4,
+     "title": "حوضان وحوض جاف",
+     "source": "وجّه الماء إلى حوضين مع إبقاء الثالث جافًا؛ تُقبل كل شبكة تحقق الشروط.",
+     "steps": [
+      {
+       "type": "tap",
+       "say": "اسقِ حوضَي الزهور، وأبقِ حوض البذور جافًا. كل ترتيب للبوابات يحقق ذلك مقبول.",
+       "layout": "grid",
+       "cols": 4,
+       "scene": {
+        "emoji": "🌰",
+        "caption": "بذور تجفّ في الحوض الثالث"
+       },
+       "items": [
+        {
+         "id": "src",
+         "states": [
+          {
+           "emoji": "🌊"
+          }
+         ],
+         "start": 0,
+         "r": 0,
+         "c": 1,
+         "locked": true
+        },
+        {
+         "id": "gD",
+         "states": [
+          {
+           "emoji": "🚪",
+           "color": "#D9D9D9"
+          },
+          {
+           "emoji": "💧",
+           "color": "#BFE0F7"
+          }
+         ],
+         "start": 0,
+         "r": 0,
+         "c": 2
+        },
+        {
+         "id": "pond",
+         "states": [
+          {
+           "emoji": "🦆"
+          }
+         ],
+         "start": 0,
+         "r": 0,
+         "c": 3,
+         "locked": true
+        },
+        {
+         "id": "gA",
+         "states": [
+          {
+           "emoji": "🚪",
+           "color": "#D9D9D9"
+          },
+          {
+           "emoji": "💧",
+           "color": "#BFE0F7"
+          }
+         ],
+         "start": 0,
+         "r": 1,
+         "c": 0
+        },
+        {
+         "id": "gB",
+         "states": [
+          {
+           "emoji": "🚪",
+           "color": "#D9D9D9"
+          },
+          {
+           "emoji": "💧",
+           "color": "#BFE0F7"
+          }
+         ],
+         "start": 0,
+         "r": 1,
+         "c": 1
+        },
+        {
+         "id": "gC",
+         "states": [
+          {
+           "emoji": "🚪",
+           "color": "#D9D9D9"
+          },
+          {
+           "emoji": "💧",
+           "color": "#BFE0F7"
+          }
+         ],
+         "start": 0,
+         "r": 1,
+         "c": 2
+        },
+        {
+         "id": "bedA",
+         "states": [
+          {
+           "emoji": "🌷"
+          }
+         ],
+         "start": 0,
+         "r": 2,
+         "c": 0,
+         "locked": true
+        },
+        {
+         "id": "bedB",
+         "states": [
+          {
+           "emoji": "🌻"
+          }
+         ],
+         "start": 0,
+         "r": 2,
+         "c": 1,
+         "locked": true
+        },
+        {
+         "id": "bedC",
+         "states": [
+          {
+           "emoji": "🌰"
+          }
+         ],
+         "start": 0,
+         "r": 2,
+         "c": 2,
+         "locked": true
+        }
+       ],
+       "goal": {
+        "states": {
+         "gA": 1,
+         "gB": 1,
+         "gC": 0
+        }
+       },
+       "hints": [
+        "انظر تحت كل بوابة: إلى أي حوض تذهب قناتها؟",
+        "افتح بوابتي الزهرتين، وأبقِ بوابة البذور مغلقة."
+       ],
+       "solution": [
+        {
+         "tap": "gA"
+        },
+        {
+         "tap": "gB"
+        }
+       ]
+      }
+     ],
+     "success": "ارتوى حوضا الزهور وبقيت البذور جافة.",
+     "fixtureStatus": "draft"
+    },
+    {
+     "id": "J09G02L05",
+     "number": 5,
+     "title": "مساران إلى الحوض",
+     "source": "قبل التشغيل اختر مسارين مختلفين يصلان إلى الحوض نفسه بالتتابع؛ اختبرهما وأغلق البوابات غير اللازمة.",
+     "steps": [
+      {
+       "type": "path",
+       "say": "ارسم بالأسهم مسارًا للماء يمر فوق الصخرة إلى الحوض، ثم اضغط شغّل.",
+       "rows": 3,
+       "cols": 5,
+       "start": {
+        "r": 1,
+        "c": 0
+       },
+       "target": {
+        "r": 1,
+        "c": 4
+       },
+       "walls": [
+        {
+         "r": 1,
+         "c": 2
+        }
+       ],
+       "checkpoints": [
+        {
+         "r": 0,
+         "c": 2
+        }
+       ],
+       "actor": "💧",
+       "targetToken": {
+        "emoji": "🌷"
+       },
+       "palette": [
+        "up",
+        "down",
+        "left",
+        "right"
+       ],
+       "maxCommands": 8,
+       "stepButton": true,
+       "hints": [
+        "الصخرة في الوسط. من أين يمر الماء فوقها؟",
+        "اصعد خطوة قبل الصخرة، ثم امشِ نحو الحوض، ثم انزل إليه."
+       ],
+       "solution": [
+        {
+         "append": "right"
+        },
+        {
+         "append": "up"
+        },
+        {
+         "append": "right"
+        },
+        {
+         "append": "right"
+        },
+        {
+         "append": "down"
+        },
+        {
+         "append": "right"
+        }
+       ]
+      },
+      {
+       "type": "path",
+       "say": "الآن مسار آخر: يمر تحت الصخرة إلى الحوض نفسه.",
+       "rows": 3,
+       "cols": 5,
+       "start": {
+        "r": 1,
+        "c": 0
+       },
+       "target": {
+        "r": 1,
+        "c": 4
+       },
+       "walls": [
+        {
+         "r": 1,
+         "c": 2
+        }
+       ],
+       "checkpoints": [
+        {
+         "r": 2,
+         "c": 2
+        }
+       ],
+       "actor": "💧",
+       "targetToken": {
+        "emoji": "🌷"
+       },
+       "palette": [
+        "up",
+        "down",
+        "left",
+        "right"
+       ],
+       "maxCommands": 8,
+       "stepButton": true,
+       "hints": [
+        "هذه المرة يمر الماء بالعلامة التي تحت الصخرة.",
+        "انزل خطوة قبل الصخرة، ثم امشِ نحو الحوض، ثم اصعد إليه."
+       ],
+       "solution": [
+        {
+         "append": "right"
+        },
+        {
+         "append": "down"
+        },
+        {
+         "append": "right"
+        },
+        {
+         "append": "right"
+        },
+        {
+         "append": "up"
+        },
+        {
+         "append": "right"
+        }
+       ]
+      },
+      {
+       "type": "tap",
+       "say": "جرّبت المسارين. أغلق البوابتين اللتين تأخذان الماء إلى الكرسي والصندوق، فلا حاجة إليهما.",
+       "layout": "grid",
+       "cols": 4,
+       "items": [
+        {
+         "id": "src",
+         "states": [
+          {
+           "emoji": "🌊"
+          }
+         ],
+         "start": 0,
+         "r": 0,
+         "c": 0,
+         "locked": true
+        },
+        {
+         "id": "gUp",
+         "states": [
+          {
+           "emoji": "🚪",
+           "color": "#D9D9D9"
+          },
+          {
+           "emoji": "💧",
+           "color": "#BFE0F7"
+          }
+         ],
+         "start": 1,
+         "r": 0,
+         "c": 1
+        },
+        {
+         "id": "gChair",
+         "states": [
+          {
+           "emoji": "🚪",
+           "color": "#D9D9D9"
+          },
+          {
+           "emoji": "💧",
+           "color": "#BFE0F7"
+          }
+         ],
+         "start": 1,
+         "r": 0,
+         "c": 2
+        },
+        {
+         "id": "chair",
+         "states": [
+          {
+           "emoji": "🪑"
+          }
+         ],
+         "start": 0,
+         "r": 0,
+         "c": 3,
+         "locked": true
+        },
+        {
+         "id": "bed",
+         "states": [
+          {
+           "emoji": "🌷"
+          }
+         ],
+         "start": 0,
+         "r": 1,
+         "c": 0,
+         "locked": true
+        },
+        {
+         "id": "gDown",
+         "states": [
+          {
+           "emoji": "🚪",
+           "color": "#D9D9D9"
+          },
+          {
+           "emoji": "💧",
+           "color": "#BFE0F7"
+          }
+         ],
+         "start": 1,
+         "r": 1,
+         "c": 1
+        },
+        {
+         "id": "gBox",
+         "states": [
+          {
+           "emoji": "🚪",
+           "color": "#D9D9D9"
+          },
+          {
+           "emoji": "💧",
+           "color": "#BFE0F7"
+          }
+         ],
+         "start": 1,
+         "r": 1,
+         "c": 2
+        },
+        {
+         "id": "box",
+         "states": [
+          {
+           "emoji": "📦"
+          }
+         ],
+         "start": 0,
+         "r": 1,
+         "c": 3,
+         "locked": true
+        }
+       ],
+       "goal": {
+        "states": {
+         "gChair": 0,
+         "gBox": 0
+        }
+       },
+       "hints": [
+        "انظر إلى نهاية كل قناة: أين يذهب الماء؟",
+        "بوابتا الكرسي والصندوق تبلّلان ما يجب أن يبقى جافًا؛ أغلقهما."
+       ],
+       "solution": [
+        {
+         "tap": "gChair"
+        },
+        {
+         "tap": "gBox"
+        }
+       ]
+      }
+     ],
+     "success": "وصل الماء إلى الحوض من فوق الصخرة ومن تحتها، وبقي الكرسي والصندوق جافين.",
+     "fixtureStatus": "draft",
+     "adaptation": "يُرسم كل مسار بالأسهم في خطوة مستقلة ثم تُغلق البوابات الزائدة في لوحة البوابات، لأن المحرك لا يجمع رسم المسار والبوابات في مشهد واحد."
+    }
+   ]
+  },
+  {
+   "id": "J09G03",
+   "journeyId": "J09",
+   "number": 3,
+   "title": "إسفنجة البحيرة",
+   "skill": "الامتصاص والمقارنة",
+   "icon": "🧽",
+   "summary": "يضع الطفل عينات متساوية من إسفنج وقماش وبلاستيك في ماء متساوٍ ويرى ما امتصته كل عينة وما بقي.",
+   "origin": "proposed",
+   "ideaStatus": "proposed",
+   "levels": [
+    {
+     "id": "J09G03L01",
+     "number": 1,
+     "title": "الإسفنج والبلاستيك",
+     "source": "اغمس الإسفنج والبلاستيك في مقدار ماء واحد؛ شاهد الأثرين.",
+     "steps": [
+      {
+       "type": "experiment",
+       "say": "اغمس الإسفنجة ثم الغطاء البلاستيكي في الماء نفسه، وشاهد كم شربت كل عينة.",
+       "settings": [
+        {
+         "id": "sponge",
+         "label": "إسفنجة",
+         "token": {
+          "emoji": "🧽",
+          "say": "إسفنجة"
+         },
+         "outcome": 8
+        },
+        {
+         "id": "plastic",
+         "label": "غطاء بلاستيكي",
+         "token": {
+          "shape": "hexagon",
+          "color": "#9FD3E6",
+          "say": "غطاء بلاستيكي"
+         },
+         "outcome": 0
+        }
+       ],
+       "scale": {
+        "kind": "line",
+        "min": 0,
+        "max": 10
+       },
+       "actor": {
+        "emoji": "💧"
+       },
+       "goal": {
+        "tryAll": true
+       },
+       "hints": [
+        "جرّب الإسفنجة واضغط جرّب.",
+        "بقيت عينة لم تجربها؛ جرّبها وقارن العلامتين."
+       ],
+       "solution": [
+        {
+         "run": "sponge"
+        },
+        {
+         "run": "plastic"
+        }
+       ]
+      },
+      {
+       "type": "choose",
+       "say": "أي عينة شربت ماءً أكثر؟",
+       "options": [
+        {
+         "id": "sponge",
+         "token": {
+          "emoji": "🧽",
+          "say": "إسفنجة"
+         },
+         "say": "الإسفنجة"
+        },
+        {
+         "id": "plastic",
+         "token": {
+          "shape": "hexagon",
+          "color": "#9FD3E6",
+          "say": "غطاء بلاستيكي"
+         },
+         "say": "الغطاء البلاستيكي",
+         "reveal": "الغطاء لم يشرب ماءً في تجربتنا؛ بقي الماء على سطحه."
+        }
+       ],
+       "answer": [
+        "sponge"
+       ],
+       "hints": [
+        "انظر إلى العلامتين: أيهما أبعد؟",
+        "العلامة الأبعد تعني ماءً أكثر داخل العينة."
+       ],
+       "solution": [
+        {
+         "pick": "sponge"
+        }
+       ]
+      }
+     ],
+     "success": "امتلأت الإسفنجة بالماء، وبقي الغطاء البلاستيكي مبتلًا من الخارج فقط.",
+     "fixtureStatus": "draft"
+    },
+    {
+     "id": "J09G03L02",
+     "number": 2,
+     "title": "جفّف الطاولة",
+     "source": "اختر من العينتين ما يزيل قطرات عن الطاولة؛ النجاح عندما لا يبقى ماء ظاهر.",
+     "steps": [
+      {
+       "type": "experiment",
+       "say": "قطرات ماء على الطاولة. اختر عينة تزيلها حتى لا يبقى ماء ظاهر، ثم اضغط جرّب.",
+       "scene": {
+        "emoji": "💧",
+        "caption": "قطرات على الطاولة"
+       },
+       "settings": [
+        {
+         "id": "plastic",
+         "label": "غطاء بلاستيكي",
+         "token": {
+          "shape": "hexagon",
+          "color": "#9FD3E6",
+          "say": "غطاء بلاستيكي"
+         },
+         "outcome": 5
+        },
+        {
+         "id": "sponge",
+         "label": "إسفنجة",
+         "token": {
+          "emoji": "🧽",
+          "say": "إسفنجة"
+         },
+         "outcome": 0
+        }
+       ],
+       "scale": {
+        "kind": "line",
+        "min": 0,
+        "max": 6,
+        "zone": {
+         "from": 0,
+         "to": 0,
+         "label": "لا ماء ظاهر"
+        }
+       },
+       "actor": {
+        "emoji": "💧"
+       },
+       "goal": {
+        "zone": true
+       },
+       "hints": [
+        "جرّب عينة وانظر: هل بقيت قطرات؟",
+        "العينة التي شربت الماء في المستوى السابق قد تساعد."
+       ],
+       "solution": [
+        {
+         "run": "plastic"
+        },
+        {
+         "run": "sponge"
+        }
+       ]
+      }
+     ],
+     "success": "جفّت الطاولة ولم تبقَ قطرة ظاهرة.",
+     "fixtureStatus": "draft"
+    },
+    {
+     "id": "J09G03L03",
+     "number": 3,
+     "title": "قماش أم إسفنج",
+     "source": "جرّب قماشًا وإسفنجًا في كوبين متساويين ثم اختر العينة التي تركت ماءً أقل وفق النتيجة.",
+     "steps": [
+      {
+       "type": "experiment",
+       "say": "في الكوبين ماء متساوٍ. ضع القماش في كوب والإسفنجة في الآخر، وشاهد كم بقي من الماء.",
+       "settings": [
+        {
+         "id": "cloth",
+         "label": "قماش",
+         "token": {
+          "shape": "square",
+          "color": "#C98BB9",
+          "say": "قطعة قماش"
+         },
+         "outcome": 4
+        },
+        {
+         "id": "sponge",
+         "label": "إسفنجة",
+         "token": {
+          "emoji": "🧽",
+          "say": "إسفنجة"
+         },
+         "outcome": 1
+        }
+       ],
+       "scale": {
+        "kind": "line",
+        "min": 0,
+        "max": 10
+       },
+       "actor": {
+        "emoji": "💧"
+       },
+       "goal": {
+        "tryAll": true
+       },
+       "hints": [
+        "جرّب القماش ثم الإسفنجة.",
+        "بقيت عينة لم تجربها؛ جرّبها وقارن ما بقي في الكوبين."
+       ],
+       "solution": [
+        {
+         "run": "cloth"
+        },
+        {
+         "run": "sponge"
+        }
+       ]
+      },
+      {
+       "type": "choose",
+       "say": "أي عينة تركت ماءً أقل في الكوب؟",
+       "options": [
+        {
+         "id": "cloth",
+         "token": {
+          "shape": "square",
+          "color": "#C98BB9",
+          "say": "قطعة قماش"
+         },
+         "say": "القماش",
+         "reveal": "بقي ماء أكثر في كوب القماش في هذه التجربة."
+        },
+        {
+         "id": "sponge",
+         "token": {
+          "emoji": "🧽",
+          "say": "إسفنجة"
+         },
+         "say": "الإسفنجة"
+        }
+       ],
+       "answer": [
+        "sponge"
+       ],
+       "hints": [
+        "قارن العلامتين على التدريج.",
+        "العلامة الأقرب إلى بداية التدريج تعني ماءً باقيًا أقل."
+       ],
+       "solution": [
+        {
+         "pick": "sponge"
+        }
+       ]
+      }
+     ],
+     "success": "بقي في كوب الإسفنجة ماء أقل من كوب القماش.",
+     "fixtureStatus": "draft"
+    },
+    {
+     "id": "J09G03L04",
+     "number": 4,
+     "title": "كوبان متساويان",
+     "source": "أصلح مقارنة فيها كمية ماء مختلفة؛ املأ الكوبين إلى العلامة نفسها ثم جرّب.",
+     "steps": [
+      {
+       "type": "place",
+       "say": "الكوبان ليسا متساويين. املأ الكوبين إلى العلامة نفسها: أربع قطرات في كل كوب.",
+       "layout": "bins",
+       "slots": [
+        {
+         "id": "cupA",
+         "label": "كوب القماش",
+         "color": "#C98BB9",
+         "capacity": 6,
+         "fillTo": 4,
+         "accepts": {
+          "tags": [
+           "water"
+          ]
+         }
+        },
+        {
+         "id": "cupB",
+         "label": "كوب الإسفنجة",
+         "color": "#F2E27A",
+         "capacity": 6,
+         "fillTo": 4,
+         "accepts": {
+          "tags": [
+           "water"
+          ]
+         }
+        }
+       ],
+       "fixed": [
+        {
+         "slot": "cupA",
+         "token": {
+          "id": "a1",
+          "emoji": "💧",
+          "tags": [
+           "water"
+          ]
+         }
+        },
+        {
+         "slot": "cupA",
+         "token": {
+          "id": "a2",
+          "emoji": "💧",
+          "tags": [
+           "water"
+          ]
+         }
+        },
+        {
+         "slot": "cupB",
+         "token": {
+          "id": "b1",
+          "emoji": "💧",
+          "tags": [
+           "water"
+          ]
+         }
+        },
+        {
+         "slot": "cupB",
+         "token": {
+          "id": "b2",
+          "emoji": "💧",
+          "tags": [
+           "water"
+          ]
+         }
+        },
+        {
+         "slot": "cupB",
+         "token": {
+          "id": "b3",
+          "emoji": "💧",
+          "tags": [
+           "water"
+          ]
+         }
+        },
+        {
+         "slot": "cupB",
+         "token": {
+          "id": "b4",
+          "emoji": "💧",
+          "tags": [
+           "water"
+          ]
+         }
+        }
+       ],
+       "tray": [
+        {
+         "id": "d1",
+         "emoji": "💧",
+         "tags": [
+          "water"
+         ],
+         "say": "قطرة ماء"
+        },
+        {
+         "id": "d2",
+         "emoji": "💧",
+         "tags": [
+          "water"
+         ],
+         "say": "قطرة ماء"
+        },
+        {
+         "id": "d3",
+         "emoji": "💧",
+         "tags": [
+          "water"
+         ],
+         "say": "قطرة ماء"
+        }
+       ],
+       "goal": {
+        "type": "allSlots"
+       },
+       "hints": [
+        "عُدّ القطرات في كل كوب.",
+        "في الكوب الأول قطرتان؛ أضف إليه قطرتين."
+       ],
+       "solution": [
+        {
+         "token": "d1",
+         "slot": "cupA"
+        },
+        {
+         "token": "d2",
+         "slot": "cupA"
+        }
+       ]
+      },
+      {
+       "type": "experiment",
+       "say": "صارت المقارنة عادلة. جرّب القماش والإسفنجة، وشاهد كم قطرة بقيت في كل كوب.",
+       "settings": [
+        {
+         "id": "cloth",
+         "label": "قماش",
+         "token": {
+          "shape": "square",
+          "color": "#C98BB9",
+          "say": "قطعة قماش"
+         },
+         "outcome": 2
+        },
+        {
+         "id": "sponge",
+         "label": "إسفنجة",
+         "token": {
+          "emoji": "🧽",
+          "say": "إسفنجة"
+         },
+         "outcome": 1
+        }
+       ],
+       "scale": {
+        "kind": "line",
+        "min": 0,
+        "max": 4
+       },
+       "actor": {
+        "emoji": "💧"
+       },
+       "goal": {
+        "tryAll": true
+       },
+       "hints": [
+        "جرّب القماش أولًا.",
+        "جرّب الإسفنجة أيضًا وقارن العلامتين."
+       ],
+       "solution": [
+        {
+         "run": "cloth"
+        },
+        {
+         "run": "sponge"
+        }
+       ]
+      }
+     ],
+     "success": "امتلأ الكوبان إلى العلامة نفسها، فصارت المقارنة بين القماش والإسفنجة عادلة.",
+     "fixtureStatus": "draft"
+    },
+    {
+     "id": "J09G03L05",
+     "number": 5,
+     "title": "عينة جديدة",
+     "source": "توقع هل تمتص عينة جديدة الماء، واختبرها ثم اختر بطاقة تمتص أو لا تمتص استنادًا إلى الأثر؛ لا يعاقب التوقع المخالف.",
+     "steps": [
+      {
+       "type": "choose",
+       "say": "هذه عينة جديدة: ورقة شجر لامعة. هل تتوقع أنها تمتص الماء؟",
+       "graded": false,
+       "prompt": {
+        "tokens": [
+         {
+          "id": "leaf",
+          "emoji": "🍃",
+          "say": "ورقة شجر لامعة"
+         }
+        ]
+       },
+       "options": [
+        {
+         "id": "absorb",
+         "token": {
+          "emoji": "🧽"
+         },
+         "say": "تمتص"
+        },
+        {
+         "id": "noabs",
+         "token": {
+          "emoji": "☂️"
+         },
+         "say": "لا تمتص"
+        }
+       ],
+       "hints": [
+        "لا يوجد توقع خاطئ هنا. اختر ما تظنه.",
+        "فكّر في الإسفنجة والغطاء البلاستيكي: أيهما تشبه الورقة؟"
+       ],
+       "solution": [
+        {
+         "pick": "absorb"
+        }
+       ]
+      },
+      {
+       "type": "experiment",
+       "say": "اختبر الورقة، وقارنها بالإسفنجة التي نعرفها.",
+       "settings": [
+        {
+         "id": "leaf",
+         "label": "ورقة شجر",
+         "token": {
+          "emoji": "🍃",
+          "say": "ورقة شجر لامعة"
+         },
+         "outcome": 0
+        },
+        {
+         "id": "sponge",
+         "label": "إسفنجة",
+         "token": {
+          "emoji": "🧽",
+          "say": "إسفنجة"
+         },
+         "outcome": 8
+        }
+       ],
+       "scale": {
+        "kind": "line",
+        "min": 0,
+        "max": 10
+       },
+       "actor": {
+        "emoji": "💧"
+       },
+       "goal": {
+        "tryAll": true
+       },
+       "hints": [
+        "جرّب الورقة أولًا.",
+        "جرّب الإسفنجة أيضًا وقارن العلامتين."
+       ],
+       "solution": [
+        {
+         "run": "leaf"
+        },
+        {
+         "run": "sponge"
+        }
+       ]
+      },
+      {
+       "type": "choose",
+       "say": "اختر البطاقة التي تصف الورقة بحسب ما رأيت.",
+       "options": [
+        {
+         "id": "absorb",
+         "token": {
+          "emoji": "🧽"
+         },
+         "say": "تمتص",
+         "reveal": "انظر إلى أثر الورقة: بقيت علامتها عند البداية، فالماء انزلق عنها."
+        },
+        {
+         "id": "noabs",
+         "token": {
+          "emoji": "☂️"
+         },
+         "say": "لا تمتص"
+        }
+       ],
+       "answer": [
+        "noabs"
+       ],
+       "hints": [
+        "انظر إلى علامة الورقة على التدريج.",
+        "الماء انزلق عن الورقة كما ينزلق عن المظلة."
+       ],
+       "solution": [
+        {
+         "pick": "noabs"
+        }
+       ]
+      }
+     ],
+     "success": "انزلق الماء عن الورقة اللامعة، فوضعنا عليها بطاقة: لا تمتص.",
+     "fixtureStatus": "draft"
+    }
+   ]
+  },
+  {
+   "id": "J09G04",
+   "journeyId": "J09",
+   "number": 4,
+   "title": "بيت الضوء",
+   "skill": "تمييز النفاذ والظل من مواد محددة",
+   "icon": "💡",
+   "summary": "يضع الطفل لوحًا شفافًا أو شبه شفاف أو معتمًا أمام مصباح ثابت فتتغير إنارة البيت الزجاجي، واللوح وحده يتغير.",
+   "origin": "proposed",
+   "ideaStatus": "proposed",
+   "levels": [
+    {
+     "id": "J09G04L01",
+     "number": 1,
+     "title": "لوحان أمام المصباح",
+     "source": "ضع اللوح الشفاف والمعتم على التوالي؛ لاحظ إنارة البيت في كل حالة.",
+     "steps": [
+      {
+       "type": "experiment",
+       "say": "ضع اللوح الشفاف أمام المصباح ثم اللوح المعتم. لاحظ إنارة البيت في كل مرة.",
+       "scene": {
+        "emoji": "💡",
+        "caption": "مصباح ثابت أمام بيت زجاجي صغير"
+       },
+       "settings": [
+        {
+         "id": "clear",
+         "label": "لوح شفاف",
+         "token": {
+          "shape": "square",
+          "color": "#DFF3FA",
+          "say": "لوح شفاف"
+         },
+         "outcome": 9
+        },
+        {
+         "id": "wood",
+         "label": "لوح معتم",
+         "token": {
+          "emoji": "🪵",
+          "say": "لوح خشبي معتم"
+         },
+         "outcome": 0
+        }
+       ],
+       "scale": {
+        "kind": "line",
+        "min": 0,
+        "max": 10
+       },
+       "actor": {
+        "emoji": "🔆"
+       },
+       "goal": {
+        "tryAll": true
+       },
+       "hints": [
+        "جرّب اللوح الشفاف واضغط جرّب.",
+        "بقي لوح لم تجربه؛ جرّبه وقارن الإنارة."
+       ],
+       "solution": [
+        {
+         "run": "clear"
+        },
+        {
+         "run": "wood"
+        }
+       ]
+      },
+      {
+       "type": "choose",
+       "say": "مع أي لوح أضاء البيت؟",
+       "options": [
+        {
+         "id": "clear",
+         "token": {
+          "shape": "square",
+          "color": "#DFF3FA",
+          "say": "لوح شفاف"
+         },
+         "say": "اللوح الشفاف"
+        },
+        {
+         "id": "wood",
+         "token": {
+          "emoji": "🪵",
+          "say": "لوح خشبي معتم"
+         },
+         "say": "اللوح المعتم",
+         "reveal": "مع اللوح الخشبي بقي البيت مظلمًا في تجربتنا."
+        }
+       ],
+       "answer": [
+        "clear"
+       ],
+       "hints": [
+        "انظر إلى علامتي التجربتين.",
+        "العلامة الأبعد تعني ضوءًا أكثر في البيت."
+       ],
+       "solution": [
+        {
+         "pick": "clear"
+        }
+       ]
+      }
+     ],
+     "success": "أضاء البيت خلف اللوح الشفاف، وأظلم خلف اللوح المعتم.",
+     "fixtureStatus": "draft"
+    },
+    {
+     "id": "J09G04L02",
+     "number": 2,
+     "title": "ضوء للنبتة",
+     "source": "اختر لوحًا يتيح للنبتة في البيت إضاءة واضحة.",
+     "steps": [
+      {
+       "type": "experiment",
+       "say": "النبتة في البيت تحتاج إضاءة واضحة. اختر لوحًا واضغط جرّب.",
+       "scene": {
+        "emoji": "🌱",
+        "caption": "نبتة داخل البيت الزجاجي"
+       },
+       "settings": [
+        {
+         "id": "clear",
+         "label": "لوح شفاف",
+         "token": {
+          "shape": "square",
+          "color": "#DFF3FA",
+          "say": "لوح شفاف"
+         },
+         "outcome": 9
+        },
+        {
+         "id": "frost",
+         "label": "لوح شبه شفاف",
+         "token": {
+          "shape": "square",
+          "color": "#E6E1D3",
+          "say": "لوح شبه شفاف"
+         },
+         "outcome": 5
+        },
+        {
+         "id": "wood",
+         "label": "لوح معتم",
+         "token": {
+          "emoji": "🪵",
+          "say": "لوح خشبي معتم"
+         },
+         "outcome": 0
+        }
+       ],
+       "scale": {
+        "kind": "line",
+        "min": 0,
+        "max": 10,
+        "zone": {
+         "from": 7,
+         "to": 10,
+         "label": "إضاءة واضحة"
+        }
+       },
+       "actor": {
+        "emoji": "🔆"
+       },
+       "goal": {
+        "zone": true
+       },
+       "hints": [
+        "جرّب لوحًا وانظر أين وصل الضوء.",
+        "اللوح الذي نرى من خلاله بوضوح يترك أكثر الضوء."
+       ],
+       "solution": [
+        {
+         "run": "frost"
+        },
+        {
+         "run": "clear"
+        }
+       ]
+      }
+     ],
+     "success": "وصلت إلى النبتة إضاءة واضحة عبر اللوح الشفاف.",
+     "fixtureStatus": "draft"
+    },
+    {
+     "id": "J09G04L03",
+     "number": 3,
+     "title": "غرفة نوم القنفذ",
+     "source": "اختر لوحًا يحجب الضوء عن غرفة نوم الحيوان في النموذج.",
+     "steps": [
+      {
+       "type": "experiment",
+       "say": "القنفذ يقول إنه يريد أن ينام في غرفة مظلمة. اختر لوحًا يحجب الضوء ثم اضغط جرّب.",
+       "scene": {
+        "emoji": "🦔",
+        "caption": "القنفذ يقول: أنا نعسان، أريد غرفة مظلمة"
+       },
+       "settings": [
+        {
+         "id": "clear",
+         "label": "لوح شفاف",
+         "token": {
+          "shape": "square",
+          "color": "#DFF3FA",
+          "say": "لوح شفاف"
+         },
+         "outcome": 9
+        },
+        {
+         "id": "frost",
+         "label": "لوح شبه شفاف",
+         "token": {
+          "shape": "square",
+          "color": "#E6E1D3",
+          "say": "لوح شبه شفاف"
+         },
+         "outcome": 5
+        },
+        {
+         "id": "card",
+         "label": "كرتون سميك",
+         "token": {
+          "shape": "square",
+          "color": "#8B6B4A",
+          "say": "كرتون سميك"
+         },
+         "outcome": 1
+        },
+        {
+         "id": "wood",
+         "label": "لوح خشبي",
+         "token": {
+          "emoji": "🪵",
+          "say": "لوح خشبي معتم"
+         },
+         "outcome": 0
+        }
+       ],
+       "scale": {
+        "kind": "line",
+        "min": 0,
+        "max": 10,
+        "zone": {
+         "from": 0,
+         "to": 1,
+         "label": "ظلام للنوم"
+        }
+       },
+       "actor": {
+        "emoji": "🔆"
+       },
+       "goal": {
+        "zone": true
+       },
+       "hints": [
+        "جرّب لوحًا وانظر: هل بقي ضوء في الغرفة؟",
+        "اختر لوحًا لا نرى من خلاله شيئًا."
+       ],
+       "solution": [
+        {
+         "run": "frost"
+        },
+        {
+         "run": "wood"
+        }
+       ]
+      }
+     ],
+     "success": "أظلمت غرفة القنفذ خلف اللوح المعتم.",
+     "fixtureStatus": "draft"
+    },
+    {
+     "id": "J09G04L04",
+     "number": 4,
+     "title": "مصباح واحد",
+     "source": "أصلح ترتيبًا فيه مصباحان بقوتين مختلفتين؛ استخدم مصباحًا واحدًا وقارن لوحين.",
+     "steps": [
+      {
+       "type": "choose",
+       "say": "في هذه المقارنة مصباح قوي أمام لوح، ومصباح ضعيف أمام لوح آخر. كيف نجعل المقارنة عادلة؟",
+       "prompt": {
+        "tokens": [
+         {
+          "id": "big",
+          "emoji": "💡",
+          "size": 1.4
+         },
+         {
+          "id": "small",
+          "emoji": "💡",
+          "size": 0.7
+         }
+        ]
+       },
+       "options": [
+        {
+         "id": "one",
+         "token": {
+          "emoji": "💡"
+         },
+         "say": "مصباح واحد للوحين"
+        },
+        {
+         "id": "keep",
+         "token": {
+          "emoji": "💡",
+          "size": 1.4
+         },
+         "say": "نُبقي المصباحين كما هما",
+         "reveal": "هكذا لا نعرف: هل تغيّر الضوء بسبب اللوح أم بسبب المصباح؟"
+        }
+       ],
+       "answer": [
+        "one"
+       ],
+       "hints": [
+        "نريد أن نعرف أثر اللوح وحده.",
+        "إذا بقي المصباح نفسه تغيّر اللوح وحده."
+       ],
+       "solution": [
+        {
+         "pick": "one"
+        }
+       ]
+      },
+      {
+       "type": "experiment",
+       "say": "الآن مصباح واحد. جرّب اللوح شبه الشفاف ثم الورق السميك.",
+       "settings": [
+        {
+         "id": "frost",
+         "label": "لوح شبه شفاف",
+         "token": {
+          "shape": "square",
+          "color": "#E6E1D3",
+          "say": "لوح شبه شفاف"
+         },
+         "outcome": 5
+        },
+        {
+         "id": "paper",
+         "label": "ورق سميك",
+         "token": {
+          "shape": "square",
+          "color": "#F4EBD0",
+          "say": "ورق سميك"
+         },
+         "outcome": 2
+        }
+       ],
+       "scale": {
+        "kind": "line",
+        "min": 0,
+        "max": 10
+       },
+       "actor": {
+        "emoji": "🔆"
+       },
+       "goal": {
+        "tryAll": true
+       },
+       "hints": [
+        "جرّب اللوح شبه الشفاف أولًا.",
+        "جرّب الورق السميك أيضًا وقارن العلامتين."
+       ],
+       "solution": [
+        {
+         "run": "frost"
+        },
+        {
+         "run": "paper"
+        }
+       ]
+      },
+      {
+       "type": "choose",
+       "say": "مع المصباح نفسه، أي لوح ترك ضوءًا أكثر؟",
+       "options": [
+        {
+         "id": "frost",
+         "token": {
+          "shape": "square",
+          "color": "#E6E1D3",
+          "say": "لوح شبه شفاف"
+         },
+         "say": "اللوح شبه الشفاف"
+        },
+        {
+         "id": "paper",
+         "token": {
+          "shape": "square",
+          "color": "#F4EBD0",
+          "say": "ورق سميك"
+         },
+         "say": "الورق السميك",
+         "reveal": "الورق السميك ترك ضوءًا أقل مع المصباح نفسه."
+        }
+       ],
+       "answer": [
+        "frost"
+       ],
+       "hints": [
+        "قارن العلامتين على التدريج.",
+        "العلامة الأبعد تعني ضوءًا أكثر."
+       ],
+       "solution": [
+        {
+         "pick": "frost"
+        }
+       ]
+      }
+     ],
+     "success": "بمصباح واحد ظهر الفرق بين اللوحين: اللوح شبه الشفاف ترك ضوءًا أكثر.",
+     "fixtureStatus": "draft"
+    },
+    {
+     "id": "J09G04L05",
+     "number": 5,
+     "title": "ضوء خافت",
+     "source": "اختر لوحًا للضوء الخافت من ثلاث عينات، ثم جرب ترتيبًا آخر بلوحين يحقق الدرجة المحددة ضمن نموذج المعايرة.",
+     "steps": [
+      {
+       "type": "experiment",
+       "say": "اختر من العينات الثلاث لوحًا يجعل الضوء خافتًا، ثم اضغط جرّب.",
+       "settings": [
+        {
+         "id": "clear",
+         "label": "لوح شفاف",
+         "token": {
+          "shape": "square",
+          "color": "#DFF3FA",
+          "say": "لوح شفاف"
+         },
+         "outcome": 9
+        },
+        {
+         "id": "frost",
+         "label": "لوح شبه شفاف",
+         "token": {
+          "shape": "square",
+          "color": "#E6E1D3",
+          "say": "لوح شبه شفاف"
+         },
+         "outcome": 4
+        },
+        {
+         "id": "wood",
+         "label": "لوح معتم",
+         "token": {
+          "emoji": "🪵",
+          "say": "لوح خشبي معتم"
+         },
+         "outcome": 0
+        }
+       ],
+       "scale": {
+        "kind": "line",
+        "min": 0,
+        "max": 10,
+        "zone": {
+         "from": 3,
+         "to": 5,
+         "label": "ضوء خافت"
+        }
+       },
+       "actor": {
+        "emoji": "🔆"
+       },
+       "goal": {
+        "zone": true
+       },
+       "hints": [
+        "جرّب لوحًا وانظر: هل الضوء قوي أم خافت أم معدوم؟",
+        "اللوح الذي نرى من خلاله ظلالًا فقط يجعل الضوء خافتًا."
+       ],
+       "solution": [
+        {
+         "run": "clear"
+        },
+        {
+         "run": "frost"
+        }
+       ]
+      },
+      {
+       "type": "experiment",
+       "say": "الآن جرّب ترتيبًا من لوحين يعطي الضوء الخافت نفسه.",
+       "settings": [
+        {
+         "id": "cc",
+         "label": "لوحان شفافان",
+         "token": {
+          "shape": "rect",
+          "color": "#DFF3FA",
+          "say": "لوحان شفافان"
+         },
+         "outcome": 8
+        },
+        {
+         "id": "cf",
+         "label": "شفاف وشبه شفاف",
+         "token": {
+          "shape": "rect",
+          "color": "#E3ECEA",
+          "say": "لوح شفاف ولوح شبه شفاف"
+         },
+         "outcome": 4
+        },
+        {
+         "id": "ff",
+         "label": "لوحان شبه شفافين",
+         "token": {
+          "shape": "rect",
+          "color": "#E6E1D3",
+          "say": "لوحان شبه شفافين"
+         },
+         "outcome": 2
+        },
+        {
+         "id": "fw",
+         "label": "شبه شفاف ومعتم",
+         "token": {
+          "shape": "rect",
+          "color": "#8B6B4A",
+          "say": "لوح شبه شفاف ولوح معتم"
+         },
+         "outcome": 0
+        }
+       ],
+       "scale": {
+        "kind": "line",
+        "min": 0,
+        "max": 10,
+        "zone": {
+         "from": 3,
+         "to": 5,
+         "label": "ضوء خافت"
+        }
+       },
+       "actor": {
+        "emoji": "🔆"
+       },
+       "goal": {
+        "zone": true
+       },
+       "hints": [
+        "لاحظ: كل لوح إضافي يقلل الضوء قليلًا أو كثيرًا.",
+        "جرّب لوحًا شفافًا مع لوح شبه شفاف."
+       ],
+       "solution": [
+        {
+         "run": "ff"
+        },
+        {
+         "run": "cf"
+        }
+       ]
+      }
+     ],
+     "success": "صار ضوء البيت خافتًا بلوح واحد، ثم بترتيب من لوحين.",
+     "fixtureStatus": "draft",
+     "adaptation": "الترتيبات ذات اللوحين بطاقات جاهزة بدل تركيب اللوحين باليد، لأن التجربة في المحرك تختار إعدادًا واحدًا في كل مرة."
+    }
+   ]
+  },
+  {
+   "id": "J09G05",
+   "journeyId": "J09",
+   "number": 5,
+   "title": "مشتل البذور",
+   "skill": "فهم تعدد الشروط وملاحظة الزمن",
+   "icon": "🌱",
+   "summary": "يرعى الطفل بذورًا متماثلة فيختار الماء والضوء ويشاهد مراحل النمو عبر أيام مرسومة.",
+   "origin": "proposed",
+   "ideaStatus": "proposed",
+   "levels": [
+    {
+     "id": "J09G05L01",
+     "number": 1,
+     "title": "اسقِ وانتظر",
+     "source": "اسقِ بذرة بالمقدار المعلّم وانتقل بالأيام؛ شاهد مراحل ظهور النبتة.",
+     "steps": [
+      {
+       "type": "place",
+       "say": "اسقِ البذرة بالمقدار المعلّم: قطرتان.",
+       "layout": "bins",
+       "legend": [
+        {
+         "left": {
+          "emoji": "🌰"
+         },
+         "right": {
+          "shape": "drop",
+          "color": "#4C9FD8",
+          "label": "٢"
+         }
+        }
+       ],
+       "slots": [
+        {
+         "id": "pot",
+         "label": "الأصيص",
+         "color": "#E8DCC8",
+         "capacity": 4,
+         "fillTo": 2,
+         "accepts": {
+          "tags": [
+           "water"
+          ]
+         }
+        }
+       ],
+       "tray": [
+        {
+         "id": "d1",
+         "emoji": "💧",
+         "tags": [
+          "water"
+         ],
+         "say": "قطرة ماء"
+        },
+        {
+         "id": "d2",
+         "emoji": "💧",
+         "tags": [
+          "water"
+         ],
+         "say": "قطرة ماء"
+        },
+        {
+         "id": "d3",
+         "emoji": "💧",
+         "tags": [
+          "water"
+         ],
+         "say": "قطرة ماء"
+        }
+       ],
+       "goal": {
+        "type": "allSlots"
+       },
+       "hints": [
+        "انظر إلى العلامة: كم قطرة تحتاج البذرة؟",
+        "ضع قطرتين فقط في الأصيص."
+       ],
+       "solution": [
+        {
+         "token": "d1",
+         "slot": "pot"
+        },
+        {
+         "token": "d2",
+         "slot": "pot"
+        }
+       ]
+      },
+      {
+       "type": "tap",
+       "say": "المس الأصيص ليمر يوم. تابع الأيام حتى تظهر النبتة.",
+       "layout": "row",
+       "items": [
+        {
+         "id": "pot",
+         "start": 0,
+         "states": [
+          {
+           "emoji": "🌰",
+           "color": "#E8DCC8",
+           "say": "بذرة"
+          },
+          {
+           "emoji": "🌱",
+           "color": "#E8DCC8",
+           "say": "برعم"
+          },
+          {
+           "emoji": "🌿",
+           "color": "#E8DCC8",
+           "say": "أوراق"
+          },
+          {
+           "emoji": "🪴",
+           "say": "نبتة"
+          }
+         ]
+        }
+       ],
+       "goal": {
+        "states": {
+         "pot": 3
+        }
+       },
+       "hints": [
+        "كل لمسة يمر يوم واحد.",
+        "تابع اللمس حتى تظهر الأوراق الكبيرة."
+       ],
+       "solution": [
+        {
+         "tap": "pot"
+        },
+        {
+         "tap": "pot"
+        },
+        {
+         "tap": "pot"
+        }
+       ]
+      }
+     ],
+     "success": "بعد أيام ظهر برعم ثم أوراق، وصارت البذرة نبتة.",
+     "fixtureStatus": "draft"
+    },
+    {
+     "id": "J09G05L02",
+     "number": 2,
+     "title": "بذرتان",
+     "source": "قارن بذرتين إحداهما بلا ماء والأخرى بالمقدار المناسب، مع ثبات بقية الشروط.",
+     "steps": [
+      {
+       "type": "experiment",
+       "say": "بذرتان في الضوء والتربة نفسيهما: واحدة بلا ماء، والأخرى بالمقدار المعلّم. جرّبهما وشاهد ما يحدث بعد خمسة أيام.",
+       "settings": [
+        {
+         "id": "dry",
+         "label": "بلا ماء",
+         "token": {
+          "shape": "drop",
+          "color": "#D9D9D9",
+          "label": "٠"
+         },
+         "outcome": 0
+        },
+        {
+         "id": "wet",
+         "label": "المقدار المعلّم",
+         "token": {
+          "shape": "drop",
+          "color": "#4C9FD8",
+          "label": "٢"
+         },
+         "outcome": 2
+        }
+       ],
+       "scale": {
+        "kind": "categories",
+        "min": 0,
+        "max": 2,
+        "categories": [
+         {
+          "value": 0,
+          "label": "بذرة",
+          "token": {
+           "emoji": "🌰"
+          }
+         },
+         {
+          "value": 1,
+          "label": "برعم",
+          "token": {
+           "emoji": "🌱"
+          }
+         },
+         {
+          "value": 2,
+          "label": "نبتة",
+          "token": {
+           "emoji": "🌿"
+          }
+         }
+        ]
+       },
+       "actor": {
+        "emoji": "🌱"
+       },
+       "goal": {
+        "tryAll": true
+       },
+       "hints": [
+        "جرّب البذرة التي بلا ماء ثم البذرة المروية.",
+        "بقيت بذرة لم تجربها؛ جرّبها وقارن."
+       ],
+       "solution": [
+        {
+         "run": "dry"
+        },
+        {
+         "run": "wet"
+        }
+       ]
+      },
+      {
+       "type": "choose",
+       "say": "أي بذرة نبتت بعد خمسة أيام؟",
+       "options": [
+        {
+         "id": "dry",
+         "token": {
+          "shape": "drop",
+          "color": "#D9D9D9",
+          "label": "٠"
+         },
+         "say": "البذرة التي بلا ماء",
+         "reveal": "البذرة التي بلا ماء بقيت كما هي في تجربتنا."
+        },
+        {
+         "id": "wet",
+         "token": {
+          "shape": "drop",
+          "color": "#4C9FD8",
+          "label": "٢"
+         },
+         "say": "البذرة المروية"
+        }
+       ],
+       "answer": [
+        "wet"
+       ],
+       "hints": [
+        "انظر إلى علامتي التجربتين.",
+        "العلامة عند النبتة الخضراء تخص البذرة المروية."
+       ],
+       "solution": [
+        {
+         "pick": "wet"
+        }
+       ]
+      }
+     ],
+     "success": "نبتت البذرة المروية، وبقيت البذرة التي بلا ماء كما هي.",
+     "fixtureStatus": "draft"
+    },
+    {
+     "id": "J09G05L03",
+     "number": 3,
+     "title": "نبتة تحتاج ضوءًا",
+     "source": "صحح حالة نبتة من النوع نفسه نقصها الضوء وفق قراءات مصورة؛ ثبّت الماء.",
+     "steps": [
+      {
+       "type": "choose",
+       "say": "انظر إلى قراءات النبتة: الماء بالمقدار المعلّم، والضوء قليل. ماذا ينقصها؟",
+       "prompt": {
+        "tokens": [
+         {
+          "id": "w",
+          "shape": "drop",
+          "color": "#4C9FD8",
+          "label": "٢"
+         },
+         {
+          "id": "l",
+          "emoji": "🌙"
+         },
+         {
+          "id": "p",
+          "emoji": "🥀"
+         }
+        ]
+       },
+       "options": [
+        {
+         "id": "water",
+         "token": {
+          "shape": "drop",
+          "color": "#4C9FD8",
+          "label": "٢"
+         },
+         "say": "الماء",
+         "reveal": "الماء بالمقدار المعلّم؛ القراءة تقول إنه يكفي."
+        },
+        {
+         "id": "light",
+         "token": {
+          "emoji": "☀️"
+         },
+         "say": "الضوء"
+        }
+       ],
+       "answer": [
+        "light"
+       ],
+       "hints": [
+        "انظر إلى القراءتين: أيهما أقل مما يجب؟",
+        "قراءة الماء مكتملة؛ انظر إلى قراءة الضوء."
+       ],
+       "solution": [
+        {
+         "pick": "light"
+        }
+       ]
+      },
+      {
+       "type": "experiment",
+       "say": "الماء ثابت لا نغيّره. اختر مكانًا للنبتة ثم اضغط جرّب.",
+       "settings": [
+        {
+         "id": "dark",
+         "label": "زاوية مظلمة",
+         "token": {
+          "emoji": "🌙"
+         },
+         "outcome": 0
+        },
+        {
+         "id": "window",
+         "label": "قرب النافذة",
+         "token": {
+          "emoji": "🪟"
+         },
+         "outcome": 1
+        },
+        {
+         "id": "shelf",
+         "label": "رف مضيء",
+         "token": {
+          "emoji": "🌤️"
+         },
+         "outcome": 1
+        }
+       ],
+       "scale": {
+        "kind": "categories",
+        "min": 0,
+        "max": 1,
+        "categories": [
+         {
+          "value": 0,
+          "label": "شاحبة مائلة",
+          "token": {
+           "emoji": "🥀"
+          }
+         },
+         {
+          "value": 1,
+          "label": "خضراء قوية",
+          "token": {
+           "emoji": "🌿"
+          }
+         }
+        ],
+        "zone": {
+         "from": 1,
+         "to": 1,
+         "label": "خضراء قوية"
+        }
+       },
+       "actor": {
+        "emoji": "🌱"
+       },
+       "goal": {
+        "zone": true
+       },
+       "hints": [
+        "جرّب مكانًا وانظر إلى النبتة بعد أيام.",
+        "ضع النبتة حيث يصلها ضوء أكثر."
+       ],
+       "solution": [
+        {
+         "run": "dark"
+        },
+        {
+         "run": "window"
+        }
+       ]
+      }
+     ],
+     "success": "وصل الضوء إلى النبتة فاستقامت واخضرّت، والماء كما هو.",
+     "fixtureStatus": "draft"
+    },
+    {
+     "id": "J09G05L04",
+     "number": 4,
+     "title": "نبتتان وريّ",
+     "source": "خطط لرعاية نبتتين إحداهما تحتاج ريًا الآن والأخرى رُويت بالفعل؛ استخدم علامات التربة والتوقيت دون سقي زائد.",
+     "steps": [
+      {
+       "type": "place",
+       "say": "انظر إلى علامة التربة. اسقِ النبتة التي تربتها جافة قطرتين، ولا تزد ماءً على النبتة التي رُويت.",
+       "layout": "bins",
+       "legend": [
+        {
+         "left": {
+          "shape": "square",
+          "color": "#E8C9A0"
+         },
+         "right": {
+          "shape": "drop",
+          "color": "#4C9FD8",
+          "label": "٢"
+         }
+        },
+        {
+         "left": {
+          "shape": "square",
+          "color": "#6B4A2B"
+         },
+         "right": {
+          "emoji": "⏳"
+         }
+        }
+       ],
+       "slots": [
+        {
+         "id": "potDry",
+         "label": "تربة جافة",
+         "color": "#E8C9A0",
+         "capacity": 4,
+         "fillTo": 2,
+         "accepts": {
+          "tags": [
+           "water"
+          ]
+         }
+        },
+        {
+         "id": "potWet",
+         "label": "رُويت",
+         "color": "#6B4A2B",
+         "capacity": 3,
+         "required": false,
+         "accepts": {
+          "tags": [
+           "notNow"
+          ]
+         }
+        }
+       ],
+       "tray": [
+        {
+         "id": "d1",
+         "emoji": "💧",
+         "tags": [
+          "water"
+         ],
+         "say": "قطرة ماء"
+        },
+        {
+         "id": "d2",
+         "emoji": "💧",
+         "tags": [
+          "water"
+         ],
+         "say": "قطرة ماء"
+        },
+        {
+         "id": "d3",
+         "emoji": "💧",
+         "tags": [
+          "water"
+         ],
+         "say": "قطرة ماء"
+        }
+       ],
+       "goal": {
+        "type": "allSlots"
+       },
+       "hints": [
+        "التربة الفاتحة جافة تحتاج ماءً، والداكنة مبتلة رُويت.",
+        "ضع قطرتين في أصيص التربة الفاتحة فقط."
+       ],
+       "solution": [
+        {
+         "token": "d1",
+         "slot": "potDry"
+        },
+        {
+         "token": "d2",
+         "slot": "potDry"
+        }
+       ]
+      },
+      {
+       "type": "choose",
+       "say": "متى نسقي النبتة التي رُويت؟",
+       "options": [
+        {
+         "id": "now",
+         "token": {
+          "emoji": "💧"
+         },
+         "say": "الآن",
+         "reveal": "تربتها ما زالت مبتلة؛ الماء الزائد لا يفيدها."
+        },
+        {
+         "id": "later",
+         "token": {
+          "emoji": "⏳"
+         },
+         "say": "حين تجف تربتها"
+        }
+       ],
+       "answer": [
+        "later"
+       ],
+       "hints": [
+        "انظر إلى لون تربتها: هل هي مبتلة؟",
+        "ننتظر حتى تصير تربتها فاتحة جافة."
+       ],
+       "solution": [
+        {
+         "pick": "later"
+        }
+       ]
+      }
+     ],
+     "success": "شربت النبتة العطشى، وتنتظر الأخرى حتى تجف تربتها.",
+     "fixtureStatus": "draft"
+    },
+    {
+     "id": "J09G05L05",
+     "number": 5,
+     "title": "توقع عن الماء",
+     "source": "اختبر توقعًا عن الماء بتغيير مقدار الماء وحده بين نبتتين وتسجيل مراحل النمو؛ اختر الاستنتاج المطابق للمشاهدات في هذا النموذج.",
+     "steps": [
+      {
+       "type": "choose",
+       "say": "نبتتان متشابهتان: واحدة بالمقدار المعلّم، والأخرى ماء كثير جدًا. أيهما تتوقع أن تنمو أكثر؟",
+       "graded": false,
+       "options": [
+        {
+         "id": "marked",
+         "token": {
+          "shape": "drop",
+          "color": "#4C9FD8",
+          "label": "٢"
+         },
+         "say": "المقدار المعلّم"
+        },
+        {
+         "id": "lots",
+         "token": {
+          "shape": "drop",
+          "color": "#1F4E8C",
+          "label": "٦"
+         },
+         "say": "الماء الكثير جدًا"
+        },
+        {
+         "id": "same",
+         "token": {
+          "shape": "circle",
+          "color": "#FFE5A2",
+          "label": "="
+         },
+         "say": "تنموان بالقدر نفسه"
+        }
+       ],
+       "hints": [
+        "لا يوجد توقع خاطئ هنا. اختر ما تظنه.",
+        "فكّر: هل الماء الكثير جدًا يفيد التربة دائمًا؟"
+       ],
+       "solution": [
+        {
+         "pick": "lots"
+        }
+       ]
+      },
+      {
+       "type": "experiment",
+       "say": "غيّر شيئًا واحدًا فقط: مقدار الماء. جرّب النبتتين وسجّل مرحلة نمو كل منهما.",
+       "settings": [
+        {
+         "id": "marked",
+         "label": "المقدار المعلّم",
+         "token": {
+          "shape": "drop",
+          "color": "#4C9FD8",
+          "label": "٢"
+         },
+         "outcome": 2
+        },
+        {
+         "id": "lots",
+         "label": "ماء كثير جدًا",
+         "token": {
+          "shape": "drop",
+          "color": "#1F4E8C",
+          "label": "٦"
+         },
+         "outcome": 1
+        }
+       ],
+       "scale": {
+        "kind": "categories",
+        "min": 0,
+        "max": 2,
+        "categories": [
+         {
+          "value": 0,
+          "label": "بذرة",
+          "token": {
+           "emoji": "🌰"
+          }
+         },
+         {
+          "value": 1,
+          "label": "برعم",
+          "token": {
+           "emoji": "🌱"
+          }
+         },
+         {
+          "value": 2,
+          "label": "نبتة",
+          "token": {
+           "emoji": "🌿"
+          }
+         }
+        ]
+       },
+       "actor": {
+        "emoji": "🌱"
+       },
+       "goal": {
+        "tryAll": true
+       },
+       "hints": [
+        "جرّب النبتة ذات المقدار المعلّم.",
+        "جرّب النبتة ذات الماء الكثير وقارن العلامتين."
+       ],
+       "solution": [
+        {
+         "run": "marked"
+        },
+        {
+         "run": "lots"
+        }
+       ]
+      },
+      {
+       "type": "choose",
+       "say": "أي جملة تطابق ما رأيت في هذا النموذج؟",
+       "options": [
+        {
+         "id": "more",
+         "token": {
+          "emoji": "📈"
+         },
+         "say": "كلما زاد الماء نمت النبتة أكثر",
+         "reveal": "انظر: النبتة ذات الماء الكثير جدًا نمت أقل في تجربتنا."
+        },
+        {
+         "id": "marked",
+         "token": {
+          "shape": "drop",
+          "color": "#4C9FD8",
+          "label": "٢"
+         },
+         "say": "المقدار المعلّم أعطى نموًا أكبر هنا"
+        },
+        {
+         "id": "none",
+         "token": {
+          "emoji": "➖"
+         },
+         "say": "الماء لا يغيّر شيئًا",
+         "reveal": "انظر: علامتا النبتتين مختلفتان، فالماء غيّر النمو."
+        }
+       ],
+       "answer": [
+        "marked"
+       ],
+       "hints": [
+        "قارن علامتي النبتتين على اللوحة.",
+        "النبتة التي وصلت أبعد أخذت المقدار المعلّم."
+       ],
+       "solution": [
+        {
+         "pick": "marked"
+        }
+       ]
+      }
+     ],
+     "success": "نمت النبتة ذات المقدار المعلّم أكثر من النبتة التي غمرها الماء، وسُجّلت المرحلتان.",
+     "fixtureStatus": "draft"
+    }
+   ]
+  }
+ ]
+}
