@@ -1,0 +1,377 @@
+{
+  "journey": {
+    "id": "J04",
+    "number": 4,
+    "title": "مدينة الأشكال",
+    "guides": ["uqdah"],
+    "color": "#1D8A86",
+    "icon": "🔷",
+    "story": "بهتت زخارف مدينة الأشكال وانكسرت ممراتها حين انطفأ نور برق. يرافقك عقدة لتطبع وتعكس وترصف وتطوي، فتصلح زخارف المدينة وممراتها. ومع كل شكل يعود إلى مكانه تضيء شرارة من نور برق.",
+    "skillSummary": "توقع أثر وجه المجسم / التناظر المكاني / تجزئة المساحة / الطي والتوقع / التصنيف واختبار القاعدة",
+    "origin": "source"
+  },
+  "games": [
+    {
+      "id": "J04G01",
+      "journeyId": "J04",
+      "number": 1,
+      "title": "مطبعة الأختام",
+      "skill": "توقع أثر وجه المجسم",
+      "icon": "🏳️",
+      "summary": "يغمّس الطفل وجه مجسّم في الحبر ويطبعه على قماش العلم، ويكتشف أن وجوه المنشور الواحد تطبع أشكالًا مختلفة.",
+      "origin": "source",
+      "ideaStatus": "idea_approved",
+      "levels": [
+        {
+          "id": "J04G01L01",
+          "number": 1,
+          "title": "اطبع دائرة",
+          "source": "يطبع دائرة.",
+          "steps": [
+            {"type": "place", "say": "العلم يحتاج دائرة. اختر الختم الذي يطبع دائرة وضعه على القماش.", "scene": {"emoji": "🏳️", "caption": "ورشة أعلام المدينة"}, "legend": [{"left": {"emoji": "🏳️"}, "right": {"shape": "circle", "color": "#1D8A86"}}], "layout": "bins", "slots": [{"id": "cloth", "label": "القماش", "color": "#FFF8E7", "accepts": {"tags": ["circle"]}}], "tray": [{"id": "cube", "emoji": "🎲", "tags": ["square"], "say": "مكعب"}, {"id": "can", "emoji": "🥫", "tags": ["circle"], "say": "أسطوانة"}, {"id": "prism", "emoji": "🧀", "tags": ["triangle", "rect"], "say": "منشور"}], "goal": {"type": "allSlots"}, "hints": ["انظر إلى وجه كل ختم من الأسفل.", "الأسطوانة وجهها دائرة."], "solution": [{"token": "can", "slot": "cloth"}]}
+          ],
+          "success": "رُفع الختم فظهرت دائرة على القماش.",
+          "fixtureStatus": "draft"
+        },
+        {
+          "id": "J04G01L02",
+          "number": 2,
+          "title": "مربع ثم دائرة",
+          "source": "يطبع مربعًا ثم دائرة.",
+          "adaptation": "يضع الطفل الأختام على شريط العلم بترتيب الطبع، فيظهر الختم مكان طبعته، لأن المحرك لا يرسم الطبعة من المجسّم.",
+          "steps": [
+            {"type": "sequence", "say": "اطبع مربعًا أولًا ثم دائرة، وابدأ من اليمين.", "scene": {"emoji": "🏳️", "caption": "ورشة أعلام المدينة"}, "legend": [{"left": {"label": "١", "shape": "circle", "color": "#FFE5A2"}, "right": {"shape": "square", "color": "#1D8A86"}}, {"left": {"label": "٢", "shape": "circle", "color": "#FFE5A2"}, "right": {"shape": "circle", "color": "#1D8A86"}}], "length": 2, "mode": "palette", "palette": [{"id": "can", "emoji": "🥫", "tags": ["circle"], "say": "أسطوانة"}, {"id": "cube", "emoji": "🎲", "tags": ["square"], "say": "مكعب"}, {"id": "prism", "emoji": "🧀", "tags": ["triangle", "rect"], "say": "منشور"}], "goal": {"orders": [["cube", "can"]]}, "hints": ["أيّ ختم وجهه مربع؟", "المكعب أولًا، ثم الأسطوانة."], "solution": [{"token": "cube", "index": 0}, {"token": "can", "index": 1}]}
+          ],
+          "success": "على العلم مربع ثم دائرة، كما في الرسم.",
+          "fixtureStatus": "draft"
+        },
+        {
+          "id": "J04G01L03",
+          "number": 3,
+          "title": "ختم واحد وطبعتان",
+          "source": "يصنع طبعتين مختلفتين بختم واحد.",
+          "adaptation": "يختار الطفل وجه المنشور من بطاقتين بدل قلبه بيده، لأن المحرك لا يدير المجسّمات.",
+          "steps": [
+            {"type": "sequence", "say": "اصنع طبعتين مختلفتين بالمنشور نفسه. اقلبه بين الطبعتين.", "scene": {"emoji": "🧀", "caption": "ختم واحد على شكل منشور"}, "length": 2, "mode": "palette", "palette": [{"id": "tri", "shape": "triangle", "color": "#1D8A86", "say": "وجه المثلث"}, {"id": "rect", "shape": "rect", "color": "#1D8A86", "say": "الوجه الطويل"}], "goal": {"orders": [["tri", "rect"], ["rect", "tri"]]}, "hints": ["للمنشور وجه مثلث ووجه مستطيل.", "اطبع بوجه، ثم اقلبه واطبع بالوجه الآخر."], "solution": [{"token": "tri", "index": 0}, {"token": "rect", "index": 1}]}
+          ],
+          "success": "طبع المنشور الواحد مثلثًا ومستطيلًا.",
+          "fixtureStatus": "draft"
+        },
+        {
+          "id": "J04G01L04",
+          "number": 4,
+          "title": "توقّع قبل الرفع",
+          "source": "يتوقّع الطبعة قبل رفع الختم.",
+          "steps": [
+            {"type": "choose", "graded": false, "say": "سيضغط عقدة المنشور على وجهه الطويل. ماذا ستترك الطبعة؟", "scene": {"emoji": "🧀", "caption": "ختم واحد على شكل منشور"}, "prompt": {"tokens": [{"id": "p", "emoji": "🧀"}]}, "options": [{"id": "tri", "token": {"shape": "triangle", "color": "#1D8A86"}, "say": "مثلث"}, {"id": "rect", "token": {"shape": "rect", "color": "#1D8A86"}, "say": "مستطيل"}, {"id": "circle", "token": {"shape": "circle", "color": "#1D8A86"}, "say": "دائرة"}], "answer": ["rect"], "hints": ["لا يوجد توقع خاطئ هنا. اختر ما تظنه.", "تخيّل الوجه الطويل للمنشور وهو على القماش."], "solution": [{"pick": "tri"}]},
+            {"type": "tap", "say": "المس الختم لترفعه وترى الطبعة.", "layout": "row", "items": [{"id": "stamp", "states": [{"emoji": "🧀"}, {"shape": "rect", "color": "#1D8A86"}], "start": 0}], "goal": {"states": {"stamp": 1}}, "hints": ["الختم ما زال على القماش.", "المسه مرة واحدة."], "solution": [{"tap": "stamp"}]},
+            {"type": "choose", "say": "ما الطبعة التي ظهرت على القماش؟", "options": [{"id": "tri", "token": {"shape": "triangle", "color": "#1D8A86"}, "say": "مثلث", "reveal": "المثلث يظهر حين نطبع بطرف المنشور."}, {"id": "rect", "token": {"shape": "rect", "color": "#1D8A86"}, "say": "مستطيل"}, {"id": "circle", "token": {"shape": "circle", "color": "#1D8A86"}, "say": "دائرة", "reveal": "الدائرة تطبعها الأسطوانة."}], "answer": ["rect"], "hints": ["انظر إلى القماش بعد رفع الختم.", "للطبعة أربعة أضلاع، اثنان منها طويلان."], "solution": [{"pick": "rect"}]}
+          ],
+          "success": "ظهر مستطيل على القماش، فالوجه الطويل للمنشور مستطيل.",
+          "fixtureStatus": "draft"
+        },
+        {
+          "id": "J04G01L05",
+          "number": 5,
+          "title": "علم بمنشور واحد",
+          "source": "يعيد صنع علم «مثلث، مستطيل، مثلث» بمنشور واحد يدوّره بين الطبعات.",
+          "adaptation": "يختار الطفل وجه المنشور من بطاقتين عند كل طبعة بدل تدويره بيده، لأن المحرك لا يدير المجسّمات.",
+          "steps": [
+            {"type": "sequence", "say": "اصنع العلم: مثلث، ثم مستطيل، ثم مثلث. دوّر المنشور بين الطبعات.", "scene": {"emoji": "🧀", "caption": "ختم واحد على شكل منشور"}, "legend": [{"left": {"label": "١", "shape": "circle", "color": "#FFE5A2"}, "right": {"shape": "triangle", "color": "#1D8A86"}}, {"left": {"label": "٢", "shape": "circle", "color": "#FFE5A2"}, "right": {"shape": "rect", "color": "#1D8A86"}}, {"left": {"label": "٣", "shape": "circle", "color": "#FFE5A2"}, "right": {"shape": "triangle", "color": "#1D8A86"}}], "length": 3, "mode": "palette", "palette": [{"id": "rect", "shape": "rect", "color": "#1D8A86", "say": "الوجه الطويل"}, {"id": "tri", "shape": "triangle", "color": "#1D8A86", "say": "وجه المثلث"}], "goal": {"orders": [["tri", "rect", "tri"]]}, "hints": ["انظر إلى رسم العلم في البطاقة.", "ابدأ بوجه المثلث، ثم المستطيل، ثم عُد إلى المثلث."], "solution": [{"token": "tri", "index": 0}, {"token": "rect", "index": 1}, {"token": "tri", "index": 2}]}
+          ],
+          "success": "اكتمل العلم: مثلث ومستطيل ومثلث، كلها من منشور واحد.",
+          "fixtureStatus": "draft"
+        }
+      ]
+    },
+    {
+      "id": "J04G02",
+      "journeyId": "J04",
+      "number": 2,
+      "title": "غرفة المرايا",
+      "skill": "التناظر المكاني",
+      "icon": "🪞",
+      "summary": "يسحب الطفل القطع إلى المواضع التي يتوقع أن تظهر فيها صورتها في المرآة، ثم يرى الانعكاس الحقيقي ويعدّل.",
+      "origin": "source",
+      "ideaStatus": "idea_approved",
+      "levels": [
+        {
+          "id": "J04G02L01",
+          "number": 1,
+          "title": "قرص قبالة قرص",
+          "source": "يضع قرصًا قبالة قرص.",
+          "steps": [
+            {"type": "place", "say": "ضع القرص في المرآة قبالة القرص الأول.", "scene": {"emoji": "🪞", "caption": "مسرح صغير نصف زخرفته مفقود"}, "layout": "grid", "board": {"rows": 2, "cols": 4, "axis": "vertical", "cells": [{"r": 0, "c": 0, "color": "#E3F1F0"}, {"r": 0, "c": 1, "color": "#E3F1F0", "token": {"id": "orig", "shape": "circle", "color": "#E2484F"}}, {"r": 0, "c": 2, "color": "#FFF8E7"}, {"r": 0, "c": 3, "color": "#FFF8E7"}, {"r": 1, "c": 0, "color": "#E3F1F0"}, {"r": 1, "c": 1, "color": "#E3F1F0"}, {"r": 1, "c": 2, "color": "#FFF8E7"}, {"r": 1, "c": 3, "color": "#FFF8E7"}]}, "slots": [{"id": "m1", "r": 0, "c": 2, "accepts": {"tags": ["disc"]}}, {"id": "s03", "r": 0, "c": 3, "accepts": {"tags": ["none"]}, "required": false}, {"id": "s12", "r": 1, "c": 2, "accepts": {"tags": ["none"]}, "required": false}, {"id": "s13", "r": 1, "c": 3, "accepts": {"tags": ["none"]}, "required": false}], "tray": [{"id": "d1", "tags": ["disc"], "shape": "circle", "color": "#E2484F"}], "goal": {"type": "allSlots"}, "hints": ["انظر: كم يبعد القرص عن خط المرآة؟", "ضعه ملاصقًا للخط من الجهة الأخرى، في الصف نفسه."], "solution": [{"token": "d1", "slot": "m1"}]}
+          ],
+          "success": "انكشف الانعكاس: القرصان متقابلان على البعد نفسه من المرآة.",
+          "fixtureStatus": "draft"
+        },
+        {
+          "id": "J04G02L02",
+          "number": 2,
+          "title": "بُعدان مختلفان",
+          "source": "يعكس قطعتين على بُعدين مختلفين.",
+          "steps": [
+            {"type": "place", "say": "اعكس القطعتين. كل صورة تبتعد عن المرآة بقدر بُعد أصلها.", "scene": {"emoji": "🪞", "caption": "مسرح صغير نصف زخرفته مفقود"}, "layout": "grid", "board": {"rows": 2, "cols": 6, "axis": "vertical", "cells": [{"r": 0, "c": 0, "color": "#E3F1F0"}, {"r": 0, "c": 1, "color": "#E3F1F0"}, {"r": 0, "c": 2, "color": "#E3F1F0", "token": {"id": "o1", "shape": "star", "color": "#F2B33D"}}, {"r": 0, "c": 3, "color": "#FFF8E7"}, {"r": 0, "c": 4, "color": "#FFF8E7"}, {"r": 0, "c": 5, "color": "#FFF8E7"}, {"r": 1, "c": 0, "color": "#E3F1F0", "token": {"id": "o2", "shape": "heart", "color": "#E2484F"}}, {"r": 1, "c": 1, "color": "#E3F1F0"}, {"r": 1, "c": 2, "color": "#E3F1F0"}, {"r": 1, "c": 3, "color": "#FFF8E7"}, {"r": 1, "c": 4, "color": "#FFF8E7"}, {"r": 1, "c": 5, "color": "#FFF8E7"}]}, "slots": [{"id": "m1", "r": 0, "c": 3, "accepts": {"tags": ["star"]}}, {"id": "s04", "r": 0, "c": 4, "accepts": {"tags": ["none"]}, "required": false}, {"id": "s05", "r": 0, "c": 5, "accepts": {"tags": ["none"]}, "required": false}, {"id": "s13", "r": 1, "c": 3, "accepts": {"tags": ["none"]}, "required": false}, {"id": "s14", "r": 1, "c": 4, "accepts": {"tags": ["none"]}, "required": false}, {"id": "m2", "r": 1, "c": 5, "accepts": {"tags": ["heart"]}}], "tray": [{"id": "heart", "shape": "heart", "color": "#E2484F", "tags": ["heart"]}, {"id": "star", "shape": "star", "color": "#F2B33D", "tags": ["star"]}], "goal": {"type": "allSlots"}, "hints": ["عُدّ المربعات بين كل قطعة وخط المرآة.", "النجمة قريبة من الخط، والقلب بعيد عنه."], "solution": [{"token": "star", "slot": "m1"}, {"token": "heart", "slot": "m2"}]}
+          ],
+          "success": "ظهرت النجمة قريبة من المرآة والقلب بعيدًا عنها، كما في الأصل.",
+          "fixtureStatus": "draft"
+        },
+        {
+          "id": "J04G02L03",
+          "number": 3,
+          "title": "السهم وانعكاسه",
+          "source": "يعكس سهمًا فيضبط موضعه واتجاهه.",
+          "adaptation": "يختار الطفل بين سهمين متعاكسين بدل قلب القطعة نفسها، لأن المحرك لا يدير القطع.",
+          "steps": [
+            {"type": "place", "say": "اعكس السهم: ضعه في مكانه، واختر اتجاهه الصحيح.", "scene": {"emoji": "🪞", "caption": "مسرح صغير نصف زخرفته مفقود"}, "layout": "grid", "board": {"rows": 2, "cols": 4, "axis": "vertical", "cells": [{"r": 0, "c": 0, "color": "#E3F1F0"}, {"r": 0, "c": 1, "color": "#E3F1F0"}, {"r": 0, "c": 2, "color": "#FFF8E7"}, {"r": 0, "c": 3, "color": "#FFF8E7"}, {"r": 1, "c": 0, "color": "#E3F1F0", "token": {"id": "orig", "emoji": "➡️"}}, {"r": 1, "c": 1, "color": "#E3F1F0"}, {"r": 1, "c": 2, "color": "#FFF8E7"}, {"r": 1, "c": 3, "color": "#FFF8E7"}]}, "slots": [{"id": "s02", "r": 0, "c": 2, "accepts": {"tags": ["none"]}, "required": false}, {"id": "s03", "r": 0, "c": 3, "accepts": {"tags": ["none"]}, "required": false}, {"id": "s12", "r": 1, "c": 2, "accepts": {"tags": ["none"]}, "required": false}, {"id": "m1", "r": 1, "c": 3, "accepts": {"tags": ["left"]}}], "tray": [{"id": "right", "emoji": "➡️", "tags": ["right"]}, {"id": "left", "emoji": "⬅️", "tags": ["left"]}], "goal": {"type": "allSlots"}, "hints": ["في المرآة تبتعد الصورة بقدر بُعد الأصل، وينقلب اتجاهها.", "السهم الأصلي يشير نحو المرآة، فصورته تشير نحوها أيضًا."], "solution": [{"token": "left", "slot": "m1"}]}
+          ],
+          "success": "ظهر السهم المعكوس في مكانه، يشير نحو المرآة مثل أصله.",
+          "fixtureStatus": "draft"
+        },
+        {
+          "id": "J04G02L04",
+          "number": 4,
+          "title": "مرآة أفقية",
+          "source": "يجرّب مرآة أفقية.",
+          "adaptation": "يختار الطفل السهم المقلوب من بين سهمين بدل قلب القطعة، لأن المحرك لا يدير القطع.",
+          "steps": [
+            {"type": "place", "say": "المرآة الآن أفقية. ضع صورة كل قطعة تحت المرآة.", "scene": {"emoji": "🪞", "caption": "مسرح صغير نصف زخرفته مفقود"}, "layout": "grid", "board": {"rows": 4, "cols": 3, "axis": "horizontal", "cells": [{"r": 0, "c": 0, "color": "#E3F1F0"}, {"r": 0, "c": 1, "color": "#E3F1F0"}, {"r": 0, "c": 2, "color": "#E3F1F0", "token": {"id": "o2", "emoji": "⬆️"}}, {"r": 1, "c": 0, "color": "#E3F1F0", "token": {"id": "o1", "shape": "circle", "color": "#E2484F"}}, {"r": 1, "c": 1, "color": "#E3F1F0"}, {"r": 1, "c": 2, "color": "#E3F1F0"}, {"r": 2, "c": 0, "color": "#FFF8E7"}, {"r": 2, "c": 1, "color": "#FFF8E7"}, {"r": 2, "c": 2, "color": "#FFF8E7"}, {"r": 3, "c": 0, "color": "#FFF8E7"}, {"r": 3, "c": 1, "color": "#FFF8E7"}, {"r": 3, "c": 2, "color": "#FFF8E7"}]}, "slots": [{"id": "m1", "r": 2, "c": 0, "accepts": {"tags": ["disc"]}}, {"id": "s21", "r": 2, "c": 1, "accepts": {"tags": ["none"]}, "required": false}, {"id": "s22", "r": 2, "c": 2, "accepts": {"tags": ["none"]}, "required": false}, {"id": "s30", "r": 3, "c": 0, "accepts": {"tags": ["none"]}, "required": false}, {"id": "s31", "r": 3, "c": 1, "accepts": {"tags": ["none"]}, "required": false}, {"id": "m2", "r": 3, "c": 2, "accepts": {"tags": ["down"]}}], "tray": [{"id": "up", "emoji": "⬆️", "tags": ["up"], "distractor": true}, {"id": "d1", "tags": ["disc"], "shape": "circle", "color": "#E2484F"}, {"id": "down", "emoji": "⬇️", "tags": ["down"]}], "goal": {"type": "allSlots"}, "hints": ["القطعة القريبة من المرآة تظهر صورتها قريبة منها.", "السهم الذي يشير إلى الأعلى تشير صورته إلى الأسفل."], "solution": [{"token": "d1", "slot": "m1"}, {"token": "down", "slot": "m2"}]}
+          ],
+          "success": "ظهرت الصور تحت المرآة الأفقية: القرص قريب منها، والسهم انقلب إلى الأسفل.",
+          "fixtureStatus": "draft"
+        },
+        {
+          "id": "J04G02L05",
+          "number": 5,
+          "title": "ضع المرآة بنفسك",
+          "source": "يضع المرآة بنفسه ليصنع انعكاس قارب ذي شراع مائل.",
+          "adaptation": "يختار الطفل خانة المرآة بين القارب وإطار صورته، ولا يرسم المحرك الشراع المقلوب لأنه لا يقلب الرموز.",
+          "steps": [
+            {"type": "place", "say": "ضع المرآة بنفسك حتى تظهر صورة القارب في الإطار.", "scene": {"emoji": "⛵", "caption": "قارب شراعه مائل"}, "layout": "grid", "board": {"rows": 1, "cols": 6, "axis": "none", "cells": [{"r": 0, "c": 0, "color": "#FFF8E7", "token": {"id": "boat", "emoji": "⛵"}}, {"r": 0, "c": 1, "color": "#FFF8E7"}, {"r": 0, "c": 2, "color": "#FFF8E7"}, {"r": 0, "c": 3, "color": "#FFF8E7"}, {"r": 0, "c": 4, "color": "#FFF8E7", "token": {"id": "frame", "shape": "square", "color": "#D9E7F2", "label": "؟"}}, {"r": 0, "c": 5, "color": "#FFF8E7"}]}, "slots": [{"id": "s01", "r": 0, "c": 1, "accepts": {"tags": ["none"]}, "required": false}, {"id": "mid", "r": 0, "c": 2, "accepts": {"tags": ["mirror"]}}, {"id": "s03", "r": 0, "c": 3, "accepts": {"tags": ["none"]}, "required": false}], "tray": [{"id": "mirror", "emoji": "🪞", "tags": ["mirror"]}], "goal": {"type": "allSlots"}, "hints": ["المرآة تقف في المنتصف بين القارب وصورته.", "عُدّ المربعات من القارب إلى الإطار، وضع المرآة في وسطها."], "solution": [{"token": "mirror", "slot": "mid"}]}
+          ],
+          "success": "وقفت المرآة في المنتصف، فظهر القارب في الإطار وشراعه المائل مقلوب الاتجاه.",
+          "fixtureStatus": "draft"
+        }
+      ]
+    },
+    {
+      "id": "J04G03",
+      "journeyId": "J04",
+      "number": 3,
+      "title": "صانع البلاط",
+      "skill": "تجزئة المساحة",
+      "icon": "🟦",
+      "summary": "يدوّر الطفل البلاطات ويرصفها في الساحة ثم يطلق عربة التنظيف ليرى إن بقيت فجوة.",
+      "origin": "source",
+      "ideaStatus": "idea_approved",
+      "levels": [
+        {
+          "id": "J04G03L01",
+          "number": 1,
+          "title": "سدّ الفجوة",
+          "source": "يسدّ فجوة ببلاطة.",
+          "steps": [
+            {"type": "place", "say": "في الساحة فجوة. اختر البلاطة التي تسدّها تمامًا.", "scene": {"emoji": "🧹", "caption": "عربة تنظيف تنتظر عند طرف الساحة"}, "layout": "grid", "board": {"rows": 3, "cols": 3, "axis": "none", "cells": [{"r": 0, "c": 0, "color": "#7FB8B5"}, {"r": 0, "c": 1, "color": "#7FB8B5"}, {"r": 0, "c": 2, "color": "#7FB8B5"}, {"r": 1, "c": 0, "color": "#7FB8B5"}, {"r": 1, "c": 1, "color": "#FFF8E7"}, {"r": 1, "c": 2, "color": "#7FB8B5"}, {"r": 2, "c": 0, "color": "#7FB8B5"}, {"r": 2, "c": 1, "color": "#7FB8B5"}, {"r": 2, "c": 2, "color": "#7FB8B5"}]}, "slots": [{"id": "gap", "r": 1, "c": 1, "accepts": {"tags": ["sq"]}}], "tray": [{"id": "tri", "shape": "triangle", "color": "#1D8A86", "tags": ["tri"]}, {"id": "sq", "shape": "square", "color": "#1D8A86", "tags": ["sq"]}, {"id": "hex", "shape": "hexagon", "color": "#1D8A86", "tags": ["hex"]}], "goal": {"type": "allSlots"}, "hints": ["انظر إلى شكل الفجوة: كم ضلعًا لها؟", "الفجوة مربعة، فاختر البلاطة المربعة."], "solution": [{"token": "sq", "slot": "gap"}]}
+          ],
+          "success": "سدّت البلاطة المربعة الفجوة، فمرّت العربة دون أن تتوقف.",
+          "fixtureStatus": "draft"
+        },
+        {
+          "id": "J04G03L02",
+          "number": 2,
+          "title": "ممرّ ضيّق",
+          "source": "يدوّر بلاطة لتدخل ممرًا ضيقًا.",
+          "adaptation": "يدير الطفل البلاطة بلمسها، ويظهر الممر في بطاقة المفتاح، لأن المحرك لا يُدخل قطعة تشغل خانتين في ممر.",
+          "steps": [
+            {"type": "tap", "say": "الممر ضيّق وقائم. المس البلاطة لتدور حتى تدخله.", "scene": {"emoji": "🧹", "caption": "ممر ضيّق قائم بين البلاطات"}, "legend": [{"left": {"emoji": "🧹"}, "right": {"shape": "rect", "color": "#FFF8E7", "label": "↕"}}], "layout": "row", "items": [{"id": "t", "states": [{"shape": "rect", "color": "#1D8A86", "label": "↔"}, {"shape": "rect", "color": "#1D8A86", "label": "↕"}], "start": 0}], "goal": {"states": {"t": 1}}, "hints": ["الممر يمتد من الأعلى إلى الأسفل.", "المس البلاطة مرة واحدة لتصير قائمة."], "solution": [{"tap": "t"}]}
+          ],
+          "success": "دارت البلاطة ربع دورة فدخلت الممر الضيق، ومرّت العربة.",
+          "fixtureStatus": "draft"
+        },
+        {
+          "id": "J04G03L03",
+          "number": 3,
+          "title": "ساحة من ستة مربعات",
+          "source": "يغطّي ساحة ٢ × ٣ بثلاث بلاطات.",
+          "adaptation": "تُمثَّل كل بلاطة بعدد مربعاتها ويغطي الطفل مساحة الساحة بها، لأن المحرك لا يرصف قطعًا تشغل أكثر من خانة.",
+          "steps": [
+            {"type": "place", "say": "الساحة اثنان في ثلاثة: ستة مربعات. غطِّها بثلاث بلاطات.", "scene": {"emoji": "🧹", "caption": "عربة تنظيف تنتظر عند طرف الساحة"}, "layout": "bins", "slots": [{"id": "plaza", "label": "الساحة", "color": "#FFF8E7", "capacity": 3, "accepts": {"any": true}}], "tray": [{"id": "a", "shape": "rect", "color": "#1D8A86", "label": "٢", "value": 2, "size": 0.9}, {"id": "x1", "shape": "square", "color": "#1D8A86", "label": "١", "value": 1, "size": 0.7}, {"id": "b", "shape": "rect", "color": "#1D8A86", "label": "٢", "value": 2, "size": 0.9}, {"id": "x3", "shape": "rect", "color": "#1D8A86", "label": "٣", "value": 3, "size": 1.1}, {"id": "c", "shape": "rect", "color": "#1D8A86", "label": "٢", "value": 2, "size": 0.9}], "goal": {"type": "sum", "slot": "plaza", "equals": 6}, "hints": ["الرقم على كل بلاطة يخبرك كم مربعًا تغطي.", "جرّب ثلاث بلاطات من مربعين."], "solution": [{"token": "a", "slot": "plaza"}, {"token": "b", "slot": "plaza"}, {"token": "c", "slot": "plaza"}]}
+          ],
+          "success": "امتلأت الساحة بثلاث بلاطات، ومرّت العربة دون فجوة.",
+          "fixtureStatus": "draft"
+        },
+        {
+          "id": "J04G03L04",
+          "number": 4,
+          "title": "طريقتان للرصف",
+          "source": "يرصف الساحة نفسها بطريقتين.",
+          "adaptation": "تُمثَّل كل بلاطة بعدد مربعاتها ويغطي الطفل مساحة الساحة بها، لأن المحرك لا يرصف قطعًا تشغل أكثر من خانة.",
+          "steps": [
+            {"type": "place", "say": "ارصف الساحة ذات المربعات الستة ببلاطات متشابهة.", "scene": {"emoji": "🧹", "caption": "عربة تنظيف تنتظر عند طرف الساحة"}, "layout": "bins", "slots": [{"id": "plaza", "label": "الساحة", "color": "#FFF8E7", "capacity": 3, "accepts": {"any": true}}], "tray": [{"id": "a", "shape": "rect", "color": "#1D8A86", "label": "٢", "value": 2, "size": 0.9}, {"id": "x3", "shape": "rect", "color": "#1D8A86", "label": "٣", "value": 3, "size": 1.1}, {"id": "b", "shape": "rect", "color": "#1D8A86", "label": "٢", "value": 2, "size": 0.9}, {"id": "c", "shape": "rect", "color": "#1D8A86", "label": "٢", "value": 2, "size": 0.9}], "goal": {"type": "sum", "slot": "plaza", "equals": 6}, "hints": ["كل بلاطة من هذه تغطي مربعين.", "ثلاث بلاطات من مربعين تملأ الساحة."], "solution": [{"token": "a", "slot": "plaza"}, {"token": "b", "slot": "plaza"}, {"token": "c", "slot": "plaza"}]},
+            {"type": "place", "say": "والآن طريقة أخرى: ارصف الساحة نفسها ببلاطة كبيرة وبلاطة صغيرة.", "scene": {"emoji": "🧹", "caption": "عربة تنظيف تنتظر عند طرف الساحة"}, "layout": "bins", "slots": [{"id": "plaza", "label": "الساحة", "color": "#FFF8E7", "capacity": 3, "accepts": {"any": true}}], "tray": [{"id": "x3", "shape": "rect", "color": "#1D8A86", "label": "٣", "value": 3, "size": 1.1}, {"id": "big", "shape": "square", "color": "#1D8A86", "label": "٤", "value": 4, "size": 1.3}, {"id": "small", "shape": "rect", "color": "#1D8A86", "label": "٢", "value": 2, "size": 0.9}], "goal": {"type": "sum", "slot": "plaza", "equals": 6}, "hints": ["البلاطة الكبيرة تغطي أربعة مربعات. كم يبقى؟", "الأربعة مع الاثنين تملأ الستة."], "solution": [{"token": "big", "slot": "plaza"}, {"token": "small", "slot": "plaza"}]}
+          ],
+          "success": "رُصفت الساحة نفسها بطريقتين مختلفتين، ومرّت العربة في المرتين.",
+          "fixtureStatus": "draft"
+        },
+        {
+          "id": "J04G03L05",
+          "number": 5,
+          "title": "اجمع الفجوتين",
+          "source": "يصلح رصفًا ترك فجوتين متباعدتين، بتحريك بعض البلاطات المركّبة.",
+          "adaptation": "يختار الطفل البلاطة التي يحرّكها من صورة الصف ثم يسدّ الفجوة المجتمعة، لأن المحرك لا يبدأ ببلاطات مركّبة يمكن سحبها.",
+          "steps": [
+            {"type": "choose", "say": "في الساحة فجوتان صغيرتان متباعدتان. أيّ بلاطة تحرّكها لتلتقي الفجوتان؟", "scene": {"emoji": "🧹", "caption": "عربة تنظيف تنتظر عند طرف الساحة"}, "prompt": {"tokens": [{"id": "c0", "emoji": "🟦"}, {"id": "c1", "emoji": "🟦"}, {"id": "c2", "emoji": "⬜"}, {"id": "c3", "emoji": "🟨"}, {"id": "c4", "emoji": "🟨"}, {"id": "c5", "emoji": "⬜"}]}, "options": [{"id": "blue", "token": {"emoji": "🟦"}, "say": "البلاطة الزرقاء", "reveal": "إن تحرّكت الزرقاء تبقى الفجوتان متباعدتين."}, {"id": "yellow", "token": {"emoji": "🟨"}, "say": "البلاطة الصفراء"}], "answer": ["yellow"], "hints": ["انظر: أيّ بلاطة تقع بين الفجوتين؟", "حرّك البلاطة التي تفصل الفجوتين."], "solution": [{"pick": "yellow"}]},
+            {"type": "place", "say": "تحرّكت البلاطة فالتقت الفجوتان وصارتا فجوة من مربعين. سدّها بالبلاطة الباقية.", "scene": {"emoji": "🧹", "caption": "عربة تنظيف تنتظر عند طرف الساحة"}, "layout": "bins", "slots": [{"id": "gap", "label": "الفجوة", "color": "#FFF8E7", "capacity": 2, "accepts": {"any": true}}], "tray": [{"id": "t", "shape": "rect", "color": "#1D8A86", "label": "٣", "value": 3, "size": 1.1}, {"id": "d", "shape": "rect", "color": "#1D8A86", "label": "٢", "value": 2, "size": 0.9}], "goal": {"type": "sum", "slot": "gap", "equals": 2}, "hints": ["كم مربعًا في الفجوة الآن؟", "البلاطة ذات المربعين تملأ الفجوة."], "solution": [{"token": "d", "slot": "gap"}]}
+          ],
+          "success": "تحرّكت البلاطة الصفراء فالتقت الفجوتان، وسدّتهما البلاطة الباقية فمرّت العربة.",
+          "fixtureStatus": "draft"
+        }
+      ]
+    },
+    {
+      "id": "J04G04",
+      "journeyId": "J04",
+      "number": 4,
+      "title": "مقصّ الورق",
+      "skill": "الطي والتوقع",
+      "icon": "✂️",
+      "summary": "يطوي الطفل ورقة ويثقبها ثم يضع نقاط ضوء حيث يتوقع أن تظهر الثقوب، ويفتحها أمام المصباح ليرى أين مرّ الضوء.",
+      "origin": "source",
+      "ideaStatus": "idea_approved",
+      "levels": [
+        {
+          "id": "J04G04L01",
+          "number": 1,
+          "title": "كم ثقبًا؟",
+          "source": "يتوقّع عدد الثقوب بعد طيّة.",
+          "steps": [
+            {"type": "choose", "graded": false, "say": "طوينا الورقة مرة وثقبناها ثقبًا واحدًا. كم ثقبًا سترى حين تفتحها؟", "scene": {"emoji": "💡", "caption": "ورشة الفوانيس"}, "prompt": {"tokens": [{"id": "paper", "shape": "square", "color": "#FFE5A2", "label": "•"}]}, "options": [{"id": "1", "value": 1, "token": {"label": "١", "shape": "circle", "color": "#FFE5A2"}}, {"id": "2", "value": 2, "token": {"label": "٢", "shape": "circle", "color": "#FFE5A2"}}, {"id": "3", "value": 3, "token": {"label": "٣", "shape": "circle", "color": "#FFE5A2"}}, {"id": "4", "value": 4, "token": {"label": "٤", "shape": "circle", "color": "#FFE5A2"}}], "answer": ["2"], "hints": ["لا يوجد توقع خاطئ هنا. اختر ما تظنه.", "تذكّر: الثقب يمرّ في طبقتي الورقة."], "solution": [{"pick": "1"}]},
+            {"type": "tap", "say": "المس الورقة لتفتحها أمام المصباح.", "layout": "row", "items": [{"id": "paper", "states": [{"shape": "square", "color": "#FFE5A2", "label": "•"}, {"shape": "rect", "color": "#FFE5A2", "label": "• •"}], "start": 0}], "goal": {"states": {"paper": 1}}, "hints": ["الورقة ما زالت مطويّة.", "المسها مرة واحدة لتنفتح."], "solution": [{"tap": "paper"}]},
+            {"type": "choose", "say": "كم ثقبًا يمرّ منه الضوء الآن؟", "prompt": {"tokens": [{"id": "open", "shape": "rect", "color": "#FFE5A2", "label": "• •"}]}, "options": [{"id": "1", "value": 1, "token": {"label": "١", "shape": "circle", "color": "#FFE5A2"}, "reveal": "عُدّ مرة أخرى على جانبي الطيّة."}, {"id": "2", "value": 2, "token": {"label": "٢", "shape": "circle", "color": "#FFE5A2"}}, {"id": "3", "value": 3, "token": {"label": "٣", "shape": "circle", "color": "#FFE5A2"}, "reveal": "عُدّ مرة أخرى: نقطة على كل جانب."}], "answer": ["2"], "hints": ["عُدّ نقاط الضوء على الورقة.", "نقطة على كل جانب من الطيّة."], "solution": [{"pick": "2"}]}
+          ],
+          "success": "مرّ الضوء من ثقبين: الثقب الواحد في الورقة المطويّة صار ثقبين.",
+          "fixtureStatus": "draft"
+        },
+        {
+          "id": "J04G04L02",
+          "number": 2,
+          "title": "أين الثقبان؟",
+          "source": "يحدّد موضعيهما.",
+          "steps": [
+            {"type": "place", "say": "ضع نقطتَي ضوء حيث سيظهر الثقبان بعد فتح الورقة.", "scene": {"emoji": "💡", "caption": "ورشة الفوانيس"}, "layout": "grid", "board": {"rows": 2, "cols": 4, "axis": "vertical", "cells": [{"r": 0, "c": 0, "color": "#FFE5A2"}, {"r": 0, "c": 1, "color": "#FFE5A2"}, {"r": 0, "c": 2, "color": "#FFE5A2"}, {"r": 0, "c": 3, "color": "#FFE5A2"}, {"r": 1, "c": 0, "color": "#FFE5A2", "token": {"id": "hole", "shape": "circle", "color": "#243047", "size": 0.6}}, {"r": 1, "c": 1, "color": "#FFE5A2"}, {"r": 1, "c": 2, "color": "#FFE5A2"}, {"r": 1, "c": 3, "color": "#FFE5A2"}]}, "slots": [{"id": "s00", "r": 0, "c": 0, "accepts": {"tags": ["none"]}, "required": false}, {"id": "s01", "r": 0, "c": 1, "accepts": {"tags": ["none"]}, "required": false}, {"id": "s02", "r": 0, "c": 2, "accepts": {"tags": ["none"]}, "required": false}, {"id": "s03", "r": 0, "c": 3, "accepts": {"tags": ["none"]}, "required": false}, {"id": "h1", "r": 1, "c": 0, "accepts": {"tags": ["light"]}}, {"id": "s11", "r": 1, "c": 1, "accepts": {"tags": ["none"]}, "required": false}, {"id": "s12", "r": 1, "c": 2, "accepts": {"tags": ["none"]}, "required": false}, {"id": "h2", "r": 1, "c": 3, "accepts": {"tags": ["light"]}}], "tray": [{"id": "l1", "shape": "circle", "color": "#FFC94D", "tags": ["light"]}, {"id": "l2", "shape": "circle", "color": "#FFC94D", "tags": ["light"]}], "goal": {"type": "allSlots"}, "hints": ["ثقب في مكانه، وآخر في الجهة المقابلة من الطيّة.", "الثقب الثاني يبعد عن الطيّة بقدر بُعد الأول."], "solution": [{"token": "l1", "slot": "h1"}, {"token": "l2", "slot": "h2"}]}
+          ],
+          "success": "فُتحت الورقة فمرّ الضوء من الثقبين حيث وضعت النقطتين.",
+          "fixtureStatus": "draft"
+        },
+        {
+          "id": "J04G04L03",
+          "number": 3,
+          "title": "ثقبان على بُعدين",
+          "source": "يجرّب ثقبين على بُعدين مختلفين من الطيّة.",
+          "steps": [
+            {"type": "place", "say": "ثقبان على بُعدين مختلفين من الطيّة. ضع نقاط الضوء حيث ستظهر الثقوب كلها.", "scene": {"emoji": "💡", "caption": "ورشة الفوانيس"}, "layout": "grid", "board": {"rows": 2, "cols": 6, "axis": "vertical", "cells": [{"r": 0, "c": 0, "color": "#FFE5A2"}, {"r": 0, "c": 1, "color": "#FFE5A2"}, {"r": 0, "c": 2, "color": "#FFE5A2", "token": {"id": "hole1", "shape": "circle", "color": "#243047", "size": 0.6}}, {"r": 0, "c": 3, "color": "#FFE5A2"}, {"r": 0, "c": 4, "color": "#FFE5A2"}, {"r": 0, "c": 5, "color": "#FFE5A2"}, {"r": 1, "c": 0, "color": "#FFE5A2", "token": {"id": "hole2", "shape": "circle", "color": "#243047", "size": 0.6}}, {"r": 1, "c": 1, "color": "#FFE5A2"}, {"r": 1, "c": 2, "color": "#FFE5A2"}, {"r": 1, "c": 3, "color": "#FFE5A2"}, {"r": 1, "c": 4, "color": "#FFE5A2"}, {"r": 1, "c": 5, "color": "#FFE5A2"}]}, "slots": [{"id": "s00", "r": 0, "c": 0, "accepts": {"tags": ["none"]}, "required": false}, {"id": "s01", "r": 0, "c": 1, "accepts": {"tags": ["none"]}, "required": false}, {"id": "h1", "r": 0, "c": 2, "accepts": {"tags": ["light"]}}, {"id": "h2", "r": 0, "c": 3, "accepts": {"tags": ["light"]}}, {"id": "s04", "r": 0, "c": 4, "accepts": {"tags": ["none"]}, "required": false}, {"id": "s05", "r": 0, "c": 5, "accepts": {"tags": ["none"]}, "required": false}, {"id": "h3", "r": 1, "c": 0, "accepts": {"tags": ["light"]}}, {"id": "s11", "r": 1, "c": 1, "accepts": {"tags": ["none"]}, "required": false}, {"id": "s12", "r": 1, "c": 2, "accepts": {"tags": ["none"]}, "required": false}, {"id": "s13", "r": 1, "c": 3, "accepts": {"tags": ["none"]}, "required": false}, {"id": "s14", "r": 1, "c": 4, "accepts": {"tags": ["none"]}, "required": false}, {"id": "h4", "r": 1, "c": 5, "accepts": {"tags": ["light"]}}], "tray": [{"id": "l1", "shape": "circle", "color": "#FFC94D", "tags": ["light"]}, {"id": "l2", "shape": "circle", "color": "#FFC94D", "tags": ["light"]}, {"id": "l3", "shape": "circle", "color": "#FFC94D", "tags": ["light"]}, {"id": "l4", "shape": "circle", "color": "#FFC94D", "tags": ["light"]}], "goal": {"type": "allSlots"}, "hints": ["لكل ثقب صورة في الجهة الأخرى من الطيّة.", "الثقب القريب صورته قريبة، والبعيد صورته بعيدة."], "solution": [{"token": "l1", "slot": "h1"}, {"token": "l2", "slot": "h2"}, {"token": "l3", "slot": "h3"}, {"token": "l4", "slot": "h4"}]}
+          ],
+          "success": "ظهرت أربعة ثقوب: القريبان من الطيّة متجاوران، والبعيدان عند الحافتين.",
+          "fixtureStatus": "draft"
+        },
+        {
+          "id": "J04G04L04",
+          "number": 4,
+          "title": "طيّتان وثقب",
+          "source": "يتوقّع أثر ثقب واحد بعد طيّتين.",
+          "steps": [
+            {"type": "choose", "graded": false, "say": "طوينا الورقة مرتين ثم ثقبناها ثقبًا واحدًا. كم ثقبًا سترى؟", "scene": {"emoji": "💡", "caption": "ورشة الفوانيس"}, "options": [{"id": "1", "value": 1, "token": {"label": "١", "shape": "circle", "color": "#FFE5A2"}}, {"id": "2", "value": 2, "token": {"label": "٢", "shape": "circle", "color": "#FFE5A2"}}, {"id": "3", "value": 3, "token": {"label": "٣", "shape": "circle", "color": "#FFE5A2"}}, {"id": "4", "value": 4, "token": {"label": "٤", "shape": "circle", "color": "#FFE5A2"}}], "answer": ["4"], "hints": ["لا يوجد توقع خاطئ هنا. اختر ما تظنه.", "فكّر: ماذا فعلت الطيّة الواحدة بالثقب؟"], "solution": [{"pick": "2"}]},
+            {"type": "place", "say": "ضع نقاط الضوء حيث ستظهر الثقوب بعد فتح الطيّتين.", "layout": "grid", "board": {"rows": 4, "cols": 4, "axis": "vertical", "cells": [{"r": 0, "c": 0, "color": "#FFE5A2", "token": {"id": "hole", "shape": "circle", "color": "#243047", "size": 0.6}}, {"r": 0, "c": 1, "color": "#FFE5A2"}, {"r": 0, "c": 2, "color": "#E8D3A0"}, {"r": 0, "c": 3, "color": "#E8D3A0"}, {"r": 1, "c": 0, "color": "#FFE5A2"}, {"r": 1, "c": 1, "color": "#FFE5A2"}, {"r": 1, "c": 2, "color": "#E8D3A0"}, {"r": 1, "c": 3, "color": "#E8D3A0"}, {"r": 2, "c": 0, "color": "#E8D3A0"}, {"r": 2, "c": 1, "color": "#E8D3A0"}, {"r": 2, "c": 2, "color": "#FFE5A2"}, {"r": 2, "c": 3, "color": "#FFE5A2"}, {"r": 3, "c": 0, "color": "#E8D3A0"}, {"r": 3, "c": 1, "color": "#E8D3A0"}, {"r": 3, "c": 2, "color": "#FFE5A2"}, {"r": 3, "c": 3, "color": "#FFE5A2"}]}, "slots": [{"id": "h1", "r": 0, "c": 0, "accepts": {"tags": ["light"]}}, {"id": "s01", "r": 0, "c": 1, "accepts": {"tags": ["none"]}, "required": false}, {"id": "s02", "r": 0, "c": 2, "accepts": {"tags": ["none"]}, "required": false}, {"id": "h2", "r": 0, "c": 3, "accepts": {"tags": ["light"]}}, {"id": "s10", "r": 1, "c": 0, "accepts": {"tags": ["none"]}, "required": false}, {"id": "s11", "r": 1, "c": 1, "accepts": {"tags": ["none"]}, "required": false}, {"id": "s12", "r": 1, "c": 2, "accepts": {"tags": ["none"]}, "required": false}, {"id": "s13", "r": 1, "c": 3, "accepts": {"tags": ["none"]}, "required": false}, {"id": "s20", "r": 2, "c": 0, "accepts": {"tags": ["none"]}, "required": false}, {"id": "s21", "r": 2, "c": 1, "accepts": {"tags": ["none"]}, "required": false}, {"id": "s22", "r": 2, "c": 2, "accepts": {"tags": ["none"]}, "required": false}, {"id": "s23", "r": 2, "c": 3, "accepts": {"tags": ["none"]}, "required": false}, {"id": "h3", "r": 3, "c": 0, "accepts": {"tags": ["light"]}}, {"id": "s31", "r": 3, "c": 1, "accepts": {"tags": ["none"]}, "required": false}, {"id": "s32", "r": 3, "c": 2, "accepts": {"tags": ["none"]}, "required": false}, {"id": "h4", "r": 3, "c": 3, "accepts": {"tags": ["light"]}}], "tray": [{"id": "l1", "shape": "circle", "color": "#FFC94D", "tags": ["light"]}, {"id": "l2", "shape": "circle", "color": "#FFC94D", "tags": ["light"]}, {"id": "l3", "shape": "circle", "color": "#FFC94D", "tags": ["light"]}, {"id": "l4", "shape": "circle", "color": "#FFC94D", "tags": ["light"]}], "goal": {"type": "allSlots"}, "hints": ["كل طيّة تضاعف الثقوب.", "انظر إلى الزوايا الأربع."], "solution": [{"token": "l1", "slot": "h1"}, {"token": "l2", "slot": "h2"}, {"token": "l3", "slot": "h3"}, {"token": "l4", "slot": "h4"}]}
+          ],
+          "success": "فُتحت الطيّتان فظهرت أربعة ثقوب في الزوايا الأربع.",
+          "fixtureStatus": "draft"
+        },
+        {
+          "id": "J04G04L05",
+          "number": 5,
+          "title": "زخرفة مضيئة",
+          "source": "يرى زخرفة مضيئة ويحاول صنعها باختيار الطيّات وموضع الثقب.",
+          "adaptation": "يختار الطفل عدد الطيّات من بطاقات ثم يثقب الورقة المطويّة، لأن المحرك لا يطوي الورقة بالسحب.",
+          "steps": [
+            {"type": "choose", "say": "في الزخرفة أربع نقاط ضوء في الزوايا. كم طيّة نحتاج قبل الثقب؟", "scene": {"emoji": "💡", "caption": "ورشة الفوانيس"}, "prompt": {"tokens": [{"id": "z1", "shape": "circle", "color": "#FFC94D"}, {"id": "z2", "shape": "circle", "color": "#FFC94D"}, {"id": "z3", "shape": "circle", "color": "#FFC94D"}, {"id": "z4", "shape": "circle", "color": "#FFC94D"}]}, "options": [{"id": "1", "value": 1, "token": {"label": "١", "shape": "circle", "color": "#FFE5A2"}, "reveal": "طيّة واحدة تجعل الثقب الواحد ثقبين فقط."}, {"id": "2", "value": 2, "token": {"label": "٢", "shape": "circle", "color": "#FFE5A2"}}, {"id": "3", "value": 3, "token": {"label": "٣", "shape": "circle", "color": "#FFE5A2"}, "reveal": "ثلاث طيّات تصنع ثقوبًا أكثر من أربعة."}], "answer": ["2"], "hints": ["كل طيّة تضاعف عدد الثقوب.", "ثقب واحد يصير أربعة بطيّتين."], "solution": [{"pick": "2"}]},
+            {"type": "place", "say": "الورقة مطويّة مرتين. اختر موضع الثقب لتصنع الزخرفة.", "layout": "grid", "board": {"rows": 4, "cols": 4, "axis": "vertical", "cells": [{"r": 0, "c": 0, "color": "#FFE5A2"}, {"r": 0, "c": 1, "color": "#FFE5A2"}, {"r": 0, "c": 2, "color": "#E8D3A0"}, {"r": 0, "c": 3, "color": "#E8D3A0"}, {"r": 1, "c": 0, "color": "#FFE5A2"}, {"r": 1, "c": 1, "color": "#FFE5A2"}, {"r": 1, "c": 2, "color": "#E8D3A0"}, {"r": 1, "c": 3, "color": "#E8D3A0"}, {"r": 2, "c": 0, "color": "#E8D3A0"}, {"r": 2, "c": 1, "color": "#E8D3A0"}, {"r": 2, "c": 2, "color": "#E8D3A0"}, {"r": 2, "c": 3, "color": "#E8D3A0"}, {"r": 3, "c": 0, "color": "#E8D3A0"}, {"r": 3, "c": 1, "color": "#E8D3A0"}, {"r": 3, "c": 2, "color": "#E8D3A0"}, {"r": 3, "c": 3, "color": "#E8D3A0"}]}, "slots": [{"id": "corner", "r": 0, "c": 0, "accepts": {"tags": ["punch"]}}, {"id": "s01", "r": 0, "c": 1, "accepts": {"tags": ["none"]}, "required": false}, {"id": "s10", "r": 1, "c": 0, "accepts": {"tags": ["none"]}, "required": false}, {"id": "s11", "r": 1, "c": 1, "accepts": {"tags": ["none"]}, "required": false}], "tray": [{"id": "punch", "tags": ["punch"], "shape": "circle", "color": "#243047", "size": 0.6}], "goal": {"type": "allSlots"}, "hints": ["نقاط الزخرفة في الزوايا البعيدة عن خطَّي الطيّ.", "اثقب الزاوية البعيدة عن الطيّتين."], "solution": [{"token": "punch", "slot": "corner"}]}
+          ],
+          "success": "فُتحت الورقة فأضاءت الزخرفة: أربع نقاط في الزوايا.",
+          "fixtureStatus": "draft"
+        }
+      ]
+    },
+    {
+      "id": "J04G05",
+      "journeyId": "J04",
+      "number": 5,
+      "title": "بوّاب الزوايا",
+      "skill": "التصنيف واختبار القاعدة",
+      "icon": "🚪",
+      "summary": "يركّب الطفل شارات الشروط فوق البوابة ثم يشغّلها ليرى أيّ الأشكال تمرّ، ويغيّر القاعدة إن مرّ شكل لم يقصده.",
+      "origin": "source",
+      "ideaStatus": "idea_approved",
+      "levels": [
+        {
+          "id": "J04G05L01",
+          "number": 1,
+          "title": "مرّر المثلثات",
+          "source": "يمرّر المثلثات.",
+          "steps": [
+            {"type": "place", "say": "شارة البوابة مثلث. مرّر المثلثات كلها، ودع غيرها ينتظر.", "scene": {"emoji": "🚪", "caption": "بوابة نحاسية وطابور أشكال"}, "legend": [{"left": {"emoji": "🚪"}, "right": {"shape": "triangle", "color": "#C88912"}}], "layout": "bins", "slots": [{"id": "pass", "label": "✅", "color": "#27764A", "capacity": 6, "accepts": {"tags": ["c3"]}}, {"id": "stay", "label": "✋", "color": "#696E78", "capacity": 6, "accepts": {"anyTags": ["c0", "c4"]}}], "tray": [{"id": "t1", "shape": "triangle", "color": "#E2484F", "tags": ["c3", "red"]}, {"id": "o1", "shape": "circle", "color": "#F2C94C", "tags": ["c0", "yellow"]}, {"id": "t2", "shape": "triangle", "color": "#4C9FD8", "tags": ["c3", "blue"], "size": 0.8}, {"id": "s1", "shape": "square", "color": "#6FA84B", "tags": ["c4", "green"]}], "goal": {"type": "allTokens"}, "hints": ["عُدّ زوايا كل شكل.", "المثلث له ثلاث زوايا، مهما كان لونه أو حجمه."], "solution": [{"token": "t1", "slot": "pass"}, {"token": "o1", "slot": "stay"}, {"token": "t2", "slot": "pass"}, {"token": "s1", "slot": "stay"}]}
+          ],
+          "success": "مرّ المثلثان من البوابة، وبقيت الأشكال الأخرى في الطابور.",
+          "fixtureStatus": "draft"
+        },
+        {
+          "id": "J04G05L02",
+          "number": 2,
+          "title": "أربع زوايا",
+          "source": "يجمع الأشكال ذات الأربع زوايا مهما اختلف شكلها.",
+          "steps": [
+            {"type": "place", "say": "البوابة تريد الأشكال ذات الأربع زوايا. مرّرها مهما اختلف شكلها.", "scene": {"emoji": "🚪", "caption": "بوابة نحاسية وطابور أشكال"}, "legend": [{"left": {"emoji": "🚪"}, "right": {"shape": "square", "color": "#C88912", "label": "٤"}}], "layout": "bins", "slots": [{"id": "pass", "label": "✅", "color": "#27764A", "capacity": 6, "accepts": {"tags": ["c4"]}}, {"id": "stay", "label": "✋", "color": "#696E78", "capacity": 6, "accepts": {"anyTags": ["c0", "c3", "c6"]}}], "tray": [{"id": "a", "shape": "square", "color": "#E2484F", "tags": ["c4", "red"]}, {"id": "b", "shape": "triangle", "color": "#6FA84B", "tags": ["c3", "green"]}, {"id": "c", "shape": "rect", "color": "#4C9FD8", "tags": ["c4", "blue"]}, {"id": "d", "shape": "circle", "color": "#E2484F", "tags": ["c0", "red"]}, {"id": "e", "shape": "diamond", "color": "#F2C94C", "tags": ["c4", "yellow"]}, {"id": "f", "shape": "hexagon", "color": "#4C9FD8", "tags": ["c6", "blue"]}], "goal": {"type": "allTokens"}, "hints": ["عُدّ زوايا كل شكل بإصبعك.", "المربع والمستطيل والمعيّن لكلٍّ منها أربع زوايا."], "solution": [{"token": "a", "slot": "pass"}, {"token": "b", "slot": "stay"}, {"token": "c", "slot": "pass"}, {"token": "d", "slot": "stay"}, {"token": "e", "slot": "pass"}, {"token": "f", "slot": "stay"}]}
+          ],
+          "success": "مرّ المربع والمستطيل والمعيّن معًا، فلكلٍّ منها أربع زوايا.",
+          "fixtureStatus": "draft"
+        },
+        {
+          "id": "J04G05L03",
+          "number": 3,
+          "title": "شرطان معًا",
+          "source": "يجمع شرطَي اللون وعدد الزوايا.",
+          "steps": [
+            {"type": "choose", "say": "نريد أن تمرّ الأشكال الزرقاء ذات الأربع زوايا. اختر الشارتين ثم اضغط تمّ.", "scene": {"emoji": "🚪", "caption": "بوابة نحاسية وطابور أشكال"}, "multi": true, "options": [{"id": "blue", "token": {"shape": "circle", "color": "#4C9FD8"}, "say": "أزرق"}, {"id": "red", "token": {"shape": "circle", "color": "#E2484F"}, "say": "أحمر"}, {"id": "c4", "token": {"shape": "square", "color": "#C88912", "label": "٤"}, "say": "أربع زوايا"}, {"id": "c3", "token": {"shape": "triangle", "color": "#C88912", "label": "٣"}, "say": "ثلاث زوايا"}], "answer": ["blue", "c4"], "hints": ["شارة للّون، وشارة لعدد الزوايا.", "اختر الشارة الزرقاء وشارة الأربع زوايا."], "solution": [{"toggle": "blue"}, {"toggle": "c4"}, {"submit": true}]},
+            {"type": "place", "say": "شغّل البوابة: مرّر الأشكال التي فيها الشرطان معًا.", "legend": [{"left": {"shape": "circle", "color": "#4C9FD8"}, "right": {"shape": "square", "color": "#C88912", "label": "٤"}}], "layout": "bins", "slots": [{"id": "pass", "label": "✅", "color": "#27764A", "capacity": 6, "accepts": {"tags": ["blue", "c4"]}}, {"id": "stay", "label": "✋", "color": "#696E78", "capacity": 6, "accepts": {"tags": ["no"]}}], "tray": [{"id": "a", "shape": "square", "color": "#4C9FD8", "tags": ["c4", "blue", "ok"]}, {"id": "b", "shape": "triangle", "color": "#4C9FD8", "tags": ["c3", "blue", "no"]}, {"id": "c", "shape": "square", "color": "#E2484F", "tags": ["c4", "red", "no"]}, {"id": "d", "shape": "diamond", "color": "#4C9FD8", "tags": ["c4", "blue", "ok"]}, {"id": "e", "shape": "rect", "color": "#F2C94C", "tags": ["c4", "yellow", "no"]}, {"id": "f", "shape": "circle", "color": "#4C9FD8", "tags": ["c0", "blue", "no"]}], "goal": {"type": "allTokens"}, "hints": ["يمرّ الشكل إذا كان أزرق وله أربع زوايا معًا.", "المثلث الأزرق أزرق لكن زواياه ثلاث، فيبقى."], "solution": [{"token": "a", "slot": "pass"}, {"token": "b", "slot": "stay"}, {"token": "c", "slot": "stay"}, {"token": "d", "slot": "pass"}, {"token": "e", "slot": "stay"}, {"token": "f", "slot": "stay"}]}
+          ],
+          "success": "مرّ المربع الأزرق والمعيّن الأزرق، وبقيت الأشكال التي ينقصها أحد الشرطين.",
+          "fixtureStatus": "draft"
+        },
+        {
+          "id": "J04G05L04",
+          "number": 4,
+          "title": "بوابة مرّرت شكلًا زائدًا",
+          "source": "يصلح بوابة مرّرت شكلًا زائدًا.",
+          "steps": [
+            {"type": "choose", "say": "أردنا الأشكال الحمراء ذات الأربع زوايا، فمرّت هذه. أيّ شكل مرّ ولم نقصده؟", "scene": {"emoji": "🚪", "caption": "بوابة نحاسية وطابور أشكال"}, "prompt": {"tokens": [{"id": "p1", "shape": "square", "color": "#E2484F"}, {"id": "p2", "shape": "rect", "color": "#E2484F"}, {"id": "p3", "shape": "square", "color": "#4C9FD8"}]}, "options": [{"id": "rsq", "token": {"shape": "square", "color": "#E2484F"}, "say": "المربع الأحمر", "reveal": "هذا أحمر وله أربع زوايا، فهو مقصود."}, {"id": "rrect", "token": {"shape": "rect", "color": "#E2484F"}, "say": "المستطيل الأحمر", "reveal": "هذا أحمر وله أربع زوايا، فهو مقصود."}, {"id": "bsq", "token": {"shape": "square", "color": "#4C9FD8"}, "say": "المربع الأزرق"}], "answer": ["bsq"], "hints": ["انظر إلى لون كل شكل مرّ.", "شكل واحد ليس أحمر."], "solution": [{"pick": "bsq"}]},
+            {"type": "tap", "say": "أصلح البوابة: أضئ الشارة التي توقف المربع الأزرق.", "layout": "row", "items": [{"id": "c4", "states": [{"shape": "square", "color": "#D9D9D9", "label": "٤"}, {"shape": "square", "color": "#C88912", "label": "٤"}], "start": 1}, {"id": "red", "states": [{"shape": "circle", "color": "#D9D9D9"}, {"shape": "circle", "color": "#E2484F"}], "start": 0}, {"id": "blue", "states": [{"shape": "circle", "color": "#D9D9D9"}, {"shape": "circle", "color": "#4C9FD8"}], "start": 0}, {"id": "c3", "states": [{"shape": "triangle", "color": "#D9D9D9", "label": "٣"}, {"shape": "triangle", "color": "#C88912", "label": "٣"}], "start": 0}], "goal": {"states": {"c4": 1, "red": 1, "blue": 0, "c3": 0}}, "hints": ["البوابة تفحص الزوايا فقط الآن. أيّ شرط ينقصها؟", "المس شارة اللون الأحمر لتضيئها."], "solution": [{"tap": "red"}]}
+          ],
+          "success": "صارت للبوابة شارتان: الأحمر والأربع زوايا، فتوقف المربع الأزرق.",
+          "fixtureStatus": "draft"
+        },
+        {
+          "id": "J04G05L05",
+          "number": 5,
+          "title": "البوابة الغامضة",
+          "source": "يستنتج قاعدة بوابة غامضة من الأشكال التي مرّت وتوقفت، ثم يختار شكلًا جديدًا يختبر به تخمينه.",
+          "steps": [
+            {"type": "choose", "say": "انظر إلى الأشكال التي مرّت والتي توقفت. ما قاعدة البوابة الغامضة؟", "scene": {"emoji": "🚪", "caption": "بوابة نحاسية وطابور أشكال"}, "legend": [{"left": {"shape": "triangle", "color": "#E2484F"}, "right": {"emoji": "✅"}}, {"left": {"shape": "circle", "color": "#E2484F"}, "right": {"emoji": "✅"}}, {"left": {"shape": "triangle", "color": "#4C9FD8"}, "right": {"emoji": "✋"}}, {"left": {"shape": "square", "color": "#F2C94C"}, "right": {"emoji": "✋"}}], "options": [{"id": "tri", "token": {"shape": "triangle", "color": "#C88912", "label": "٣"}, "say": "ثلاث زوايا", "reveal": "المثلث الأزرق توقف، فالقاعدة ليست المثلث."}, {"id": "red", "token": {"shape": "circle", "color": "#E2484F"}, "say": "أحمر"}, {"id": "c4", "token": {"shape": "square", "color": "#C88912", "label": "٤"}, "say": "أربع زوايا", "reveal": "الدائرة الحمراء مرّت وليس لها زوايا."}], "answer": ["red"], "hints": ["قارن المثلث الأحمر بالمثلث الأزرق.", "كل ما مرّ كان أحمر."], "solution": [{"pick": "red"}]},
+            {"type": "choose", "say": "اختر شكلًا جديدًا تختبر به تخمينك: شكلًا سيمرّ إن كان تخمينك صحيحًا.", "options": [{"id": "bhex", "token": {"shape": "hexagon", "color": "#4C9FD8"}, "say": "مسدّس أزرق", "reveal": "هذا الشكل ليس أحمر، فستوقفه البوابة."}, {"id": "rsq", "token": {"shape": "square", "color": "#E2484F"}, "say": "مربع أحمر"}, {"id": "gtri", "token": {"shape": "triangle", "color": "#6FA84B"}, "say": "مثلث أخضر", "reveal": "هذا الشكل ليس أحمر، فستوقفه البوابة."}], "answer": ["rsq"], "hints": ["شكل لم نره من قبل، ولونه مثل الأشكال التي مرّت.", "اختر الشكل الأحمر الجديد."], "solution": [{"pick": "rsq"}]}
+          ],
+          "success": "مرّ المربع الأحمر الجديد، فصحّ التخمين: البوابة تمرّر اللون الأحمر.",
+          "fixtureStatus": "draft"
+        }
+      ]
+    }
+  ]
+}

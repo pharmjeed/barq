@@ -1,0 +1,382 @@
+{
+  "journey": {
+    "id": "J03",
+    "number": 3,
+    "title": "غابة الأسرار",
+    "guides": ["judhur", "lamah"],
+    "color": "#6FA84B",
+    "icon": "🌳",
+    "story": "في غابة الأسرار تختبئ أدلة صغيرة: ظلٌّ وطبعةُ زهرة وصورةٌ على حبل. يرافقك جذور ولمعة لتكتشف أدلة الغابة وتساعد كائناتها. وكلما ساعدت كائنًا عادت إلى برق شرارة من نوره.",
+    "skillSummary": "تخطيط التغطية / مقارنة الظلال / جمع البيانات / الاستدلال من الأدلة / تركيب الأطوال والموارد",
+    "origin": "source"
+  },
+  "games": [
+    {
+      "id": "J03G01",
+      "journeyId": "J03",
+      "number": 1,
+      "title": "مظلّة السنجاب",
+      "skill": "تخطيط التغطية",
+      "icon": "☂️",
+      "summary": "يسحب الطفل مظلة ورقية فوق مربعات التربة ويديرها ليُبقي حبّات البلوط جافة حين ينزل المطر.",
+      "origin": "source",
+      "ideaStatus": "review",
+      "levels": [
+        {
+          "id": "J03G01L01",
+          "number": 1,
+          "title": "غطِّ حبّة",
+          "source": "غطِّ حبّة   يضع مظلة من مربع واحد فوق حبّة في شبكة ٣ × ٣. تظل الحبّة جافة ويتغير لون التربة حولها.",
+          "steps": [
+            {"type": "place", "say": "اسحب المظلة وضعها فوق حبّة البلوط.", "scene": {"emoji": "🐿️", "caption": "السنجاب يريد أن تبقى حبّات البلوط جافة"}, "layout": "grid", "board": {"rows": 3, "cols": 3, "axis": "none", "cells": [{"r": 0, "c": 0, "color": "#C49A6C"}, {"r": 0, "c": 1, "color": "#C49A6C"}, {"r": 0, "c": 2, "color": "#C49A6C"}, {"r": 1, "c": 0, "color": "#C49A6C"}, {"r": 1, "c": 1, "color": "#C49A6C", "token": {"id": "acorn", "emoji": "🌰"}}, {"r": 1, "c": 2, "color": "#C49A6C"}, {"r": 2, "c": 0, "color": "#C49A6C"}, {"r": 2, "c": 1, "color": "#C49A6C"}, {"r": 2, "c": 2, "color": "#C49A6C"}]}, "slots": [{"id": "s00", "r": 0, "c": 0, "accepts": {"tags": ["umbrella"]}, "required": false}, {"id": "s01", "r": 0, "c": 1, "accepts": {"tags": ["umbrella"]}, "required": false}, {"id": "s02", "r": 0, "c": 2, "accepts": {"tags": ["umbrella"]}, "required": false}, {"id": "s10", "r": 1, "c": 0, "accepts": {"tags": ["umbrella"]}, "required": false}, {"id": "a1", "r": 1, "c": 1, "accepts": {"tags": ["umbrella"]}}, {"id": "s12", "r": 1, "c": 2, "accepts": {"tags": ["umbrella"]}, "required": false}, {"id": "s20", "r": 2, "c": 0, "accepts": {"tags": ["umbrella"]}, "required": false}, {"id": "s21", "r": 2, "c": 1, "accepts": {"tags": ["umbrella"]}, "required": false}, {"id": "s22", "r": 2, "c": 2, "accepts": {"tags": ["umbrella"]}, "required": false}], "tray": [{"id": "u1", "emoji": "☂️", "tags": ["umbrella"]}], "goal": {"type": "allSlots"}, "hints": ["ابحث عن حبّة البلوط في الحديقة.", "ضع المظلة على المربع الذي فيه الحبّة."], "solution": [{"token": "u1", "slot": "a1"}]},
+            {"type": "tap", "say": "المس الغيمة لينزل المطر.", "layout": "row", "items": [{"id": "cloud", "states": [{"emoji": "☁️"}, {"emoji": "🌧️"}], "start": 0}], "goal": {"states": {"cloud": 1}}, "hints": ["الغيمة فوق الحديقة.", "المسها مرة واحدة وانظر إلى التربة."], "solution": [{"tap": "cloud"}]}
+          ],
+          "success": "نزل المطر فتغيّر لون التربة حول الحبّة، وبقيت الحبّة تحت المظلة جافة.",
+          "fixtureStatus": "draft"
+        },
+        {
+          "id": "J03G01L02",
+          "number": 2,
+          "title": "غطِّ حبّتين",
+          "source": "غطِّ حبّتين   يزحلق مظلة من مربعين متصلين لتغطّي حبّتين متجاورتين أفقيًا. تظهر بوضوح نتيجة التغطية الجزئية والكاملة.",
+          "adaptation": "المظلة ذات المربعين تُمثَّل بقطعتين يضعهما الطفل متجاورتين، لأن المحرك يضع كل قطعة في خانة واحدة ولا يزحلق قطعة تشغل خانتين.",
+          "steps": [
+            {"type": "place", "say": "حبّتان متجاورتان في صف واحد. غطِّهما بقطعتَي المظلة.", "scene": {"emoji": "🐿️", "caption": "السنجاب يريد أن تبقى حبّات البلوط جافة"}, "layout": "grid", "board": {"rows": 3, "cols": 3, "axis": "none", "cells": [{"r": 0, "c": 0, "color": "#C49A6C"}, {"r": 0, "c": 1, "color": "#C49A6C"}, {"r": 0, "c": 2, "color": "#C49A6C"}, {"r": 1, "c": 0, "color": "#C49A6C", "token": {"id": "acorn1", "emoji": "🌰"}}, {"r": 1, "c": 1, "color": "#C49A6C", "token": {"id": "acorn2", "emoji": "🌰"}}, {"r": 1, "c": 2, "color": "#C49A6C"}, {"r": 2, "c": 0, "color": "#C49A6C"}, {"r": 2, "c": 1, "color": "#C49A6C"}, {"r": 2, "c": 2, "color": "#C49A6C"}]}, "slots": [{"id": "s00", "r": 0, "c": 0, "accepts": {"tags": ["umbrella"]}, "required": false}, {"id": "s01", "r": 0, "c": 1, "accepts": {"tags": ["umbrella"]}, "required": false}, {"id": "s02", "r": 0, "c": 2, "accepts": {"tags": ["umbrella"]}, "required": false}, {"id": "a1", "r": 1, "c": 0, "accepts": {"tags": ["umbrella"]}}, {"id": "a2", "r": 1, "c": 1, "accepts": {"tags": ["umbrella"]}}, {"id": "s12", "r": 1, "c": 2, "accepts": {"tags": ["umbrella"]}, "required": false}, {"id": "s20", "r": 2, "c": 0, "accepts": {"tags": ["umbrella"]}, "required": false}, {"id": "s21", "r": 2, "c": 1, "accepts": {"tags": ["umbrella"]}, "required": false}, {"id": "s22", "r": 2, "c": 2, "accepts": {"tags": ["umbrella"]}, "required": false}], "tray": [{"id": "u1", "emoji": "☂️", "tags": ["umbrella"]}, {"id": "u2", "emoji": "☂️", "tags": ["umbrella"]}], "goal": {"type": "allSlots"}, "hints": ["انظر: الحبّتان جنبًا إلى جنب.", "ضع كل قطعة من المظلة فوق حبّة."], "solution": [{"token": "u1", "slot": "a1"}, {"token": "u2", "slot": "a2"}]},
+            {"type": "tap", "say": "المس الغيمة لينزل المطر.", "layout": "row", "items": [{"id": "cloud", "states": [{"emoji": "☁️"}, {"emoji": "🌧️"}], "start": 0}], "goal": {"states": {"cloud": 1}}, "hints": ["الغيمة فوق الحديقة.", "المسها مرة واحدة وانظر إلى التربة."], "solution": [{"tap": "cloud"}]}
+          ],
+          "success": "ابتلّت التربة المكشوفة، وبقيت الحبّتان تحت المظلة جافتين تمامًا.",
+          "fixtureStatus": "draft"
+        },
+        {
+          "id": "J03G01L03",
+          "number": 3,
+          "title": "أدِر المظلّة",
+          "source": "أدِر المظلّة   يدير المظلة الأفقية ربع دورة لتغطّي حبّتين متجاورتين عموديًا مع إبقاء العش المجاور مكشوفًا. يظل موضع كل حبّة جافًا، ويبقى العش خارج حدود المظلة.",
+          "adaptation": "يدير الطفل المظلة بلمسها ثم يضع قطعتيها فوق الحبّتين، لأن المحرك لا يحرّك قطعة تشغل خانتين.",
+          "steps": [
+            {"type": "tap", "say": "الحبّتان واحدة فوق الأخرى. المس المظلة لتدور ربع دورة وتصير قائمة.", "scene": {"emoji": "🐿️", "caption": "السنجاب يريد أن تبقى حبّات البلوط جافة"}, "layout": "row", "items": [{"id": "umb", "states": [{"shape": "rect", "color": "#E2484F", "label": "↔"}, {"shape": "rect", "color": "#E2484F", "label": "↕"}], "start": 0}], "goal": {"states": {"umb": 1}}, "hints": ["انظر: الحبّتان في عمود، والمظلة نائمة.", "المس المظلة مرة واحدة لتقف."], "solution": [{"tap": "umb"}]},
+            {"type": "place", "say": "ضع المظلة القائمة فوق الحبّتين، واترك العش مكشوفًا.", "layout": "grid", "board": {"rows": 3, "cols": 3, "axis": "none", "cells": [{"r": 0, "c": 0, "color": "#C49A6C"}, {"r": 0, "c": 1, "color": "#C49A6C", "token": {"id": "acorn1", "emoji": "🌰"}}, {"r": 0, "c": 2, "color": "#C49A6C"}, {"r": 1, "c": 0, "color": "#C49A6C"}, {"r": 1, "c": 1, "color": "#C49A6C", "token": {"id": "acorn2", "emoji": "🌰"}}, {"r": 1, "c": 2, "color": "#C49A6C", "token": {"id": "nest", "emoji": "🐣"}}, {"r": 2, "c": 0, "color": "#C49A6C"}, {"r": 2, "c": 1, "color": "#C49A6C"}, {"r": 2, "c": 2, "color": "#C49A6C"}]}, "slots": [{"id": "s00", "r": 0, "c": 0, "accepts": {"tags": ["umbrella"]}, "required": false}, {"id": "a1", "r": 0, "c": 1, "accepts": {"tags": ["umbrella"]}}, {"id": "s02", "r": 0, "c": 2, "accepts": {"tags": ["umbrella"]}, "required": false}, {"id": "s10", "r": 1, "c": 0, "accepts": {"tags": ["umbrella"]}, "required": false}, {"id": "a2", "r": 1, "c": 1, "accepts": {"tags": ["umbrella"]}}, {"id": "nest", "r": 1, "c": 2, "accepts": {"tags": ["none"]}, "required": false}, {"id": "s20", "r": 2, "c": 0, "accepts": {"tags": ["umbrella"]}, "required": false}, {"id": "s21", "r": 2, "c": 1, "accepts": {"tags": ["umbrella"]}, "required": false}, {"id": "s22", "r": 2, "c": 2, "accepts": {"tags": ["umbrella"]}, "required": false}], "tray": [{"id": "u1", "emoji": "☂️", "tags": ["umbrella"], "label": "↕"}, {"id": "u2", "emoji": "☂️", "tags": ["umbrella"], "label": "↕"}], "goal": {"type": "allSlots"}, "hints": ["العش بجانب الحبّتين. لا تغطِّه.", "ضع القطعتين في العمود الذي فيه الحبّتان."], "solution": [{"token": "u1", "slot": "a1"}, {"token": "u2", "slot": "a2"}]}
+          ],
+          "success": "غطّت المظلة القائمة الحبّتين، وبقي العش خارج حدودها.",
+          "fixtureStatus": "draft"
+        },
+        {
+          "id": "J03G01L04",
+          "number": 4,
+          "title": "اترك المطر للنبتة",
+          "source": "اترك المطر للنبتة   يدوّر مظلة على شكل زاوية من ثلاثة مربعات فتغطي ثلاث حبّات وتترك الخانة الرابعة للنبتة. ترتفع ورقة النبتة عندما تصلها قطرة.",
+          "adaptation": "مظلة الزاوية تُمثَّل بثلاث قطع يضعها الطفل حول خانة النبتة، فيظهر دورانها في اختيار الخانة المتروكة.",
+          "steps": [
+            {"type": "place", "say": "غطِّ الحبّات الثلاث بمظلة الزاوية، واترك خانة النبتة مكشوفة.", "scene": {"emoji": "🐿️", "caption": "السنجاب يريد أن تبقى حبّات البلوط جافة"}, "layout": "grid", "board": {"rows": 3, "cols": 3, "axis": "none", "cells": [{"r": 0, "c": 0, "color": "#C49A6C"}, {"r": 0, "c": 1, "color": "#C49A6C"}, {"r": 0, "c": 2, "color": "#C49A6C"}, {"r": 1, "c": 0, "color": "#C49A6C"}, {"r": 1, "c": 1, "color": "#C49A6C", "token": {"id": "acorn1", "emoji": "🌰"}}, {"r": 1, "c": 2, "color": "#C49A6C", "token": {"id": "acorn2", "emoji": "🌰"}}, {"r": 2, "c": 0, "color": "#C49A6C"}, {"r": 2, "c": 1, "color": "#C49A6C", "token": {"id": "plant", "emoji": "🌱"}}, {"r": 2, "c": 2, "color": "#C49A6C", "token": {"id": "acorn3", "emoji": "🌰"}}]}, "slots": [{"id": "s00", "r": 0, "c": 0, "accepts": {"tags": ["umbrella"]}, "required": false}, {"id": "s01", "r": 0, "c": 1, "accepts": {"tags": ["umbrella"]}, "required": false}, {"id": "s02", "r": 0, "c": 2, "accepts": {"tags": ["umbrella"]}, "required": false}, {"id": "s10", "r": 1, "c": 0, "accepts": {"tags": ["umbrella"]}, "required": false}, {"id": "a1", "r": 1, "c": 1, "accepts": {"tags": ["umbrella"]}}, {"id": "a2", "r": 1, "c": 2, "accepts": {"tags": ["umbrella"]}}, {"id": "s20", "r": 2, "c": 0, "accepts": {"tags": ["umbrella"]}, "required": false}, {"id": "plant", "r": 2, "c": 1, "accepts": {"tags": ["none"]}, "required": false}, {"id": "a3", "r": 2, "c": 2, "accepts": {"tags": ["umbrella"]}}], "tray": [{"id": "u1", "emoji": "☂️", "tags": ["umbrella"]}, {"id": "u2", "emoji": "☂️", "tags": ["umbrella"]}, {"id": "u3", "emoji": "☂️", "tags": ["umbrella"]}], "goal": {"type": "allSlots"}, "hints": ["النبتة تحتاج إلى المطر. أين هي؟", "ضع القطع الثلاث على الحبّات فقط، وابتعد عن النبتة."], "solution": [{"token": "u1", "slot": "a1"}, {"token": "u2", "slot": "a2"}, {"token": "u3", "slot": "a3"}]},
+            {"type": "tap", "say": "المس الغيمة لينزل المطر.", "layout": "row", "items": [{"id": "cloud", "states": [{"emoji": "☁️"}, {"emoji": "🌧️"}], "start": 0}], "goal": {"states": {"cloud": 1}}, "hints": ["الغيمة فوق الحديقة.", "المسها مرة واحدة وانظر إلى التربة."], "solution": [{"tap": "cloud"}]}
+          ],
+          "success": "غطّت مظلة الزاوية الحبّات الثلاث، ووصلت قطرة إلى النبتة فارتفعت ورقتها.",
+          "fixtureStatus": "draft"
+        },
+        {
+          "id": "J03G01L05",
+          "number": 5,
+          "title": "خطّط للمظلّتين",
+          "source": "خطّط للمظلّتين   يوزّع مظلتين من مربعين على أربعة مواضع: زوج أفقي وزوج عمودي، مع إبقاء النبتة مكشوفة. تنجح التجربة عندما تجف الحبّات الأربع ويصل المطر إلى النبتة.",
+          "adaptation": "كل مظلة من مربعين تُمثَّل بقطعتين تحملان علامة اتجاهها، ويضعها الطفل على الزوج المناسب، لأن المحرك لا يحرّك قطعة تشغل خانتين.",
+          "steps": [
+            {"type": "place", "say": "عندك مظلة أفقية ومظلة قائمة. غطِّ الحبّات الأربع واترك النبتة للمطر.", "scene": {"emoji": "🐿️", "caption": "السنجاب يريد أن تبقى حبّات البلوط جافة"}, "layout": "grid", "board": {"rows": 3, "cols": 4, "axis": "none", "cells": [{"r": 0, "c": 0, "color": "#C49A6C", "token": {"id": "acorn1", "emoji": "🌰"}}, {"r": 0, "c": 1, "color": "#C49A6C", "token": {"id": "acorn2", "emoji": "🌰"}}, {"r": 0, "c": 2, "color": "#C49A6C"}, {"r": 0, "c": 3, "color": "#C49A6C"}, {"r": 1, "c": 0, "color": "#C49A6C"}, {"r": 1, "c": 1, "color": "#C49A6C"}, {"r": 1, "c": 2, "color": "#C49A6C", "token": {"id": "plant", "emoji": "🌱"}}, {"r": 1, "c": 3, "color": "#C49A6C", "token": {"id": "acorn3", "emoji": "🌰"}}, {"r": 2, "c": 0, "color": "#C49A6C"}, {"r": 2, "c": 1, "color": "#C49A6C"}, {"r": 2, "c": 2, "color": "#C49A6C"}, {"r": 2, "c": 3, "color": "#C49A6C", "token": {"id": "acorn4", "emoji": "🌰"}}]}, "slots": [{"id": "a1", "r": 0, "c": 0, "accepts": {"tags": ["h"]}}, {"id": "a2", "r": 0, "c": 1, "accepts": {"tags": ["h"]}}, {"id": "s02", "r": 0, "c": 2, "accepts": {"anyTags": ["h", "v"]}, "required": false}, {"id": "s03", "r": 0, "c": 3, "accepts": {"anyTags": ["h", "v"]}, "required": false}, {"id": "s10", "r": 1, "c": 0, "accepts": {"anyTags": ["h", "v"]}, "required": false}, {"id": "s11", "r": 1, "c": 1, "accepts": {"anyTags": ["h", "v"]}, "required": false}, {"id": "plant", "r": 1, "c": 2, "accepts": {"tags": ["none"]}, "required": false}, {"id": "a3", "r": 1, "c": 3, "accepts": {"tags": ["v"]}}, {"id": "s20", "r": 2, "c": 0, "accepts": {"anyTags": ["h", "v"]}, "required": false}, {"id": "s21", "r": 2, "c": 1, "accepts": {"anyTags": ["h", "v"]}, "required": false}, {"id": "s22", "r": 2, "c": 2, "accepts": {"anyTags": ["h", "v"]}, "required": false}, {"id": "a4", "r": 2, "c": 3, "accepts": {"tags": ["v"]}}], "tray": [{"id": "h1", "emoji": "☂️", "color": "#F2913D", "label": "↔", "tags": ["h"]}, {"id": "h2", "emoji": "☂️", "color": "#F2913D", "label": "↔", "tags": ["h"]}, {"id": "v1", "emoji": "☂️", "color": "#4C9FD8", "label": "↕", "tags": ["v"]}, {"id": "v2", "emoji": "☂️", "color": "#4C9FD8", "label": "↕", "tags": ["v"]}], "goal": {"type": "allSlots"}, "hints": ["انظر: زوج من الحبّات في صف، وزوج في عمود.", "قطع المظلة الأفقية للصف، وقطع القائمة للعمود."], "solution": [{"token": "h1", "slot": "a1"}, {"token": "h2", "slot": "a2"}, {"token": "v1", "slot": "a3"}, {"token": "v2", "slot": "a4"}]},
+            {"type": "tap", "say": "المس الغيمة لينزل المطر.", "layout": "row", "items": [{"id": "cloud", "states": [{"emoji": "☁️"}, {"emoji": "🌧️"}], "start": 0}], "goal": {"states": {"cloud": 1}}, "hints": ["الغيمة فوق الحديقة.", "المسها مرة واحدة وانظر إلى التربة."], "solution": [{"tap": "cloud"}]}
+          ],
+          "success": "جفّت الحبّات الأربع تحت المظلتين، ووصل المطر إلى النبتة.",
+          "fixtureStatus": "draft"
+        }
+      ]
+    },
+    {
+      "id": "J03G02",
+      "journeyId": "J03",
+      "number": 2,
+      "title": "دفتر الظلال",
+      "skill": "مقارنة الظلال",
+      "icon": "☀️",
+      "summary": "يضع الطفل دبوسًا عند طرف ظل العصا ويغيّر موضع الشمس ليقارن طول الظل واتجاهه.",
+      "origin": "source",
+      "ideaStatus": "review",
+      "levels": [
+        {
+          "id": "J03G02L01",
+          "number": 1,
+          "title": "أين ينتهي الظل؟",
+          "source": "أين ينتهي الظل؟   ضع دبوسًا عند طرف ظلّ العصا. يقع الدبوس قرب الطرف البعيد عن القاعدة مع سماحية لمس مناسبة.",
+          "steps": [
+            {"type": "place", "say": "ضع الدبوس عند طرف ظل العصا، في النهاية البعيدة عنها.", "scene": {"emoji": "☀️", "caption": "الشمس تصنع ظل العصا"}, "layout": "grid", "board": {"rows": 1, "cols": 6, "axis": "none", "cells": [{"r": 0, "c": 0, "color": "#E8D9B5", "token": {"id": "stick", "shape": "rect", "color": "#8B5A2B"}}, {"r": 0, "c": 1, "color": "#5B5B6B"}, {"r": 0, "c": 2, "color": "#5B5B6B"}, {"r": 0, "c": 3, "color": "#5B5B6B"}, {"r": 0, "c": 4, "color": "#E8D9B5"}, {"r": 0, "c": 5, "color": "#E8D9B5"}]}, "slots": [{"id": "s01", "r": 0, "c": 1, "accepts": {"tags": ["pin"]}, "required": false}, {"id": "s02", "r": 0, "c": 2, "accepts": {"tags": ["pin"]}, "required": false}, {"id": "tip", "r": 0, "c": 3, "accepts": {"tags": ["pin"]}}, {"id": "s04", "r": 0, "c": 4, "accepts": {"tags": ["pin"]}, "required": false}, {"id": "s05", "r": 0, "c": 5, "accepts": {"tags": ["pin"]}, "required": false}], "tray": [{"id": "p1", "emoji": "📍", "tags": ["pin"]}], "goal": {"type": "allSlots"}, "hints": ["ابدأ من العصا وامشِ بعينك على الظل.", "ضع الدبوس على آخر مربع مظلم."], "solution": [{"token": "p1", "slot": "tip"}]}
+          ],
+          "success": "ثبت الدبوس عند طرف الظل، وحُفظ أثره على الورقة الشفافة.",
+          "fixtureStatus": "draft"
+        },
+        {
+          "id": "J03G02L02",
+          "number": 2,
+          "title": "أيّهما أطول؟",
+          "source": "أيّهما أطول؟   طابق قاعدة العصا في ورقتين بطول بلاطتين وأربع. يختار الطفل الظلّ الممتد أربع بلاطات.",
+          "steps": [
+            {"type": "place", "say": "قاعدتا العصوين في المكان نفسه. ضع النجمة عند العصا ذات الظل الأطول.", "scene": {"emoji": "☀️", "caption": "الشمس تصنع ظل العصا"}, "layout": "grid", "board": {"rows": 2, "cols": 5, "axis": "none", "cells": [{"r": 0, "c": 0, "color": "#E8D9B5", "token": {"id": "stick1", "shape": "rect", "color": "#8B5A2B"}}, {"r": 0, "c": 1, "color": "#5B5B6B"}, {"r": 0, "c": 2, "color": "#5B5B6B"}, {"r": 0, "c": 3, "color": "#E8D9B5"}, {"r": 0, "c": 4, "color": "#E8D9B5"}, {"r": 1, "c": 0, "color": "#E8D9B5", "token": {"id": "stick2", "shape": "rect", "color": "#8B5A2B"}}, {"r": 1, "c": 1, "color": "#5B5B6B"}, {"r": 1, "c": 2, "color": "#5B5B6B"}, {"r": 1, "c": 3, "color": "#5B5B6B"}, {"r": 1, "c": 4, "color": "#5B5B6B"}]}, "slots": [{"id": "short", "r": 0, "c": 0, "accepts": {"tags": ["none"]}, "required": false}, {"id": "long", "r": 1, "c": 0, "accepts": {"tags": ["star"]}}], "tray": [{"id": "star", "emoji": "⭐", "tags": ["star"]}], "goal": {"type": "allSlots"}, "hints": ["قارن نهايتي الظلين.", "الظل الأطول يمتد أربع بلاطات."], "solution": [{"token": "star", "slot": "long"}]}
+          ],
+          "success": "ظهرت النجمة عند الظل الذي يمتد أربع بلاطات، فهو الأطول.",
+          "fixtureStatus": "draft"
+        },
+        {
+          "id": "J03G02L03",
+          "number": 3,
+          "title": "رتّب اللقطات",
+          "source": "رتّب اللقطات   ثلاث لقطات مبعثرة: ثلاث بلاطات إلى اليمين، وبلاطة إلى اليسار، وبلاطتان إلى اليمين. الترتيب بحسب الطول ١، ٢، ٣ بلاطات بغض النظر عن الجهة.",
+          "steps": [
+            {"type": "sequence", "say": "رتّب اللقطات من الظل الأقصر إلى الأطول، وابدأ من اليمين.", "length": 3, "mode": "tray", "tray": [{"id": "s3", "label": "→→→", "value": 3, "say": "ثلاث بلاطات", "shape": "rect", "color": "#B9B9C8"}, {"id": "s1", "label": "←", "value": 1, "say": "بلاطة واحدة", "shape": "rect", "color": "#B9B9C8"}, {"id": "s2", "label": "→→", "value": 2, "say": "بلاطتان", "shape": "rect", "color": "#B9B9C8"}], "goal": {"ascending": "value"}, "hints": ["عُدّ الأسهم في كل لقطة؛ كل سهم بلاطة.", "جهة الظل لا تهمّ هنا، المهم طوله."], "solution": [{"token": "s1", "index": 0}, {"token": "s2", "index": 1}, {"token": "s3", "index": 2}]}
+          ],
+          "success": "اصطفّت اللقطات: بلاطة، ثم بلاطتان، ثم ثلاث، مهما كانت جهة الظل.",
+          "fixtureStatus": "draft"
+        },
+        {
+          "id": "J03G02L04",
+          "number": 4,
+          "title": "أعِد الظلّ إلى أثره",
+          "source": "أعِد الظلّ إلى أثره   سجّل طرف الظلّ الطويل. يتغيّر ارتفاع الضوء وتبقى جهته ثابتة. يعيد الطفل الظل إلى دبوسه. يصل طرف الظل مجددًا إلى الأثر المسجّل.",
+          "adaptation": "يختار الطفل بين ثلاثة ارتفاعات ثابتة للشمس بدل تحريكها بحرية، لأن المحرك يستعمل نتائج محددة.",
+          "steps": [
+            {"type": "place", "say": "سجّل طرف الظل الطويل: ضع الدبوس عند نهايته.", "scene": {"emoji": "☀️", "caption": "الشمس تصنع ظل العصا"}, "layout": "grid", "board": {"rows": 1, "cols": 6, "axis": "none", "cells": [{"r": 0, "c": 0, "color": "#E8D9B5", "token": {"id": "stick", "shape": "rect", "color": "#8B5A2B"}}, {"r": 0, "c": 1, "color": "#5B5B6B"}, {"r": 0, "c": 2, "color": "#5B5B6B"}, {"r": 0, "c": 3, "color": "#5B5B6B"}, {"r": 0, "c": 4, "color": "#5B5B6B"}, {"r": 0, "c": 5, "color": "#E8D9B5"}]}, "slots": [{"id": "s01", "r": 0, "c": 1, "accepts": {"tags": ["pin"]}, "required": false}, {"id": "s02", "r": 0, "c": 2, "accepts": {"tags": ["pin"]}, "required": false}, {"id": "s03", "r": 0, "c": 3, "accepts": {"tags": ["pin"]}, "required": false}, {"id": "tip", "r": 0, "c": 4, "accepts": {"tags": ["pin"]}}, {"id": "s05", "r": 0, "c": 5, "accepts": {"tags": ["pin"]}, "required": false}], "tray": [{"id": "p1", "emoji": "📍", "tags": ["pin"]}], "goal": {"type": "allSlots"}, "hints": ["امشِ بعينك على الظل حتى آخره.", "آخر مربع مظلم هو طرف الظل."], "solution": [{"token": "p1", "slot": "tip"}]},
+            {"type": "experiment", "say": "ارتفعت الشمس فقصر الظل. اختر ارتفاع الشمس الذي يعيد طرف الظل إلى الدبوس.", "settings": [{"id": "high", "label": "عالية", "token": {"emoji": "☀️", "size": 0.7}, "outcome": 1}, {"id": "mid", "label": "متوسطة", "token": {"emoji": "☀️", "size": 1.0}, "outcome": 2}, {"id": "low", "label": "منخفضة", "token": {"emoji": "☀️", "size": 1.3}, "outcome": 4}], "scale": {"kind": "line", "min": 0, "max": 5, "zone": {"from": 4, "to": 4, "label": "الدبوس"}}, "actor": {"shape": "rect", "color": "#5B5B6B"}, "goal": {"zone": true}, "hints": ["جرّب ارتفاعًا ولاحظ أين يقف طرف الظل.", "كلما انخفضت الشمس طال الظل."], "solution": [{"run": "low"}]}
+          ],
+          "success": "انخفضت الشمس فعاد طرف الظل إلى الدبوس، وبقيت جهة الضوء كما هي.",
+          "fixtureStatus": "draft"
+        },
+        {
+          "id": "J03G02L05",
+          "number": 5,
+          "title": "لغز الدبوسين",
+          "source": "لغز الدبوسين   ضع علامتين على جهتين متقابلتين من القدم وبالمسافة نفسها. جرّب نقل الشمس الافتراضية إلى الجهة المقابلة مع الحفاظ على ارتفاعها الزاوي. يطابق الطرفُ العلامة الثانية، ويظل طول الظل مساويًا لما في الورقة الأولى.",
+          "adaptation": "يختار الطفل موضع الشمس من ثلاث بطاقات ثابتة بدل سحبها، لأن المحرك يستعمل نتائج محددة لكل موضع.",
+          "steps": [
+            {"type": "place", "say": "ضع دبوسًا عند طرف الظل، ودبوسًا آخر في الجهة المقابلة على البعد نفسه من العصا.", "scene": {"emoji": "☀️", "caption": "الشمس تصنع ظل العصا"}, "layout": "grid", "board": {"rows": 1, "cols": 5, "axis": "none", "cells": [{"r": 0, "c": 0, "color": "#E8D9B5"}, {"r": 0, "c": 1, "color": "#E8D9B5"}, {"r": 0, "c": 2, "color": "#E8D9B5", "token": {"id": "stick", "shape": "rect", "color": "#8B5A2B"}}, {"r": 0, "c": 3, "color": "#5B5B6B"}, {"r": 0, "c": 4, "color": "#5B5B6B"}]}, "slots": [{"id": "mark", "r": 0, "c": 0, "accepts": {"tags": ["pin"]}}, {"id": "s01", "r": 0, "c": 1, "accepts": {"tags": ["pin"]}, "required": false}, {"id": "s03", "r": 0, "c": 3, "accepts": {"tags": ["pin"]}, "required": false}, {"id": "tip", "r": 0, "c": 4, "accepts": {"tags": ["pin"]}}], "tray": [{"id": "p1", "emoji": "📍", "tags": ["pin"]}, {"id": "p2", "emoji": "📍", "tags": ["pin"]}], "goal": {"type": "allSlots"}, "hints": ["عُدّ البلاطات من العصا إلى طرف الظل.", "في الجهة الأخرى عُدّ العدد نفسه من البلاطات."], "solution": [{"token": "p1", "slot": "tip"}, {"token": "p2", "slot": "mark"}]},
+            {"type": "choose", "graded": false, "say": "ستنتقل الشمس إلى الجهة المقابلة بالارتفاع نفسه. أين سينتهي الظل؟", "prompt": {"tokens": [{"id": "sun", "emoji": "☀️"}, {"id": "stick", "shape": "rect", "color": "#8B5A2B"}]}, "options": [{"id": "at", "token": {"emoji": "📍"}, "say": "عند الدبوس الثاني"}, {"id": "short", "token": {"shape": "rect", "color": "#5B5B6B", "size": 0.7}, "say": "قبل الدبوس، أقصر"}, {"id": "long", "token": {"shape": "rect", "color": "#5B5B6B", "size": 1.4}, "say": "بعد الدبوس، أطول"}], "answer": ["at"], "hints": ["لا يوجد توقع خاطئ هنا. اختر ما تظنه.", "تذكّر: الشمس بقيت على الارتفاع نفسه."], "solution": [{"pick": "at"}]},
+            {"type": "experiment", "say": "انقل الشمس وجرّب حتى يصل طرف الظل إلى الدبوس الثاني.", "settings": [{"id": "left_same", "label": "في اليسار", "token": {"emoji": "☀️"}, "outcome": 4}, {"id": "right_same", "label": "في اليمين", "token": {"emoji": "☀️"}, "outcome": 0}, {"id": "right_high", "label": "في اليمين وأعلى", "token": {"emoji": "☀️", "size": 0.7}, "outcome": 1}], "scale": {"kind": "line", "min": 0, "max": 4, "zone": {"from": 0, "to": 0, "label": "الدبوس الثاني"}}, "actor": {"shape": "rect", "color": "#5B5B6B"}, "goal": {"zone": true}, "hints": ["جرّب كل موضع للشمس وانظر أين يقف الطرف.", "اختر الشمس في الجهة المقابلة وبالارتفاع نفسه."], "solution": [{"run": "right_same"}]}
+          ],
+          "success": "وصل طرف الظل إلى الدبوس الثاني، وبقي طوله كما في الورقة الأولى.",
+          "fixtureStatus": "draft"
+        }
+      ]
+    },
+    {
+      "id": "J03G03",
+      "journeyId": "J03",
+      "number": 3,
+      "title": "مسح الزهور",
+      "skill": "جمع البيانات",
+      "icon": "🌼",
+      "summary": "يلمس الطفل الزهور بعدسة البطل لتظهر طبعة كل زهرة في الدفتر، ثم يتتبّع الخيوط ليصحّح السجل.",
+      "origin": "source",
+      "ideaStatus": "idea_approved",
+      "levels": [
+        {
+          "id": "J03G03L01",
+          "number": 1,
+          "title": "طبعة لكل زهرة",
+          "source": "يسجّل زهرتين متباعدتين، ويرى كيف تترك كل زهرة طبعة واحدة.",
+          "steps": [
+            {"type": "tap", "say": "المس كل زهرة بالعدسة لتظهر طبعتها في الدفتر.", "scene": {"emoji": "🔍", "caption": "عدسة البطل ودفتر مفتوح"}, "layout": "grid", "cols": 5, "items": [{"id": "f1", "states": [{"emoji": "🌼"}, {"emoji": "🌼", "color": "#FFE5A2", "label": "✓"}], "start": 0, "r": 0, "c": 0}, {"id": "f2", "states": [{"emoji": "🌼"}, {"emoji": "🌼", "color": "#FFE5A2", "label": "✓"}], "start": 0, "r": 2, "c": 4}], "goal": {"states": {"f1": 1, "f2": 1}}, "hints": ["في الرقعة زهرتان بعيدتان عن بعضهما.", "المس كل زهرة مرة واحدة فقط."], "solution": [{"tap": "f1"}, {"tap": "f2"}]}
+          ],
+          "success": "في الدفتر طبعتان: تركت كل زهرة طبعة واحدة.",
+          "fixtureStatus": "draft"
+        },
+        {
+          "id": "J03G03L02",
+          "number": 2,
+          "title": "رقعتان وصفّان",
+          "source": "يمسح رقعتين، إحداهما فيها زهرتان والأخرى ثلاث، ويضع طبعات كل رقعة في صفّها.",
+          "steps": [
+            {"type": "tap", "say": "امسح الرقعتين: المس كل زهرة بالعدسة.", "scene": {"emoji": "🔍", "caption": "عدسة البطل ودفتر مفتوح"}, "layout": "grid", "cols": 6, "items": [{"id": "d1", "states": [{"emoji": "🌼"}, {"emoji": "🌼", "color": "#FFE5A2", "label": "✓"}], "start": 0, "r": 0, "c": 0}, {"id": "d2", "states": [{"emoji": "🌼"}, {"emoji": "🌼", "color": "#FFE5A2", "label": "✓"}], "start": 0, "r": 1, "c": 1}, {"id": "t1", "states": [{"emoji": "🌷"}, {"emoji": "🌷", "color": "#FFE5A2", "label": "✓"}], "start": 0, "r": 0, "c": 4}, {"id": "t2", "states": [{"emoji": "🌷"}, {"emoji": "🌷", "color": "#FFE5A2", "label": "✓"}], "start": 0, "r": 1, "c": 5}, {"id": "t3", "states": [{"emoji": "🌷"}, {"emoji": "🌷", "color": "#FFE5A2", "label": "✓"}], "start": 0, "r": 0, "c": 5}], "goal": {"states": {"d1": 1, "d2": 1, "t1": 1, "t2": 1, "t3": 1}}, "hints": ["رقعة فيها زهرتان، ورقعة فيها ثلاث.", "المس كل زهرة لم تظهر عليها علامة بعد."], "solution": [{"tap": "d1"}, {"tap": "d2"}, {"tap": "t1"}, {"tap": "t2"}, {"tap": "t3"}]},
+            {"type": "place", "say": "ضع طبعات كل رقعة في صفّها من الدفتر.", "layout": "bins", "slots": [{"id": "rowA", "label": "🌼", "color": "#F2C94C", "capacity": 2, "fillTo": 2, "accepts": {"tags": ["daisy"]}}, {"id": "rowB", "label": "🌷", "color": "#F4A6C0", "capacity": 3, "fillTo": 3, "accepts": {"tags": ["tulip"]}}], "tray": [{"id": "p3", "emoji": "🌷", "color": "#FFF8E7", "tags": ["tulip", "print"]}, {"id": "p1", "emoji": "🌼", "color": "#FFF8E7", "tags": ["daisy", "print"]}, {"id": "p4", "emoji": "🌷", "color": "#FFF8E7", "tags": ["tulip", "print"]}, {"id": "p2", "emoji": "🌼", "color": "#FFF8E7", "tags": ["daisy", "print"]}, {"id": "p5", "emoji": "🌷", "color": "#FFF8E7", "tags": ["tulip", "print"]}], "goal": {"type": "allSlots"}, "hints": ["انظر إلى رسم كل صف في الدفتر.", "طبعات الأقحوان في صف، وطبعات التوليب في الصف الآخر."], "solution": [{"token": "p1", "slot": "rowA"}, {"token": "p2", "slot": "rowA"}, {"token": "p3", "slot": "rowB"}, {"token": "p4", "slot": "rowB"}, {"token": "p5", "slot": "rowB"}]}
+          ],
+          "success": "في الدفتر صفّان: طبعتان للرقعة الأولى، وثلاث للرقعة الثانية.",
+          "fixtureStatus": "draft"
+        },
+        {
+          "id": "J03G03L03",
+          "number": 3,
+          "title": "علامة حيث وصلت",
+          "source": "يختار طريقه بين ثلاث رقع، ويغرس علامة صغيرة حيث أنهى المسح حتى يتذكّر أين وصل.",
+          "adaptation": "يرسم الطفل طريقه بين الرقع ببرنامج أسهم وينتهي عند موضع علامة ثابت، لأن المحرك لا يغرس علامة في موضع يختاره الطفل أثناء المسح.",
+          "steps": [
+            {"type": "path", "say": "اختر طريقك بالأسهم لتمرّ العدسة بالرقع الثلاث، ثم تصل إلى مكان العلامة.", "scene": {"emoji": "🌼", "caption": "ثلاث رقع زهور"}, "rows": 3, "cols": 4, "start": {"r": 2, "c": 0}, "target": {"r": 1, "c": 3}, "walls": [{"r": 1, "c": 1}], "checkpoints": [{"r": 0, "c": 0}, {"r": 0, "c": 2}, {"r": 2, "c": 3}], "actor": "🔍", "targetToken": {"emoji": "🚩"}, "palette": ["up", "down", "left", "right"], "maxCommands": 10, "stepButton": true, "hints": ["اختر رقعة تبدأ بها، ثم انتقل إلى الأقرب منها.", "تأكد أن الطريق يمرّ بكل رقعة قبل أن يصل إلى العلامة."], "solution": [{"append": "up"}, {"append": "up"}, {"append": "right"}, {"append": "right"}, {"append": "down"}, {"append": "down"}, {"append": "right"}, {"append": "up"}]}
+          ],
+          "success": "مرّت العدسة بالرقع الثلاث، وغُرست العلامة حيث انتهى المسح.",
+          "fixtureStatus": "draft"
+        },
+        {
+          "id": "J03G03L04",
+          "number": 4,
+          "title": "الطبعة المكرّرة",
+          "source": "يتتبّع الخيوط ليكتشف أيّ زهرة سُجّلت مرتين ويحذف طبعتها المكررة.",
+          "adaptation": "تتبّع الخيط يُمثَّل بسحب كل طبعة إلى زهرتها، وحذف الطبعة المكرّرة بوضعها في السلة.",
+          "steps": [
+            {"type": "place", "say": "اتبع الخيط من كل طبعة إلى زهرتها. ضع الطبعة الزائدة في السلة.", "scene": {"emoji": "🔍", "caption": "عدسة البطل ودفتر مفتوح"}, "layout": "bins", "slots": [{"id": "daisy", "label": "🌼", "color": "#F2C94C", "accepts": {"tags": ["daisy"]}}, {"id": "tulip", "label": "🌷", "color": "#F4A6C0", "accepts": {"tags": ["tulip"]}}, {"id": "sun", "label": "🌻", "color": "#F2913D", "accepts": {"tags": ["sun"]}}, {"id": "bin", "label": "🗑️", "color": "#D9D9D9", "accepts": {"tags": ["print"]}}], "tray": [{"id": "p2", "emoji": "🌷", "color": "#FFF8E7", "tags": ["tulip", "print"]}, {"id": "p4", "emoji": "🌻", "color": "#FFF8E7", "tags": ["sun", "print"]}, {"id": "p1", "emoji": "🌼", "color": "#FFF8E7", "tags": ["daisy", "print"]}, {"id": "p3", "emoji": "🌷", "color": "#FFF8E7", "tags": ["tulip", "print"]}], "goal": {"type": "allTokens"}, "hints": ["زهرة واحدة لها طبعتان. أيّها؟", "لزهرة التوليب طبعتان؛ ضع إحداهما في السلة."], "solution": [{"token": "p1", "slot": "daisy"}, {"token": "p2", "slot": "tulip"}, {"token": "p4", "slot": "sun"}, {"token": "p3", "slot": "bin"}]}
+          ],
+          "success": "عادت كل طبعة إلى زهرتها، وخرجت الطبعة المكرّرة من الدفتر.",
+          "fixtureStatus": "draft"
+        },
+        {
+          "id": "J03G03L05",
+          "number": 5,
+          "title": "أصلح الدفتر",
+          "source": "يرى ثلاث زهرات وثلاث طبعات. يتتبّعها فيكتشف أن زهرة سُجّلت مرتين وأخرى فاتته. يصلح الدفتر، ويبقى العدد ثلاثة.",
+          "adaptation": "تتبّع الخيوط يُمثَّل بسحب كل طبعة إلى زهرتها، ثم يسجّل الطفل الزهرة الفائتة بلمسها.",
+          "steps": [
+            {"type": "place", "say": "اتبع الخيوط: ضع كل طبعة عند زهرتها، والطبعة الزائدة في السلة.", "scene": {"emoji": "🔍", "caption": "عدسة البطل ودفتر مفتوح"}, "layout": "bins", "slots": [{"id": "daisy", "label": "🌼", "color": "#F2C94C", "accepts": {"tags": ["daisy"]}}, {"id": "tulip", "label": "🌷", "color": "#F4A6C0", "accepts": {"tags": ["tulip"]}}, {"id": "sun", "label": "🌻", "color": "#F2913D", "accepts": {"tags": ["sun"]}}, {"id": "bin", "label": "🗑️", "color": "#D9D9D9", "accepts": {"tags": ["print"]}}], "tray": [{"id": "p2", "emoji": "🌷", "color": "#FFF8E7", "tags": ["tulip", "print"]}, {"id": "p1", "emoji": "🌼", "color": "#FFF8E7", "tags": ["daisy", "print"]}, {"id": "p3", "emoji": "🌷", "color": "#FFF8E7", "tags": ["tulip", "print"]}], "goal": {"type": "allTokens"}, "hints": ["أيّ زهرة لها طبعتان؟ وأيّ زهرة بلا طبعة؟", "ضع طبعة التوليب الثانية في السلة."], "solution": [{"token": "p1", "slot": "daisy"}, {"token": "p2", "slot": "tulip"}, {"token": "p3", "slot": "bin"}]},
+            {"type": "tap", "say": "زهرة واحدة فاتتك. المسها بالعدسة لتظهر طبعتها.", "layout": "row", "items": [{"id": "daisy", "states": [{"emoji": "🌼"}, {"emoji": "🌼", "color": "#FFE5A2", "label": "✓"}], "start": 1, "locked": true}, {"id": "tulip", "states": [{"emoji": "🌷"}, {"emoji": "🌷", "color": "#FFE5A2", "label": "✓"}], "start": 1, "locked": true}, {"id": "sun", "states": [{"emoji": "🌻"}, {"emoji": "🌻", "color": "#FFE5A2", "label": "✓"}], "start": 0}], "goal": {"states": {"sun": 1}}, "hints": ["ابحث عن الزهرة التي ليس عليها علامة.", "زهرة دوّار الشمس تنتظر طبعتها."], "solution": [{"tap": "sun"}]}
+          ],
+          "success": "صار في الدفتر ثلاث طبعات، لكل زهرة طبعة واحدة.",
+          "fixtureStatus": "draft"
+        }
+      ]
+    },
+    {
+      "id": "J03G04",
+      "journeyId": "J03",
+      "number": 4,
+      "title": "موعد الزائرة",
+      "skill": "الاستدلال من الأدلة",
+      "icon": "📷",
+      "summary": "يتفحّص الطفل صور كاميرا الغابة ويعلّق رمز كل زائرة عند يوم زيارتها، ويطلب دليلًا حين تغيب الصورة.",
+      "origin": "source",
+      "ideaStatus": "idea_approved",
+      "levels": [
+        {
+          "id": "J03G04L01",
+          "number": 1,
+          "title": "زائرة اليوم",
+          "source": "يفتح صورة يوم واحد ويختار الزائرة التي يراها فيها.",
+          "steps": [
+            {"type": "tap", "say": "المس صورة اليوم لتفتحها.", "scene": {"emoji": "📷", "caption": "حبل صور بين شجرتين"}, "layout": "row", "items": [{"id": "photo", "states": [{"emoji": "🖼️"}, {"emoji": "🐝", "color": "#F2C94C"}], "start": 0}], "goal": {"states": {"photo": 1}}, "hints": ["الصورة معلّقة على الحبل.", "المسها مرة واحدة."], "solution": [{"tap": "photo"}]},
+            {"type": "choose", "say": "مَن الزائرة التي رأيتها في الصورة؟", "prompt": {"tokens": [{"id": "ph", "emoji": "🐝", "color": "#F2C94C"}]}, "options": [{"id": "fly", "token": {"emoji": "🦋"}, "say": "فراشة", "reveal": "الفراشة ليست في صورة اليوم."}, {"id": "bee", "token": {"emoji": "🐝"}, "say": "نحلة"}, {"id": "lady", "token": {"emoji": "🐞"}, "say": "دعسوقة", "reveal": "الدعسوقة ليست في صورة اليوم."}], "answer": ["bee"], "hints": ["انظر إلى الصورة مرة أخرى.", "للزائرة خطوط صفراء وجناحان صغيران."], "solution": [{"pick": "bee"}]}
+          ],
+          "success": "عرفنا الزائرة: نحلة زارت الغابة في هذا اليوم.",
+          "fixtureStatus": "draft"
+        },
+        {
+          "id": "J03G04L02",
+          "number": 2,
+          "title": "النحلة والفراشة",
+          "source": "يقارن صورتين ويعلّق رمز النحلة عند يومها ورمز الفراشة عند يومها.",
+          "steps": [
+            {"type": "tap", "say": "افتح الصورتين لتقارن بينهما.", "scene": {"emoji": "📷", "caption": "حبل صور بين شجرتين"}, "layout": "row", "items": [{"id": "ph1", "states": [{"emoji": "🖼️"}, {"emoji": "🐝", "color": "#F2C94C"}], "start": 0}, {"id": "ph2", "states": [{"emoji": "🖼️"}, {"emoji": "🦋", "color": "#4C9FD8"}], "start": 0}], "goal": {"states": {"ph1": 1, "ph2": 1}}, "hints": ["على الحبل صورتان مغلقتان.", "المس كل صورة مرة واحدة."], "solution": [{"tap": "ph1"}, {"tap": "ph2"}]},
+            {"type": "place", "say": "علّق رمز كل زائرة عند يوم صورتها.", "layout": "grid", "board": {"rows": 2, "cols": 2, "axis": "none", "cells": [{"r": 0, "c": 0, "color": "#FFF8E7", "token": {"id": "photo2", "emoji": "🦋", "color": "#4C9FD8"}}, {"r": 0, "c": 1, "color": "#FFF8E7", "token": {"id": "photo1", "emoji": "🐝", "color": "#F2C94C"}}, {"r": 1, "c": 0, "color": "#FFF8E7"}, {"r": 1, "c": 1, "color": "#FFF8E7"}]}, "slots": [{"id": "sun", "r": 1, "c": 1, "label": "الأحد", "color": "#F2C94C", "accepts": {"tags": ["bee"]}}, {"id": "mon", "r": 1, "c": 0, "label": "الاثنين", "color": "#4C9FD8", "accepts": {"tags": ["fly"]}}], "tray": [{"id": "fly", "emoji": "🦋", "tags": ["fly"], "say": "فراشة"}, {"id": "bee", "emoji": "🐝", "tags": ["bee"], "say": "نحلة"}], "goal": {"type": "allSlots"}, "hints": ["انظر إلى الصورة فوق كل مشبك.", "رمز النحلة تحت صورة النحلة، ورمز الفراشة تحت صورة الفراشة."], "solution": [{"token": "bee", "slot": "sun"}, {"token": "fly", "slot": "mon"}]}
+          ],
+          "success": "عُلّق رمز النحلة عند يومها، ورمز الفراشة عند يومها.",
+          "fixtureStatus": "draft"
+        },
+        {
+          "id": "J03G04L03",
+          "number": 3,
+          "title": "صور مختلطة",
+          "source": "يعيد ثلاث صور مختلطة إلى أيامها مستعينًا بعلامة اليوم على كل صورة، ثم يكتشف أيّ زائرة ظهرت مرتين.",
+          "steps": [
+            {"type": "place", "say": "اختلطت الصور. أعِد كل صورة إلى مشبك يومها بحسب لون علامتها.", "scene": {"emoji": "📷", "caption": "حبل صور بين شجرتين"}, "layout": "bins", "slots": [{"id": "sun", "label": "الأحد", "color": "#F2C94C", "accepts": {"tags": ["sun"]}}, {"id": "mon", "label": "الاثنين", "color": "#4C9FD8", "accepts": {"tags": ["mon"]}}, {"id": "tue", "label": "الثلاثاء", "color": "#6FA84B", "accepts": {"tags": ["tue"]}}], "tray": [{"id": "x3", "emoji": "🐝", "color": "#6FA84B", "tags": ["tue"], "say": "صورة يوم الثلاثاء"}, {"id": "x1", "emoji": "🐝", "color": "#F2C94C", "tags": ["sun"], "say": "صورة يوم الأحد"}, {"id": "x2", "emoji": "🦋", "color": "#4C9FD8", "tags": ["mon"], "say": "صورة يوم الاثنين"}], "goal": {"type": "allSlots"}, "hints": ["المس الصورة لتسمع يومها، وانظر إلى لون علامتها.", "لكل مشبك لون يوم؛ طابق اللون باللون."], "solution": [{"token": "x1", "slot": "sun"}, {"token": "x2", "slot": "mon"}, {"token": "x3", "slot": "tue"}]},
+            {"type": "choose", "say": "انظر إلى الأيام الثلاثة. أيّ زائرة ظهرت مرتين؟", "prompt": {"tokens": [{"id": "a", "emoji": "🐝", "color": "#F2C94C"}, {"id": "b", "emoji": "🦋", "color": "#4C9FD8"}, {"id": "c", "emoji": "🐝", "color": "#6FA84B"}]}, "options": [{"id": "bee", "token": {"emoji": "🐝"}, "say": "نحلة"}, {"id": "fly", "token": {"emoji": "🦋"}, "say": "فراشة", "reveal": "الفراشة ظهرت مرة واحدة."}, {"id": "lady", "token": {"emoji": "🐞"}, "say": "دعسوقة", "reveal": "الدعسوقة لم تظهر في الصور."}], "answer": ["bee"], "hints": ["عُدّ صور كل زائرة على الحبل.", "زائرة ظهرت يوم الأحد ويوم الثلاثاء."], "solution": [{"pick": "bee"}]}
+          ],
+          "success": "عادت الصور إلى أيامها، واكتشفنا أن النحلة زارت يومين.",
+          "fixtureStatus": "draft"
+        },
+        {
+          "id": "J03G04L04",
+          "number": 4,
+          "title": "أحتاج إلى دليل",
+          "source": "يجد مشبك الأربعاء فارغًا. يضع بطاقة «أحتاج إلى دليل» مكان الصورة المفقودة.",
+          "steps": [
+            {"type": "place", "say": "مشبك الأربعاء فارغ، لا صورة فيه. ماذا تعلّق مكانها؟", "scene": {"emoji": "📷", "caption": "حبل صور بين شجرتين"}, "layout": "bins", "slots": [{"id": "mon", "label": "الاثنين", "color": "#4C9FD8", "accepts": {"tags": ["mon"]}}, {"id": "tue", "label": "الثلاثاء", "color": "#6FA84B", "accepts": {"tags": ["tue"]}}, {"id": "wed", "label": "الأربعاء", "color": "#A98FDD", "accepts": {"tags": ["need"]}}], "fixed": [{"slot": "mon", "token": {"id": "pm", "emoji": "🐝", "color": "#4C9FD8", "tags": ["mon"], "say": "صورة يوم الاثنين"}}, {"slot": "tue", "token": {"id": "pt", "emoji": "🦋", "color": "#6FA84B", "tags": ["tue"], "say": "صورة يوم الثلاثاء"}}], "tray": [{"id": "bee", "emoji": "🐝", "tags": ["bee"], "say": "نحلة", "distractor": true}, {"id": "need", "emoji": "🔍", "color": "#FFE5A2", "tags": ["need"], "say": "أحتاج إلى دليل"}, {"id": "fly", "emoji": "🦋", "tags": ["fly"], "say": "فراشة", "distractor": true}], "goal": {"type": "allSlots"}, "hints": ["هل نعرف مَن زار يوم الأربعاء دون صورة؟", "المس البطاقة لتسمعها، ثم علّقها في مشبك الأربعاء."], "solution": [{"token": "need", "slot": "wed"}]}
+          ],
+          "success": "عُلّقت بطاقة «أحتاج إلى دليل» في مشبك الأربعاء حتى نجد الصورة.",
+          "fixtureStatus": "draft"
+        },
+        {
+          "id": "J03G04L05",
+          "number": 5,
+          "title": "النحلة عند طرف الزهرة",
+          "source": "يفتّش بين لقطة نحلة واضحة من الثلاثاء ولقطة جانبية من الأربعاء. يكبّر لقطة الأربعاء، يكتشف النحلة عند طرف الزهرة، ويكمل السجل.",
+          "adaptation": "التكبير يتم بلمسات متتالية تكبّر اللقطة خطوة خطوة، لأن المحرك لا يدعم التكبير بالإصبعين.",
+          "steps": [
+            {"type": "tap", "say": "لقطة الأربعاء جانبية وبعيدة. المسها لتكبّرها وتفتّش فيها.", "scene": {"emoji": "📷", "caption": "حبل صور بين شجرتين"}, "layout": "row", "items": [{"id": "tue", "states": [{"emoji": "🐝", "color": "#6FA84B"}], "start": 0, "locked": true}, {"id": "wed", "states": [{"emoji": "🌸", "size": 0.8}, {"emoji": "🌸", "size": 1.2}, {"emoji": "🐝", "color": "#F8C8DC", "size": 1.4}], "start": 0}], "goal": {"states": {"wed": 2}}, "hints": ["عند طرف الزهرة شيء صغير.", "المس اللقطة أكثر من مرة حتى تكبر."], "solution": [{"tap": "wed"}, {"tap": "wed"}]},
+            {"type": "place", "say": "وجدت الدليل! علّق رمز الزائرة عند يوم الأربعاء.", "layout": "bins", "slots": [{"id": "tue", "label": "الثلاثاء", "color": "#6FA84B", "accepts": {"tags": ["tue"]}}, {"id": "wed", "label": "الأربعاء", "color": "#A98FDD", "accepts": {"tags": ["bee"]}}], "fixed": [{"slot": "tue", "token": {"id": "pt", "emoji": "🐝", "color": "#6FA84B", "tags": ["tue"], "say": "صورة يوم الثلاثاء"}}], "tray": [{"id": "fly", "emoji": "🦋", "tags": ["fly"], "say": "فراشة", "distractor": true}, {"id": "bee", "emoji": "🐝", "tags": ["bee"], "say": "نحلة"}, {"id": "lady", "emoji": "🐞", "tags": ["lady"], "say": "دعسوقة", "distractor": true}], "goal": {"type": "allSlots"}, "hints": ["ماذا رأيت عند طرف الزهرة؟", "علّق رمز النحلة في مشبك الأربعاء."], "solution": [{"token": "bee", "slot": "wed"}]}
+          ],
+          "success": "اكتمل السجل: النحلة زارت يوم الثلاثاء ويوم الأربعاء.",
+          "fixtureStatus": "draft"
+        }
+      ]
+    },
+    {
+      "id": "J03G05",
+      "journeyId": "J03",
+      "number": 5,
+      "title": "جسر الجذع",
+      "skill": "تركيب الأطوال والموارد",
+      "icon": "🪵",
+      "summary": "يسحب الطفل قطع الجذع إلى مجرى بين ضفتين، ويرى الفراغ إن قصرت القطعة، حتى يصل الجسر وتعبر الخنفساء.",
+      "origin": "source",
+      "ideaStatus": "idea_approved",
+      "levels": [
+        {
+          "id": "J03G05L01",
+          "number": 1,
+          "title": "قطعة تكفي وحدها",
+          "source": "يختار من ثلاث قطع القطعة التي تصل وحدها بين الضفتين.",
+          "steps": [
+            {"type": "place", "say": "عرض الجدول أربع وحدات. اختر القطعة التي تصل وحدها بين الضفتين.", "scene": {"emoji": "🪲", "caption": "خنفساء تنتظر عند طرف الجدول"}, "layout": "bins", "slots": [{"id": "river", "label": "المجرى", "color": "#4C9FD8", "capacity": 1, "accepts": {"any": true}}], "tray": [{"id": "l2", "shape": "rect", "color": "#8B5A2B", "label": "٢", "value": 2, "size": 0.8}, {"id": "l4", "shape": "rect", "color": "#8B5A2B", "label": "٤", "value": 4, "size": 1.2}, {"id": "l3", "shape": "rect", "color": "#8B5A2B", "label": "٣", "value": 3, "size": 1.0}], "goal": {"type": "sum", "slot": "river", "equals": 4}, "hints": ["ضع قطعة وانظر: هل بقي فراغ؟", "نحتاج القطعة التي طولها أربع وحدات."], "solution": [{"token": "l4", "slot": "river"}]}
+          ],
+          "success": "وصلت القطعة بين الضفتين، فعبرت الخنفساء.",
+          "fixtureStatus": "draft"
+        },
+        {
+          "id": "J03G05L02",
+          "number": 2,
+          "title": "سدّ الفراغ",
+          "source": "يجد جزءًا من الجسر مبنيًا، ويختار قطعة تسدّ الفراغ الباقي.",
+          "steps": [
+            {"type": "place", "say": "جزء من الجسر مبني. اختر قطعة تسدّ الفراغ الباقي.", "scene": {"emoji": "🪲", "caption": "خنفساء تنتظر عند طرف الجدول"}, "layout": "bins", "slots": [{"id": "river", "label": "المجرى", "color": "#4C9FD8", "capacity": 2, "accepts": {"any": true}}], "fixed": [{"slot": "river", "token": {"id": "built", "shape": "rect", "color": "#8B5A2B", "label": "٢", "value": 2, "size": 0.8}}], "tray": [{"id": "a1", "shape": "rect", "color": "#8B5A2B", "label": "١", "value": 1, "size": 0.6}, {"id": "a4", "shape": "rect", "color": "#8B5A2B", "label": "٤", "value": 4, "size": 1.2}, {"id": "a3", "shape": "rect", "color": "#8B5A2B", "label": "٣", "value": 3, "size": 1.0}], "goal": {"type": "sum", "slot": "river", "equals": 5}, "hints": ["الجدول خمس وحدات، والجزء المبني وحدتان.", "الفراغ الباقي ثلاث وحدات."], "solution": [{"token": "a3", "slot": "river"}]}
+          ],
+          "success": "سدّت القطعة الفراغ فاكتمل الجسر، وعبرت الخنفساء.",
+          "fixtureStatus": "draft"
+        },
+        {
+          "id": "J03G05L03",
+          "number": 3,
+          "title": "جسر من قطعتين",
+          "source": "يبني جسرًا طوله خمس وحدات بقطعتين، طولاهما وحدتان وثلاث.",
+          "steps": [
+            {"type": "place", "say": "ابنِ جسرًا طوله خمس وحدات بقطعتين.", "scene": {"emoji": "🪲", "caption": "خنفساء تنتظر عند طرف الجدول"}, "layout": "bins", "slots": [{"id": "river", "label": "المجرى", "color": "#4C9FD8", "capacity": 3, "accepts": {"any": true}}], "tray": [{"id": "b1", "shape": "rect", "color": "#8B5A2B", "label": "١", "value": 1, "size": 0.6}, {"id": "b3", "shape": "rect", "color": "#8B5A2B", "label": "٣", "value": 3, "size": 1.0}, {"id": "b2", "shape": "rect", "color": "#8B5A2B", "label": "٢", "value": 2, "size": 0.8}], "goal": {"type": "sum", "slot": "river", "equals": 5}, "hints": ["ضع قطعة وانظر كم بقي من الفراغ.", "جرّب قطعة الاثنين مع قطعة الثلاث."], "solution": [{"token": "b2", "slot": "river"}, {"token": "b3", "slot": "river"}]}
+          ],
+          "success": "اكتمل جسر الخمس بقطعتين: اثنتين وثلاث، فعبرت الخنفساء.",
+          "fixtureStatus": "draft"
+        },
+        {
+          "id": "J03G05L04",
+          "number": 4,
+          "title": "طريقتان لجسر واحد",
+          "source": "يكتشف طريقتين لبناء جسر من أربع وحدات، مرة بقطعتين متساويتين ومرة بقطعتين مختلفتين.",
+          "steps": [
+            {"type": "place", "say": "ابنِ جسرًا من أربع وحدات بقطعتين متساويتين.", "scene": {"emoji": "🪲", "caption": "خنفساء تنتظر عند طرف الجدول"}, "layout": "bins", "slots": [{"id": "river", "label": "المجرى", "color": "#4C9FD8", "capacity": 2, "accepts": {"any": true}}], "tray": [{"id": "c2a", "shape": "rect", "color": "#8B5A2B", "label": "٢", "value": 2, "size": 0.8}, {"id": "c3", "shape": "rect", "color": "#8B5A2B", "label": "٣", "value": 3, "size": 1.0}, {"id": "c2b", "shape": "rect", "color": "#8B5A2B", "label": "٢", "value": 2, "size": 0.8}], "goal": {"type": "sum", "slot": "river", "equals": 4}, "hints": ["ابحث عن قطعتين لهما الطول نفسه.", "قطعتا الاثنين معًا أربع."], "solution": [{"token": "c2a", "slot": "river"}, {"token": "c2b", "slot": "river"}]},
+            {"type": "place", "say": "والآن طريقة أخرى: ابنِ الجسر نفسه بقطعتين مختلفتين.", "scene": {"emoji": "🪲", "caption": "خنفساء تنتظر عند طرف الجدول"}, "layout": "bins", "slots": [{"id": "river", "label": "المجرى", "color": "#4C9FD8", "capacity": 2, "accepts": {"any": true}}], "tray": [{"id": "d3", "shape": "rect", "color": "#8B5A2B", "label": "٣", "value": 3, "size": 1.0}, {"id": "d2", "shape": "rect", "color": "#8B5A2B", "label": "٢", "value": 2, "size": 0.8}, {"id": "d1", "shape": "rect", "color": "#8B5A2B", "label": "١", "value": 1, "size": 0.6}], "goal": {"type": "sum", "slot": "river", "equals": 4}, "hints": ["هنا قطعة اثنين واحدة فقط. جرّب غيرها.", "واحدة وثلاث تصنعان أربعًا."], "solution": [{"token": "d1", "slot": "river"}, {"token": "d3", "slot": "river"}]}
+          ],
+          "success": "بُني جسر الأربع بطريقتين: اثنتان واثنتان، ثم واحدة وثلاث.",
+          "fixtureStatus": "draft"
+        },
+        {
+          "id": "J03G05L05",
+          "number": 5,
+          "title": "جسران من مخزون واحد",
+          "source": "يبني جسرين من مخزون واحد. الأول طوله أربع وحدات والثاني خمس. قد تنجح طريقته في الجسر الأول وتتركه بلا قطعة تناسب الثاني. يستطيع فكّ القطع وإعادة توزيعها حتى تعبر الخنفساء الجدولين.",
+          "adaptation": "يفحص المحرك جسر الخمس بعد السحب ثم يختار الطفل قطعتي جسر الأربع في سؤال، لأن الخطوة الواحدة لا تفحص مجموعين معًا.",
+          "steps": [
+            {"type": "place", "say": "ابنِ جسرين من القطع نفسها: الأول أربع وحدات والثاني خمس. يمكنك فكّ القطع وتوزيعها من جديد.", "scene": {"emoji": "🪲", "caption": "خنفساء تنتظر عند طرف الجدول"}, "layout": "bins", "slots": [{"id": "A", "label": "جسر الأربع", "color": "#4C9FD8", "capacity": 2, "accepts": {"any": true}}, {"id": "B", "label": "جسر الخمس", "color": "#4C9FD8", "capacity": 2, "accepts": {"any": true}}], "tray": [{"id": "e4", "shape": "rect", "color": "#8B5A2B", "label": "٤", "value": 4, "size": 1.2}, {"id": "e2a", "shape": "rect", "color": "#8B5A2B", "label": "٢", "value": 2, "size": 0.8}, {"id": "e1", "shape": "rect", "color": "#8B5A2B", "label": "١", "value": 1, "size": 0.6}, {"id": "e2b", "shape": "rect", "color": "#8B5A2B", "label": "٢", "value": 2, "size": 0.8}], "goal": {"type": "sum", "slot": "B", "equals": 5}, "hints": ["إن وضعت قطعة الأربع في الجسر الأول، فماذا يبقى للثاني؟", "جسر الخمس يحتاج الأربع والواحدة."], "solution": [{"token": "e4", "slot": "B"}, {"token": "e1", "slot": "B"}, {"token": "e2a", "slot": "A"}, {"token": "e2b", "slot": "A"}]},
+            {"type": "choose", "say": "صار جسر الخمس من الأربع والواحدة. أيّ قطعتين تبنيان جسر الأربع؟", "options": [{"id": "4", "token": {"shape": "rect", "color": "#8B5A2B", "label": "٤"}, "reveal": "قطعة الأربع صارت في جسر الخمس."}, {"id": "22", "token": {"shape": "rect", "color": "#8B5A2B", "label": "٢+٢"}}, {"id": "12", "token": {"shape": "rect", "color": "#8B5A2B", "label": "١+٢"}, "reveal": "واحدة واثنتان تصنعان ثلاثًا فقط."}], "answer": ["22"], "hints": ["انظر إلى القطع الباقية في المخزون.", "بقيت قطعتا الاثنين."], "solution": [{"pick": "22"}]}
+          ],
+          "success": "عبرت الخنفساء الجدولين: جسر الخمس من أربع وواحدة، وجسر الأربع من اثنتين واثنتين.",
+          "fixtureStatus": "draft"
+        }
+      ]
+    }
+  ]
+}
