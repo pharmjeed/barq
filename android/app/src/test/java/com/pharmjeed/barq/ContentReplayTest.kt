@@ -4,9 +4,13 @@ import com.pharmjeed.barq.content.ContentJson
 import com.pharmjeed.barq.content.ContentLoader
 import com.pharmjeed.barq.content.JourneyFile
 import com.pharmjeed.barq.content.Step
+import com.pharmjeed.barq.engine.Action
 import com.pharmjeed.barq.engine.Engine
 import com.pharmjeed.barq.engine.HintAdvisor
+import com.pharmjeed.barq.engine.HintMove
+import com.pharmjeed.barq.engine.InvalidAction
 import com.pharmjeed.barq.engine.PathSolver
+import com.pharmjeed.barq.engine.StepState
 import kotlinx.serialization.builtins.ListSerializer
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
@@ -119,6 +123,63 @@ class ContentReplayTest {
                     }
                 }
             }
+        }
+    }
+
+    /** Following the «show one move» hint of every place step reaches a solution, with legal moves only. */
+    @Test
+    fun placeHintsLeadToASolution() {
+        val failures = ArrayList<String>()
+        for (jf in journeys()) {
+            for (g in jf.games) {
+                for (lv in g.levels) {
+                    for ((si, st) in lv.steps.withIndex()) {
+                        if (st.type != Engine.TYPE_PLACE) continue
+                        val where = "${lv.id}/step${si + 1}"
+                        followPlaceHints(st, Engine.initial(st), "$where from the start", failures)
+                        // every movable token dropped on the last slot: mismatches and full slots to undo
+                        var muddle = Engine.initial(st)
+                        val fixedIds = Engine.placeFixedIds(st)
+                        val last = st.slots.lastOrNull()?.id
+                        if (last != null) {
+                            for (t in st.tray) {
+                                if (t.id in fixedIds) continue
+                                muddle = try {
+                                    Engine.apply(st, muddle, Action.PlaceToken(t.id, last))
+                                } catch (e: InvalidAction) {
+                                    muddle
+                                }
+                            }
+                        }
+                        followPlaceHints(st, muddle, "$where from a muddle", failures)
+                    }
+                }
+            }
+        }
+        assertTrue(failures.take(25).joinToString("\n", prefix = "${failures.size} failing place hints:\n"), failures.isEmpty())
+    }
+
+    private fun followPlaceHints(step: Step, start: StepState, where: String, failures: MutableList<String>) {
+        var state = start
+        val limit = 3 * step.tray.size + 6
+        var moves = 0
+        while (!Engine.isSolved(step, state)) {
+            if (moves >= limit) {
+                failures.add("$where: not solved after $moves hinted moves")
+                return
+            }
+            val m = HintAdvisor.move(step, state) as? HintMove.Place
+            if (m == null) {
+                failures.add("$where: no hint after $moves moves")
+                return
+            }
+            state = try {
+                Engine.apply(step, state, Action.PlaceToken(m.tokenId, m.slotId))
+            } catch (e: InvalidAction) {
+                failures.add("$where: the hint $m is not a legal move (${e.message})")
+                return
+            }
+            moves += 1
         }
     }
 

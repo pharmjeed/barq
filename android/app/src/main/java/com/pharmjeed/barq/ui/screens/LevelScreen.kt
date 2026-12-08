@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -234,10 +235,16 @@ class LevelController(val level: Level, private val model: AppModel, showSuccess
             model.say(text)
             return
         }
+        // a right program / order that is only checked when run: the hint points at «شغّل»
         val m = HintAdvisor.move(s, cur, dimmed)
+            ?: if (!autoCheck(s) && Engine.isSolved(s, cur)) HintMove.Run else null
         hintMove = m
         if (m is HintMove.Choose) dimmed = dimmed + m.dimOption
-        val line = if (m != null) "انظر إلى ما يلمع: هذه حركة تساعدك." else (s.hints.lastOrNull() ?: "جرّب، ثم انظر ماذا يحدث.")
+        val line = when {
+            m is HintMove.Run -> "اضغط «شغّل» لترى ماذا يحدث."
+            m != null -> "انظر إلى ما يلمع: هذه حركة تساعدك."
+            else -> s.hints.lastOrNull() ?: "جرّب، ثم انظر ماذا يحدث."
+        }
         showBubble(line)
         model.say(line)
     }
@@ -287,7 +294,7 @@ fun LevelScreen(model: AppModel, levelId: String, showSuccess: Boolean) {
             val snd = p.sound
             if (snd != null) {
                 delay(if (model.settings.voiceOn) (s.say.length * 70L).coerceIn(600L, 6000L) else 300L)
-                model.playSound(snd)
+                model.playSound(snd, queue = true) // never cuts the end of the spoken instruction
             }
         }
     }
@@ -350,8 +357,8 @@ fun LevelScreen(model: AppModel, levelId: String, showSuccess: Boolean) {
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(76.dp)
-                    .padding(horizontal = 8.dp, vertical = 4.dp),
+                    .heightIn(min = 76.dp)
+                    .padding(horizontal = 8.dp, vertical = 2.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 RoundButton(emoji = "🏠", label = "توقّف") { ctl.paused = true }

@@ -9,6 +9,11 @@ plugins {
 val signingStore = System.getenv("ANDROID_KEYSTORE_FILE")
 val hasSigning = !signingStore.isNullOrBlank() && file(signingStore).exists()
 
+// The CI screenshot routes (spec §9: barq://open?route=…&demo=1) are compiled in ONLY for the CI screenshot build
+// (`gradle assembleDebug -PbarqCiRoutes=true`). Any other build, including the published APK, ignores such links,
+// so a link can never open the parent area (past the gate) or switch to the demo profile.
+val barqCiRoutes: Boolean = (findProperty("barqCiRoutes") as? String)?.toBoolean() == true
+
 // The shared repository folder `content/` (../../content from this module) is bundled as-is under the
 // assets path `content/` (content/index.json, content/journeys/J01.json, content/characters/barq.png …).
 val barqContentSource: File = file("../../content")
@@ -29,6 +34,7 @@ android {
         versionCode = (System.getenv("ANDROID_VERSION_CODE") ?: "1").toInt()
         versionName = System.getenv("ANDROID_VERSION_NAME") ?: "1.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+        buildConfigField("boolean", "CI_ROUTES", barqCiRoutes.toString())
     }
 
     signingConfigs {

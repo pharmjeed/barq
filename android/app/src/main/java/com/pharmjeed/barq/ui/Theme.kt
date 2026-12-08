@@ -1,9 +1,11 @@
 package com.pharmjeed.barq.ui
 
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Typography
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.unit.TextUnit
 
 /** Palette of spec §8. */
 object BarqColors {
@@ -65,9 +67,19 @@ fun onColor(bg: Color): Color {
     return if (lum > 0.62f) BarqColors.Ink else Color.White
 }
 
+/**
+ * Material's default text style (bodyLarge) carries a fixed 24sp line height: every Text with a bigger fontSize and
+ * no explicit lineHeight would be squeezed into a 24dp line and spill over its neighbours. Without it each line
+ * takes the height of its font; texts that set lineHeight themselves are unchanged.
+ */
+private val BarqTypography: Typography = Typography().let { t ->
+    Typography(bodyLarge = t.bodyLarge.copy(lineHeight = TextUnit.Unspecified))
+}
+
 @Composable
 fun BarqTheme(content: @Composable () -> Unit) {
     MaterialTheme(
+        typography = BarqTypography,
         colorScheme = lightColorScheme(
             primary = BarqColors.Action,
             onPrimary = Color.White,

@@ -46,11 +46,17 @@ data class RouteRequest(val route: String, val arg: String?, val demo: Boolean) 
     companion object {
         fun from(uri: Uri?): RouteRequest? {
             if (uri == null || uri.scheme != "barq") return null
-            val route = uri.getQueryParameter("route")
-            if (route.isNullOrBlank()) return null
-            val arg = uri.getQueryParameter("arg")?.takeIf { it.isNotBlank() }
-            val d = uri.getQueryParameter("demo")
-            return RouteRequest(route, arg, d == "1" || d == "true")
+            // an opaque URI (barq:x) has no query: getQueryParameter would throw
+            if (!uri.isHierarchical || uri.host != "open") return null
+            return try {
+                val route = uri.getQueryParameter("route")
+                if (route.isNullOrBlank()) return null
+                val arg = uri.getQueryParameter("arg")?.takeIf { it.isNotBlank() }
+                val d = uri.getQueryParameter("demo")
+                RouteRequest(route, arg, d == "1" || d == "true")
+            } catch (e: Exception) {
+                null
+            }
         }
     }
 }

@@ -77,6 +77,21 @@ class StateStore(private val dir: File) {
         }
     }
 
+    /**
+     * Deletes the side files that may still hold children's data (the `.corrupt` copy and a stray `.tmp`). Called
+     * after a parent deletes a child or all data, once the main file and `.bak` were rewritten.
+     */
+    @Synchronized
+    fun deleteLeftovers() {
+        for (f in listOf(corruptFile, tmpFile)) {
+            try {
+                if (f.exists()) f.delete()
+            } catch (e: Exception) {
+                // nothing else to do
+            }
+        }
+    }
+
     private fun keepCorruptCopy(f: File) {
         try {
             Files.copy(f.toPath(), corruptFile.toPath(), StandardCopyOption.REPLACE_EXISTING)

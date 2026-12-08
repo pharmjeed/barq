@@ -3,8 +3,17 @@
 
     <!-- No permissions: no network, camera, microphone or analytics. Everything stays on the device. -->
 
+    <!-- Package visibility (Android 11+): without this the system text-to-speech engine cannot be bound and the
+         app would never speak (spec §7). -->
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.TTS_SERVICE" />
+        </intent>
+    </queries>
+
     <application
         android:allowBackup="false"
+        android:dataExtractionRules="@xml/data_extraction_rules"
         android:icon="@mipmap/ic_launcher"
         android:roundIcon="@mipmap/ic_launcher_round"
         android:label="@string/app_name"
@@ -22,11 +31,11 @@
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
-            <!-- CI routes: barq://open?route=<name>&arg=<value>&demo=1 -->
+            <!-- CI routes: barq://open?route=<name>&arg=<value>&demo=1 (not BROWSABLE: no web page can send it).
+                 Only the CI screenshot build (BuildConfig.CI_ROUTES) acts on them; every other build ignores them. -->
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
-                <category android:name="android.intent.category.BROWSABLE" />
                 <data android:scheme="barq" android:host="open" />
             </intent-filter>
         </activity>

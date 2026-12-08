@@ -93,6 +93,11 @@ fun PathView(ui: StepUi) {
     }
 
     LaunchedEffect(program) { resetWalk() }
+    // «replace» / «remove» hints select the glowing command, so the glowing arrow (or ⌫) acts on that one
+    LaunchedEffect(hint) {
+        val hm = hint
+        if (hm != null && hm.kind != "append" && hm.index < program.size) selectedIdx = hm.index
+    }
 
     fun edit(a: Action) {
         if (running || ui.solved) return
@@ -197,8 +202,8 @@ fun PathView(ui: StepUi) {
         val rows = step.rows.coerceAtLeast(1)
         val cols = step.cols.coerceAtLeast(1)
         val cell: Dp = minDp(minDp((w * 0.46f) / cols, (h - 8.dp) / rows), 84.dp)
-        val perRow = minOf(maxC, 8).coerceAtLeast(1)
-        val progCell: Dp = minDp(minDp((w * 0.5f) / (perRow + 0.4f), 50.dp), h * 0.16f)
+        val perRow = minOf(maxC, 6).coerceAtLeast(1)
+        val progCell: Dp = minDp(minDp((w * 0.5f) / (perRow + 0.4f), 60.dp), h * 0.18f)
         val arrowSide: Dp = minDp(56.dp, h * 0.19f)
 
         DragLayer(
@@ -311,6 +316,13 @@ fun PathView(ui: StepUi) {
                                         Box(
                                             modifier = Modifier
                                                 .size(progCell)
+                                                // the whole cell is the touch target (not only inside the gap)
+                                                .clickable {
+                                                    if (cmd != null && !running && !ui.solved) {
+                                                        selectedIdx = if (selectedIdx == i) null else i
+                                                        ui.tone(UiTone.TAP)
+                                                    }
+                                                }
                                                 .padding(2.dp)
                                                 .hintPulse(hinted, ui.reduceMotion, shape)
                                                 .clip(shape)
@@ -328,13 +340,7 @@ fun PathView(ui: StepUi) {
                                                     shape,
                                                 )
                                                 .then(if (isActive && bumped) Modifier.dashedBorder(BarqColors.Mismatch, 2.dp, 10.dp) else Modifier)
-                                                .dropTarget(dd, "prog:$i")
-                                                .clickable {
-                                                    if (cmd != null && !running && !ui.solved) {
-                                                        selectedIdx = if (selectedIdx == i) null else i
-                                                        ui.tone(UiTone.TAP)
-                                                    }
-                                                },
+                                                .dropTarget(dd, "prog:$i"),
                                             contentAlignment = Alignment.Center,
                                         ) {
                                             if (cmd != null) ArrowGlyph(cmd, BarqColors.Action, Modifier.size(progCell * 0.55f))
@@ -377,7 +383,13 @@ fun PathView(ui: StepUi) {
                         }
                     }
                     Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                        BigButton(text = "شغّل", emoji = "▶️", color = BarqColors.Success, enabled = !running && !ui.solved && program.isNotEmpty()) {
+                        BigButton(
+                            text = "شغّل",
+                            emoji = "▶️",
+                            color = BarqColors.Success,
+                            enabled = !running && !ui.solved && program.isNotEmpty(),
+                            modifier = Modifier.hintPulse(ui.hint is HintMove.Run, ui.reduceMotion, RoundedCornerShape(20.dp)),
+                        ) {
                             runAll()
                         }
                         if (step.stepButton) {

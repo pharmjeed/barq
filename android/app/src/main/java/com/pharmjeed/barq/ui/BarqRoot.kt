@@ -1,5 +1,6 @@
 package com.pharmjeed.barq.ui
 
+import android.util.Log
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
@@ -11,10 +12,13 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.key
+import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.unit.LayoutDirection
 import com.pharmjeed.barq.AppModel
+import com.pharmjeed.barq.BuildConfig
 import com.pharmjeed.barq.RouteRequest
 import com.pharmjeed.barq.Screen
 import com.pharmjeed.barq.ui.screens.BoardScreen
@@ -45,7 +49,7 @@ fun BarqRoot(model: AppModel, request: RouteRequest?) {
             Box(
                 modifier = Modifier
                     .fillMaxSize()
-                    .background(BarqColors.Surface)
+                    .background(cutoutBackground(model.current))
                     .windowInsetsPadding(WindowInsets.safeDrawing),
             ) {
                 LaunchedEffect(Unit) { model.boot(request) }
@@ -56,6 +60,14 @@ fun BarqRoot(model: AppModel, request: RouteRequest?) {
                     }
                 }
                 val screen = model.current
+                if (BuildConfig.CI_ROUTES && model.demo && model.content != null && screen !is Screen.Splash) {
+                    // CI screenshots (android/ci/screens.sh) wait for this line instead of a fixed sleep
+                    LaunchedEffect(screen) {
+                        withFrameNanos { } // composed
+                        withFrameNanos { } // and drawn once
+                        Log.i("BarqCI", "ready ${screen::class.simpleName}")
+                    }
+                }
                 BackHandler(enabled = model.stack.size > 1 || screen is Screen.Goodbye) { model.back() }
                 key(screen) {
                     ScreenHost(model, screen)
@@ -63,6 +75,13 @@ fun BarqRoot(model: AppModel, request: RouteRequest?) {
             }
         }
     }
+}
+
+/** Colour of the band beside the camera cutout (screens draw inside the safe area): night behind the dark screens. */
+private fun cutoutBackground(screen: Screen): Color = when (screen) {
+    is Screen.Splash, is Screen.Intro, is Screen.Finale, is Screen.Goodbye, is Screen.BarqBoardS,
+    is Screen.SparkS, is Screen.FragmentS -> BarqColors.Night
+    else -> BarqColors.Surface
 }
 
 @Composable

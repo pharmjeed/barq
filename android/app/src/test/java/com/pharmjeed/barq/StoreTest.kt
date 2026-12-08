@@ -106,6 +106,20 @@ class StoreTest {
     }
 
     @Test
+    fun deletingDataAlsoRemovesTheCorruptCopy() {
+        val dir = tmp.newFolder("h")
+        val store = StateStore(dir)
+        store.mainFile.writeText("not json", Charsets.UTF_8)
+        assertTrue(store.load().startedFresh)
+        assertTrue(File(dir, "barq-state.json.corrupt").isFile)
+        store.save(AppState())
+        store.deleteLeftovers()
+        assertFalse(File(dir, "barq-state.json.corrupt").exists())
+        assertFalse(store.tmpFile.exists())
+        assertEquals(AppState(), store.load().state)
+    }
+
+    @Test
     fun aCorruptMainNeverOverwritesAGoodBackup() {
         val dir = tmp.newFolder("f")
         val store = StateStore(dir)

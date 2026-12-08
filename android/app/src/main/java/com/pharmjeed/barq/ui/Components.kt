@@ -175,7 +175,8 @@ fun RoundButton(
             Text(text = emoji, fontSize = (side.value * 0.45f).sp)
         }
         if (label != null) {
-            Text(text = label, fontSize = 12.sp, color = BarqColors.Ink, maxLines = 1)
+            // explicit line height: the button stays 2 + side + 14 + 2 dp tall in every bar
+            Text(text = label, fontSize = 12.sp, lineHeight = 14.sp, color = BarqColors.Ink, maxLines = 1, softWrap = false)
         }
     }
 }
@@ -185,7 +186,7 @@ fun RoundButton(
 fun BackButton(onClick: () -> Unit) {
     Box(
         modifier = Modifier
-            .size(52.dp)
+            .size(56.dp)
             .clip(CircleShape)
             .background(BarqColors.Card)
             .border(2.dp, BarqColors.Line, CircleShape)
@@ -202,7 +203,7 @@ fun TopBar(title: String, emoji: String? = null, onBack: (() -> Unit)?, trailing
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .height(64.dp)
+            .heightIn(min = 64.dp)
             .padding(horizontal = 12.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {

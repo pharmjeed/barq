@@ -169,11 +169,21 @@ fun PlaceView(ui: StepUi) {
 
         @Composable
         fun TrayArea(modifier: Modifier, perRow: Int) {
+            // the hint «take this one back»: a gold tray border (the tray is too big to pulse)
+            val trayHinted = hint != null && hint.slotId == null && hint.tokenId in placed
             Box(
                 modifier = modifier
                     .clip(RoundedCornerShape(20.dp))
                     .background(Color.White.copy(alpha = 0.55f))
-                    .border(2.dp, if (dd.hover == "tray") BarqColors.Action else BarqColors.Line, RoundedCornerShape(20.dp))
+                    .border(
+                        if (trayHinted) 4.dp else 2.dp,
+                        when {
+                            dd.hover == "tray" -> BarqColors.Action
+                            trayHinted -> BarqColors.Gold
+                            else -> BarqColors.Line
+                        },
+                        RoundedCornerShape(20.dp),
+                    )
                     .dropTarget(dd, "tray")
                     .clickable { tapTray() }
                     .padding(6.dp),

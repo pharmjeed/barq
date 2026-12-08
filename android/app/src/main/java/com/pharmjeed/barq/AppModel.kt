@@ -30,6 +30,16 @@ import kotlinx.coroutines.withContext
 import java.io.File
 import java.time.Instant
 import java.util.UUID
+import java.util.concurrent.ExecutorService
+import java.util.concurrent.Executors
+
+/**
+ * Every save of the process runs here, in the order it was asked for, on one background thread: no disk work on the
+ * main thread, and two saves never overlap (even across activity instances).
+ */
+private val saveExecutor: ExecutorService = Executors.newSingleThreadExecutor { r ->
+    Thread(r, "barq-save").apply { isDaemon = true }
+}
 
 /** App state holder + router. Lives as long as the activity. */
 class AppModel(private val context: Context) {
@@ -67,9 +77,11 @@ class AppModel(private val context: Context) {
     private class BootData(val content: Content?, val store: StateStore, val load: StateStore.LoadResult?)
 
     // ------------------------------------------------------------------------------------------- boot
-    suspend fun boot(request: RouteRequest?) {
+    suspend fun boot(routeRequest: RouteRequest?) {
         if (booted) return
         booted = true
+        // CI routes exist only in the CI screenshot build (BuildConfig.CI_ROUTES); everything else starts normally
+        val request = if (BuildConfig.CI_ROUTES) routeRequest else null
         val demoMode = request?.demo == true
         val data = withContext(Dispatchers.IO) {
             val c = try {
@@ -127,6 +139,7 @@ class AppModel(private val context: Context) {
 
     /** A link received while running (onNewIntent). */
     fun openLink(uri: Uri) {
+        if (!BuildConfig.CI_ROUTES) return
         val r = RouteRequest.from(uri) ?: return
         if (content == null) {
             pendingRoute = r
@@ -241,18 +254,57 @@ class AppModel(private val context: Context) {
     }
 
     // ------------------------------------------------------------------------------------------- persistence
-    fun persist() {
-        try {
-            store?.save(state)
-        } catch (e: Exception) {
-            // keep playing; the next save tries again
+    /** Saves the current state in the background (saves keep their order); with [wait] it returns once written. */
+    fun persist(wait: Boolean = false) {
+        val st = store ?: return
+        val snapshot = state
+        runOnSaver(wait) {
+            try {
+                st.save(snapshot)
+            } catch (e: Exception) {
+                // keep playing; the next save tries again
+            }
         }
     }
 
-    /** Saves twice so the `.bak` copy no longer holds deleted data either. */
-    private fun persistTwice() {
+    /** Runs [work] after every save queued so far; with [wait] the caller blocks until it is done. */
+    private fun runOnSaver(wait: Boolean, work: () -> Unit) {
+        val task = try {
+            saveExecutor.submit(Runnable { work() })
+        } catch (e: Exception) {
+            null
+        }
+        if (wait && task != null) {
+            try {
+                task.get()
+            } catch (e: Exception) {
+                // nothing else to do: the next save tries again
+            }
+        }
+    }
+
+    /** Blocks until every save queued so far is on disk (activity pause / end). */
+    fun awaitSaves() {
+        runOnSaver(true) { }
+    }
+
+    /**
+     * Saves twice so the `.bak` copy no longer holds deleted data either, then removes the side files
+     * (`.corrupt` / `.tmp`) that could still hold it. Returns once everything is on disk.
+     */
+    private fun persistTwice(alsoDeleteDemo: Boolean = false) {
         persist()
         persist()
+        val st = store
+        val demoDir = if (alsoDeleteDemo && !demo) storeDir(true) else null
+        runOnSaver(true) {
+            st?.deleteLeftovers()
+            try {
+                demoDir?.deleteRecursively()
+            } catch (e: Exception) {
+                // nothing else to do
+            }
+        }
     }
 
     fun updateSettings(f: (AppSettings) -> AppSettings) {
@@ -307,7 +359,7 @@ class AppModel(private val context: Context) {
     fun deleteAllData() {
         state = AppState()
         restoreKind = null
-        persistTwice()
+        persistTwice(alsoDeleteDemo = true)
         resetTo(Screen.ParentIntro)
     }
 
@@ -352,7 +404,7 @@ class AppModel(private val context: Context) {
         val pid = state.activeProfileId ?: return Grants.NONE
         val (updated, grants) = Progress.completeLevel(catalog, state.progressOf(pid), levelId)
         state = state.withProgress(pid) { updated }
-        persist() // saved BEFORE any celebration is shown
+        persist(wait = true) // saved BEFORE any celebration is shown
         return grants
     }
 
@@ -427,10 +479,11 @@ class AppModel(private val context: Context) {
         if (settings.voiceOn) say(text, queue)
     }
 
-    fun playSound(sound: Sound?) {
+    /** Plays [sound]; with [queue] its spoken part waits for what is being said (the step's instruction). */
+    fun playSound(sound: Sound?, queue: Boolean = false) {
         if (sound == null) return
         val s = sound.say
-        if (!s.isNullOrBlank()) say(s)
+        if (!s.isNullOrBlank()) say(s, queue)
         if (sound.beeps.isNotEmpty()) tones.play(sound.beeps)
     }
 
@@ -483,11 +536,12 @@ class AppModel(private val context: Context) {
         }
     }
 
-    /** Writes the pending play seconds into today's counters (and saves). */
-    fun flush() {
+    /** Writes the pending play seconds into today's counters (and saves); with [wait] it returns once on disk. */
+    fun flush(wait: Boolean = false) {
         val pid = state.activeProfileId
         if (pid == null || pendingSeconds == 0) {
             pendingSeconds = 0
+            if (wait) awaitSaves()
             return
         }
         val add = pendingSeconds
@@ -497,11 +551,11 @@ class AppModel(private val context: Context) {
             val secs = (p.playSeconds[key] ?: 0) + add
             p.copy(playSeconds = p.playSeconds + (key to secs), playMinutes = p.playMinutes + (key to secs / 60))
         }
-        persist()
+        persist(wait)
     }
 
     fun release() {
-        flush()
+        flush(wait = true)
         speech.shutdown()
         tones.release()
     }

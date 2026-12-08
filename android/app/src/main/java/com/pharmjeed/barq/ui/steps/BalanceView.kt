@@ -128,10 +128,13 @@ fun BalanceView(ui: StepUi) {
         val h = maxHeight
         val cx = w / 2
         val pivotY = h * 0.30f
-        val beamHalf = minDp(w * 0.30f, 280.dp)
-        val panW = minDp(w * 0.24f, 176.dp)
-        val panH = minDp(h * 0.34f, 120.dp)
-        val stoneSide = minDp(minDp(h * 0.105f, 34.dp), minDp((panH - 28.dp) / 3.3f, panW / 4.4f))
+        // the lower pan at the full 16° tilt still ends above the bottom: 0.30h + 0.07h + 0.38h + 0.85h·sin16° < h
+        val beamHalf = minDp(minDp(w * 0.32f, 420.dp), h * 0.85f)
+        val panW = minDp(w * 0.26f, 300.dp)
+        val panH = minDp(h * 0.38f, 240.dp)
+        // stones as big as the pan allows: rows of 4, room for 2 rows (3 once a pan holds more than 8; at most 12)
+        val rowsNeeded = (maxOf(st.left, st.right, 8) + 3) / 4
+        val stoneSide = minDp((panH - 30.dp) / rowsNeeded.toFloat(), panW / 4.3f)
         val stringLen = h * 0.07f
         val rad = angle * PI.toFloat() / 180f
         val dxEnd = beamHalf * cos(rad)

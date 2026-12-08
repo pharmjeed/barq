@@ -173,7 +173,8 @@ fun SequenceView(ui: StepUi) {
                         if (run != null) {
                             Row(verticalAlignment = Alignment.Bottom) {
                                 for (i in n - 1 downTo -1) {
-                                    Box(modifier = Modifier.size(cell, cell * 0.62f), contentAlignment = Alignment.BottomCenter) {
+                                    // same widths as the strip below (the start place is 0.6 cell wide)
+                                    Box(modifier = Modifier.size(if (i == -1) cell * 0.6f else cell, cell * 0.62f), contentAlignment = Alignment.BottomCenter) {
                                         val here = (runIndex ?: -1) == i
                                         if (here) Text(text = run.actor ?: "🐛", fontSize = (cell.value * 0.45f).sp)
                                         if (breakAt == i && !running) Text(text = "❓", fontSize = (cell.value * 0.3f).sp, modifier = Modifier.align(Alignment.TopCenter))
@@ -215,6 +216,8 @@ fun SequenceView(ui: StepUi) {
                                         Box(
                                             modifier = Modifier
                                                 .wobble(isBreak, ui.reduceMotion)
+                                                // the hinted token may sit at another place of the strip
+                                                .hintPulse(!paletteMode && hint?.tokenId == t.id, ui.reduceMotion)
                                                 .dragSource(
                                                     dd,
                                                     DragPayload(key = t.id, token = t, source = "pos:$i"),
@@ -270,6 +273,7 @@ fun SequenceView(ui: StepUi) {
                         emoji = "▶️",
                         color = BarqColors.Success,
                         enabled = !running && !ui.solved,
+                        modifier = Modifier.hintPulse(ui.hint is HintMove.Run, ui.reduceMotion, RoundedCornerShape(20.dp)),
                         onClick = { runActor() },
                     )
                 }

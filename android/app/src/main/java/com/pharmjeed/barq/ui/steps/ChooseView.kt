@@ -82,7 +82,12 @@ fun ChooseView(ui: StepUi) {
         val h = maxHeight
         val w = maxWidth
         val count = step.options.size.coerceAtLeast(1)
-        val optionSide: Dp = minDp(minDp(h * 0.36f, (w - 40.dp) / (count + 0.6f)), 120.dp)
+        // what the column needs besides the options: the prompt row, the ✓ buttons (listening), «تحقّق» (multi)
+        val reserved = 96.dp + (if (listening) 62.dp else 0.dp) + (if (step.multi) 62.dp else 0.dp)
+        val optionSide: Dp = minDp(
+            minDp(minDp(h * 0.36f, h - 12.dp - reserved), (w - 40.dp) / (count + 0.6f)),
+            120.dp,
+        ).coerceAtLeast(56.dp)
         DragLayer(
             state = dd,
             ghostSide = optionSide * 0.8f,
@@ -167,7 +172,7 @@ fun ChooseView(ui: StepUi) {
                                 Spacer(Modifier.height(6.dp))
                                 Box(
                                     modifier = Modifier
-                                        .size(52.dp)
+                                        .size(56.dp)
                                         .clip(CircleShape)
                                         .background(if (isSelected) BarqColors.Success else BarqColors.Card)
                                         .border(2.dp, if (isSelected) BarqColors.Success else BarqColors.Line, CircleShape)

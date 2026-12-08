@@ -26,6 +26,7 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -105,7 +106,7 @@ fun MapScreen(model: AppModel) {
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .height(72.dp)
+                .heightIn(min = 72.dp)
                 .padding(horizontal = 10.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
@@ -180,7 +181,8 @@ fun MapScreen(model: AppModel) {
                         }
                         for ((i, jid) in order.withIndex()) {
                             val w = node + 44.dp
-                            Box(modifier = Modifier.absoluteOffset(x = cx(i) - w / 2, y = cy(i) - node / 2)) {
+                            // 6dp above the circle: room for the hint pulse (the node clips its ripple)
+                            Box(modifier = Modifier.absoluteOffset(x = cx(i) - w / 2, y = cy(i) - node / 2 - 6.dp)) {
                                 JourneyNode(model, jid, node, w, reduce)
                             }
                         }
@@ -216,7 +218,8 @@ private fun JourneyNode(model: AppModel, jid: String, side: Dp, width: Dp, reduc
                     model.ui(UiTone.TAP)
                     model.push(Screen.JourneyS(jid))
                 }
-            },
+            }
+            .padding(top = 6.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Box(modifier = Modifier.size(side)) {
@@ -446,7 +449,8 @@ fun GameScreen(model: AppModel, gameId: String) {
                                     model.push(Screen.LevelS(lv.id))
                                 }
                             }
-                            .padding(4.dp),
+                            // room for the hint pulse (up to 1.12×) inside the clipped card
+                            .padding(horizontal = 4.dp, vertical = 8.dp),
                         horizontalAlignment = Alignment.CenterHorizontally,
                     ) {
                         Box(modifier = Modifier.size(86.dp)) {
@@ -516,7 +520,8 @@ fun FriendsScreen(model: AppModel) {
         BoxWithConstraints(modifier = Modifier.fillMaxWidth().weight(1f).padding(horizontal = 10.dp)) {
             val perRow = 5
             val rows = ((chars.size + perRow - 1) / perRow).coerceAtLeast(1)
-            val side = minDp((maxHeight - 70.dp) / rows - 26.dp, (maxWidth / perRow) - 16.dp).coerceAtLeast(40.dp)
+            // per row: the card padding, the name line and the spacer; 76dp stay free for the two-line bubble
+            val side = minDp((maxHeight - 76.dp) / rows - 40.dp, (maxWidth / perRow) - 16.dp).coerceAtLeast(40.dp)
             Column(modifier = Modifier.fillMaxSize(), horizontalAlignment = Alignment.CenterHorizontally) {
                 for (chunk in chars.chunked(perRow)) {
                     Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {

@@ -18,6 +18,9 @@ sealed class HintMove {
     data class Choose(val dimOption: String) : HintMove()
     data class Tap(val itemId: String) : HintMove()
     data class Experiment(val settingId: String) : HintMove()
+
+    /** path / sequence with «شغّل»: the program (or order) is already right but was not run yet. */
+    data object Run : HintMove()
 }
 
 object HintAdvisor {
@@ -87,123 +90,173 @@ object HintAdvisor {
     }
 
     // ------------------------------------------------------------------------------------------- place
+    /**
+     * Every suggested move is legal (never into a slot full of fixed tokens, never into a slot that rejects the
+     * token), and following the hints always reaches a solved state:
+     * 1. a movable token in a slot that rejects it goes to where the solution has it (when there is room) or back
+     *    to the tray;
+     * 2. at most two moves from a solution: the first move of a shortest one (respects what the child placed);
+     * 3. sum / count goals: the subset (or the count) closest to what is already placed;
+     * 4. otherwise one move towards the final state of the step's `solution`.
+     */
     private fun place(s: Step, st: StepState.Place): HintMove? {
         val toks = Engine.placeTokens(s)
         val fixed = Engine.placeFixedIds(s)
-        fun filled(slotId: String): Int = st.slots[slotId].orEmpty().size
-        val placed = st.slots.values.flatten().toSet()
-        val free = s.tray.filter { it.id !in placed }
-
-        fun bestSlotFor(t: Token, exclude: String?): String? {
-            val accepting = s.slots.filter { it.id != exclude && Engine.matches(it.accepts, t) }
-            return (accepting.firstOrNull { it.required && filled(it.id) < (it.fillTo ?: 1) }
-                ?: accepting.firstOrNull { filled(it.id) < it.capacity }
-                ?: accepting.firstOrNull())?.id
+        val goalState: StepState.Place? = try {
+            val r = Engine.replay(s)
+            if (r.solvedAtEnd) r.state as? StepState.Place else null
+        } catch (e: Exception) {
+            null
         }
 
         // 1. a movable token that sits in a slot that rejects it
         for (sl in s.slots) {
             for (tid in st.slots[sl.id].orEmpty()) {
                 val t = toks[tid] ?: continue
-                if (tid !in fixed && !Engine.matches(sl.accepts, t)) return HintMove.Place(tid, bestSlotFor(t, sl.id))
+                if (tid in fixed || Engine.matches(sl.accepts, t)) continue
+                val want = goalState?.let { slotOfToken(it, tid) }
+                val dest = if (want != null && want != sl.id && hasRoom(s, st, want)) want else null
+                return HintMove.Place(tid, dest)
             }
         }
-        val g = s.goal
-        when (g?.type ?: "allSlots") {
-            "allSlots" -> {
-                for (sl in s.slots) {
-                    if (!sl.required) continue
-                    val n = filled(sl.id)
-                    val need = sl.fillTo ?: 1
-                    if (n < need) {
-                        val t = free.firstOrNull { !it.distractor && Engine.matches(sl.accepts, it) }
-                            ?: free.firstOrNull { Engine.matches(sl.accepts, it) }
-                        if (t != null) return HintMove.Place(t.id, sl.id)
-                    } else if (sl.fillTo != null && n > sl.fillTo) {
-                        val extra = st.slots[sl.id].orEmpty().lastOrNull { it !in fixed }
-                        if (extra != null) return HintMove.Place(extra, null)
-                    }
-                }
-            }
-            "allTokens" -> {
-                val t = free.firstOrNull { !it.distractor }
-                if (t != null) {
-                    val slot = bestSlotFor(t, null)
-                    if (slot != null) return HintMove.Place(t.id, slot)
-                }
-            }
-            "sum" -> {
-                val slot = s.slots.firstOrNull { it.id == g?.slot }
-                val target = g?.target
-                if (slot != null && target != null) {
-                    val current = st.slots[slot.id].orEmpty()
-                    val movableCurrent = current.filter { it !in fixed }
-                    val fixedSum = current.filter { it in fixed }.sumOf { toks[it]?.value ?: 0.0 }
-                    val fixedCount = current.count { it in fixed }
-                    val pool = s.tray.filter { Engine.matches(slot.accepts, it) }
-                    if (pool.size <= 16) {
-                        var best: Set<String>? = null
-                        var bestScore = -1
-                        for (mask in 0 until (1 shl pool.size)) {
-                            var sum = fixedSum
-                            var n = fixedCount
-                            val ids = HashSet<String>()
-                            for (i in pool.indices) {
-                                if ((mask and (1 shl i)) != 0) {
-                                    sum += pool[i].value ?: 0.0
-                                    n++
-                                    ids.add(pool[i].id)
-                                }
-                            }
-                            if (sum == target && n <= slot.capacity) {
-                                val score = ids.count { it in movableCurrent } * 10 - ids.size
-                                if (score > bestScore) {
-                                    bestScore = score
-                                    best = ids
-                                }
-                            }
-                        }
-                        val chosen = best
-                        if (chosen != null) {
-                            val extra = movableCurrent.firstOrNull { it !in chosen }
-                            if (extra != null) return HintMove.Place(extra, null)
-                            val missing = pool.firstOrNull { it.id in chosen && it.id !in current }
-                            if (missing != null) return HintMove.Place(missing.id, slot.id)
-                        }
-                    }
-                }
-            }
-            "count" -> {
-                val slot = s.slots.firstOrNull { it.id == g?.slot }
-                val target = g?.target?.toInt()
-                if (slot != null && target != null) {
-                    val current = st.slots[slot.id].orEmpty()
-                    if (current.size > target) {
-                        val extra = current.lastOrNull { it !in fixed }
-                        if (extra != null) return HintMove.Place(extra, null)
-                    } else {
-                        val t = free.firstOrNull { !it.distractor && Engine.matches(slot.accepts, it) }
-                            ?: free.firstOrNull { Engine.matches(slot.accepts, it) }
-                        if (t != null) return HintMove.Place(t.id, slot.id)
-                    }
-                }
-            }
+        // 2. close to the end: the first move of a shortest solution
+        placeSearch(s, st, fixed)?.let { return it }
+        // 3. goal-specific aims
+        val placed = st.slots.values.flatten().toSet()
+        val free = s.tray.filter { it.id !in placed }
+        when (s.goal?.type) {
+            "sum" -> placeSum(s, st, toks, fixed)?.let { return it }
+            "count" -> placeCount(s, st, fixed, free)?.let { return it }
         }
-        // fallback: any single action that solves the step
-        for (t in s.tray) {
-            for (dest in s.slots.map { it.id } + listOf<String?>(null)) {
-                val next = try {
-                    Engine.apply(s, st, Action.PlaceToken(t.id, dest))
-                } catch (e: InvalidAction) {
-                    continue
-                }
-                if (Engine.isSolved(s, next)) return HintMove.Place(t.id, dest)
-            }
-        }
-        // last resort: a free useful token and a slot that accepts it
+        // 4. towards the solution's final state
+        if (goalState != null) placeTowards(s, st, goalState, fixed)?.let { return it }
+        // last resort: a free useful token and a slot with room that accepts it
         val t = free.firstOrNull { !it.distractor } ?: return null
-        val slot = bestSlotFor(t, null) ?: return null
-        return HintMove.Place(t.id, slot)
+        val slot = s.slots.firstOrNull { Engine.matches(it.accepts, t) && hasRoom(s, st, it.id) } ?: return null
+        return HintMove.Place(t.id, slot.id)
+    }
+
+    private fun slotOfToken(st: StepState.Place, tokenId: String): String? =
+        st.slots.entries.firstOrNull { tokenId in it.value }?.key
+
+    private fun hasRoom(s: Step, st: StepState.Place, slotId: String): Boolean {
+        val slot = s.slots.firstOrNull { it.id == slotId } ?: return false
+        return st.slots[slotId].orEmpty().size < slot.capacity
+    }
+
+    /** Breadth-first over the legal placements (never into a rejecting slot), at most two moves deep. */
+    private fun placeSearch(s: Step, st: StepState.Place, fixed: Set<String>): HintMove? {
+        val actions = ArrayList<Action.PlaceToken>()
+        for (t in s.tray) {
+            if (t.id in fixed) continue
+            actions.add(Action.PlaceToken(t.id, null))
+            for (sl in s.slots) {
+                if (Engine.matches(sl.accepts, t)) actions.add(Action.PlaceToken(t.id, sl.id))
+            }
+        }
+        val seen = HashSet<StepState>()
+        seen.add(st)
+        var frontier: List<Pair<StepState, Action.PlaceToken?>> = listOf(Pair(st, null))
+        for (depth in 0 until 2) {
+            val next = ArrayList<Pair<StepState, Action.PlaceToken?>>()
+            for ((cur, first) in frontier) {
+                for (a in actions) {
+                    val n = try {
+                        Engine.apply(s, cur, a)
+                    } catch (e: InvalidAction) {
+                        continue
+                    }
+                    if (!seen.add(n)) continue
+                    val f = first ?: a
+                    if (Engine.isSolved(s, n)) return HintMove.Place(f.token, f.slot)
+                    next.add(Pair(n, f))
+                }
+            }
+            frontier = next
+        }
+        return null
+    }
+
+    /** Sum goal: the subset with the target sum that keeps most of what the child already put in the slot. */
+    private fun placeSum(s: Step, st: StepState.Place, toks: Map<String, Token>, fixed: Set<String>): HintMove? {
+        val g = s.goal ?: return null
+        val slot = s.slots.firstOrNull { it.id == g.slot } ?: return null
+        val target = g.target ?: return null
+        val current = st.slots[slot.id].orEmpty()
+        val movableCurrent = current.filter { it !in fixed }
+        val fixedSum = current.filter { it in fixed }.sumOf { toks[it]?.value ?: 0.0 }
+        val fixedCount = current.count { it in fixed }
+        val pool = s.tray.filter { Engine.matches(slot.accepts, it) }
+        if (pool.size > 16) return null
+        var best: Set<String>? = null
+        var bestScore = Int.MIN_VALUE
+        for (mask in 0 until (1 shl pool.size)) {
+            var sum = fixedSum
+            var n = fixedCount
+            val ids = HashSet<String>()
+            for (i in pool.indices) {
+                if ((mask and (1 shl i)) != 0) {
+                    sum += pool[i].value ?: 0.0
+                    n++
+                    ids.add(pool[i].id)
+                }
+            }
+            if (sum == target && n <= slot.capacity) {
+                val score = ids.count { it in movableCurrent } * 10 - ids.size
+                if (best == null || score > bestScore) {
+                    bestScore = score
+                    best = ids
+                }
+            }
+        }
+        val chosen = best ?: return null
+        val extra = movableCurrent.firstOrNull { it !in chosen }
+        if (extra != null) return HintMove.Place(extra, null)
+        val missing = pool.firstOrNull { it.id in chosen && it.id !in current }
+        if (missing != null) return HintMove.Place(missing.id, slot.id)
+        return null
+    }
+
+    /** Count goal: take one out when there are too many, otherwise add a free token the slot accepts. */
+    private fun placeCount(s: Step, st: StepState.Place, fixed: Set<String>, free: List<Token>): HintMove? {
+        val g = s.goal ?: return null
+        val slot = s.slots.firstOrNull { it.id == g.slot } ?: return null
+        val target = g.target?.toInt() ?: return null
+        val current = st.slots[slot.id].orEmpty()
+        if (current.size > target) {
+            val extra = current.lastOrNull { it !in fixed } ?: return null
+            return HintMove.Place(extra, null)
+        }
+        if (current.size < target) {
+            val t = free.firstOrNull { !it.distractor && Engine.matches(slot.accepts, it) }
+                ?: free.firstOrNull { Engine.matches(slot.accepts, it) }
+            if (t != null) return HintMove.Place(t.id, slot.id)
+        }
+        return null
+    }
+
+    /**
+     * One move towards [goal] (the solution's final state): a tray token into its slot when there is room
+     * (required slots first), else a placed token the solution has elsewhere — to that slot when there is room,
+     * otherwise back to the tray. Every such move gets strictly closer to [goal], so the hints converge.
+     */
+    private fun placeTowards(s: Step, st: StepState.Place, goal: StepState.Place, fixed: Set<String>): HintMove? {
+        val movable = s.tray.filter { it.id !in fixed }
+        val fromTray = movable
+            .filter { slotOfToken(st, it.id) == null }
+            .mapNotNull { t -> slotOfToken(goal, t.id)?.let { Pair(t, it) } }
+            .filter { hasRoom(s, st, it.second) }
+        val pick = fromTray.firstOrNull { p ->
+            !p.first.distractor && s.slots.firstOrNull { it.id == p.second }?.required == true
+        } ?: fromTray.firstOrNull()
+        if (pick != null) return HintMove.Place(pick.first.id, pick.second)
+        for (t in movable) {
+            val now = slotOfToken(st, t.id) ?: continue
+            val want = slotOfToken(goal, t.id)
+            if (now == want) continue
+            return HintMove.Place(t.id, if (want != null && hasRoom(s, st, want)) want else null)
+        }
+        return null
     }
 
     // ------------------------------------------------------------------------------------------- sequence

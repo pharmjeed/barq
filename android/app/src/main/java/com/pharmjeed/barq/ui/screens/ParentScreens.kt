@@ -103,9 +103,7 @@ fun ParentScreen(model: AppModel, section: ParentSection) {
                 .width(200.dp)
                 .fillMaxHeight()
                 .background(BarqColors.Night)
-                .verticalScroll(rememberScrollState())
                 .padding(8.dp),
-            verticalArrangement = Arrangement.spacedBy(4.dp),
         ) {
             Text(
                 text = "منطقة الكبار",
@@ -114,9 +112,15 @@ fun ParentScreen(model: AppModel, section: ParentSection) {
                 color = Color.White,
                 modifier = Modifier.padding(horizontal = 8.dp, vertical = 6.dp),
             )
-            for (s in ParentSection.values()) {
-                NavItem(text = sectionTitle(s), emoji = sectionEmoji(s), selected = s == section) {
-                    if (s != section) model.replaceTop(Screen.Parent(s))
+            // only the sections scroll: «عودة إلى اللعب» always stays visible at the bottom
+            Column(
+                modifier = Modifier.weight(1f).verticalScroll(rememberScrollState()),
+                verticalArrangement = Arrangement.spacedBy(4.dp),
+            ) {
+                for (s in ParentSection.values()) {
+                    NavItem(text = sectionTitle(s), emoji = sectionEmoji(s), selected = s == section) {
+                        if (s != section) model.replaceTop(Screen.Parent(s))
+                    }
                 }
             }
             Spacer(Modifier.height(8.dp))
