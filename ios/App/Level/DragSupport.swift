@@ -152,7 +152,7 @@ struct SlotFrame: View {
             .fill(color.opacity(0.35))
             .overlay(
                 RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
-                    .stroke(mismatch ? Theme.mismatch : (highlighted ? Theme.gold : Theme.ink.opacity(0.35)),
+                    .stroke(mismatch ? Theme.mismatch : (highlighted ? Theme.goldDeep : Theme.ink.opacity(0.35)),
                             style: StrokeStyle(lineWidth: mismatch || highlighted ? 4 : 2,
                                                dash: (dashed || mismatch) ? [7, 5] : []))
             )

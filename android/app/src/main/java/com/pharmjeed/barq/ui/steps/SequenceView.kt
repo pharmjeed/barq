@@ -197,7 +197,7 @@ fun SequenceView(ui: StepUi) {
                                         .clip(shape)
                                         .background(
                                             when {
-                                                dd.hover == "pos:$i" -> BarqColors.AccentLight
+                                                dd.hover == "pos:$i" -> BarqColors.Spark
                                                 isFixed -> Color(0xFFEFE6D2)
                                                 else -> Color.White
                                             },
@@ -271,7 +271,7 @@ fun SequenceView(ui: StepUi) {
                     BigButton(
                         text = run.label ?: "شغّل",
                         emoji = "▶️",
-                        color = BarqColors.Success,
+                        color = BarqColors.Gold,
                         enabled = !running && !ui.solved,
                         modifier = Modifier.hintPulse(ui.hint is HintMove.Run, ui.reduceMotion, RoundedCornerShape(20.dp)),
                         onClick = { runActor() },

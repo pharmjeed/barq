@@ -8,12 +8,16 @@ struct SplashView: View {
     var body: some View {
         ZStack {
             Theme.night.ignoresSafeArea()
-            VStack(spacing: 12) {
+            VStack(spacing: 8) {
                 BarqGlow(fragments: 14, height: 150)
-                Text("برق")
-                    .font(Theme.title(44))
+                Text("ألعاب برق")
+                    .titleText(44)
                     .foregroundStyle(Theme.spark)
+                Text("عباقرة بحجم أصغر")
+                    .bodyText(20)
+                    .foregroundStyle(Theme.surface)
             }
+            .accessibilityElement(children: .combine)
         }
         .task {
             try? await Task.sleep(nanoseconds: 1_300_000_000)
@@ -31,11 +35,22 @@ struct ParentIntroView: View {
         ZStack {
             SceneBackground(tint: Theme.info)
             HStack(spacing: 24) {
-                BarqGlow(fragments: 6, height: 110)
-                VStack(alignment: .leading, spacing: 12) {
-                    Text("أهلًا بكم في برق")
-                        .font(Theme.title(28))
+                VStack(spacing: 6) {
+                    BarqGlow(fragments: 6, height: 110)
+                    Text("ألعاب برق")
+                        .titleText(28)
+                        .foregroundStyle(Theme.night)
+                    Text("عباقرة بحجم أصغر")
+                        .font(Theme.parent(16))
                         .foregroundStyle(Theme.ink)
+                    Text("جرّب فكرتك مع برق")
+                        .font(Theme.parent(16))
+                        .foregroundStyle(Theme.violet)
+                }
+                VStack(alignment: .leading, spacing: 12) {
+                    Text("أهلًا بكم في ألعاب برق")
+                        .titleText(26)
+                        .foregroundStyle(Theme.night)
                     ScrollView {
                         VStack(alignment: .leading, spacing: 8) {
                             bullet("مغامرة عربية لطفل في الخامسة: يلاحظ ويتوقع ويجرب في أربعة عشر عالمًا.")
@@ -67,7 +82,8 @@ struct ParentIntroView: View {
         HStack(alignment: .top, spacing: 8) {
             Image(systemName: "checkmark.circle.fill").foregroundStyle(Theme.success)
             Text(text)
-                .font(Theme.parent(15))
+                .font(Theme.parent(16))
+                .lineSpacing(-6)
                 .foregroundStyle(Theme.ink)
                 .fixedSize(horizontal: false, vertical: true)
         }
@@ -93,18 +109,18 @@ struct ParentGateView: View {
                         .font(.system(size: 34))
                         .foregroundStyle(Theme.info)
                     Text("للكبار: اكتب ناتج \(arabicDigits(a)) + \(arabicDigits(b))")
-                        .font(Theme.title(24))
-                        .foregroundStyle(Theme.ink)
+                        .titleText(24)
+                        .foregroundStyle(Theme.night)
                         .multilineTextAlignment(.center)
                     Text(typed.isEmpty ? "—" : arabicDigits(typed))
-                        .font(.system(size: 34, weight: .bold, design: .rounded))
-                        .foregroundStyle(Theme.ink)
+                        .titleText(34)
+                        .foregroundStyle(Theme.night)
                         .frame(minWidth: 140, minHeight: 56)
-                        .background(RoundedRectangle(cornerRadius: 14).fill(Color.white))
+                        .background(RoundedRectangle(cornerRadius: 14).fill(Theme.cream))
                         .overlay(RoundedRectangle(cornerRadius: 14).stroke(Theme.info, lineWidth: 2))
                         .wobble(shake)
                     Button("إلغاء") { model.gateCancelled(target) }
-                        .font(Theme.body(18))
+                        .bodyText(18)
                         .foregroundStyle(Theme.neutral)
                         .frame(minWidth: 120, minHeight: 48)
                 }
@@ -135,7 +151,7 @@ struct ParentGateView: View {
     private func key(_ label: String, tint: Color = Theme.action, action: @escaping () -> Void) -> some View {
         Button(action: action) {
             Text(label)
-                .font(.system(size: 26, weight: .bold, design: .rounded))
+                .titleText(26)
                 .foregroundStyle(Color.white)
                 .frame(width: 64, height: 52)
                 .background(RoundedRectangle(cornerRadius: 14).fill(tint))
@@ -175,8 +191,8 @@ struct ProfilesView: View {
             SceneBackground(tint: Theme.gold)
             VStack(spacing: 14) {
                 Text(model.data.profiles.isEmpty ? "أنشئ ملف طفلك الأول" : "من يلعب الآن؟")
-                    .font(Theme.title(26))
-                    .foregroundStyle(Theme.ink)
+                    .titleText(26)
+                    .foregroundStyle(Theme.night)
                 if model.data.profiles.isEmpty || adding {
                     addForm
                 } else {
@@ -186,7 +202,7 @@ struct ProfilesView: View {
                             Button { adding = true } label: {
                                 VStack(spacing: 8) {
                                     Image(systemName: "plus.circle.fill").font(.system(size: 44))
-                                    Text("طفل جديد").font(Theme.body(17))
+                                    Text("طفل جديد").bodyText(17)
                                 }
                                 .foregroundStyle(Theme.action)
                                 .frame(width: 150, height: 170)
@@ -212,20 +228,20 @@ struct ProfilesView: View {
             VStack(spacing: 6) {
                 CharacterImage(id: p.character.isEmpty ? "barq" : p.character, height: 100)
                 Text(p.nickname)
-                    .font(Theme.body(20))
+                    .bodyText(20)
                     .foregroundStyle(Theme.ink)
                     .lineLimit(1)
             }
             .frame(width: 150, height: 170)
-            .background(RoundedRectangle(cornerRadius: Theme.radius).fill(Color.white))
+            .background(RoundedRectangle(cornerRadius: Theme.radius).fill(Theme.cream))
             .overlay(RoundedRectangle(cornerRadius: Theme.radius)
-                .stroke(p.id == model.data.activeProfileId ? Theme.gold : Theme.accentLight, lineWidth: 3))
+                .stroke(p.id == model.data.activeProfileId ? Theme.goldDeep : Theme.line, lineWidth: 3))
         }
         .buttonStyle(SoftPressStyle())
     }
 
     private var addForm: some View {
-        Card(fill: Color.white, stroke: Theme.accentLight, padding: 18) {
+        Card(fill: Theme.cream, stroke: Theme.line, padding: 18) {
             VStack(alignment: .leading, spacing: 12) {
                 Text("اسم مستعار (لا تكتب الاسم الكامل)")
                     .font(Theme.parent(16))
@@ -246,7 +262,7 @@ struct ProfilesView: View {
                 HStack {
                     if !model.data.profiles.isEmpty {
                         Button("إلغاء") { adding = false }
-                            .font(Theme.body(18))
+                            .bodyText(18)
                             .foregroundStyle(Theme.neutral)
                     }
                     Spacer()
@@ -284,13 +300,13 @@ struct CharacterChoiceView: View {
                             VStack(spacing: 6) {
                                 CharacterImage(id: cid, height: 170)
                                 Text(model.content.character(cid)?.name ?? cid)
-                                    .font(Theme.title(26))
-                                    .foregroundStyle(Theme.ink)
+                                    .titleText(26)
+                                    .foregroundStyle(Theme.night)
                             }
                             .padding(12)
                             .background(RoundedRectangle(cornerRadius: 28).fill(Color.white.opacity(chosen == cid ? 0.95 : 0.6)))
                             .overlay(RoundedRectangle(cornerRadius: 28)
-                                .stroke(chosen == cid ? Theme.gold : Color.clear, lineWidth: 5))
+                                .stroke(chosen == cid ? Theme.goldDeep : Color.clear, lineWidth: 5))
                             .scaleEffect(chosen == cid ? 1.04 : 1)
                         }
                         .buttonStyle(SoftPressStyle())
@@ -311,7 +327,7 @@ struct CharacterChoiceView: View {
         }
         // The listen button floats in the top corner so the column fits a landscape iPhone (375 pt).
         .overlay(alignment: .topLeading) {
-            IconButton(symbol: "speaker.wave.2.fill", tint: Theme.info, accessibility: "اسمع") { speakPrompt() }
+            IconButton(symbol: "speaker.wave.2.fill", tint: Theme.info, accessibility: "أعد سماع السؤال") { speakPrompt() }
                 .padding(16)
         }
         .onAppear { speakPrompt() }
@@ -346,14 +362,15 @@ struct StoryView: View {
             }
             VStack(spacing: 12) {
                 HStack {
-                    IconButton(symbol: "speaker.wave.2.fill", tint: Theme.info, accessibility: "اسمع") { speak() }
+                    IconButton(symbol: "speaker.wave.2.fill", tint: Theme.info, filled: mode != .finale,
+                               accessibility: "اسمع") { speak() }
                     Spacer()
                     Button { finish() } label: {
                         HStack(spacing: 6) {
-                            Text("تخطَّ").font(Theme.body(18))
+                            Text("تخطَّ").bodyText(18)
                             Image(systemName: "forward.end.fill")
                         }
-                        .foregroundStyle(mode == .finale ? Color.white : Theme.action)
+                        .foregroundStyle(mode == .finale ? Theme.surface : Theme.action)
                         .frame(minWidth: 90, minHeight: Theme.minTarget)
                     }
                 }
@@ -370,8 +387,8 @@ struct StoryView: View {
                             CharacterImage(id: line.character, height: 70)
                         }
                         Text(line.text)
-                            .font(Theme.title(24))
-                            .foregroundStyle(mode == .finale ? Color.white : Theme.ink)
+                            .bodyText(22)
+                            .foregroundStyle(mode == .finale ? Theme.surface : Theme.ink)
                             .fixedSize(horizontal: false, vertical: true)
                             .id(index)
                             .transition(.opacity)
@@ -382,8 +399,13 @@ struct StoryView: View {
                 Spacer(minLength: 0)
                 HStack {
                     Spacer()
-                    BigButton(symbol: index + 1 < lines.count ? "arrow.forward" : "checkmark",
-                              tint: index + 1 < lines.count ? Theme.action : Theme.success) { next() }
+                    if mode == .finale {
+                        BigButton(symbol: index + 1 < lines.count ? "arrow.forward" : "checkmark",
+                                  tint: Theme.spark, ink: Theme.night) { next() }
+                    } else {
+                        BigButton(symbol: index + 1 < lines.count ? "arrow.forward" : "checkmark",
+                                  tint: index + 1 < lines.count ? Theme.action : Theme.success) { next() }
+                    }
                 }
             }
             .padding(16)

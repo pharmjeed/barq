@@ -7,6 +7,8 @@ import UIKit
 struct IconButton: View {
     let symbol: String
     var tint: Color = Theme.action
+    /// Colour of the symbol on a filled button (navy on spark and gold buttons).
+    var ink: Color = Color.white
     var size: CGFloat = Theme.minTarget
     var filled: Bool = true
     var accessibility: String = ""
@@ -16,7 +18,7 @@ struct IconButton: View {
         Button(action: action) {
             Image(systemName: symbol)
                 .font(.system(size: size * 0.42, weight: .bold))
-                .foregroundStyle(filled ? Color.white : tint)
+                .foregroundStyle(filled ? ink : tint)
                 .frame(width: size, height: size)
                 .background(Circle().fill(filled ? tint : Color.white))
                 .overlay(Circle().stroke(tint.opacity(filled ? 0 : 0.6), lineWidth: 2))
@@ -32,6 +34,8 @@ struct BigButton: View {
     var title: String? = nil
     var symbol: String? = nil
     var tint: Color = Theme.action
+    /// Colour of the label (navy on spark and gold buttons).
+    var ink: Color = Color.white
     var height: CGFloat = Theme.minTarget + 4
     let action: () -> Void
 
@@ -43,12 +47,13 @@ struct BigButton: View {
                 }
                 if let title = title {
                     Text(title)
-                        .font(Theme.body(22))
+                        .bodyText(22)
+                        .fontWeight(.semibold)
                         .lineLimit(1)
                         .minimumScaleFactor(0.7)
                 }
             }
-            .foregroundStyle(Color.white)
+            .foregroundStyle(ink)
             .padding(.horizontal, 22)
             .frame(minWidth: height * 1.6, minHeight: height)
             .background(Capsule().fill(tint))
@@ -100,7 +105,7 @@ struct CharacterImage: View {
                 ZStack {
                     Circle().fill(Color(hex: c?.color ?? "#F2B33D"))
                     Text(id == "barq" ? "✨" : String((c?.name ?? "؟").prefix(1)))
-                        .font(.system(size: height * 0.35, weight: .bold, design: .rounded))
+                        .titleText(height * 0.35)
                         .foregroundStyle(Color.white)
                 }
                 .padding(height * 0.08)
@@ -203,18 +208,18 @@ struct InstructionBubble: View {
         HStack(spacing: 8) {
             CharacterImage(id: character, height: compact ? 44 : 58)
             Text(text)
-                .font(Theme.body(compact ? 15 : 17))
+                .bodyText(18)
                 .foregroundStyle(Theme.ink)
                 .multilineTextAlignment(.leading)
                 .lineLimit(3)
-                .minimumScaleFactor(0.7)
+                .minimumScaleFactor(compact ? 0.55 : 0.7)
                 // In the compact (level top bar) form the text must stay inside the bar's height,
                 // so it may not claim its ideal height; minimumScaleFactor then shrinks long lines.
                 .fixedSize(horizontal: false, vertical: !compact)
                 .padding(.horizontal, 12)
-                .padding(.vertical, 8)
-                .background(RoundedRectangle(cornerRadius: 16, style: .continuous).fill(Color.white))
-                .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous).stroke(Theme.accentLight, lineWidth: 2))
+                .padding(.vertical, compact ? 4 : 8)
+                .background(RoundedRectangle(cornerRadius: 16, style: .continuous).fill(Theme.cream))
+                .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous).stroke(Theme.line, lineWidth: 2))
         }
     }
 }
@@ -226,9 +231,9 @@ struct HintBubble: View {
 
     var body: some View {
         HStack(spacing: 8) {
-            Image(systemName: "lightbulb.fill").foregroundStyle(Theme.gold)
+            Image(systemName: "lightbulb.fill").foregroundStyle(Theme.spark)
             Text(text)
-                .font(Theme.body(16))
+                .bodyText(16)
                 .foregroundStyle(Color.white)
                 .lineLimit(2)
                 .minimumScaleFactor(0.7)
@@ -274,15 +279,17 @@ struct SparkBurst: View {
 struct ChildTopBar<Trailing: View>: View {
     var back: (() -> Void)? = nil
     var listen: (() -> Void)? = nil
+    /// On a navy screen the buttons are white discs, so they stay visible.
+    var onDark: Bool = false
     @ViewBuilder var trailing: () -> Trailing
 
     var body: some View {
         HStack(spacing: 12) {
             if let back = back {
-                IconButton(symbol: "chevron.backward", tint: Theme.action, accessibility: "رجوع", action: back)
+                IconButton(symbol: "chevron.backward", tint: Theme.action, filled: !onDark, accessibility: "رجوع", action: back)
             }
             if let listen = listen {
-                IconButton(symbol: "speaker.wave.2.fill", tint: Theme.info, accessibility: "اسمع", action: listen)
+                IconButton(symbol: "speaker.wave.2.fill", tint: Theme.info, filled: !onDark, accessibility: "اسمع", action: listen)
             }
             Spacer(minLength: 8)
             trailing()

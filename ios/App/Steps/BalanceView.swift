@@ -113,14 +113,14 @@ struct BalanceView: View {
                 .frame(width: width, height: 16)
                 .overlay(Capsule().stroke(Color(hex: "#8A6A4A"), lineWidth: 2))
             Text(arabicDigits(count))
-                .font(.system(size: 16, weight: .heavy, design: .rounded))
-                .foregroundStyle(Theme.ink)
+                .titleText(15)
+                .foregroundStyle(Theme.night)
                 .frame(minWidth: 26, minHeight: 22)
                 .background(Capsule().fill(Color.white.opacity(0.9)))
         }
         .padding(4)
         .background(RoundedRectangle(cornerRadius: 16).fill(selected == id || hover ? Theme.accentLight.opacity(0.7) : Color.clear))
-        .overlay(RoundedRectangle(cornerRadius: 16).stroke(selected == id ? Theme.gold : Color.clear, lineWidth: 3))
+        .overlay(RoundedRectangle(cornerRadius: 16).stroke(selected == id ? Theme.goldDeep : Color.clear, lineWidth: 3))
         .pulse(isHinted(id), cornerRadius: 16)
         .dropZone("pan.\(id)", drag)
         .dragSource(id, ghost: spec.item, enabled: !play.stepSolved, canDrag: count > 0, drag: drag,
@@ -155,7 +155,7 @@ struct BalanceView: View {
         }
         .frame(width: 84, height: 64)
         .background(RoundedRectangle(cornerRadius: 16).fill(selected == "basket" || hover ? Theme.accentLight : Color.white.opacity(0.6)))
-        .overlay(RoundedRectangle(cornerRadius: 16).stroke(selected == "basket" ? Theme.gold : Theme.accentLight, lineWidth: 3))
+        .overlay(RoundedRectangle(cornerRadius: 16).stroke(selected == "basket" ? Theme.goldDeep : Theme.line, lineWidth: 3))
         .pulse(isHinted("basket"), cornerRadius: 16)
         .dropZone("basket", drag)
         .dragSource("basket", ghost: spec.item, enabled: !play.stepSolved, canDrag: spec.allows("add"), drag: drag,

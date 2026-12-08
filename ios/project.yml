@@ -24,6 +24,8 @@ targets:
       - path: Resources/Assets.xcassets
       - path: Resources/PrivacyInfo.xcprivacy
         buildPhase: resources
+      - path: Resources/Fonts
+        buildPhase: resources
       - path: ../content
         type: folder
         buildPhase: resources
@@ -37,6 +39,9 @@ targets:
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         ITSAppUsesNonExemptEncryption: false
+        UIAppFonts:
+          - BalooBhaijaan2-Bold.ttf
+          - NotoSansArabic-Regular.ttf
         LSRequiresIPhoneOS: true
         UILaunchScreen:
           UIColorName: LaunchBackground

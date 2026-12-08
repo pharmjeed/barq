@@ -272,7 +272,7 @@ private fun BinView(
     modifier: Modifier,
     chip: @Composable (Token) -> Unit,
 ) {
-    val base = parseHexColor(slot.color, BarqColors.AccentLight)
+    val base = parseHexColor(slot.color, BarqColors.Gold)
     val shape = RoundedCornerShape(20.dp)
     Column(
         modifier = modifier
@@ -363,7 +363,7 @@ private fun GridBoard(
                                         .size(cell - 4.dp)
                                         .hintPulse(hintSlot == slot.id, ui.reduceMotion, RoundedCornerShape(12.dp))
                                         .background(
-                                            if (hover == "slot:${slot.id}") BarqColors.AccentLight else Color.White.copy(alpha = 0.6f),
+                                            if (hover == "slot:${slot.id}") BarqColors.Spark else Color.White.copy(alpha = 0.6f),
                                             RoundedCornerShape(12.dp),
                                         )
                                         .dashedBorder(slotColor.copy(alpha = 0.7f), 2.dp, 12.dp)

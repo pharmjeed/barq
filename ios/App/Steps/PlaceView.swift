@@ -111,7 +111,7 @@ struct PlaceView: View {
         return VStack(spacing: 4) {
             if let label = slot.label {
                 Text(label)
-                    .font(Theme.body(15))
+                    .bodyText(15)
                     .foregroundStyle(Theme.ink)
                     .lineLimit(1)
                     .minimumScaleFactor(0.6)
@@ -128,8 +128,8 @@ struct PlaceView: View {
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
             Text(arabicDigits(ids.count))
-                .font(.system(size: 15, weight: .heavy, design: .rounded))
-                .foregroundStyle(Theme.ink)
+                .titleText(15)
+                .foregroundStyle(Theme.night)
                 .frame(minWidth: 26, minHeight: 22)
                 .background(Capsule().fill(Color.white.opacity(0.9)))
         }
@@ -164,7 +164,7 @@ struct PlaceView: View {
             }
             if ids.isEmpty, let label = slot.label {
                 Text(label)
-                    .font(.system(size: size * 0.22, weight: .bold, design: .rounded))
+                    .bodyText(size * 0.22)
                     .foregroundStyle(Theme.ink.opacity(0.6))
                     .lineLimit(1)
                     .minimumScaleFactor(0.5)
@@ -183,7 +183,7 @@ struct PlaceView: View {
         let fixed = spec.fixedIds.contains(tid)
         let bad = mismatched.contains(tid)
         return TokenView(token: token, size: size)
-            .overlay(Circle().stroke(selected == tid ? Theme.gold : Color.clear, lineWidth: 4))
+            .overlay(Circle().stroke(selected == tid ? Theme.goldDeep : Color.clear, lineWidth: 4))
             .modifier(ShakeEffect(shakes: bad ? CGFloat(shake) : 0))
             .animation(.easeInOut(duration: 0.45), value: shake)
             .pulse(isHintedToken(tid), cornerRadius: size / 2)
@@ -199,7 +199,7 @@ struct PlaceView: View {
         return HStack(spacing: 10) {
             ForEach(Array(free.reversed())) { t in
                 TokenView(token: t, size: size)
-                    .overlay(Circle().stroke(selected == t.id ? Theme.gold : Color.clear, lineWidth: 4))
+                    .overlay(Circle().stroke(selected == t.id ? Theme.goldDeep : Color.clear, lineWidth: 4))
                     .scaleEffect(selected == t.id ? 1.1 : 1)
                     .pulse(isHintedToken(t.id), cornerRadius: size / 2)
                     .dragSource(t.id, ghost: t, enabled: !play.stepSolved, drag: drag,
@@ -208,7 +208,7 @@ struct PlaceView: View {
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background(RoundedRectangle(cornerRadius: Theme.radius).fill(hover ? Theme.accentLight : Color.white.opacity(0.7)))
-        .overlay(RoundedRectangle(cornerRadius: Theme.radius).stroke(Theme.accentLight, lineWidth: 2))
+        .overlay(RoundedRectangle(cornerRadius: Theme.radius).stroke(Theme.line, lineWidth: 2))
         .contentShape(Rectangle())
         .onTapGesture { tapTray() }
         .pulse(isTrayHinted, cornerRadius: Theme.radius)

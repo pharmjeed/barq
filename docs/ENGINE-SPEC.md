@@ -304,12 +304,30 @@ at the limit the current level is left at its last stable state, progress is sav
   on «اسمع». Muting voice keeps all text and visual cues.
 - Tones (`beeps`) are generated PCM (no files). UI sounds are short soft tones, mutable.
 
-## 8. Visual language (proposal recorded in docs/DECISIONS-CLAUDE.md)
-2D storybook style using the 2D character studies (the Visual_Standards file asks for a soft cartoon look, not
-glossy 3D). Palette: surface #FFF8E7, ink #243047, accent #C88912, accentLight #FFE5A2, action #276B85,
-success #27764A, info #415B8A, neutral #696E78, danger #A63D42 (parent area only), gold #F2B33D, spark #FFC94D,
-night #1F3350. Journey colours come from the journey file. Touch targets ≥ 56 pt. Rounded cards (radius 20),
-clear borders, no flashing; celebrations 1–3 s, skippable; reduce-motion removes tilts/walks (jump to final state).
+## 8. Visual language (brand guide: docs/BRAND.md, source docs/brand/)
+The author's brand guide «ألعاب برق — الهوية والتسويق» (8 Dec 2026) is binding for names, colours, type and wording.
+- **Signature:** «ألعاب برق» with the line «عباقرة بحجم أصغر»; promise «جرّب فكرتك مع برق». The full name appears on
+  the splash and the parent intro; bars use «ألعاب برق». The home-screen name stays «برق». Small sizes show Barq's
+  picture in a rounded square (the white forehead mark must stay visible).
+- **Palette:** navy #1F3350 (titles, dark gates, primary buttons), ink #35455C (interface text), gold #F2B33D (the
+  main action and the spark effect only), spark #FFC94D (spark buttons, navy text on them), paper #FBF8F1 (surface),
+  cream #FFF6E5 (cards, warm panels), line #D5D4CB (borders), violet #5B239A (small overlines, parent area accents),
+  goldDeep #A25A00 (focus ring, gold text on light). Functional: success #27764A, info #415B8A, neutral #696E78,
+  mismatch #F2913D, danger #A63D42 (parent area only). World colours: coral #EF6F5A, blue #4C9FD8, green #6FA84B,
+  violet #A98FDD, teal #1D8A86, pink #E77BA4, clay #C97E3F, orange #F2913D; each journey takes its colour from
+  its file and its name always stays next to the colour. Light text on dark gates, navy text on spark buttons.
+- **Type (bundled, SIL OFL):** Baloo Bhaijaan 2 Bold for world, game and screen titles (station names 24–32);
+  Noto Sans Arabic for buttons, instructions and all running text (child 18–22, parent 16–18). One instruction of
+  one or two lines. Text is never baked into pictures.
+- **Wording:** buttons «جرّب», «أعد سماع السؤال», «أعد المحاولة», «أكمل رحلتك». Feedback names what changed
+  («استوت الكفتان!»); a nudge points at the scene («انظر إلى الكفة المرتفعة»); no scores, no time pressure.
+- **Play screen:** the movable piece and its goal stay in view; 3–5 interface elements; tap-then-tap always works
+  instead of dragging; the instruction can be replayed; mute shows its state; state is shown by text and shape as
+  well as colour and sound. Saif and Layla appear at the same size. At the end of a station the world changes
+  first, then one spark lights in a bar of five.
+- Touch targets ≥ 56 pt (never under 48), spacing ≥ 8. Rounded cards (radius 20), clear borders, no flashing;
+  celebrations 1–3 s, skippable; station transitions 0.7–1.5 s; reduce-motion removes tilts/walks (jump to final state).
+- Art: the storybook 2D character studies are used until the author delivers the 3D scenes of the art direction.
 
 ## 9. CI routes (screenshots without a device)
 iOS launch arguments `-route <name> [-arg <value>] [-demo]`; Android deep link

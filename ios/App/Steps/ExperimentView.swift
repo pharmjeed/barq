@@ -23,7 +23,8 @@ struct ExperimentView: View {
                     .environment(\.layoutDirection, .leftToRight)
                 HStack(spacing: 12) {
                     ForEach(spec.settings) { s in settingCard(s, height: max(64, h - scaleH - 16)) }
-                    BigButton(title: "جرّب", symbol: "play.fill", tint: selected == nil ? Theme.neutral : Theme.success, height: 58) {
+                    BigButton(title: "جرّب", symbol: "play.fill", tint: selected == nil ? Theme.neutral : Theme.spark,
+                              ink: selected == nil ? Color.white : Theme.night, height: 58) {
                         runSelected()
                     }
                     .disabled(selected == nil || play.stepSolved)
@@ -68,7 +69,7 @@ struct ExperimentView: View {
                     .position(x: (x0 + x1) / 2, y: height * 0.91 - zh / 2)
                 if let label = z.label {
                     Text(label)
-                        .font(Theme.body(13))
+                        .bodyText(13)
                         .foregroundStyle(Theme.success)
                         .lineLimit(1)
                         .minimumScaleFactor(0.6)
@@ -84,7 +85,7 @@ struct ExperimentView: View {
                         if let t = cat.token { TokenView(token: t, size: min(44, boxW * 0.5)) }
                         if let l = cat.label {
                             Text(l)
-                                .font(Theme.body(13))
+                                .bodyText(13)
                                 .foregroundStyle(Theme.ink)
                                 .lineLimit(1)
                                 .minimumScaleFactor(0.6)
@@ -94,7 +95,7 @@ struct ExperimentView: View {
                     .background(RoundedRectangle(cornerRadius: 12)
                         .fill(inZone ? Theme.success.opacity(0.22) : Color.white.opacity(0.9)))
                     .overlay(RoundedRectangle(cornerRadius: 12)
-                        .stroke(inZone ? Theme.success : Theme.accentLight, lineWidth: inZone ? 3 : 2))
+                        .stroke(inZone ? Theme.success : Theme.line, lineWidth: inZone ? 3 : 2))
                     .position(x: x(cat.value, width: width), y: lineY + height * 0.12)
                 }
             } else {
@@ -104,7 +105,7 @@ struct ExperimentView: View {
                     .position(x: width / 2, y: lineY)
                 ForEach(tickValues(), id: \.self) { v in
                     Text(arabicDigits(Int(v.rounded())))
-                        .font(.system(size: 12, weight: .bold, design: .rounded))
+                        .titleText(13)
                         .foregroundStyle(Theme.neutral)
                         .position(x: x(v, width: width), y: lineY + 16)
                 }
@@ -174,7 +175,7 @@ struct ExperimentView: View {
                 TokenView(token: s.token, size: min(48, height * 0.55))
                 if let l = s.label {
                     Text(l)
-                        .font(Theme.body(14))
+                        .bodyText(14)
                         .foregroundStyle(Theme.ink)
                         .lineLimit(1)
                         .minimumScaleFactor(0.6)
@@ -183,7 +184,7 @@ struct ExperimentView: View {
             .padding(6)
             .frame(minWidth: 86, minHeight: min(height, 110))
             .background(RoundedRectangle(cornerRadius: 16).fill(isSel ? Theme.accentLight : Color.white))
-            .overlay(RoundedRectangle(cornerRadius: 16).stroke(isSel ? Theme.gold : (tried ? Theme.info.opacity(0.5) : Theme.accentLight),
+            .overlay(RoundedRectangle(cornerRadius: 16).stroke(isSel ? Theme.goldDeep : (tried ? Theme.info.opacity(0.5) : Theme.line),
                                                                lineWidth: isSel ? 4 : 2))
         }
         .buttonStyle(SoftPressStyle())

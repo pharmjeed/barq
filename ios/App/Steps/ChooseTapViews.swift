@@ -61,7 +61,7 @@ struct ChooseView: View {
                 } label: {
                     HStack(spacing: 6) {
                         Image(systemName: "ear.fill").font(.system(size: 22, weight: .bold))
-                        Text("اسمع مرة أخرى").font(Theme.body(16))
+                        Text("اسمع مرة أخرى").bodyText(18)
                     }
                     .foregroundStyle(Color.white)
                     .padding(.horizontal, 16)
@@ -92,12 +92,12 @@ struct ChooseView: View {
                         TokenView(token: t, size: tokenSize)
                     } else {
                         Text(o.say ?? o.id)
-                            .font(Theme.title(22))
-                            .foregroundStyle(Theme.ink)
+                            .titleText(22)
+                            .foregroundStyle(Theme.night)
                     }
                     if let say = o.say, o.token != nil {
                         Text(say)
-                            .font(Theme.body(15))
+                            .bodyText(15)
                             .foregroundStyle(Theme.ink)
                             .lineLimit(2)
                             .minimumScaleFactor(0.6)
@@ -114,7 +114,7 @@ struct ChooseView: View {
                 .background(RoundedRectangle(cornerRadius: Theme.radius, style: .continuous)
                     .fill(isSelected ? Theme.accentLight : Color.white))
                 .overlay(RoundedRectangle(cornerRadius: Theme.radius, style: .continuous)
-                    .stroke(solvedHere ? Theme.success : (isSelected ? Theme.gold : Theme.accentLight),
+                    .stroke(solvedHere ? Theme.success : (isSelected ? Theme.goldDeep : Theme.line),
                             lineWidth: solvedHere || isSelected ? 4 : 2))
             }
             .buttonStyle(SoftPressStyle())
@@ -247,7 +247,7 @@ struct TapView: View {
             ZStack(alignment: .topTrailing) {
                 RoundedRectangle(cornerRadius: 18, style: .continuous)
                     .fill(Color.white.opacity(0.8))
-                    .overlay(RoundedRectangle(cornerRadius: 18, style: .continuous).stroke(Theme.accentLight, lineWidth: 2))
+                    .overlay(RoundedRectangle(cornerRadius: 18, style: .continuous).stroke(Theme.line, lineWidth: 2))
                     .padding(4)
                 TokenView(token: token, size: size * 0.72)
                     .frame(width: size, height: size)

@@ -118,7 +118,7 @@ fun ExperimentView(ui: StepUi) {
                         .fillMaxWidth()
                         .weight(1f)
                         .clip(RoundedCornerShape(20.dp))
-                        .background(if (dd.hover == "scale") Color(0xFFFFF3D6) else Color.White.copy(alpha = 0.6f))
+                        .background(if (dd.hover == "scale") BarqColors.Cream else Color.White.copy(alpha = 0.6f))
                         .border(
                             if (ui.solved) 4.dp else 2.dp,
                             if (ui.solved) BarqColors.Success else BarqColors.Line,
@@ -191,7 +191,7 @@ fun ExperimentView(ui: StepUi) {
                                         Box(
                                             modifier = Modifier
                                                 .clip(RoundedCornerShape(12.dp))
-                                                .background(if (inZone) BarqColors.AccentLight else Color.Transparent)
+                                                .background(if (inZone) BarqColors.Spark else Color.Transparent)
                                                 .border(if (inZone) 2.dp else 0.dp, if (inZone) BarqColors.Gold else Color.Transparent, RoundedCornerShape(12.dp))
                                                 .padding(2.dp),
                                         ) {
@@ -275,7 +275,7 @@ fun ExperimentView(ui: StepUi) {
                     BigButton(
                         text = "جرّب",
                         emoji = "🧪",
-                        color = BarqColors.Success,
+                        color = BarqColors.Gold,
                         enabled = selected != null && !ui.solved,
                     ) {
                         val sel = selected

@@ -69,7 +69,7 @@ struct LevelPlayView: View {
         }
     }
 
-    // MARK: top bar: pause (home), «اسمع», instruction, step dots, «تلميح»
+    // MARK: top bar: pause (home), «أعد سماع السؤال», instruction, step dots, «تلميح»
 
     private var topBar: some View {
         HStack(spacing: 10) {
@@ -77,13 +77,13 @@ struct LevelPlayView: View {
                 play.model.speech.stop()
                 play.paused = true
             }
-            IconButton(symbol: "speaker.wave.2.fill", tint: Theme.info, accessibility: "اسمع") {
+            IconButton(symbol: "speaker.wave.2.fill", tint: Theme.info, accessibility: "أعد سماع السؤال") {
                 play.speakInstruction()
             }
             InstructionBubble(character: guide, text: play.step?.say ?? "", compact: true)
                 .frame(maxWidth: .infinity, alignment: .leading)
             StepDots(count: play.stepCount, current: play.stepIndex)
-            IconButton(symbol: "lightbulb.fill", tint: Theme.gold, accessibility: "تلميح") {
+            IconButton(symbol: "lightbulb.fill", tint: Theme.spark, ink: Theme.night, accessibility: "تلميح") {
                 play.hint()
             }
             .disabled(play.stepSolved)
@@ -98,7 +98,7 @@ struct LevelPlayView: View {
                     if let e = scene.emoji { Text(e).font(.system(size: 22)) }
                     if let c = scene.caption {
                         Text(c)
-                            .font(Theme.body(14))
+                            .bodyText(14)
                             .foregroundStyle(Theme.ink.opacity(0.8))
                             .lineLimit(1)
                             .minimumScaleFactor(0.7)
@@ -121,8 +121,8 @@ struct LevelPlayView: View {
                 }
                 .padding(.horizontal, 10)
                 .padding(.vertical, 3)
-                .background(Capsule().fill(Color.white.opacity(0.9)))
-                .overlay(Capsule().stroke(Theme.accentLight, lineWidth: 2))
+                .background(Capsule().fill(Theme.cream.opacity(0.9)))
+                .overlay(Capsule().stroke(Theme.line, lineWidth: 2))
             }
         }
         .frame(height: 34)
@@ -156,7 +156,7 @@ struct LevelPlayView: View {
                 .onTapGesture { play.paused = false }
             HStack(spacing: 28) {
                 pauseButton("play.fill", "تابع", Theme.success) { play.paused = false }
-                pauseButton("arrow.counterclockwise", "من البداية", Theme.info) { play.restart() }
+                pauseButton("arrow.counterclockwise", "أعد المحاولة", Theme.info) { play.restart() }
                 pauseButton("house.fill", "خروج", Theme.action) { play.exitToGame() }
             }
             .padding(28)
@@ -173,7 +173,7 @@ struct LevelPlayView: View {
                     .frame(width: 84, height: 84)
                     .background(Circle().fill(tint))
                 Text(title)
-                    .font(Theme.body(16))
+                    .bodyText(16)
                     .foregroundStyle(Theme.ink)
             }
         }

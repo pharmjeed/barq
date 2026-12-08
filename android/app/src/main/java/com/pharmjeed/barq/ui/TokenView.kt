@@ -27,7 +27,7 @@ import kotlin.math.cos
 import kotlin.math.min
 import kotlin.math.sin
 
-val DEFAULT_TOKEN_COLOR = Color(0xFFC88912)
+val DEFAULT_TOKEN_COLOR = Color(0xFFF2B33D)
 
 /** Effective scale of a token (`size` 0.6–1.6, default 1). */
 fun tokenScale(t: Token): Float = (t.size ?: 1.0).toFloat().coerceIn(0.6f, 1.6f)

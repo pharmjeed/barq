@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -53,6 +54,7 @@ import com.pharmjeed.barq.content.CharacterInfo
 import com.pharmjeed.barq.content.StoryLine
 import com.pharmjeed.barq.progress.Progress
 import com.pharmjeed.barq.ui.BarqColors
+import com.pharmjeed.barq.ui.BarqFonts
 import com.pharmjeed.barq.ui.BarqGlow
 import com.pharmjeed.barq.ui.BigButton
 import com.pharmjeed.barq.ui.CardShape
@@ -78,7 +80,13 @@ fun SplashScreen(model: AppModel) {
     ) {
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
             BarqGlow(fragments = 14, side = 190.dp, reduceMotion = model.settings.reduceMotion)
-            Text(text = "برق", fontSize = 56.sp, fontWeight = FontWeight.Bold, color = BarqColors.Spark)
+            Text(
+                text = "ألعاب برق",
+                fontSize = 48.sp,
+                fontWeight = FontWeight.Bold,
+                fontFamily = BarqFonts.Title,
+                color = Color.White,
+            )
             if (model.bootFailed) {
                 Text(
                     text = "تعذّر تحميل محتوى اللعبة. أعيدوا تثبيت التطبيق.",
@@ -87,7 +95,7 @@ fun SplashScreen(model: AppModel) {
                     textAlign = TextAlign.Center,
                 )
             } else {
-                Text(text = "مغامرة المعرفة", fontSize = 22.sp, color = BarqColors.AccentLight)
+                Text(text = "عباقرة بحجم أصغر", fontSize = 22.sp, color = BarqColors.Cream)
             }
         }
     }
@@ -109,15 +117,35 @@ fun ParentIntroScreen(model: AppModel) {
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.Center,
         ) {
-            BarqGlow(fragments = 5, side = 170.dp, reduceMotion = model.settings.reduceMotion)
-            Text(text = "برق", fontSize = 40.sp, fontWeight = FontWeight.Bold, color = BarqColors.Accent)
+            BarqGlow(fragments = 5, side = 150.dp, reduceMotion = model.settings.reduceMotion)
+            Text(
+                text = "ألعاب برق",
+                fontSize = 32.sp,
+                fontWeight = FontWeight.Bold,
+                fontFamily = BarqFonts.Title,
+                color = BarqColors.Night,
+            )
+            Text(text = "عباقرة بحجم أصغر", fontSize = 16.sp, color = BarqColors.Violet, textAlign = TextAlign.Center)
+            Text(
+                text = "جرّب فكرتك مع برق",
+                fontSize = 16.sp,
+                fontWeight = FontWeight.Bold,
+                color = BarqColors.GoldDeep,
+                textAlign = TextAlign.Center,
+            )
         }
         Spacer(Modifier.width(16.dp))
         Column(
             modifier = Modifier.weight(0.7f).fillMaxHeight().verticalScroll(rememberScrollState()),
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
-            Text(text = "أهلًا بكم، هذه الصفحة للكبار", fontSize = 26.sp, fontWeight = FontWeight.Bold, color = BarqColors.Ink)
+            Text(
+                text = "أهلًا بكم، هذه الصفحة للكبار",
+                fontSize = 26.sp,
+                fontWeight = FontWeight.Bold,
+                fontFamily = BarqFonts.Title,
+                color = BarqColors.Night,
+            )
             for ((emoji, text) in points) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Text(text = emoji, fontSize = 24.sp)
@@ -176,7 +204,7 @@ fun GateScreen(model: AppModel, target: GateTarget) {
                 text = "للكبار: اكتب ناتج ${arabicDigits(question.first.toString())} + ${arabicDigits(question.second.toString())}",
                 fontSize = 26.sp,
                 fontWeight = FontWeight.Bold,
-                color = BarqColors.Ink,
+                color = BarqColors.Night,
                 textAlign = TextAlign.Center,
             )
             Spacer(Modifier.height(12.dp))
@@ -260,14 +288,15 @@ fun ProfilesScreen(model: AppModel) {
     }
     Column(modifier = Modifier.fillMaxSize()) {
         Row(
-            modifier = Modifier.fillMaxWidth().height(72.dp).padding(horizontal = 14.dp),
+            modifier = Modifier.fillMaxWidth().heightIn(min = 72.dp).padding(horizontal = 14.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Text(
                 text = if (profiles.isEmpty()) "لنُضِف أول طفل" else "من يلعب الآن؟",
                 fontSize = 28.sp,
                 fontWeight = FontWeight.Bold,
-                color = BarqColors.Ink,
+                fontFamily = BarqFonts.Title,
+                color = BarqColors.Night,
                 modifier = Modifier.weight(1f),
             )
             ParentGear { model.push(Screen.Gate(GateTarget.PARENT)) }
@@ -284,7 +313,7 @@ fun ProfilesScreen(model: AppModel) {
                         modifier = Modifier
                             .width(170.dp)
                             .clip(CardShape)
-                            .background(Color.White)
+                            .background(BarqColors.Card)
                             .border(if (active) 4.dp else 2.dp, if (active) BarqColors.Gold else BarqColors.Line, CardShape)
                             .clickable {
                                 model.ui(UiTone.TAP)
@@ -390,7 +419,7 @@ fun ProfileEditScreen(model: AppModel, profileId: String?) {
                 value = name,
                 onValueChange = { name = it.take(20) },
                 singleLine = true,
-                textStyle = TextStyle(fontSize = 24.sp, color = BarqColors.Ink),
+                textStyle = TextStyle(fontSize = 24.sp, color = BarqColors.Ink, fontFamily = BarqFonts.Body),
                 modifier = Modifier
                     .fillMaxWidth()
                     .clip(CardShape)
@@ -425,7 +454,7 @@ fun ProfileEditScreen(model: AppModel, profileId: String?) {
                 }
             }
             Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                BigButton(text = "حفظ", emoji = "✅", color = BarqColors.Success, enabled = name.isNotBlank()) { save() }
+                BigButton(text = "حفظ", emoji = "✅", enabled = name.isNotBlank()) { save() }
                 SoftButton(text = "إلغاء") {
                     focus.clearFocus()
                     model.pop()
@@ -442,8 +471,8 @@ fun CharacterScreen(model: AppModel, profileId: String) {
     val profile = model.state.profiles.firstOrNull { it.id == profileId }
     var selected by remember { mutableStateOf(profile?.character) }
     val options: List<CharacterInfo> = listOf(
-        content.character("saif") ?: CharacterInfo(id = "saif", name = "سيف", color = "#276B85"),
-        content.character("layla") ?: CharacterInfo(id = "layla", name = "ليلى", color = "#A04C7A"),
+        content.character("saif") ?: CharacterInfo(id = "saif", name = "سيف", color = "#4C9FD8"),
+        content.character("layla") ?: CharacterInfo(id = "layla", name = "ليلى", color = "#E77BA4"),
     )
     LaunchedEffect(Unit) { model.sayAuto("اختر صديقك في المغامرة: سيف أو ليلى.") }
 
@@ -464,7 +493,8 @@ fun CharacterScreen(model: AppModel, profileId: String) {
                 text = "مع من تريد أن تلعب؟",
                 fontSize = 28.sp,
                 fontWeight = FontWeight.Bold,
-                color = BarqColors.Ink,
+                fontFamily = BarqFonts.Title,
+                color = BarqColors.Night,
                 modifier = Modifier.weight(1f),
             )
             RoundButton(emoji = "🔊", label = "اسمع") { model.say("اختر صديقك في المغامرة: سيف أو ليلى.") }
@@ -482,7 +512,7 @@ fun CharacterScreen(model: AppModel, profileId: String) {
                     Column(
                         modifier = Modifier
                             .clip(CardShape)
-                            .background(if (sel) color.copy(alpha = 0.18f) else Color.White)
+                            .background(if (sel) color.copy(alpha = 0.18f) else BarqColors.Card)
                             .border(if (sel) 5.dp else 2.dp, if (sel) color else BarqColors.Line, CardShape)
                             .clickable {
                                 selected = c.id
@@ -505,7 +535,7 @@ fun CharacterScreen(model: AppModel, profileId: String) {
             }
         }
         Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.Center) {
-            BigButton(text = "هيا!", emoji = "▶️", color = BarqColors.Success, enabled = selected != null) { confirm() }
+            BigButton(text = "هيا!", emoji = "▶️", color = BarqColors.Gold, enabled = selected != null) { confirm() }
         }
     }
 }
@@ -555,7 +585,8 @@ fun StoryScreen(model: AppModel, finale: Boolean) {
                 text = if (finale) "النهاية" else "الحكاية",
                 fontSize = 24.sp,
                 fontWeight = FontWeight.Bold,
-                color = BarqColors.Spark,
+                fontFamily = BarqFonts.Title,
+                color = Color.White,
                 modifier = Modifier.weight(1f),
             )
             SoftButton(text = "تخطَّ", emoji = "⏭️") { finish() }
@@ -586,7 +617,7 @@ fun StoryScreen(model: AppModel, finale: Boolean) {
             BigButton(
                 text = if (i < lines.lastIndex) "التالي" else "إلى الخريطة",
                 emoji = if (i < lines.lastIndex) "⬅️" else "🗺️",
-                color = BarqColors.Success,
+                color = BarqColors.Gold,
             ) { next() }
         }
     }
@@ -613,17 +644,24 @@ fun RestoreNoticeScreen(model: AppModel) {
         Column(
             modifier = Modifier
                 .clip(CardShape)
-                .background(Color.White)
+                .background(BarqColors.Card)
                 .border(2.dp, BarqColors.Line, CardShape)
                 .padding(24.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
-            Box(modifier = Modifier.size(64.dp).clip(CircleShape).background(BarqColors.AccentLight), contentAlignment = Alignment.Center) {
+            Box(modifier = Modifier.size(64.dp).clip(CircleShape).background(BarqColors.Spark), contentAlignment = Alignment.Center) {
                 Text(text = "🛟", fontSize = 34.sp)
             }
-            Text(text = "للكبار", fontSize = 16.sp, color = BarqColors.Neutral)
-            Text(text = title, fontSize = 24.sp, fontWeight = FontWeight.Bold, color = BarqColors.Ink, textAlign = TextAlign.Center)
+            Text(text = "للكبار", fontSize = 16.sp, fontWeight = FontWeight.Bold, color = BarqColors.Violet)
+            Text(
+                text = title,
+                fontSize = 24.sp,
+                fontWeight = FontWeight.Bold,
+                fontFamily = BarqFonts.Title,
+                color = BarqColors.Night,
+                textAlign = TextAlign.Center,
+            )
             Text(text = body, fontSize = 18.sp, color = BarqColors.Ink, textAlign = TextAlign.Center, lineHeight = 26.sp)
             BigButton(text = "حسنًا", emoji = "👍") { model.dismissRestoreNotice() }
         }

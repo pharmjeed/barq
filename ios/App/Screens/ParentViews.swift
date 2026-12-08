@@ -17,8 +17,8 @@ struct ParentAreaView: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 14) {
                     Text(tab.title)
-                        .font(.system(size: 26, weight: .bold))
-                        .foregroundStyle(Theme.ink)
+                        .titleText(26)
+                        .foregroundStyle(Theme.night)
                     content
                 }
                 .padding(20)
@@ -26,6 +26,7 @@ struct ParentAreaView: View {
             }
             .background(Theme.surface)
         }
+        .lineSpacing(-6)
         .background(Theme.surface.ignoresSafeArea())
     }
 
@@ -64,7 +65,7 @@ struct ParentAreaView: View {
         }
         .padding(12)
         .frame(width: 210)
-        .background(Color.white)
+        .background(Theme.cream)
     }
 
     @ViewBuilder
@@ -90,15 +91,16 @@ struct ParentSection<Inner: View>: View {
         VStack(alignment: .leading, spacing: 8) {
             if let title = title {
                 Text(title)
-                    .font(.system(size: 18, weight: .semibold))
-                    .foregroundStyle(Theme.ink)
+                    .font(Theme.parent(18))
+                    .fontWeight(.semibold)
+                    .foregroundStyle(Theme.night)
             }
             content()
         }
         .padding(14)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(RoundedRectangle(cornerRadius: 16).fill(Color.white))
-        .overlay(RoundedRectangle(cornerRadius: 16).stroke(Theme.accentLight, lineWidth: 1.5))
+        .background(RoundedRectangle(cornerRadius: 16).fill(Theme.cream))
+        .overlay(RoundedRectangle(cornerRadius: 16).stroke(Theme.line, lineWidth: 1.5))
     }
 }
 
@@ -155,7 +157,7 @@ struct ParentDashboard: View {
                         }
                     }
                     Text("التلميح جزء من التعلّم، وليس درجة أو تقييمًا.")
-                        .font(Theme.parent(14))
+                        .font(Theme.parent(16))
                         .foregroundStyle(Theme.neutral)
                 }
             }
@@ -164,13 +166,18 @@ struct ParentDashboard: View {
 
     private func stat(_ title: String, _ value: String, _ symbol: String) -> some View {
         VStack(spacing: 4) {
-            Image(systemName: symbol).foregroundStyle(Theme.accent)
-            Text(value).font(.system(size: 22, weight: .bold)).foregroundStyle(Theme.ink)
-            Text(title).font(Theme.parent(13)).foregroundStyle(Theme.neutral)
+            Image(systemName: symbol).foregroundStyle(Theme.violet)
+            Text(value).titleText(22).foregroundStyle(Theme.night)
+            Text(title)
+                .font(Theme.parent(16))
+                .foregroundStyle(Theme.neutral)
+                .lineLimit(1)
+                .minimumScaleFactor(0.7)
         }
         .frame(maxWidth: .infinity)
         .padding(10)
-        .background(RoundedRectangle(cornerRadius: 14).fill(Color.white))
+        .background(RoundedRectangle(cornerRadius: 14).fill(Theme.cream))
+        .overlay(RoundedRectangle(cornerRadius: 14).stroke(Theme.line, lineWidth: 1.5))
     }
 
     /// «مارس … في N أنشطة» per game (never scores).
@@ -210,7 +217,7 @@ struct ParentSettings: View {
                 }
                 .pickerStyle(.segmented)
                 Text("قبل نهاية الوقت بدقيقتين يسمع الطفل تنبيهًا لطيفًا، وعند الحد يُحفظ التقدم وتظهر شاشة الوداع. التمديد من هنا فقط. هذا الافتراض ليس توصية طبية.")
-                    .font(Theme.parent(14))
+                    .font(Theme.parent(16))
                     .foregroundStyle(Theme.neutral)
                     .fixedSize(horizontal: false, vertical: true)
             }
@@ -224,14 +231,14 @@ struct ParentSettings: View {
                 Toggle("فتح كل الرحلات (وضع الاستكشاف)", isOn: Binding(get: { model.settings.exploreMode },
                                                                        set: { v in model.updateSettings { $0.exploreMode = v } }))
                 Text("وضع الاستكشاف يفتح كل الرحلات، ويبقى التقدم محسوبًا كالمعتاد.")
-                    .font(Theme.parent(14))
+                    .font(Theme.parent(16))
                     .foregroundStyle(Theme.neutral)
             }
-            .tint(Theme.action)
+            .tint(Theme.violet)
             if !model.speech.hasArabicVoice {
                 ParentSection(title: "صوت عربي") {
                     Text("لا يوجد صوت عربي مثبت على هذا الجهاز، فستظهر التعليمات نصًا فقط. يمكن تنزيل صوت عربي من إعدادات الجهاز: تسهيلات الاستخدام ← المحتوى المنطوق ← الأصوات.")
-                        .font(Theme.parent(14))
+                        .font(Theme.parent(16))
                         .foregroundStyle(Theme.ink)
                         .fixedSize(horizontal: false, vertical: true)
                 }
@@ -265,7 +272,7 @@ struct ParentProfiles: View {
                         if p.id == model.data.activeProfileId {
                             Label("يلعب الآن", systemImage: "checkmark.circle.fill")
                                 .foregroundStyle(Theme.success)
-                                .font(Theme.parent(14))
+                                .font(Theme.parent(16))
                         } else {
                             Button("التبديل إليه") { model.selectProfile(p.id) }
                                 .buttonStyle(.borderedProminent)
@@ -298,7 +305,7 @@ struct ParentProfiles: View {
                     .tint(Theme.success)
                 }
                 Text("يختار الطفل شخصيته (سيف أو ليلى) عند أول لعب. كل ملف له تقدّمه الخاص.")
-                    .font(Theme.parent(14))
+                    .font(Theme.parent(16))
                     .foregroundStyle(Theme.neutral)
             }
         }
@@ -323,13 +330,13 @@ struct ParentActivities: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
             Text("أنشطة قصيرة وآمنة تنقل ما مارسه الطفل إلى البيت. مقترحات تُراجع؛ الإشراف دائمًا من بالغ.")
-                .font(Theme.parent(15))
+                .font(Theme.parent(16))
                 .foregroundStyle(Theme.neutral)
                 .fixedSize(horizontal: false, vertical: true)
             ForEach(Array(model.content.index.homeActivities.enumerated()), id: \.offset) { _, a in
                 ParentSection(title: a.title) {
                     Text(a.axis + " — " + a.journeys.map { model.content.journey($0)?.title ?? $0 }.joined(separator: "، "))
-                        .font(Theme.parent(14))
+                        .font(Theme.parent(16))
                         .foregroundStyle(Theme.info)
                     Text(a.steps)
                         .font(Theme.parent())
@@ -360,7 +367,7 @@ struct ParentPrivacy: View {
                     Text("• " + line).font(Theme.parent()).foregroundStyle(Theme.ink)
                 }
                 Text("كل شيء محفوظ في ملف واحد على هذا الجهاز فقط. لا حساب، ولا اتصال بالإنترنت، ولا إعلانات، ولا تحليلات، ولا كاميرا ولا ميكروفون.")
-                    .font(Theme.parent(15))
+                    .font(Theme.parent(16))
                     .foregroundStyle(Theme.neutral)
                     .fixedSize(horizontal: false, vertical: true)
             }
@@ -404,14 +411,17 @@ struct ParentAbout: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
-            ParentSection(title: "برق") {
+            ParentSection(title: "ألعاب برق") {
+                Text("عباقرة بحجم أصغر — جرّب فكرتك مع برق")
+                    .font(Theme.parent(16))
+                    .foregroundStyle(Theme.violet)
                 Text("مغامرة تعليمية عربية لطفل في الخامسة: ملاحظة وتوقّع وتجريب في أربعة عشر عالمًا، خمس ألعاب في كل عالم.")
                     .font(Theme.parent())
                     .foregroundStyle(Theme.ink)
                     .fixedSize(horizontal: false, vertical: true)
                 let version = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "1.0"
                 Text("الإصدار \(version) — المحتوى \(model.content.index.version)")
-                    .font(Theme.parent(14))
+                    .font(Theme.parent(16))
                     .foregroundStyle(Theme.neutral)
             }
             ParentSection(title: "تنبيه عن المحتوى") {

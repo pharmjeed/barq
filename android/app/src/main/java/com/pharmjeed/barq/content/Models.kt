@@ -55,7 +55,7 @@ data class Journey(
     val number: Int = 0,
     val title: String = "",
     val guides: List<String> = emptyList(),
-    val color: String = "#C88912",
+    val color: String = "#F2B33D",
     val icon: String = "",
     val story: String = "",
     val skillSummary: String = "",

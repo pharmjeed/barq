@@ -53,17 +53,17 @@ struct WorldMapView: View {
                 HStack(spacing: 6) {
                     BarqBoard(size: 62)
                     Text("\(arabicDigits(model.fragmentCount))/\(arabicDigits(14))")
-                        .font(Theme.body(16))
+                        .bodyText(16)
                         .foregroundStyle(Theme.ink)
                 }
             }
             .buttonStyle(SoftPressStyle())
             .accessibilityLabel(Text("لوحة برق"))
-            IconButton(symbol: "person.3.fill", tint: Color(hex: "#7A4BA8"), accessibility: "الأصدقاء") {
+            IconButton(symbol: "person.3.fill", tint: Theme.violet, accessibility: "الأصدقاء") {
                 model.go(.friends)
             }
             if model.finaleAvailable {
-                IconButton(symbol: "sparkles", tint: Theme.accent, accessibility: "الخاتمة") { model.go(.finale) }
+                IconButton(symbol: "sparkles", tint: Theme.spark, ink: Theme.night, accessibility: "الخاتمة") { model.go(.finale) }
             }
             Spacer()
             IconButton(symbol: (model.settings.voiceOn || model.settings.soundsOn) ? "speaker.wave.2.fill" : "speaker.slash.fill",
@@ -86,7 +86,7 @@ struct WorldMapView: View {
     private var bottomBar: some View {
         HStack {
             if let target = model.continueTarget(), model.content.level(target) != nil {
-                BigButton(title: "تابع", symbol: "play.fill", tint: Theme.success) {
+                BigButton(title: "أكمل رحلتك", symbol: "play.fill", tint: Theme.gold, ink: Theme.night) {
                     model.go(.level(target))
                 }
             }
@@ -169,8 +169,8 @@ struct WorldMapView: View {
                 }
                 .pulse(status == .available && journey != nil, cornerRadius: 41)
                 Text(journey?.title ?? arabicDigits(number))
-                    .font(Theme.body(13))
-                    .foregroundStyle(Theme.ink.opacity(locked ? 0.5 : 1))
+                    .titleText(15)
+                    .foregroundStyle(Theme.night.opacity(locked ? 0.5 : 1))
                     .lineLimit(1)
                     .minimumScaleFactor(0.6)
                     .frame(width: 118)
@@ -242,21 +242,21 @@ struct JourneyView: View {
                 VStack(spacing: 8) {
                     ChildTopBar(back: { model.go(.map) }, listen: { speakStory(journey) }) {
                         Text(journey.icon + " " + journey.title)
-                            .font(Theme.title(24))
-                            .foregroundStyle(Theme.ink)
+                            .titleText(24)
+                            .foregroundStyle(Theme.night)
                             .lineLimit(1)
                             .minimumScaleFactor(0.7)
                     }
                     HStack(alignment: .center, spacing: 14) {
                         CharacterImage(id: journey.guides.first ?? "barq", height: 120)
                         Text(journey.story)
-                            .font(Theme.body(17))
+                            .bodyText(17)
                             .foregroundStyle(Theme.ink)
                             .lineLimit(4)
                             .minimumScaleFactor(0.7)
                             .padding(12)
                             .frame(maxWidth: .infinity, alignment: .leading)
-                            .background(RoundedRectangle(cornerRadius: Theme.radius).fill(Color.white.opacity(0.85)))
+                            .background(RoundedRectangle(cornerRadius: Theme.radius).fill(Theme.cream.opacity(0.9)))
                     }
                     .frame(maxHeight: 130)
                     HStack(spacing: 10) {
@@ -293,8 +293,8 @@ struct JourneyView: View {
             VStack(spacing: 6) {
                 Text(g.icon).font(.system(size: 40))
                 Text(g.title)
-                    .font(Theme.body(14))
-                    .foregroundStyle(Theme.ink)
+                    .titleText(15)
+                    .foregroundStyle(Theme.night)
                     .lineLimit(2)
                     .multilineTextAlignment(.center)
                     .minimumScaleFactor(0.7)
@@ -304,7 +304,7 @@ struct JourneyView: View {
             }
             .padding(8)
             .frame(maxWidth: .infinity, maxHeight: .infinity)
-            .background(RoundedRectangle(cornerRadius: Theme.radius, style: .continuous).fill(Color.white))
+            .background(RoundedRectangle(cornerRadius: Theme.radius, style: .continuous).fill(Theme.cream))
             .overlay(RoundedRectangle(cornerRadius: Theme.radius, style: .continuous)
                 .stroke(status == .completed ? Theme.spark : tint.opacity(0.5), lineWidth: status == .completed ? 4 : 2))
             .shadow(color: status == .completed ? Theme.spark.opacity(0.6) : .clear, radius: 6)
@@ -339,8 +339,8 @@ struct GameView: View {
                     HStack(spacing: 12) {
                         Text(game.icon).font(.system(size: 54))
                         Text(game.title)
-                            .font(Theme.title(28))
-                            .foregroundStyle(Theme.ink)
+                            .titleText(28)
+                            .foregroundStyle(Theme.night)
                     }
                     Spacer(minLength: 0)
                     HStack(spacing: 18) {
@@ -379,7 +379,7 @@ struct GameView: View {
                     Image(systemName: "lock.fill").font(.system(size: 28)).foregroundStyle(Color.white)
                 } else {
                     Text(arabicDigits(level.number))
-                        .font(.system(size: 38, weight: .heavy, design: .rounded))
+                        .titleText(38)
                         .foregroundStyle(Color.white)
                 }
                 if status == .completed {
@@ -406,8 +406,8 @@ struct MissingContentView: View {
         VStack(spacing: 14) {
             Text("🧩").font(.system(size: 60))
             Text("هذا الجزء يُجهَّز الآن.")
-                .font(Theme.title(24))
-                .foregroundStyle(Theme.ink)
+                .titleText(24)
+                .foregroundStyle(Theme.night)
             BigButton(symbol: "house.fill", tint: Theme.action, action: back)
         }
     }

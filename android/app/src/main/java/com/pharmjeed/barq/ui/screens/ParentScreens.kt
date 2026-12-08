@@ -44,13 +44,14 @@ import com.pharmjeed.barq.session.SessionClock
 import com.pharmjeed.barq.store.Profile
 import com.pharmjeed.barq.store.ProfileProgress
 import com.pharmjeed.barq.ui.BarqColors
+import com.pharmjeed.barq.ui.BarqFonts
 import com.pharmjeed.barq.ui.CardShape
 import com.pharmjeed.barq.ui.CharacterImage
 import com.pharmjeed.barq.ui.parseHexColor
 import com.pharmjeed.barq.util.ar
 import com.pharmjeed.barq.util.arabicDigits
 
-private val ParentBg = Color(0xFFF4F1EA)
+private val ParentBg = BarqColors.Surface
 
 private fun sectionTitle(s: ParentSection): String = when (s) {
     ParentSection.DASHBOARD -> "المتابعة"
@@ -109,6 +110,7 @@ fun ParentScreen(model: AppModel, section: ParentSection) {
                 text = "منطقة الكبار",
                 fontSize = 20.sp,
                 fontWeight = FontWeight.Bold,
+                fontFamily = BarqFonts.Title,
                 color = Color.White,
                 modifier = Modifier.padding(horizontal = 8.dp, vertical = 6.dp),
             )
@@ -177,7 +179,7 @@ private fun NavItem(text: String, emoji: String, selected: Boolean, highlight: B
 // ----------------------------------------------------------------------------------------------- shared bits
 @Composable
 private fun Title(text: String) {
-    Text(text = text, fontSize = 26.sp, fontWeight = FontWeight.Bold, color = BarqColors.Ink)
+    Text(text = text, fontSize = 26.sp, fontWeight = FontWeight.Bold, fontFamily = BarqFonts.Title, color = BarqColors.Night)
 }
 
 @Composable
@@ -191,7 +193,7 @@ private fun Card(modifier: Modifier = Modifier, content: @Composable () -> Unit)
         modifier = modifier
             .fillMaxWidth()
             .clip(CardShape)
-            .background(Color.White)
+            .background(BarqColors.Card)
             .border(2.dp, BarqColors.Line, CardShape)
             .padding(14.dp),
     ) {
@@ -200,7 +202,7 @@ private fun Card(modifier: Modifier = Modifier, content: @Composable () -> Unit)
 }
 
 @Composable
-private fun Pill(text: String, selected: Boolean, color: Color = BarqColors.Accent, onClick: () -> Unit) {
+private fun Pill(text: String, selected: Boolean, color: Color = BarqColors.Violet, onClick: () -> Unit) {
     Box(
         modifier = Modifier
             .heightIn(min = 52.dp)
@@ -241,7 +243,7 @@ private fun ToggleRow(text: String, detail: String?, checked: Boolean, onChange:
             .fillMaxWidth()
             .heightIn(min = 60.dp)
             .clip(CardShape)
-            .background(Color.White)
+            .background(BarqColors.Card)
             .border(2.dp, BarqColors.Line, CardShape)
             .clickable { onChange(!checked) }
             .padding(horizontal = 14.dp, vertical = 6.dp),
@@ -281,7 +283,7 @@ private fun ConfirmOverlay(title: String, body: String, confirm: String, onConfi
             modifier = Modifier
                 .widthIn(max = 460.dp)
                 .clip(CardShape)
-                .background(Color.White)
+                .background(BarqColors.Card)
                 .border(3.dp, BarqColors.Danger, CardShape)
                 .padding(20.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp),
@@ -380,7 +382,7 @@ private fun StatCard(emoji: String, label: String, value: String, modifier: Modi
     Column(
         modifier = modifier
             .clip(CardShape)
-            .background(Color.White)
+            .background(BarqColors.Card)
             .border(2.dp, BarqColors.Line, CardShape)
             .padding(10.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -443,7 +445,7 @@ private fun ProfilesSection(model: AppModel) {
                     modifier = Modifier
                         .fillMaxWidth()
                         .clip(CardShape)
-                        .background(Color.White)
+                        .background(BarqColors.Card)
                         .border(if (active) 3.dp else 2.dp, if (active) BarqColors.Gold else BarqColors.Line, CardShape)
                         .padding(10.dp),
                     verticalAlignment = Alignment.CenterVertically,

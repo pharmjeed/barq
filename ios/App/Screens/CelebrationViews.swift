@@ -22,17 +22,17 @@ struct LevelSuccessView: View {
                     VStack(spacing: 10) {
                         Text(effect).font(.system(size: 64))
                         Text(level?.success ?? "أحسنت!")
-                            .font(Theme.title(24))
-                            .foregroundStyle(Theme.ink)
+                            .titleText(24)
+                            .foregroundStyle(Theme.night)
                             .multilineTextAlignment(.center)
                             .fixedSize(horizontal: false, vertical: true)
                         if let text = result?.predictionText {
                             Text(text)
-                                .font(Theme.body(18))
+                                .bodyText(18)
                                 .foregroundStyle(Theme.info)
                                 .padding(.horizontal, 14)
                                 .padding(.vertical, 6)
-                                .background(Capsule().fill(Color.white))
+                                .background(Capsule().fill(Theme.cream))
                         }
                     }
                     .frame(maxWidth: 460)
@@ -40,7 +40,7 @@ struct LevelSuccessView: View {
                 }
                 Spacer(minLength: 0)
                 HStack(spacing: 20) {
-                    BigButton(title: "التالي", symbol: "arrow.forward", tint: Theme.success) {
+                    BigButton(title: "التالي", symbol: "arrow.forward", tint: Theme.gold, ink: Theme.night) {
                         model.nextAfterSuccess(levelId)
                     }
                     BigButton(symbol: "square.grid.2x2.fill", tint: Theme.action) {
@@ -80,8 +80,8 @@ struct SparkView: View {
                     VStack(spacing: 6) {
                         Text(game?.icon ?? "🎲").font(.system(size: 56))
                         Text(game?.title ?? "")
-                            .font(Theme.body(18))
-                            .foregroundStyle(Color.white)
+                            .titleText(24)
+                            .foregroundStyle(Theme.surface)
                     }
                     // the spark leaves the game (left) and lands on Barq (right, ~150 pt away)
                     Text("✨")
@@ -94,9 +94,9 @@ struct SparkView: View {
                 }
                 .environment(\.layoutDirection, .leftToRight)
                 Text("عادت شرارة إلى برق!")
-                    .font(Theme.title(30))
+                    .titleText(30)
                     .foregroundStyle(Theme.spark)
-                BigButton(symbol: "arrow.forward", tint: Theme.success) { model.advanceCelebration() }
+                BigButton(symbol: "arrow.forward", tint: Theme.spark, ink: Theme.night) { model.advanceCelebration() }
             }
             SparkBurst(active: true, reduceMotion: model.reduceMotion)
         }
@@ -129,13 +129,13 @@ struct FragmentView: View {
                 VStack(spacing: 14) {
                     Text(journey?.icon ?? "✨").font(.system(size: 54))
                     Text("أضاءت قطعة جديدة! برق يلمع أكثر.")
-                        .font(Theme.title(26))
+                        .titleText(26)
                         .foregroundStyle(Theme.spark)
                         .multilineTextAlignment(.center)
                     Text("\(arabicDigits(model.fragmentCount)) / \(arabicDigits(14))")
-                        .font(Theme.title(24))
-                        .foregroundStyle(Color.white)
-                    BigButton(symbol: "arrow.forward", tint: Theme.success) { model.advanceCelebration() }
+                        .titleText(24)
+                        .foregroundStyle(Theme.surface)
+                    BigButton(symbol: "arrow.forward", tint: Theme.spark, ink: Theme.night) { model.advanceCelebration() }
                 }
                 .frame(maxWidth: 380)
             }
@@ -157,7 +157,7 @@ struct BoardView: View {
         ZStack {
             Theme.night.ignoresSafeArea()
             VStack(spacing: 8) {
-                ChildTopBar(back: { model.go(.map) }, listen: { speak() }) {
+                ChildTopBar(back: { model.go(.map) }, listen: { speak() }, onDark: true) {
                     EmptyView()
                 }
                 .environment(\.colorScheme, .dark)
@@ -165,7 +165,7 @@ struct BoardView: View {
                     BarqBoard(size: 250)
                     VStack(spacing: 12) {
                         Text("\(arabicDigits(model.fragmentCount)) / \(arabicDigits(14))")
-                            .font(Theme.title(34))
+                            .titleText(34)
                             .foregroundStyle(Theme.spark)
                         let ids = model.content.journeyOrder
                         LazyVGrid(columns: Array(repeating: GridItem(.fixed(44), spacing: 6), count: 7), spacing: 6) {
@@ -179,7 +179,7 @@ struct BoardView: View {
                             }
                         }
                         if model.finaleAvailable {
-                            BigButton(title: "الخاتمة", symbol: "sparkles", tint: Theme.accent) { model.go(.finale) }
+                            BigButton(title: "الخاتمة", symbol: "sparkles", tint: Theme.spark, ink: Theme.night) { model.go(.finale) }
                         }
                     }
                 }
@@ -207,8 +207,8 @@ struct FriendsView: View {
             VStack(spacing: 8) {
                 ChildTopBar(back: { model.go(.map) }, listen: nil) {
                     Text("الأصدقاء")
-                        .font(Theme.title(24))
-                        .foregroundStyle(Theme.ink)
+                        .titleText(24)
+                        .foregroundStyle(Theme.night)
                 }
                 HStack(alignment: .top, spacing: 14) {
                     LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 8), count: 5), spacing: 8) {
@@ -221,7 +221,7 @@ struct FriendsView: View {
                                 VStack(spacing: 2) {
                                     CharacterImage(id: c.id, height: 70)
                                     Text(c.name)
-                                        .font(Theme.body(15))
+                                        .bodyText(15)
                                         .foregroundStyle(Theme.ink)
                                 }
                                 .frame(maxWidth: .infinity)
@@ -234,10 +234,10 @@ struct FriendsView: View {
                     }
                     if let id = selected, let c = model.content.character(id) {
                         VStack(alignment: .leading, spacing: 8) {
-                            Text(c.name).font(Theme.title(24)).foregroundStyle(Color(hex: c.color))
-                            Text(c.role).font(Theme.body(17)).foregroundStyle(Theme.ink)
+                            Text(c.name).titleText(24).foregroundStyle(Color(hex: c.color))
+                            Text(c.role).bodyText(17).foregroundStyle(Theme.ink)
                             Text(c.about)
-                                .font(Theme.body(15))
+                                .bodyText(15)
                                 .foregroundStyle(Theme.ink.opacity(0.85))
                                 .fixedSize(horizontal: false, vertical: true)
                             IconButton(symbol: "speaker.wave.2.fill", tint: Theme.info, accessibility: "اسمع") {
@@ -246,7 +246,8 @@ struct FriendsView: View {
                         }
                         .padding(12)
                         .frame(width: 240)
-                        .background(RoundedRectangle(cornerRadius: Theme.radius).fill(Color.white))
+                        .background(RoundedRectangle(cornerRadius: Theme.radius).fill(Theme.cream))
+                        .overlay(RoundedRectangle(cornerRadius: Theme.radius).stroke(Theme.line, lineWidth: 2))
                     }
                 }
                 Spacer(minLength: 0)
@@ -274,16 +275,16 @@ struct GoodbyeView: View {
                         .rotationEffect(.degrees(wave ? 18 : -12), anchor: .bottom)
                 }
                 Text("انتهى وقت اللعب اليوم. حفظنا كل ما فعلت. إلى اللقاء!")
-                    .font(Theme.title(26))
-                    .foregroundStyle(Color.white)
+                    .titleText(26)
+                    .foregroundStyle(Theme.surface)
                     .multilineTextAlignment(.center)
                     .frame(maxWidth: 560)
                 Button {
                     model.go(.gate(.extendSession))
                 } label: {
                     Text("للكبار")
-                        .font(Theme.parent(15))
-                        .foregroundStyle(Color.white.opacity(0.7))
+                        .font(Theme.parent(16))
+                        .foregroundStyle(Theme.surface.opacity(0.75))
                         .frame(minWidth: 90, minHeight: 44)
                 }
             }

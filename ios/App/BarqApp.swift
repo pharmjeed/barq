@@ -91,12 +91,13 @@ struct RestoreNoticeView: View {
                         .font(.system(size: 34))
                         .foregroundStyle(Theme.info)
                     Text("للوالدين")
-                        .font(Theme.title(22))
-                        .foregroundStyle(Theme.ink)
+                        .titleText(22)
+                        .foregroundStyle(Theme.night)
                     Text(outcome == .restoredFromBackup
                          ? "تعذّرت قراءة ملف الحفظ، فاستعدنا آخر نسخة سليمة محفوظة على هذا الجهاز. قد تكون آخر خطوة لعب غير محفوظة."
                          : "تعذّرت قراءة ملف الحفظ ونسخته الاحتياطية، فبدأنا من جديد. احتفظنا بالملف التالف على الجهاز ولم نحذفه.")
                         .font(Theme.parent(17))
+                        .lineSpacing(-6)
                         .foregroundStyle(Theme.ink)
                         .multilineTextAlignment(.center)
                         .fixedSize(horizontal: false, vertical: true)

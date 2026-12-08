@@ -367,7 +367,7 @@ fun LevelScreen(model: AppModel, levelId: String, showSuccess: Boolean) {
                 Spacer(Modifier.width(6.dp))
                 SpeechBubble(text = step?.say ?: "", modifier = Modifier.weight(1f), fontSize = 17, maxLines = 2)
                 Spacer(Modifier.width(6.dp))
-                RoundButton(emoji = "🔊", label = "اسمع") {
+                RoundButton(emoji = "🔊", label = "اسمع", description = "أعد سماع السؤال") {
                     val s = ctl.step
                     if (s != null) {
                         model.say(s.say)
@@ -529,7 +529,7 @@ private fun SuccessPanel(
             }
             Spacer(Modifier.width(10.dp))
             Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                BigButton(text = "التالي", emoji = "▶️", color = BarqColors.Success, onClick = onNext)
+                BigButton(text = "التالي", emoji = "▶️", color = BarqColors.Gold, onClick = onNext)
                 SoftButton(text = "رجوع", onClick = onBack)
             }
         }
@@ -554,9 +554,9 @@ private fun PauseSheet(onContinue: () -> Unit, onRestart: () -> Unit, onExit: ()
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
             Text(text = "⏸", fontSize = 34.sp)
-            BigButton(text = "متابعة", emoji = "▶️", color = BarqColors.Success, onClick = onContinue)
+            BigButton(text = "متابعة", emoji = "▶️", color = BarqColors.Gold, onClick = onContinue)
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                SoftButton(text = "أعد المستوى", emoji = "🔄", onClick = onRestart)
+                SoftButton(text = "أعد المحاولة", emoji = "🔄", onClick = onRestart)
                 SoftButton(text = "خروج", emoji = "🚪", onClick = onExit)
             }
         }

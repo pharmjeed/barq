@@ -45,6 +45,8 @@ import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -146,7 +148,10 @@ fun SoftButton(text: String, modifier: Modifier = Modifier, emoji: String? = nul
     }
 }
 
-/** Round icon button (emoji) with an optional short label under it; ≥ 56dp target. */
+/**
+ * Round icon button (emoji) with an optional short label under it; ≥ 56dp target.
+ * [description] is the full phrase read by accessibility services when the visible label must stay short.
+ */
 @Composable
 fun RoundButton(
     emoji: String,
@@ -155,12 +160,14 @@ fun RoundButton(
     side: Dp = 52.dp,
     bg: Color = BarqColors.Card,
     highlighted: Boolean = false,
+    description: String? = null,
     onClick: () -> Unit,
 ) {
     Column(
         modifier = modifier
             .clip(RoundedCornerShape(18.dp))
             .clickable { onClick() }
+            .semantics { if (description != null) contentDescription = description }
             .padding(horizontal = 4.dp, vertical = 2.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
@@ -168,8 +175,8 @@ fun RoundButton(
             modifier = Modifier
                 .size(side)
                 .clip(CircleShape)
-                .background(if (highlighted) BarqColors.AccentLight else bg)
-                .border(2.dp, if (highlighted) BarqColors.Accent else BarqColors.Line, CircleShape),
+                .background(if (highlighted) BarqColors.Spark else bg)
+                .border(2.dp, if (highlighted) BarqColors.GoldDeep else BarqColors.Line, CircleShape),
             contentAlignment = Alignment.Center,
         ) {
             Text(text = emoji, fontSize = (side.value * 0.45f).sp)
@@ -219,7 +226,8 @@ fun TopBar(title: String, emoji: String? = null, onBack: (() -> Unit)?, trailing
             text = title,
             fontSize = 24.sp,
             fontWeight = FontWeight.Bold,
-            color = BarqColors.Ink,
+            fontFamily = BarqFonts.Title,
+            color = BarqColors.Night,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
             modifier = Modifier.weight(1f),
@@ -247,7 +255,7 @@ fun StepDots(count: Int, current: Int, color: Color, modifier: Modifier = Modifi
     }
 }
 
-/** A rounded white card. */
+/** A rounded cream card. */
 @Composable
 fun BarqCard(modifier: Modifier = Modifier, borderColor: Color = BarqColors.Line, content: @Composable () -> Unit) {
     Box(
@@ -268,7 +276,7 @@ fun SpeechBubble(text: String, modifier: Modifier = Modifier, fontSize: Int = 18
         modifier = modifier
             .clip(CardShape)
             .background(Color.White)
-            .border(2.dp, BarqColors.AccentLight, CardShape)
+            .border(2.dp, BarqColors.Line, CardShape)
             .padding(horizontal = 14.dp, vertical = 8.dp),
     ) {
         Text(

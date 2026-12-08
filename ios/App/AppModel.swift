@@ -17,7 +17,7 @@ enum ParentTab: String, CaseIterable, Identifiable {
         case .profiles: return "الملفات"
         case .activities: return "أنشطة منزلية"
         case .privacy: return "الخصوصية"
-        case .about: return "عن برق"
+        case .about: return "عن ألعاب برق"
         case .help: return "مساعدة"
         }
     }
@@ -251,7 +251,7 @@ final class AppModel: ObservableObject {
     var finaleAvailable: Bool { ProgressRules.finaleAvailable(catalog: catalog, progress: progress) }
 
     func journeyColor(_ id: String) -> Color {
-        Color(hex: content.journey(id)?.color ?? Theme.journeyFallbackColors[id] ?? "#C88912")
+        Color(hex: content.journey(id)?.color ?? Theme.journeyFallbackColors[id] ?? "#A25A00")
     }
 
     /// Where the child should land after start-up.

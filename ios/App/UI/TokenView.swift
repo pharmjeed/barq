@@ -97,23 +97,23 @@ struct TokenView: View {
                     .minimumScaleFactor(0.5)
                 if let label = token.label {
                     Text(label)
-                        .font(.system(size: max(11, side * 0.24), weight: .heavy, design: .rounded))
-                        .foregroundStyle(Theme.ink)
+                        .titleText(max(11, side * 0.24))
+                        .foregroundStyle(Theme.night)
                         .padding(.horizontal, 5)
                         .background(Capsule().fill(Color.white.opacity(0.92)))
                         .offset(y: side * 0.38)
                 }
             } else {
                 let shapeName = token.shape ?? "circle"
-                let fill = token.color ?? "#C88912"
+                let fill = token.color ?? "#A25A00"
                 TokenShape(name: shapeName)
                     .fill(Color(hex: fill))
                     .overlay(TokenShape(name: shapeName).stroke(Color.black.opacity(0.18), lineWidth: 1.5))
                     .frame(width: side, height: side)
                 if let label = token.label {
                     Text(label)
-                        .font(.system(size: max(12, side * 0.36), weight: .heavy, design: .rounded))
-                        .foregroundStyle(hexLuminance(fill) > 0.6 ? Theme.ink : Color.white)
+                        .titleText(max(12, side * 0.36))
+                        .foregroundStyle(hexLuminance(fill) > 0.6 ? Theme.night : Color.white)
                         .minimumScaleFactor(0.5)
                         .lineLimit(1)
                         .frame(width: side * 0.8)

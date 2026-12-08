@@ -75,6 +75,7 @@ import com.pharmjeed.barq.progress.Progress
 import com.pharmjeed.barq.ui.BackButton
 import com.pharmjeed.barq.ui.BarqBoard
 import com.pharmjeed.barq.ui.BarqColors
+import com.pharmjeed.barq.ui.BarqFonts
 import com.pharmjeed.barq.ui.BarqGlow
 import com.pharmjeed.barq.ui.BigButton
 import com.pharmjeed.barq.ui.CardShape
@@ -84,6 +85,7 @@ import com.pharmjeed.barq.ui.SoftButton
 import com.pharmjeed.barq.ui.SpeechBubble
 import com.pharmjeed.barq.ui.TopBar
 import com.pharmjeed.barq.ui.minDp
+import com.pharmjeed.barq.ui.onColor
 import com.pharmjeed.barq.ui.parseHexColor
 import com.pharmjeed.barq.ui.ringSweep
 import com.pharmjeed.barq.ui.steps.hintPulse
@@ -115,7 +117,13 @@ fun MapScreen(model: AppModel) {
             }
             Spacer(Modifier.width(10.dp))
             Column(modifier = Modifier.weight(1f)) {
-                Text(text = "عالم برق", fontSize = 22.sp, fontWeight = FontWeight.Bold, color = BarqColors.Ink)
+                Text(
+                    text = "ألعاب برق",
+                    fontSize = 22.sp,
+                    fontWeight = FontWeight.Bold,
+                    fontFamily = BarqFonts.Title,
+                    color = BarqColors.Night,
+                )
                 if (profile != null) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         CharacterImage(profile.character, Modifier.size(22.dp))
@@ -194,7 +202,11 @@ fun MapScreen(model: AppModel) {
             modifier = Modifier.fillMaxWidth().padding(bottom = 8.dp, top = 2.dp),
             horizontalArrangement = Arrangement.Center,
         ) {
-            BigButton(text = "تابع", emoji = "▶️", color = BarqColors.Success) { model.openContinue() }
+            BigButton(
+                text = if (model.progress.completedLevels.isNotEmpty()) "أكمل رحلتك" else "ابدأ رحلتك",
+                emoji = "▶️",
+                color = BarqColors.Gold,
+            ) { model.openContinue() }
         }
     }
 }
@@ -258,7 +270,8 @@ private fun JourneyNode(model: AppModel, jid: String, side: Dp, width: Dp, reduc
         Text(
             text = journey?.title ?: "",
             fontSize = 13.sp,
-            color = BarqColors.Ink,
+            fontFamily = BarqFonts.Title,
+            color = BarqColors.Night,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
             textAlign = TextAlign.Center,
@@ -375,7 +388,7 @@ private fun GameTile(model: AppModel, g: Game, available: Boolean, accent: Color
     Column(
         modifier = modifier
             .clip(CardShape)
-            .background(if (available) Color.White else BarqColors.Locked.copy(alpha = 0.5f))
+            .background(if (available) BarqColors.Card else BarqColors.Locked.copy(alpha = 0.5f))
             .border(
                 if (st == GameState.COMPLETED) 3.dp else 2.dp,
                 if (st == GameState.COMPLETED) BarqColors.Gold else BarqColors.Line,
@@ -393,7 +406,15 @@ private fun GameTile(model: AppModel, g: Game, available: Boolean, accent: Color
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Text(text = g.icon.ifBlank { "🎲" }, fontSize = 34.sp, modifier = Modifier.alpha(if (available) 1f else 0.5f))
-        Text(text = g.title, fontSize = 14.sp, color = BarqColors.Ink, maxLines = 2, textAlign = TextAlign.Center, overflow = TextOverflow.Ellipsis)
+        Text(
+            text = g.title,
+            fontSize = 14.sp,
+            fontFamily = BarqFonts.Title,
+            color = BarqColors.Night,
+            maxLines = 2,
+            textAlign = TextAlign.Center,
+            overflow = TextOverflow.Ellipsis,
+        )
         Spacer(Modifier.height(4.dp))
         Text(text = if (st == GameState.COMPLETED) "⚡" else if (available) "◌" else "🔒", fontSize = 22.sp, color = BarqColors.Gold)
         Row {
@@ -463,7 +484,7 @@ fun GameScreen(model: AppModel, gameId: String) {
                                     .border(4.dp, Color.White, CircleShape),
                                 contentAlignment = Alignment.Center,
                             ) {
-                                Text(text = lv.number.ar(), fontSize = 34.sp, fontWeight = FontWeight.Bold, color = Color.White)
+                                Text(text = lv.number.ar(), fontSize = 34.sp, fontWeight = FontWeight.Bold, color = onColor(bg))
                             }
                             val badge = when (st) {
                                 LevelState.LOCKED -> "🔒"
@@ -496,10 +517,17 @@ fun BoardScreen(model: AppModel) {
     val data = boardData(model)
     val count = data.lit.count { it }
     Column(modifier = Modifier.fillMaxSize().background(Brush.verticalGradient(listOf(BarqColors.Night, Color(0xFF34507A))))) {
-        Row(modifier = Modifier.fillMaxWidth().height(64.dp).padding(horizontal = 12.dp), verticalAlignment = Alignment.CenterVertically) {
+        Row(modifier = Modifier.fillMaxWidth().heightIn(min = 64.dp).padding(horizontal = 12.dp), verticalAlignment = Alignment.CenterVertically) {
             BackButton { model.pop() }
             Spacer(Modifier.width(12.dp))
-            Text(text = "لوحة برق", fontSize = 24.sp, fontWeight = FontWeight.Bold, color = Color.White, modifier = Modifier.weight(1f))
+            Text(
+                text = "لوحة برق",
+                fontSize = 24.sp,
+                fontWeight = FontWeight.Bold,
+                fontFamily = BarqFonts.Title,
+                color = Color.White,
+                modifier = Modifier.weight(1f),
+            )
             Text(text = "${count.ar()} / ${data.lit.size.ar()}", fontSize = 22.sp, color = BarqColors.Spark, fontWeight = FontWeight.Bold)
         }
         BoxWithConstraints(modifier = Modifier.fillMaxWidth().weight(1f), contentAlignment = Alignment.Center) {
@@ -589,8 +617,14 @@ fun GoodbyeScreen(model: AppModel) {
                 BarqGlow(fragments = model.progress.fragments.size, side = 170.dp, reduceMotion = reduce)
             }
             Text(text = "👋", fontSize = 40.sp)
-            Text(text = "انتهى وقت اللعب لليوم", fontSize = 28.sp, fontWeight = FontWeight.Bold, color = Color.White)
-            Text(text = "حفظنا كل ما فعلته. نلتقي غدًا!", fontSize = 20.sp, color = BarqColors.AccentLight)
+            Text(
+                text = "انتهى وقت اللعب لليوم",
+                fontSize = 28.sp,
+                fontWeight = FontWeight.Bold,
+                fontFamily = BarqFonts.Title,
+                color = Color.White,
+            )
+            Text(text = "حفظنا كل ما فعلته. نلتقي غدًا!", fontSize = 20.sp, color = BarqColors.Cream)
         }
         SoftButton(
             text = "للكبار",

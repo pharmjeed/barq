@@ -111,12 +111,12 @@ struct SequenceView: View {
             VStack(spacing: 2) {
                 Image(systemName: "play.fill").font(.system(size: 24, weight: .bold))
                 Text(run.label)
-                    .font(Theme.body(15))
+                    .bodyText(15)
                     .environment(\.layoutDirection, .rightToLeft)
             }
-            .foregroundStyle(Color.white)
+            .foregroundStyle(running ? Color.white : Theme.night)
             .frame(width: 76, height: 76)
-            .background(Circle().fill(running ? Theme.neutral : Theme.success))
+            .background(Circle().fill(running ? Theme.neutral : Theme.spark))
         }
         .buttonStyle(SoftPressStyle())
         .disabled(running || play.stepSolved)
@@ -134,7 +134,7 @@ struct SequenceView: View {
             ForEach(Array(items.reversed())) { t in
                 let payload = "tok:\(t.id)"
                 TokenView(token: t, size: size)
-                    .overlay(Circle().stroke(selected == payload ? Theme.gold : Color.clear, lineWidth: 4))
+                    .overlay(Circle().stroke(selected == payload ? Theme.goldDeep : Color.clear, lineWidth: 4))
                     .scaleEffect(selected == payload ? 1.1 : 1)
                     .pulse(isHintedToken(t.id), cornerRadius: size / 2)
                     .dragSource(payload, ghost: t, enabled: !play.stepSolved && !running, drag: drag,
@@ -143,7 +143,7 @@ struct SequenceView: View {
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background(RoundedRectangle(cornerRadius: Theme.radius).fill(hover ? Theme.accentLight : Color.white.opacity(0.7)))
-        .overlay(RoundedRectangle(cornerRadius: Theme.radius).stroke(Theme.accentLight, lineWidth: 2))
+        .overlay(RoundedRectangle(cornerRadius: Theme.radius).stroke(Theme.line, lineWidth: 2))
         .contentShape(Rectangle())
         .onTapGesture { tapTray() }
         .dropZone("tray", drag)

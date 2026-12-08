@@ -328,8 +328,8 @@ fun PathView(ui: StepUi) {
                                                 .clip(shape)
                                                 .background(
                                                     when {
-                                                        isActive -> BarqColors.AccentLight
-                                                        dd.hover == "prog:$i" -> BarqColors.AccentLight
+                                                        isActive -> BarqColors.Spark
+                                                        dd.hover == "prog:$i" -> BarqColors.Spark
                                                         cmd != null -> Color(0xFFE3EEF3)
                                                         else -> Color(0xFFF6F3EC)
                                                     },
@@ -386,7 +386,7 @@ fun PathView(ui: StepUi) {
                         BigButton(
                             text = "شغّل",
                             emoji = "▶️",
-                            color = BarqColors.Success,
+                            color = BarqColors.Gold,
                             enabled = !running && !ui.solved && program.isNotEmpty(),
                             modifier = Modifier.hintPulse(ui.hint is HintMove.Run, ui.reduceMotion, RoundedCornerShape(20.dp)),
                         ) {

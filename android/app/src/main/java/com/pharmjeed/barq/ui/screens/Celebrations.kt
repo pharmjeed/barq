@@ -33,6 +33,7 @@ import com.pharmjeed.barq.audio.UiTone
 import com.pharmjeed.barq.progress.Progress
 import com.pharmjeed.barq.ui.BarqBoard
 import com.pharmjeed.barq.ui.BarqColors
+import com.pharmjeed.barq.ui.BarqFonts
 import com.pharmjeed.barq.ui.parseHexColor
 import kotlinx.coroutines.delay
 
@@ -96,7 +97,13 @@ fun SparkOverlay(model: AppModel, gameId: String, onDone: () -> Unit) {
         Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
             Text(text = "⚡", fontSize = 96.sp, modifier = Modifier.scale(s))
             Spacer(Modifier.height(8.dp))
-            Text(text = "شرارة جديدة!", fontSize = 32.sp, fontWeight = FontWeight.Bold, color = BarqColors.Spark)
+            Text(
+                text = "شرارة جديدة!",
+                fontSize = 32.sp,
+                fontWeight = FontWeight.Bold,
+                fontFamily = BarqFonts.Title,
+                color = BarqColors.Spark,
+            )
             if (game != null) {
                 Text(text = "${game.icon} ${game.title}", fontSize = 22.sp, color = Color.White)
             }
@@ -125,7 +132,13 @@ fun FragmentOverlay(model: AppModel, journeyId: String, onDone: () -> Unit) {
                 modifier = Modifier.scale(s),
             )
             Spacer(Modifier.height(8.dp))
-            Text(text = "أضاءت قطعة من برق!", fontSize = 28.sp, fontWeight = FontWeight.Bold, color = BarqColors.Spark)
+            Text(
+                text = "أضاءت قطعة من برق!",
+                fontSize = 28.sp,
+                fontWeight = FontWeight.Bold,
+                fontFamily = BarqFonts.Title,
+                color = BarqColors.Spark,
+            )
             if (journey != null) Text(text = "${journey.icon} ${journey.title}", fontSize = 20.sp, color = Color.White)
         }
     }

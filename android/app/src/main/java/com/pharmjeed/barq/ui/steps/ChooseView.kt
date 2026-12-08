@@ -99,11 +99,11 @@ fun ChooseView(ui: StepUi) {
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.SpaceEvenly,
             ) {
-                // prompt: tokens, its sentence, «اسمع مرة أخرى»; it is also the drop area for an answer
+                // prompt: tokens, its sentence, «أعد سماع السؤال»; it is also the drop area for an answer
                 Row(
                     modifier = Modifier
                         .clip(RoundedCornerShape(20.dp))
-                        .background(if (dd.hover == "answer") BarqColors.AccentLight else Color.White.copy(alpha = 0.5f))
+                        .background(if (dd.hover == "answer") BarqColors.Spark else Color.White.copy(alpha = 0.5f))
                         .dropTarget(dd, "answer")
                         .padding(horizontal = 10.dp, vertical = 4.dp),
                     verticalAlignment = Alignment.CenterVertically,
@@ -122,7 +122,7 @@ fun ChooseView(ui: StepUi) {
                         }
                         if (prompt.sound != null || !ps.isNullOrBlank()) {
                             Spacer(Modifier.width(8.dp))
-                            RoundButton(emoji = "👂", label = "اسمع مرة أخرى", side = 48.dp) {
+                            RoundButton(emoji = "👂", label = "أعد سماع السؤال", side = 48.dp) {
                                 if (prompt.sound != null) ui.sound(prompt.sound) else ui.say(ps)
                             }
                         }
@@ -189,7 +189,7 @@ fun ChooseView(ui: StepUi) {
                     BigButton(
                         text = "تحقّق",
                         emoji = "✅",
-                        color = BarqColors.Success,
+                        color = BarqColors.Gold,
                         enabled = !ui.solved && st.selected.isNotEmpty(),
                         modifier = Modifier.fillMaxWidth(0.3f),
                     ) {

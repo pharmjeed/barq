@@ -136,7 +136,7 @@ struct PathView: View {
                         .disabled(running || play.stepSolved)
                         .environment(\.layoutDirection, .rightToLeft)
                 }
-                BigButton(title: "شغّل", symbol: "play.fill", tint: Theme.success, height: Theme.minTarget) { runAll() }
+                BigButton(title: "شغّل", symbol: "play.fill", tint: Theme.spark, ink: Theme.night, height: Theme.minTarget) { runAll() }
                     .disabled(running || play.stepSolved)
                     .environment(\.layoutDirection, .rightToLeft)
             }
@@ -162,7 +162,7 @@ struct PathView: View {
         }
         .padding(8)
         .background(RoundedRectangle(cornerRadius: 16).fill(hover ? Theme.accentLight : Color.white.opacity(0.75)))
-        .overlay(RoundedRectangle(cornerRadius: 16).stroke(Theme.accentLight, lineWidth: 2))
+        .overlay(RoundedRectangle(cornerRadius: 16).stroke(Theme.line, lineWidth: 2))
         .pulse(hintIndex == program.count && play.hintMove != nil, cornerRadius: 16)
         .dropZone("program", drag)
     }
@@ -192,7 +192,7 @@ struct PathView: View {
             RoundedRectangle(cornerRadius: 10, style: .continuous)
                 .fill(filled ? (bumped && i == cursor - 1 ? Theme.mismatch.opacity(0.35) : Color.white) : Color.gray.opacity(0.12))
                 .overlay(RoundedRectangle(cornerRadius: 10, style: .continuous)
-                    .stroke(selectedIndex == i ? Theme.gold : (isCursor ? Theme.info : Theme.ink.opacity(0.25)),
+                    .stroke(selectedIndex == i ? Theme.goldDeep : (isCursor ? Theme.info : Theme.ink.opacity(0.25)),
                             style: StrokeStyle(lineWidth: selectedIndex == i || isCursor ? 3 : 1.5, dash: filled ? [] : [5, 4])))
             if let cmd = cmd {
                 Image(systemName: PathView.symbol(cmd))
