@@ -1,11 +1,39 @@
 name: TestFlight upload
 # Archives a Release build and uploads it to App Store Connect (TestFlight), with no Mac at the owner's side.
-# Needs: repo variables APPLE_TEAM_ID, ASC_KEY_ID, ASC_ISSUER_ID; repo secret ASC_KEY_P8 (the .p8 file contents);
-# and an app record for com.pharmjeed.barq in App Store Connect.
+# Needs: repo variables APPLE_TEAM_ID, ASC_KEY_ID, ASC_ISSUER_ID; secret ASC_KEY_P8 (the .p8 file contents);
+# and an app record for com.pharmjeed.barq in App Store Connect (Apple's API cannot create one).
+# It can also be called from another repository of the same owner that already holds the key (workflow_call),
+# so the key never has to be copied by hand.
 on:
   workflow_dispatch:
+  workflow_call:
+    secrets:
+      ASC_KEY_P8:
+        required: true
 jobs:
+  prepare:
+    # Registers the bundle id (if missing) and checks that the App Store Connect app record exists.
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      app: ${{ steps.asc.outputs.app }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: pharmjeed/barq
+      - name: App Store Connect bundle id and app record
+        id: asc
+        env:
+          P8: ${{ secrets.ASC_KEY_P8 }}
+          KEY_ID: ${{ vars.ASC_KEY_ID }}
+          ISSUER: ${{ vars.ASC_ISSUER_ID }}
+        run: |
+          [ -n "$P8" ] || { echo "missing secret ASC_KEY_P8"; exit 1; }
+          pip install --quiet pyjwt cryptography
+          python3 tools/asc_prepare.py com.pharmjeed.barq "Barq" >> "$GITHUB_OUTPUT"
   upload:
+    needs: prepare
+    if: needs.prepare.outputs.app == 'true'
     runs-on: macos-15
     timeout-minutes: 60
     defaults:
@@ -17,6 +45,8 @@ jobs:
       ISSUER: ${{ vars.ASC_ISSUER_ID }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          repository: pharmjeed/barq
       - name: Check configuration
         run: |
           for v in TEAM KEY_ID ISSUER; do [ -n "${!v}" ] || { echo "missing $v"; exit 1; }; done
@@ -39,9 +69,11 @@ jobs:
       # Archive UNSIGNED; the export step signs for the App Store with a cloud-managed distribution certificate.
       - name: Archive (Release, unsigned)
         run: |
+          # Build number = UTC time (yyMMddHHmm): always increasing, whichever repository runs the upload.
+          BUILD=$(date -u +%y%m%d%H%M); echo "BUILD=$BUILD" >> "$GITHUB_ENV"
           xcodebuild -project Barq.xcodeproj -scheme Barq -configuration Release \
             -destination 'generic/platform=iOS' -archivePath build/Barq.xcarchive \
-            DEVELOPMENT_TEAM="$TEAM" CODE_SIGN_STYLE=Automatic CURRENT_PROJECT_VERSION="${{ github.run_number }}" \
+            DEVELOPMENT_TEAM="$TEAM" CODE_SIGN_STYLE=Automatic CURRENT_PROJECT_VERSION="$BUILD" \
             CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
             archive > archive.log 2>&1 || { grep -E "error:" archive.log | sort -u | head -60; tail -60 archive.log; exit 1; }
           tail -5 archive.log
@@ -57,7 +89,7 @@ jobs:
             -authenticationKeyID "$KEY_ID" -authenticationKeyIssuerID "$ISSUER" > export.log 2>&1 \
             || { grep -E "error|Error" export.log | sort -u | head -60; tail -60 export.log; exit 1; }
           tail -20 export.log
-          echo "uploaded build ${{ github.run_number }}"
+          echo "uploaded build $BUILD"
       - name: Clean key
         if: always()
         run: rm -rf "$RUNNER_TEMP/keys"
