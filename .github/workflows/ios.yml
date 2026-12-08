@@ -1,0 +1,58 @@
+name: iOS build, tests and screens
+on:
+  push:
+    branches: [main]
+    paths: ["ios/**", "content/**", "tools/engine.py", ".github/workflows/ios.yml"]
+  workflow_dispatch:
+concurrency:
+  group: ios-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 75
+    defaults:
+      run:
+        working-directory: ios
+    steps:
+      - uses: actions/checkout@v4
+      - name: Content check (reference engine)
+        working-directory: .
+        run: python3 tools/engine.py
+      - name: Tools
+        run: |
+          brew install xcodegen
+          bash ci/select-xcode.sh
+      - name: Generate project
+        run: xcodegen generate
+      - name: Build for simulator
+        run: |
+          xcodebuild -project Barq.xcodeproj -scheme Barq -sdk iphonesimulator -configuration Debug \
+            -derivedDataPath build -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO build \
+            > build.log 2>&1 || { grep -E "error:" build.log | sort -u | head -120; tail -40 build.log; exit 1; }
+          grep -E "warning:" build.log | grep -v "/build/" | sort -u | head -40 || true
+      - name: Unit tests
+        run: |
+          UDID=$(xcrun simctl list devices available -j | python3 -c '
+          import json, sys
+          d = json.load(sys.stdin)["devices"]
+          c = [x for k, v in d.items() if "iOS" in k for x in v if x["name"].startswith("iPhone") and "Plus" not in x["name"]]
+          print(c[-1]["udid"])')
+          xcodebuild -project Barq.xcodeproj -scheme Barq -derivedDataPath build-tests \
+            -destination "platform=iOS Simulator,id=$UDID" CODE_SIGNING_ALLOWED=NO test > test.log 2>&1 \
+            || { grep -E "error:|failed|Fail|XCTAssert" test.log | sort -u | head -150; tail -60 test.log; exit 1; }
+          grep -E "Executed|passed|failed" test.log | tail -10
+      - name: Screens (iPhone)
+        run: bash ci/screens.sh
+      - name: Screens (iPad)
+        run: DEVICE=ipad OUT=shots-ipad bash ci/screens.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ios-screens
+          path: |
+            ios/shots/
+            ios/shots-ipad/
+            ios/build.log
+            ios/test.log
+          if-no-files-found: ignore

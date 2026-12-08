@@ -468,10 +468,12 @@ def check_step(step, where, errs):
         errs.append(f"{where}: solution does not solve the step")
 
 
-def validate(content_dir=CONTENT):
+def validate(content_dir=CONTENT, only=None):
     errs = []
     with open(os.path.join(content_dir, "index.json"), encoding="utf-8") as f:
         index = json.load(f)
+    if only:
+        index["journeys"] = [j for j in index["journeys"] if j in only]
     chars = {c["id"] for c in index["characters"]}
     for c in index["characters"]:
         if not os.path.exists(os.path.join(content_dir, c["image"])):
@@ -525,7 +527,11 @@ def validate(content_dir=CONTENT):
 
 
 if __name__ == "__main__":
-    errors, games, levels = validate()
+    # optional arguments: journey ids to check only those files, e.g.  python -I tools/engine.py J01 J02
+    errors, games, levels = validate(only=set(sys.argv[1:]) or None)
+    examples = json.load(open(os.path.join(ROOT, "tools", "step_examples.json"), encoding="utf-8"))
+    for i, ex in enumerate(examples):
+        check_step(ex, f"tools/step_examples.json[{i}]", errors)
     for e in errors:
         print("ERROR", e)
     print(f"games {games}, levels {levels}, errors {len(errors)}")
