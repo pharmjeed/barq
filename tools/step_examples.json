@@ -1,0 +1,93 @@
+[
+  {
+    "_note": "J02G01L04 — balance, move only",
+    "type": "balance", "say": "انقل الحصى من الكفة الثقيلة إلى الخفيفة حتى تتساوى الكفتان وتعبر النملة.",
+    "scene": {"emoji": "🐜", "caption": "نملة تنتظر عند الممر"},
+    "left": 6, "right": 2, "item": {"id": "stone", "emoji": "🪨"}, "allow": ["move"], "goal": {"equal": true}, "creature": "🐜",
+    "hints": ["انظر: أي كفة نزلت إلى الأسفل؟", "خذ حصاة من الكفة النازلة وضعها في الكفة الأخرى."],
+    "solution": [{"op": "move", "from": "left", "to": "right"}, {"op": "move", "from": "left", "to": "right"}]
+  },
+  {
+    "_note": "J02G01L05 step 1 — prediction (not graded), compared with the moves of the next step",
+    "type": "choose", "graded": false, "compareWith": "moves",
+    "say": "في الكفة سبع حصيات وفي الأخرى واحدة. كم نقلة نحتاج حتى تتساويا؟ اختر توقعك.",
+    "prompt": {"tokens": [{"id": "l", "emoji": "🪨", "label": "٧"}, {"id": "r", "emoji": "🪨", "label": "١"}]},
+    "options": [
+      {"id": "1", "value": 1, "token": {"label": "١", "shape": "circle", "color": "#FFE5A2"}, "say": "نقلة واحدة"},
+      {"id": "2", "value": 2, "token": {"label": "٢", "shape": "circle", "color": "#FFE5A2"}, "say": "نقلتان"},
+      {"id": "3", "value": 3, "token": {"label": "٣", "shape": "circle", "color": "#FFE5A2"}, "say": "ثلاث نقلات"},
+      {"id": "4", "value": 4, "token": {"label": "٤", "shape": "circle", "color": "#FFE5A2"}, "say": "أربع نقلات"}
+    ],
+    "answer": ["3"],
+    "hints": ["لا يوجد توقع خاطئ هنا. اختر ما تظنه.", "فكر: كم حصاة يجب أن تبقى في كل كفة؟"],
+    "solution": [{"pick": "2"}]
+  },
+  {
+    "_note": "J01G01L01 — place on a grid (flag with a hole)",
+    "type": "place", "layout": "grid", "say": "في الراية فتحة. اسحب الرقعة الزرقاء إلى الفتحة التي بحجمها.",
+    "board": {"rows": 2, "cols": 4, "axis": "none", "cells": [
+      {"r": 0, "c": 0, "color": "#4C9FD8"}, {"r": 0, "c": 1, "color": "#4C9FD8"}, {"r": 0, "c": 3, "color": "#4C9FD8"},
+      {"r": 1, "c": 0, "color": "#4C9FD8"}, {"r": 1, "c": 1, "color": "#4C9FD8"}, {"r": 1, "c": 2, "color": "#4C9FD8"}, {"r": 1, "c": 3, "color": "#4C9FD8"}]},
+    "slots": [{"id": "hole", "r": 0, "c": 2, "accepts": {"tags": ["blue"]}}],
+    "tray": [{"id": "blue", "shape": "square", "color": "#4C9FD8", "tags": ["blue"]}, {"id": "yellow", "shape": "square", "color": "#F2C94C", "tags": ["yellow"], "distractor": true}],
+    "goal": {"type": "allSlots"},
+    "hints": ["انظر إلى لون الراية حول الفتحة.", "الرقعة التي تشبه لون الراية تملأ الفتحة."],
+    "solution": [{"token": "blue", "slot": "hole"}]
+  },
+  {
+    "_note": "J02G03 style — place, bins layout with a sum goal",
+    "type": "place", "layout": "bins", "say": "ثمن الزر خمس نقاط. ضع القطع في الصينية حتى تصير خمس نقاط.",
+    "slots": [{"id": "pay", "label": "الصينية", "capacity": 6, "accepts": {"any": true}}],
+    "tray": [{"id": "c2", "shape": "circle", "color": "#F2B33D", "label": "٢", "value": 2}, {"id": "c3", "shape": "circle", "color": "#F2B33D", "label": "٣", "value": 3}, {"id": "c1", "shape": "circle", "color": "#F2B33D", "label": "١", "value": 1}],
+    "goal": {"type": "sum", "slot": "pay", "equals": 5},
+    "hints": ["عُدّ النقاط على كل قطعة.", "جرّب قطعة الاثنين مع قطعة الثلاثة."],
+    "solution": [{"token": "c2", "slot": "pay"}, {"token": "c3", "slot": "pay"}]
+  },
+  {
+    "_note": "J01G04L02 — sequence with run",
+    "type": "sequence", "mode": "tray", "length": 3, "say": "رتّب الدرجات من الفاتح إلى الداكن لتمشي اليرقة.",
+    "tray": [{"id": "d3", "shape": "rect", "color": "#1F4E8C", "value": 3}, {"id": "d1", "shape": "rect", "color": "#BFE0F7", "value": 1}, {"id": "d2", "shape": "rect", "color": "#4C9FD8", "value": 2}],
+    "goal": {"ascending": "value"}, "run": {"label": "شغّل", "actor": "🐛"},
+    "hints": ["ابدأ بالدرجة الأفتح عند اليرقة.", "بعد الأفتح تأتي المتوسطة، ثم الداكنة."],
+    "solution": [{"token": "d1", "index": 0}, {"token": "d2", "index": 1}, {"token": "d3", "index": 2}]
+  },
+  {
+    "_note": "J11G01L01 — path",
+    "type": "path", "say": "أوصل عربة البريد إلى الصندوق باستعمال الأسهم ثم اضغط شغّل.",
+    "rows": 3, "cols": 4, "start": {"r": 2, "c": 0}, "target": {"r": 2, "c": 3}, "walls": [],
+    "actor": "🚚", "targetToken": {"emoji": "📮"}, "palette": ["up", "down", "left", "right"], "maxCommands": 5, "stepButton": true,
+    "hints": ["الصندوق في نفس الصف. إلى أي جهة نتحرك؟", "نحتاج ثلاثة أسهم نحو الصندوق."],
+    "solution": [{"append": "right"}, {"append": "right"}, {"append": "right"}]
+  },
+  {
+    "_note": "J06G01L01 — choose, listening",
+    "type": "choose", "say": "اسمع الصوت خلف الستار. ما الذي أصدره؟",
+    "prompt": {"sound": {"beeps": [{"f": 880, "ms": 120, "v": 0.7}, {"rest": 120}, {"f": 880, "ms": 120, "v": 0.7}]}},
+    "options": [
+      {"id": "bell", "token": {"emoji": "🔔"}, "say": "جرس", "sound": {"beeps": [{"f": 880, "ms": 120, "v": 0.7}, {"rest": 120}, {"f": 880, "ms": 120, "v": 0.7}]}, "reveal": "هذا رنين الجرس العالي."},
+      {"id": "drum", "token": {"emoji": "🥁"}, "say": "طبل", "sound": {"beeps": [{"f": 110, "ms": 250, "v": 0.9}]}, "reveal": "الطبل صوته منخفض وغليظ."}
+    ],
+    "answer": ["bell"],
+    "hints": ["اسمع الصوت مرة أخرى: هل هو عالٍ رفيع أم منخفض غليظ؟", "المس كل صورة لتسمع صوتها وقارن."],
+    "solution": [{"pick": "bell"}]
+  },
+  {
+    "_note": "J01G02L01 — tap (lantern colours with a legend)",
+    "type": "tap", "layout": "row", "say": "المفتاح يقول: النجمة صفراء. المس الفانوس حتى يضيء بالأصفر.",
+    "legend": [{"left": {"emoji": "⭐"}, "right": {"shape": "circle", "color": "#F2C94C"}}],
+    "items": [{"id": "lantern", "states": [{"emoji": "🏮", "color": "#D9D9D9"}, {"emoji": "🏮", "color": "#6FA84B"}, {"emoji": "🏮", "color": "#F2C94C"}], "start": 0}],
+    "goal": {"states": {"lantern": 2}},
+    "hints": ["انظر إلى المفتاح: ما لون النجمة؟", "المس الفانوس أكثر من مرة حتى يصير أصفر."],
+    "solution": [{"tap": "lantern"}, {"tap": "lantern"}]
+  },
+  {
+    "_note": "J08G01L02 — experiment with a zone",
+    "type": "experiment", "say": "أوصل الكرة إلى المنطقة القريبة. اختر ارتفاع المنحدر ثم اضغط جرّب.",
+    "settings": [{"id": "low", "label": "منخفض", "token": {"shape": "triangle", "color": "#6FA84B", "size": 0.7}, "outcome": 3},
+                 {"id": "high", "label": "عالٍ", "token": {"shape": "triangle", "color": "#6FA84B", "size": 1.3}, "outcome": 8}],
+    "scale": {"kind": "line", "min": 0, "max": 10, "zone": {"from": 2, "to": 4, "label": "المنطقة القريبة"}},
+    "actor": {"emoji": "⚽"}, "goal": {"zone": true},
+    "hints": ["جرّب ارتفاعًا ولاحظ أين توقفت الكرة.", "المنحدر المنخفض يجعل الكرة تتوقف أقرب."],
+    "solution": [{"run": "high"}, {"run": "low"}]
+  }
+]
