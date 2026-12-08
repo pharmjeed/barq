@@ -26,6 +26,12 @@ if A 30 root >/dev/null 2>&1; then sleep 3; A 60 wait-for-device || true; fi
 log "installing $APK"
 A 300 install -r "$APK" || { sleep 5; A 300 install -r "$APK"; } || { log "install failed"; exit 1; }
 S 10 settings put secure immersive_mode_confirmations confirmed   # no «Viewing full screen» bubble
+# The emulator launcher sometimes hangs on a cold boot and its «isn't responding» dialog covers every shot:
+# hide ANR dialogs, disable the stock launchers (the app is opened by deep link, no home screen needed), close dialogs.
+S 10 settings put global hide_error_dialogs 1
+S 10 settings put secure anr_show_background 0
+for L in com.google.android.apps.nexuslauncher com.android.launcher3; do S 20 pm disable-user --user 0 "$L" >/dev/null 2>&1 || true; done
+S 10 am broadcast -a android.intent.action.CLOSE_SYSTEM_DIALOGS >/dev/null 2>&1 || true
 S 10 svc power stayon true
 S 10 settings put system screen_off_timeout 2147483647
 S 10 input keyevent KEYCODE_WAKEUP
@@ -61,6 +67,7 @@ while IFS='|' read -r name uri settle <&3 || [ -n "${name:-}" ]; do
   log "  ready=$ready after $((SECONDS - t0))s"
   sleep "${settle:-1}"
   f="$OUT/$DEV-$name.png"
+  S 10 am broadcast -a android.intent.action.CLOSE_SYSTEM_DIALOGS >/dev/null 2>&1 || true
   if A 40 exec-out screencap -p >"$f.part" && [ -s "$f.part" ]; then
     mv "$f.part" "$f"; ok=$((ok+1)); shot=yes
   else
