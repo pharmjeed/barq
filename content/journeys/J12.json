@@ -1,0 +1,1220 @@
+{
+  "journey": {
+    "id": "J12",
+    "number": 12,
+    "title": "قرية الأصدقاء",
+    "guides": ["nabd", "reesha"],
+    "color": "#E2728B",
+    "icon": "🏡",
+    "story": "يستعد أهل قرية الأصدقاء للاحتفال، لكن حاجاتهم ومشاعرهم مختلفة. استمع إليهم واسألهم وساعدهم، وحلّ الخلافات باحترام. وكلما شعر صديق بأنه مسموع عادت إلى برق شرارة دافئة من نوره.",
+    "skillSummary": "التعاطف والمنظور والتعاون والحدود",
+    "origin": "proposed"
+  },
+  "games": [
+    {
+      "id": "J12G01",
+      "journeyId": "J12",
+      "number": 1,
+      "title": "رسالة المشاعر",
+      "skill": "ربط المشاعر بالسياق دون الجزم من الوجه",
+      "icon": "💌",
+      "summary": "يستمع الطفل إلى ما تقوله الشخصية عن شعورها، فيختار بطاقة الشعور أو بطاقة «أحتاج أن أسأل»، ثم يسمع الرد.",
+      "origin": "proposed",
+      "ideaStatus": "proposed",
+      "levels": [
+        {
+          "id": "J12G01L01",
+          "number": 1,
+          "title": "فرحة بعودة صديق",
+          "source": "تقول شخصية إنها سعيدة بعودة صديق؛ اختر بطاقة الشعور الموافقة لكلامها.",
+          "steps": [
+            {
+              "type": "choose",
+              "say": "اسمع ما تقوله الأرنبة عن شعورها، ثم اختر البطاقة التي توافق كلامها.",
+              "prompt": {
+                "say": "أنا فرحانة جدًا، عاد صديقي من السفر!",
+                "tokens": [{"id": "rabbit", "emoji": "🐰", "say": "الأرنبة"}]
+              },
+              "options": [
+                {
+                  "id": "joy",
+                  "token": {"emoji": "😊", "color": "#FFE5A2", "say": "فَرَح"},
+                  "say": "فَرَح",
+                  "reveal": "نعم، قالت الأرنبة: أنا فرحانة."
+                },
+                {
+                  "id": "sad",
+                  "token": {"emoji": "😢", "color": "#BFE0F7", "say": "حُزْن"},
+                  "say": "حُزْن",
+                  "reveal": "قالت الأرنبة إنها فرحانة. اسمعها مرة أخرى."
+                }
+              ],
+              "answer": ["joy"],
+              "hints": ["اسمع كلمة الشعور التي قالتها الأرنبة.", "قالت «فرحانة»؛ ابحث عن بطاقة الفرح."],
+              "solution": [{"pick": "joy"}]
+            }
+          ],
+          "success": "اخترت بطاقة الفرح، فقالت الأرنبة: نعم، هذا شعوري!",
+          "fixtureStatus": "draft"
+        },
+        {
+          "id": "J12G01L02",
+          "number": 2,
+          "title": "لعبة مكسورة",
+          "source": "تقول إنها حزينة لأن لعبتها انكسرت؛ اختر من بطاقتين ثم اسمع تأكيدها.",
+          "steps": [
+            {
+              "type": "choose",
+              "say": "اسمع القطة، واختر من البطاقتين ما قالته، ثم اسمع ردّها.",
+              "prompt": {"say": "أنا حزينة، انكسرت لعبتي.", "tokens": [{"id": "cat", "emoji": "🐱", "say": "القطة"}]},
+              "options": [
+                {
+                  "id": "angry",
+                  "token": {"emoji": "😠", "color": "#F6C1C1", "say": "غَضَب"},
+                  "say": "غَضَب",
+                  "reveal": "القطة لم تقل إنها غاضبة. اسمع كلمتها مرة أخرى."
+                },
+                {
+                  "id": "sad",
+                  "token": {"emoji": "😢", "color": "#BFE0F7", "say": "حُزْن"},
+                  "say": "حُزْن",
+                  "reveal": "قالت القطة: نعم، أنا حزينة. شكرًا لأنك فهمتني."
+                }
+              ],
+              "answer": ["sad"],
+              "hints": ["ما الكلمة التي قالتها القطة عن شعورها؟", "قالت «حزينة»؛ بطاقة الحزن هي الموافقة."],
+              "solution": [{"pick": "sad"}]
+            }
+          ],
+          "success": "قالت القطة: نعم، أنا حزينة لأن لعبتي انكسرت، شكرًا لأنك سمعتني.",
+          "fixtureStatus": "draft"
+        },
+        {
+          "id": "J12G01L03",
+          "number": 3,
+          "title": "أسأل ولا أفترض",
+          "source": "ترى شخصية صامتة وملامح غير حاسمة؛ اختر أن تسأل بدل افتراض الشعور.",
+          "steps": [
+            {
+              "type": "choose",
+              "say": "الثعلب صامت، ولم يقل شيئًا عن شعوره. ماذا نختار؟",
+              "prompt": {"tokens": [{"id": "fox", "emoji": "🦊", "say": "الثعلب"}]},
+              "options": [
+                {
+                  "id": "joy",
+                  "token": {"emoji": "😊", "color": "#FFE5A2", "say": "فَرَح"},
+                  "say": "فَرَح",
+                  "reveal": "لم يقل الثعلب كيف يشعر، فلا نعرف بعد. نستطيع أن نسأله."
+                },
+                {
+                  "id": "sad",
+                  "token": {"emoji": "😢", "color": "#BFE0F7", "say": "حُزْن"},
+                  "say": "حُزْن",
+                  "reveal": "لم يقل الثعلب كيف يشعر، فلا نعرف بعد. نستطيع أن نسأله."
+                },
+                {
+                  "id": "ask",
+                  "token": {"emoji": "❓", "color": "#D9EAD3", "say": "أحتاج أن أسأل"},
+                  "say": "أحتاج أن أسأل",
+                  "reveal": "سألته: كيف تشعر؟ فقال: أنا هادئ، أفكر في رسمتي."
+                }
+              ],
+              "answer": ["ask"],
+              "hints": ["هل قال الثعلب كلمة عن شعوره؟", "عندما لا نعرف، نختار بطاقة «أحتاج أن أسأل»."],
+              "solution": [{"pick": "ask"}]
+            }
+          ],
+          "success": "سألت الثعلب بلطف، فقال: أنا هادئ، أفكر في رسمتي. شكرًا لأنك سألت.",
+          "fixtureStatus": "draft"
+        },
+        {
+          "id": "J12G01L04",
+          "number": 4,
+          "title": "شعوران والمطر",
+          "source": "يختلف شعور شخصيتين تجاه المطر وفق كلامهما؛ ضع لكل واحدة البطاقة المطابقة لما قالت.",
+          "steps": [
+            {
+              "type": "place",
+              "layout": "grid",
+              "say": "قال الضفدع: «أفرح بالمطر»، وقالت القطة: «يحزنني المطر لأنه أجّل نزهتي». ضع تحت كل واحد بطاقة ما قاله.",
+              "board": {
+                "rows": 2,
+                "cols": 3,
+                "axis": "none",
+                "cells": [
+                  {"r": 0, "c": 0, "token": {"emoji": "🐸", "say": "أفرح بالمطر"}},
+                  {"r": 0, "c": 1, "color": "#DCE8F5", "token": {"emoji": "🌧️"}},
+                  {"r": 0, "c": 2, "token": {"emoji": "🐱", "say": "يحزنني المطر"}}
+                ]
+              },
+              "slots": [
+                {"id": "frog", "r": 1, "c": 0, "accepts": {"tags": ["joy"]}},
+                {"id": "cat", "r": 1, "c": 2, "accepts": {"tags": ["sad"]}}
+              ],
+              "tray": [
+                {"id": "sad", "emoji": "😢", "color": "#BFE0F7", "say": "حُزْن", "tags": ["sad"]},
+                {
+                  "id": "angry",
+                  "emoji": "😠",
+                  "color": "#F6C1C1",
+                  "say": "غَضَب",
+                  "tags": ["angry"],
+                  "distractor": true
+                },
+                {"id": "joy", "emoji": "😊", "color": "#FFE5A2", "say": "فَرَح", "tags": ["joy"]}
+              ],
+              "goal": {"type": "allSlots"},
+              "hints": [
+                "اسمع كلام كل واحد مرة أخرى: من قال «أفرح»؟ ومن قال «يحزنني»؟",
+                "بطاقة الفرح تحت الضفدع، وبطاقة الحزن تحت القطة."
+              ],
+              "solution": [{"token": "joy", "slot": "frog"}, {"token": "sad", "slot": "cat"}]
+            }
+          ],
+          "success": "المطر واحد، لكن الضفدع فرح والقطة حزنت، كما قال كل منهما.",
+          "fixtureStatus": "draft"
+        },
+        {
+          "id": "J12G01L05",
+          "number": 5,
+          "title": "سؤال لطيف",
+          "source": "اختر سؤالًا لطيفًا لشخصية لا نعرف شعورها ثم اختر بطاقة بناءً على إجابتها؛ تقبل كل صيغة سؤال محترمة مع مطابقة الجواب.",
+          "steps": [
+            {
+              "type": "choose",
+              "say": "لا نعرف شعور السلحفاة. اختر سؤالًا لطيفًا تسألها إياه.",
+              "prompt": {"tokens": [{"id": "turtle", "emoji": "🐢", "say": "السلحفاة"}]},
+              "options": [
+                {
+                  "id": "q1",
+                  "token": {"emoji": "💬", "color": "#BFE0F7"},
+                  "say": "كيف تشعرين اليوم؟",
+                  "reveal": "سؤال لطيف يترك لها أن تخبرنا."
+                },
+                {
+                  "id": "q2",
+                  "token": {"emoji": "💬", "color": "#FFE5A2"},
+                  "say": "أنتِ غاضبة، صحيح؟",
+                  "reveal": "هذا السؤال يقرر شعورها قبل أن تقول. نسأل دون أن نفترض."
+                },
+                {
+                  "id": "q3",
+                  "token": {"emoji": "💬", "color": "#E4D9F5"},
+                  "say": "هل تحبين أن تخبريني بما تشعرين؟",
+                  "reveal": "سؤال لطيف يحترم رغبتها."
+                }
+              ],
+              "answer": ["q1", "q3"],
+              "hints": ["السؤال اللطيف لا يقرر عنها شعورها.", "اختر سؤالًا يسألها كيف تشعر."],
+              "solution": [{"pick": "q3"}]
+            },
+            {
+              "type": "choose",
+              "say": "اسمع جواب السلحفاة، ثم اختر البطاقة التي توافقه.",
+              "prompt": {
+                "say": "شكرًا لأنك سألت. أنا قلقة قليلًا، غدًا أول يوم لي في المدرسة.",
+                "tokens": [{"id": "turtle", "emoji": "🐢", "say": "السلحفاة"}]
+              },
+              "options": [
+                {
+                  "id": "joy",
+                  "token": {"emoji": "😊", "color": "#FFE5A2", "say": "فَرَح"},
+                  "say": "فَرَح",
+                  "reveal": "لم تقل السلحفاة إنها فرحة. اسمع جوابها مرة أخرى."
+                },
+                {
+                  "id": "worry",
+                  "token": {"emoji": "😟", "color": "#E4D9F5", "say": "قَلَق"},
+                  "say": "قَلَق",
+                  "reveal": "نعم، قالت: أنا قلقة قليلًا."
+                },
+                {
+                  "id": "angry",
+                  "token": {"emoji": "😠", "color": "#F6C1C1", "say": "غَضَب"},
+                  "say": "غَضَب",
+                  "reveal": "لم تقل السلحفاة إنها غاضبة. اسمع جوابها مرة أخرى."
+                }
+              ],
+              "answer": ["worry"],
+              "hints": ["ما الكلمة التي قالتها السلحفاة عن شعورها؟", "قالت «قلقة»؛ ابحث عن بطاقة القلق."],
+              "solution": [{"pick": "worry"}]
+            }
+          ],
+          "success": "سألت السلحفاة بلطف وفهمت من جوابها أنها قلقة، فقالت: شكرًا لأنك سمعتني.",
+          "fixtureStatus": "draft"
+        }
+      ]
+    },
+    {
+      "id": "J12G02",
+      "journeyId": "J12",
+      "number": 2,
+      "title": "مظلات الأصدقاء",
+      "skill": "الإنصاف بحسب الحاجة",
+      "icon": "☂️",
+      "summary": "ينقل الطفل المظلات والمقاعد والمنصات إلى الأصدقاء بحسب حاجاتهم التي يقولونها، فيرى من بقي مكشوفًا أو غير قادر على المشاركة.",
+      "origin": "proposed",
+      "ideaStatus": "proposed",
+      "levels": [
+        {
+          "id": "J12G02L01",
+          "number": 1,
+          "title": "المظلة لمن طلبها",
+          "source": "أعط المظلة للصديق الذي يقف تحت المطر بناءً على طلبه.",
+          "steps": [
+            {
+              "type": "place",
+              "layout": "grid",
+              "say": "الأرنب تحت المطر يقول: «أحتاج مظلة من فضلك»، والدب تحت السقف. أعطِ المظلة لمن طلبها.",
+              "board": {
+                "rows": 3,
+                "cols": 2,
+                "axis": "none",
+                "cells": [
+                  {"r": 0, "c": 0, "color": "#DCE8F5", "token": {"emoji": "🌧️"}},
+                  {"r": 0, "c": 1, "token": {"emoji": "🏠"}},
+                  {"r": 1, "c": 0, "token": {"emoji": "🐰", "say": "أحتاج مظلة من فضلك"}},
+                  {"r": 1, "c": 1, "token": {"emoji": "🐻", "say": "أنا تحت السقف"}}
+                ]
+              },
+              "slots": [
+                {"id": "rabbit", "r": 2, "c": 0, "accepts": {"tags": ["umbrella"]}},
+                {"id": "bear", "r": 2, "c": 1, "accepts": {"tags": ["umbrella"]}, "required": false}
+              ],
+              "tray": [{"id": "umbrella", "emoji": "☂️", "tags": ["umbrella"], "say": "مظلة"}],
+              "goal": {"type": "allSlots"},
+              "hints": ["من يقف تحت المطر؟ ومن قال إنه يحتاج المظلة؟", "ضع المظلة تحت الأرنب."],
+              "solution": [{"token": "umbrella", "slot": "rabbit"}]
+            }
+          ],
+          "success": "صار الأرنب جافًا تحت المظلة، والدب جافّ تحت السقف.",
+          "fixtureStatus": "draft"
+        },
+        {
+          "id": "J12G02L02",
+          "number": 2,
+          "title": "مقعدان لمن يحتاج",
+          "source": "وزّع مقعدين على صديقين يحتاجانهما؛ ينجح جلوس الاثنين.",
+          "steps": [
+            {
+              "type": "place",
+              "layout": "grid",
+              "say": "السلحفاة والكوالا قالا: «نحتاج أن نجلس»، والجرو قال: «أحب الوقوف». وزّع المقعدين على من يحتاجهما.",
+              "board": {
+                "rows": 2,
+                "cols": 3,
+                "axis": "none",
+                "cells": [
+                  {"r": 0, "c": 0, "token": {"emoji": "🐢", "say": "قدماي متعبتان، أحتاج أن أجلس"}},
+                  {"r": 0, "c": 1, "token": {"emoji": "🐨", "say": "أحتاج أن أجلس لأرسم"}},
+                  {"r": 0, "c": 2, "token": {"emoji": "🐶", "say": "أحب الوقوف والقفز"}}
+                ]
+              },
+              "slots": [
+                {"id": "turtle", "r": 1, "c": 0, "accepts": {"tags": ["seat"]}},
+                {"id": "koala", "r": 1, "c": 1, "accepts": {"tags": ["seat"]}},
+                {"id": "puppy", "r": 1, "c": 2, "accepts": {"tags": ["seat"]}, "required": false}
+              ],
+              "tray": [
+                {"id": "seat1", "emoji": "🪑", "tags": ["seat"], "say": "مقعد"},
+                {"id": "seat2", "emoji": "🪑", "tags": ["seat"], "say": "مقعد"}
+              ],
+              "goal": {"type": "allSlots"},
+              "hints": ["من قال إنه يحتاج أن يجلس؟", "ضع مقعدًا تحت السلحفاة ومقعدًا تحت الكوالا."],
+              "solution": [{"token": "seat1", "slot": "turtle"}, {"token": "seat2", "slot": "koala"}]
+            }
+          ],
+          "success": "جلست السلحفاة والكوالا، وبقي الجرو يقفز كما يحب.",
+          "fixtureStatus": "draft"
+        },
+        {
+          "id": "J12G02L03",
+          "number": 3,
+          "title": "كبيرة لاثنين",
+          "source": "اختر مظلة كبيرة تغطي صديقين يقفان قرب بعضهما وأخرى صغيرة لصديق منفرد؛ النجاح جفاف الثلاثة.",
+          "steps": [
+            {
+              "type": "place",
+              "layout": "grid",
+              "say": "الأرنب والدب يقفان معًا، والثعلب وحده، وعندنا مظلة كبيرة وأخرى صغيرة. اجعل الثلاثة جافّين.",
+              "scene": {"emoji": "🌧️", "caption": "مطر فوق الساحة"},
+              "board": {
+                "rows": 2,
+                "cols": 4,
+                "axis": "none",
+                "cells": [
+                  {"r": 0, "c": 1, "color": "#FFE5A2"},
+                  {"r": 0, "c": 2, "color": "#DCE8F5"},
+                  {"r": 1, "c": 0, "token": {"emoji": "🐰"}},
+                  {"r": 1, "c": 1, "token": {"emoji": "🐻"}},
+                  {"r": 1, "c": 3, "token": {"emoji": "🦊"}}
+                ]
+              },
+              "slots": [
+                {"id": "pair", "r": 0, "c": 0, "accepts": {"tags": ["big"]}, "color": "#FFE5A2"},
+                {"id": "solo", "r": 0, "c": 3, "accepts": {"anyTags": ["big", "small"]}}
+              ],
+              "tray": [
+                {"id": "small", "emoji": "☂️", "size": 0.8, "tags": ["small"], "say": "مظلة صغيرة"},
+                {"id": "big", "emoji": "☂️", "size": 1.5, "tags": ["big"], "say": "مظلة كبيرة تتسع لاثنين"}
+              ],
+              "goal": {"type": "allSlots"},
+              "hints": ["أي مظلة تتسع لصديقين؟", "الكبيرة فوق الأرنب والدب، والصغيرة فوق الثعلب."],
+              "solution": [{"token": "big", "slot": "pair"}, {"token": "small", "slot": "solo"}]
+            }
+          ],
+          "success": "غطّت المظلة الكبيرة الصديقين، والصغيرة الثعلب، فجفّ الثلاثة.",
+          "fixtureStatus": "draft"
+        },
+        {
+          "id": "J12G02L04",
+          "number": 4,
+          "title": "منصتان للنافذة",
+          "source": "وزّع منصة منخفضة لصديق يطلب الوصول إلى النافذة وأخرى عالية لمن يحتاج الارتفاع الأكبر؛ تتحقق إمكانية الوصول لكليهما.",
+          "steps": [
+            {
+              "type": "place",
+              "layout": "grid",
+              "say": "الدب يقول: «أحتاج ارتفاعًا قليلًا لأصل إلى النافذة»، والفأر يقول: «أحتاج ارتفاعًا كبيرًا». أعطِ كلًّا منهما المنصة التي تكفيه.",
+              "board": {
+                "rows": 3,
+                "cols": 3,
+                "axis": "none",
+                "cells": [
+                  {"r": 0, "c": 0, "token": {"emoji": "🪟"}},
+                  {"r": 0, "c": 2, "token": {"emoji": "🪟"}},
+                  {"r": 1, "c": 0, "token": {"emoji": "🐻", "size": 1.3}},
+                  {"r": 1, "c": 2, "token": {"emoji": "🐭", "size": 0.7}}
+                ]
+              },
+              "slots": [
+                {"id": "bear", "r": 2, "c": 0, "accepts": {"anyTags": ["low", "high"]}},
+                {"id": "mouse", "r": 2, "c": 2, "accepts": {"tags": ["high"]}}
+              ],
+              "tray": [
+                {
+                  "id": "high",
+                  "shape": "rect",
+                  "color": "#C88912",
+                  "size": 1.4,
+                  "tags": ["high"],
+                  "say": "منصة عالية"
+                },
+                {"id": "low", "shape": "rect", "color": "#C88912", "size": 0.7, "tags": ["low"], "say": "منصة منخفضة"}
+              ],
+              "goal": {"type": "allSlots"},
+              "hints": ["من الأقصر؟ ومن يحتاج ارتفاعًا أكبر؟", "المنصة العالية للفأر، والمنخفضة للدب."],
+              "solution": [{"token": "high", "slot": "mouse"}, {"token": "low", "slot": "bear"}]
+            }
+          ],
+          "success": "وصل الدب والفأر كلاهما إلى النافذة، كلٌّ بالمنصة التي يحتاجها.",
+          "fixtureStatus": "draft"
+        },
+        {
+          "id": "J12G02L05",
+          "number": 5,
+          "title": "طريقتان للجفاف",
+          "source": "صمم طريقتين مختلفتين لإبقاء ثلاثة أصدقاء جافين من ثلاث مظلات بأحجام مختلفة، بشرط ألا يبقى أحد مكشوفًا.",
+          "steps": [
+            {
+              "type": "place",
+              "layout": "grid",
+              "say": "ثلاث مظلات بأحجام مختلفة لثلاثة أصدقاء متباعدين، والدب كبير لا تكفيه الصغيرة. اجعل كل واحد جافًّا.",
+              "scene": {"emoji": "🌧️", "caption": "مطر فوق الساحة"},
+              "board": {
+                "rows": 2,
+                "cols": 5,
+                "axis": "none",
+                "cells": [
+                  {"r": 1, "c": 0, "token": {"emoji": "🐻", "size": 1.3}},
+                  {"r": 1, "c": 2, "token": {"emoji": "🐰"}},
+                  {"r": 1, "c": 4, "token": {"emoji": "🐭", "size": 0.8}}
+                ]
+              },
+              "slots": [
+                {"id": "bear", "r": 0, "c": 0, "accepts": {"anyTags": ["big", "medium"]}},
+                {"id": "rabbit", "r": 0, "c": 2, "accepts": {"anyTags": ["big", "medium", "small"]}},
+                {"id": "mouse", "r": 0, "c": 4, "accepts": {"anyTags": ["big", "medium", "small"]}}
+              ],
+              "tray": [
+                {"id": "small", "emoji": "☂️", "size": 0.7, "tags": ["small"], "say": "مظلة صغيرة"},
+                {"id": "big", "emoji": "☂️", "size": 1.5, "tags": ["big"], "say": "مظلة كبيرة"},
+                {"id": "medium", "emoji": "☂️", "size": 1.0, "tags": ["medium"], "say": "مظلة متوسطة"}
+              ],
+              "goal": {"type": "allSlots"},
+              "hints": ["هل بقي أحد بلا مظلة؟", "أعطِ الدب مظلة كبيرة أو متوسطة، ثم وزّع الباقي."],
+              "solution": [
+                {"token": "medium", "slot": "bear"},
+                {"token": "big", "slot": "rabbit"},
+                {"token": "small", "slot": "mouse"}
+              ]
+            },
+            {
+              "type": "place",
+              "layout": "grid",
+              "say": "طريقة ثانية: اقترب الأرنب والفأر ليتشاركا مظلة واحدة. اجعل الثلاثة جافّين بطريقة تختلف عن الأولى.",
+              "scene": {"emoji": "🌧️", "caption": "مطر فوق الساحة"},
+              "board": {
+                "rows": 2,
+                "cols": 5,
+                "axis": "none",
+                "cells": [
+                  {"r": 0, "c": 4, "color": "#FFE5A2"},
+                  {"r": 1, "c": 0, "token": {"emoji": "🐻", "size": 1.3}},
+                  {"r": 1, "c": 3, "token": {"emoji": "🐰"}},
+                  {"r": 1, "c": 4, "token": {"emoji": "🐭", "size": 0.8}}
+                ]
+              },
+              "slots": [
+                {"id": "bear", "r": 0, "c": 0, "accepts": {"anyTags": ["big", "medium"]}},
+                {"id": "pair", "r": 0, "c": 3, "accepts": {"tags": ["big"]}, "color": "#FFE5A2"}
+              ],
+              "tray": [
+                {"id": "medium", "emoji": "☂️", "size": 1.0, "tags": ["medium"], "say": "مظلة متوسطة"},
+                {
+                  "id": "small",
+                  "emoji": "☂️",
+                  "size": 0.7,
+                  "tags": ["small"],
+                  "say": "مظلة صغيرة",
+                  "distractor": true
+                },
+                {"id": "big", "emoji": "☂️", "size": 1.5, "tags": ["big"], "say": "مظلة كبيرة تتسع لاثنين"}
+              ],
+              "goal": {"type": "allSlots"},
+              "hints": ["أي مظلة تتسع لصديقين معًا؟", "الكبيرة فوق الأرنب والفأر، والمتوسطة فوق الدب."],
+              "solution": [{"token": "big", "slot": "pair"}, {"token": "medium", "slot": "bear"}]
+            }
+          ],
+          "success": "بقي الثلاثة جافّين بطريقتين: لكل واحد مظلة، ثم مظلة كبيرة يتشاركها صديقان.",
+          "adaptation": "المحرك لا يقارن بين طريقتين؛ لذلك يقترب صديقان في الخطوة الثانية ليتشاركا المظلة الكبيرة، فتختلف الطريقة الثانية حتمًا.",
+          "fixtureStatus": "draft"
+        }
+      ]
+    },
+    {
+      "id": "J12G03",
+      "journeyId": "J12",
+      "number": 3,
+      "title": "لعبة الدور",
+      "skill": "التناوب والتفاوض",
+      "icon": "🎠",
+      "summary": "يحرّك الطفل بطاقات الأصدقاء على طابور مرئي ويشغّل اللعبة ليتناوبوا عليها، فيظهر من لعب ومن ينتظر بلا عدّ تنازلي.",
+      "origin": "proposed",
+      "ideaStatus": "proposed",
+      "levels": [
+        {
+          "id": "J12G03L01",
+          "number": 1,
+          "title": "من لم يلعب؟",
+          "source": "أعطِ الدور للصديق الذي لم يلعب بعد.",
+          "steps": [
+            {
+              "type": "place",
+              "layout": "grid",
+              "say": "لعب الأرنب والدب، وعلى كل منهما علامة. أعطِ الدور للصديق الذي لم يلعب بعد.",
+              "board": {"rows": 2, "cols": 3, "axis": "none", "cells": [{"r": 0, "c": 1, "token": {"emoji": "🎠"}}]},
+              "slots": [{"id": "turn", "r": 1, "c": 1, "accepts": {"tags": ["waiting"]}, "color": "#FFE5A2"}],
+              "tray": [
+                {"id": "rabbit", "emoji": "🐰", "say": "الأرنب", "label": "✓", "color": "#E0E0E0", "tags": ["played"]},
+                {"id": "cat", "emoji": "🐱", "say": "القطة", "tags": ["waiting"]},
+                {"id": "bear", "emoji": "🐻", "say": "الدب", "label": "✓", "color": "#E0E0E0", "tags": ["played"]}
+              ],
+              "goal": {"type": "allSlots"},
+              "hints": ["ابحث عن الصديق الذي لا علامة عليه.", "القطة لم تلعب بعد؛ ضعها عند الحصان."],
+              "solution": [{"token": "cat", "slot": "turn"}]
+            }
+          ],
+          "success": "جاء دور القطة، فلعب الأصدقاء الثلاثة.",
+          "fixtureStatus": "draft"
+        },
+        {
+          "id": "J12G03L02",
+          "number": 2,
+          "title": "دور لكل صديق",
+          "source": "رتب ثلاثة أصدقاء بحيث يلعب كل واحد مرة، بأي ترتيب يتفقون عليه في المشهد.",
+          "steps": [
+            {
+              "type": "sequence",
+              "mode": "tray",
+              "length": 3,
+              "say": "اتفق الأصدقاء على أن أي ترتيب يناسبهم. رتّبهم في الطابور ليلعب كل واحد مرة، ثم شغّل.",
+              "tray": [
+                {"id": "bear", "emoji": "🐻", "say": "الدب"},
+                {"id": "cat", "emoji": "🐱", "say": "القطة"},
+                {"id": "rabbit", "emoji": "🐰", "say": "الأرنب"}
+              ],
+              "goal": {
+                "orders": [
+                  ["rabbit", "bear", "cat"],
+                  ["rabbit", "cat", "bear"],
+                  ["bear", "rabbit", "cat"],
+                  ["bear", "cat", "rabbit"],
+                  ["cat", "rabbit", "bear"],
+                  ["cat", "bear", "rabbit"]
+                ]
+              },
+              "run": {"label": "شغّل", "actor": "🎠"},
+              "hints": ["هل في الطابور مكان لكل صديق؟", "ضع صديقًا واحدًا في كل خانة، بأي ترتيب."],
+              "solution": [{"token": "cat", "index": 0}, {"token": "rabbit", "index": 1}, {"token": "bear", "index": 2}]
+            }
+          ],
+          "success": "لعب كل صديق مرة واحدة بالترتيب الذي اتفقوا عليه.",
+          "fixtureStatus": "draft"
+        },
+        {
+          "id": "J12G03L03",
+          "number": 3,
+          "title": "صديق جديد",
+          "source": "تصل شخصية جديدة بعد بدء الدور؛ ضعها بعد الأدوار المقررة دون حذف أحد.",
+          "steps": [
+            {
+              "type": "sequence",
+              "mode": "tray",
+              "length": 4,
+              "say": "الدور المتفق عليه: الأرنب ثم الدب ثم القطة. وصل الثعلب الآن؛ ضعه في الطابور دون أن تُخرج أحدًا.",
+              "fixed": [
+                {"index": 0, "token": {"id": "rabbit", "emoji": "🐰", "say": "الأرنب"}},
+                {"index": 1, "token": {"id": "bear", "emoji": "🐻", "say": "الدب"}}
+              ],
+              "tray": [{"id": "fox", "emoji": "🦊", "say": "الثعلب"}, {"id": "cat", "emoji": "🐱", "say": "القطة"}],
+              "goal": {"orders": [["rabbit", "bear", "cat", "fox"]]},
+              "run": {"label": "شغّل", "actor": "🎠"},
+              "hints": ["القطة كانت تنتظر قبل أن يصل الثعلب.", "القطة في الخانة الثالثة، والثعلب في آخر الطابور."],
+              "solution": [{"token": "cat", "index": 2}, {"token": "fox", "index": 3}]
+            }
+          ],
+          "success": "لعب الجميع بالترتيب المتفق عليه، ثم جاء دور الثعلب.",
+          "fixtureStatus": "draft"
+        },
+        {
+          "id": "J12G03L04",
+          "number": 4,
+          "title": "دور مكرر",
+          "source": "أصلح جدولًا تكرر فيه دور شخص وافتقد الآخر دوره؛ ينجح مرور الجميع مرة.",
+          "steps": [
+            {
+              "type": "tap",
+              "layout": "row",
+              "cols": 3,
+              "say": "في هذا الجدول يلعب الأرنب مرتين، ولا تلعب القطة. المس إحدى بطاقتي الأرنب لتعطي دورها للقطة.",
+              "items": [
+                {"id": "p1", "states": [{"emoji": "🐰", "say": "الأرنب"}, {"emoji": "🐱", "say": "القطة"}], "start": 0},
+                {"id": "p2", "states": [{"emoji": "🐻", "say": "الدب"}], "start": 0, "locked": true},
+                {"id": "p3", "states": [{"emoji": "🐰", "say": "الأرنب"}, {"emoji": "🐱", "say": "القطة"}], "start": 0}
+              ],
+              "goal": {"countState": {"state": 1, "equals": 1}},
+              "hints": ["عُدّ: كم مرة يظهر الأرنب؟ وهل تظهر القطة؟", "المس بطاقة أرنب واحدة فقط لتصير قطة."],
+              "solution": [{"tap": "p3"}]
+            }
+          ],
+          "success": "صار لكل صديق دور واحد: الأرنب والدب والقطة.",
+          "fixtureStatus": "draft"
+        },
+        {
+          "id": "J12G03L05",
+          "number": 5,
+          "title": "الجولة الثانية",
+          "source": "اختر بين جدولين عادلين للعبة وأعد ترتيب الجولة الثانية بحيث يبدأ من لم يبدأ الأولى؛ يُقبل كل ترتيب يحقق الشرط.",
+          "steps": [
+            {
+              "type": "choose",
+              "graded": false,
+              "say": "هذان جدولان عادلان للجولة الأولى، وكلاهما يبدأ بالأرنب. اختر واحدًا.",
+              "prompt": {
+                "tokens": [
+                  {"id": "rabbit", "emoji": "🐰", "say": "الأرنب"},
+                  {"id": "bear", "emoji": "🐻", "say": "الدب"},
+                  {"id": "cat", "emoji": "🐱", "say": "القطة"}
+                ]
+              },
+              "options": [
+                {
+                  "id": "a",
+                  "token": {"emoji": "📋", "color": "#FFE5A2"},
+                  "say": "الأرنب، ثم الدب، ثم القطة",
+                  "reveal": "جدول عادل: يلعب كل صديق مرة."
+                },
+                {
+                  "id": "b",
+                  "token": {"emoji": "📋", "color": "#BFE0F7"},
+                  "say": "الأرنب، ثم القطة، ثم الدب",
+                  "reveal": "جدول عادل: يلعب كل صديق مرة."
+                }
+              ],
+              "answer": ["a", "b"],
+              "hints": ["المس كل جدول لتسمعه.", "كلا الجدولين عادل؛ اختر ما تحب."],
+              "solution": [{"pick": "a"}]
+            },
+            {
+              "type": "sequence",
+              "mode": "tray",
+              "length": 3,
+              "say": "في الجولة الأولى بدأ الأرنب. رتّب الجولة الثانية ليبدأ صديق آخر، ويلعب كل واحد مرة.",
+              "tray": [
+                {"id": "rabbit", "emoji": "🐰", "say": "الأرنب"},
+                {"id": "cat", "emoji": "🐱", "say": "القطة"},
+                {"id": "bear", "emoji": "🐻", "say": "الدب"}
+              ],
+              "goal": {
+                "orders": [
+                  ["bear", "rabbit", "cat"],
+                  ["bear", "cat", "rabbit"],
+                  ["cat", "rabbit", "bear"],
+                  ["cat", "bear", "rabbit"]
+                ]
+              },
+              "run": {"label": "شغّل", "actor": "🎠"},
+              "hints": ["من بدأ الجولة الأولى؟", "ضع الدب أو القطة في الخانة الأولى."],
+              "solution": [{"token": "cat", "index": 0}, {"token": "bear", "index": 1}, {"token": "rabbit", "index": 2}]
+            }
+          ],
+          "success": "بدأ الجولة الثانية صديق لم يبدأ الأولى، ولعب الجميع مرة.",
+          "fixtureStatus": "draft"
+        }
+      ]
+    },
+    {
+      "id": "J12G04",
+      "journeyId": "J12",
+      "number": 4,
+      "title": "من نافذتي",
+      "skill": "تعدد المنظورات والاستدلال",
+      "icon": "🪟",
+      "summary": "يحرّك الطفل كاميرا ويضع الشخصيات والحواجز أمام أشياء ثابتة، فيرى ما تراه كل شخصية من مكانها ويقارن بين الصورتين.",
+      "origin": "proposed",
+      "ideaStatus": "proposed",
+      "levels": [
+        {
+          "id": "J12G04L01",
+          "number": 1,
+          "title": "نافذة نبض",
+          "source": "اختر الصورة التي تظهر من نافذة نبض المواجهة للزهرة.",
+          "steps": [
+            {
+              "type": "choose",
+              "say": "نافذة نبض تطلّ على الزهرة. أي صورة يراها نبض من نافذته؟",
+              "prompt": {
+                "tokens": [
+                  {"id": "n", "shape": "heart", "color": "#E2484F", "say": "نبض"},
+                  {"id": "w", "emoji": "🪟"},
+                  {"id": "f", "emoji": "🌷"}
+                ]
+              },
+              "options": [
+                {
+                  "id": "tree",
+                  "token": {"emoji": "🌳"},
+                  "say": "شجرة",
+                  "reveal": "الشجرة أمام نافذة أخرى، لا أمام نافذة نبض."
+                },
+                {"id": "flower", "token": {"emoji": "🌷"}, "say": "زهرة", "reveal": "نعم، الزهرة أمام نافذة نبض."},
+                {"id": "ball", "token": {"emoji": "⚽"}, "say": "كرة", "reveal": "الكرة ليست أمام نافذة نبض."}
+              ],
+              "answer": ["flower"],
+              "hints": ["ماذا يقف أمام نافذة نبض مباشرة؟", "النافذة تواجه الزهرة؛ فالصورة صورة الزهرة."],
+              "solution": [{"pick": "flower"}]
+            }
+          ],
+          "success": "من نافذة نبض تظهر الزهرة، كما اخترت.",
+          "fixtureStatus": "draft"
+        },
+        {
+          "id": "J12G04L02",
+          "number": 2,
+          "title": "الكاميرا عند ريشة",
+          "source": "حرّك الكاميرا إلى نافذة ريشة خلف حاجز؛ لاحظ العنصر الذي اختفى عنها.",
+          "steps": [
+            {
+              "type": "path",
+              "say": "حرّك الكاميرا من نافذة نبض إلى نافذة ريشة خلف الحاجز، ثم شغّل.",
+              "rows": 2,
+              "cols": 4,
+              "start": {"r": 1, "c": 0},
+              "target": {"r": 1, "c": 3},
+              "walls": [{"r": 1, "c": 2}],
+              "actor": "📷",
+              "targetToken": {"emoji": "🪶"},
+              "palette": ["up", "down", "left", "right"],
+              "maxCommands": 6,
+              "stepButton": true,
+              "hints": ["الحاجز في الطريق؛ لا بد أن تدور حوله.", "اصعد مربعًا، ثم سِر نحو ريشة، ثم انزل إليها."],
+              "solution": [{"append": "up"}, {"append": "right"}, {"append": "right"}, {"append": "right"}, {"append": "down"}]
+            },
+            {
+              "type": "choose",
+              "say": "من نافذة نبض رأينا زهرة وكرة وشجرة. انظر إلى صورة الكاميرا عند ريشة: أي شيء اختفى عنها؟",
+              "prompt": {"tokens": [{"id": "v1", "emoji": "🌷"}, {"id": "v2", "emoji": "🧱"}, {"id": "v3", "emoji": "🌳"}]},
+              "options": [
+                {"id": "flower", "token": {"emoji": "🌷"}, "say": "زهرة", "reveal": "الزهرة ما زالت في صورة ريشة."},
+                {"id": "ball", "token": {"emoji": "⚽"}, "say": "كرة", "reveal": "نعم، الحاجز يخفي الكرة عن ريشة."},
+                {"id": "tree", "token": {"emoji": "🌳"}, "say": "شجرة", "reveal": "الشجرة ما زالت في صورة ريشة."}
+              ],
+              "answer": ["ball"],
+              "hints": ["قارن الصورتين: ما الذي كان عند نبض وليس عند ريشة؟", "الحاجز يخفي الكرة عن ريشة."],
+              "solution": [{"pick": "ball"}]
+            }
+          ],
+          "success": "وصلت الكاميرا إلى ريشة، ورأيت أن الحاجز أخفى الكرة عنها.",
+          "fixtureStatus": "draft"
+        },
+        {
+          "id": "J12G04L03",
+          "number": 3,
+          "title": "مكان ترى منه",
+          "source": "اختر موضعًا ترى منه شخصية الكرة بينما لا تراها الأخرى بسبب حاجز.",
+          "steps": [
+            {
+              "type": "place",
+              "layout": "grid",
+              "say": "نبض خلف الحاجز ولا يرى الكرة. ضع ريشة في مكان ترى منه الكرة.",
+              "board": {
+                "rows": 3,
+                "cols": 4,
+                "axis": "none",
+                "cells": [
+                  {"r": 1, "c": 0, "token": {"emoji": "⚽"}},
+                  {"r": 1, "c": 1, "token": {"emoji": "🧱"}},
+                  {"r": 1, "c": 3, "token": {"shape": "heart", "color": "#E2484F", "say": "نبض"}}
+                ]
+              },
+              "slots": [
+                {"id": "above", "r": 0, "c": 0, "accepts": {"tags": ["reesha"]}},
+                {"id": "below", "r": 2, "c": 0, "accepts": {"tags": ["reesha"]}},
+                {"id": "behind", "r": 1, "c": 2, "accepts": {"ids": []}}
+              ],
+              "tray": [{"id": "reesha", "emoji": "🪶", "color": "#A98FDD", "say": "ريشة", "tags": ["reesha"]}],
+              "goal": {"type": "allTokens"},
+              "hints": ["هل يقف شيء بين المكان والكرة؟", "اختر مكانًا بجانب الكرة لا يقف الحاجز أمامه."],
+              "solution": [{"token": "reesha", "slot": "above"}]
+            }
+          ],
+          "success": "ريشة ترى الكرة من مكانها، ونبض لا يراها لأن الحاجز أمامه.",
+          "fixtureStatus": "draft"
+        },
+        {
+          "id": "J12G04L04",
+          "number": 4,
+          "title": "صحّح القول",
+          "source": "أصلح قولًا مصورًا عن رؤية الشخصيتين بوضع بطاقتيهما عند المشهدين الفعليين.",
+          "steps": [
+            {
+              "type": "place",
+              "layout": "grid",
+              "say": "قال أحدهم: «نبض يرى الشجرة، وريشة ترى الزهرة». صحّح القول: ضع بطاقة كل واحد تحت الصورة التي يراها فعلًا.",
+              "board": {
+                "rows": 3,
+                "cols": 5,
+                "axis": "none",
+                "cells": [
+                  {"r": 0, "c": 0, "token": {"emoji": "🌷"}},
+                  {"r": 0, "c": 1, "token": {"shape": "heart", "color": "#E2484F", "say": "نبض"}},
+                  {"r": 0, "c": 2, "token": {"emoji": "🧱"}},
+                  {"r": 0, "c": 3, "token": {"emoji": "🪶", "color": "#A98FDD", "say": "ريشة"}},
+                  {"r": 0, "c": 4, "token": {"emoji": "🌳"}},
+                  {"r": 1, "c": 1, "color": "#FFF1C9", "token": {"emoji": "🌳"}},
+                  {"r": 1, "c": 3, "color": "#FFF1C9", "token": {"emoji": "🌷"}}
+                ]
+              },
+              "slots": [
+                {"id": "treeView", "r": 2, "c": 1, "accepts": {"tags": ["reesha"]}},
+                {"id": "flowerView", "r": 2, "c": 3, "accepts": {"tags": ["nabd"]}}
+              ],
+              "tray": [
+                {"id": "reesha", "emoji": "🪶", "color": "#A98FDD", "say": "ريشة", "tags": ["reesha"]},
+                {"id": "nabd", "shape": "heart", "color": "#E2484F", "say": "نبض", "tags": ["nabd"]}
+              ],
+              "goal": {"type": "allSlots"},
+              "hints": [
+                "انظر إلى الصف الأعلى: ما الذي بجانب نبض دون حاجز؟",
+                "بطاقة نبض تحت صورة الزهرة، وبطاقة ريشة تحت صورة الشجرة."
+              ],
+              "solution": [{"token": "nabd", "slot": "flowerView"}, {"token": "reesha", "slot": "treeView"}]
+            }
+          ],
+          "success": "صار القول صحيحًا: نبض يرى الزهرة، وريشة ترى الشجرة.",
+          "adaptation": "المحرك لا يضع البطاقتين في مكان خاطئ عند البداية؛ لذلك يُقال القول الخاطئ بصوت، ثم يضع الطفل البطاقتين بنفسه عند الصورتين الصحيحتين.",
+          "fixtureStatus": "draft"
+        },
+        {
+          "id": "J12G04L05",
+          "number": 5,
+          "title": "بدّل المكانين",
+          "source": "رتب حاجزًا وقطعتين بحيث ترى كل شخصية قطعة مختلفة، ثم بدّل مكان الشخصيتين وتحقق من تبدل منظور كل منهما.",
+          "steps": [
+            {
+              "type": "place",
+              "layout": "grid",
+              "say": "رتّب الحاجز والقطعتين بين نبض وريشة، بحيث يرى كل واحد قطعة مختلفة.",
+              "board": {
+                "rows": 1,
+                "cols": 5,
+                "axis": "none",
+                "cells": [
+                  {"r": 0, "c": 0, "token": {"shape": "heart", "color": "#E2484F", "say": "نبض"}},
+                  {"r": 0, "c": 4, "token": {"emoji": "🪶", "color": "#A98FDD", "say": "ريشة"}}
+                ]
+              },
+              "slots": [
+                {"id": "nearNabd", "r": 0, "c": 1, "accepts": {"tags": ["piece"]}},
+                {"id": "middle", "r": 0, "c": 2, "accepts": {"tags": ["wall"]}},
+                {"id": "nearReesha", "r": 0, "c": 3, "accepts": {"tags": ["piece"]}}
+              ],
+              "tray": [
+                {"id": "ball", "emoji": "⚽", "tags": ["piece"], "say": "كرة"},
+                {"id": "wall", "emoji": "🧱", "tags": ["wall"], "say": "حاجز"},
+                {"id": "teddy", "emoji": "🧸", "tags": ["piece"], "say": "دمية"}
+              ],
+              "goal": {"type": "allSlots"},
+              "hints": ["إذا كانت القطعتان معًا، فهل يرى كل واحد قطعة وحده؟", "ضع الحاجز في الوسط، وقطعة على كل جانب."],
+              "solution": [
+                {"token": "wall", "slot": "middle"},
+                {"token": "ball", "slot": "nearNabd"},
+                {"token": "teddy", "slot": "nearReesha"}
+              ]
+            },
+            {
+              "type": "choose",
+              "say": "الآن تبادل نبض وريشة مكانيهما. ماذا يرى نبض من مكانه الجديد؟",
+              "prompt": {
+                "tokens": [
+                  {"id": "n", "shape": "heart", "color": "#E2484F", "say": "نبض"},
+                  {"id": "swap", "emoji": "🔄"},
+                  {"id": "r", "emoji": "🪶", "color": "#A98FDD", "say": "ريشة"}
+                ]
+              },
+              "options": [
+                {
+                  "id": "same",
+                  "token": {"shape": "circle", "color": "#FFE5A2", "label": "="},
+                  "say": "القطعة نفسها التي رآها قبل",
+                  "reveal": "نبض صار في مكان ريشة، والحاجز يخفي عنه قطعته القديمة."
+                },
+                {
+                  "id": "other",
+                  "token": {"shape": "circle", "color": "#BFE0F7", "label": "⇄"},
+                  "say": "القطعة التي كانت تراها ريشة",
+                  "reveal": "نعم، تبدّل المنظور مع تبدّل المكان."
+                }
+              ],
+              "answer": ["other"],
+              "hints": ["بعد التبديل يقف نبض حيث كانت ريشة.", "من مكان ريشة تظهر القطعة التي كانت تراها هي."],
+              "solution": [{"pick": "other"}]
+            }
+          ],
+          "success": "بعد التبديل صار كل واحد يرى القطعة التي كان يراها صاحبه.",
+          "adaptation": "التبديل يُروى ولا يحرّكه الطفل لأن المحرك لا ينقل ترتيبه إلى الخطوة التالية؛ لذلك يُسأل عن تبدّل المنظور بسؤال يصح مهما كان ترتيب القطعتين.",
+          "fixtureStatus": "draft"
+        }
+      ]
+    },
+    {
+      "id": "J12G05",
+      "journeyId": "J12",
+      "number": 5,
+      "title": "باب الاستئذان",
+      "skill": "الحدود والاختيار واحترام الرفض",
+      "icon": "🚪",
+      "summary": "تطلب الشخصيات استعارة أدوات أو مشاركة نشاط، فيختار الطفل سؤالًا ويسمع الموافقة أو الرفض، وتظهر بدائل لا تقوم على أخذ الشيء دون إذن.",
+      "origin": "proposed",
+      "ideaStatus": "proposed",
+      "levels": [
+        {
+          "id": "J12G05L01",
+          "number": 1,
+          "title": "أستأذن أولًا",
+          "source": "اطلب استعارة فرشاة قبل تحريكها؛ بعد الموافقة ضعها في المرسم.",
+          "steps": [
+            {
+              "type": "choose",
+              "say": "فرشاة ريشة على الطاولة، وأنت تريد أن ترسم بها. ماذا تفعل أولًا؟",
+              "prompt": {"tokens": [{"id": "r", "emoji": "🪶", "color": "#A98FDD", "say": "ريشة"}, {"id": "b", "emoji": "🖌️"}]},
+              "options": [
+                {
+                  "id": "ask",
+                  "token": {"emoji": "💬", "color": "#D9EAD3"},
+                  "say": "أسألها: هل أستطيع أن أستعير فرشاتك؟",
+                  "reveal": "قالت ريشة: نعم، تفضّل!"
+                },
+                {
+                  "id": "take",
+                  "token": {"emoji": "🖌️", "color": "#E0E0E0"},
+                  "say": "آخذها دون أن أسأل",
+                  "reveal": "الفرشاة لريشة؛ نسألها قبل أن نحرّكها."
+                }
+              ],
+              "answer": ["ask"],
+              "hints": ["لمن هذه الفرشاة؟", "نطلب الإذن من صاحبة الفرشاة قبل أن نحرّكها."],
+              "solution": [{"pick": "ask"}]
+            },
+            {
+              "type": "place",
+              "layout": "grid",
+              "say": "قالت ريشة: «نعم، تفضّل». ضع الفرشاة في المرسم.",
+              "board": {"rows": 2, "cols": 1, "axis": "none", "cells": [{"r": 0, "c": 0, "token": {"emoji": "🖼️"}}]},
+              "slots": [{"id": "studio", "r": 1, "c": 0, "accepts": {"tags": ["brush"]}, "color": "#FFE5A2"}],
+              "tray": [{"id": "brush", "emoji": "🖌️", "tags": ["brush"], "say": "فرشاة ريشة"}],
+              "goal": {"type": "allSlots"},
+              "hints": ["أين نرسم؟", "اسحب الفرشاة إلى الخانة تحت اللوحة."],
+              "solution": [{"token": "brush", "slot": "studio"}]
+            }
+          ],
+          "success": "استأذنت ريشة فوافقت، وصارت الفرشاة في المرسم.",
+          "fixtureStatus": "draft"
+        },
+        {
+          "id": "J12G05L02",
+          "number": 2,
+          "title": "أقبل «لا»",
+          "source": "عندما يرفض صاحب الفرشاة، اختر فرشاة بديلة من الرف؛ تبقى فرشاته في مكانها.",
+          "steps": [
+            {
+              "type": "choose",
+              "say": "سألت الثعلب عن فرشاته فقال: «لا». ماذا تفعل؟",
+              "prompt": {
+                "say": "لا، أنا أحتاج فرشاتي الآن.",
+                "tokens": [{"id": "fox", "emoji": "🦊", "say": "الثعلب"}, {"id": "b", "emoji": "🖌️", "color": "#F6C1C1"}]
+              },
+              "options": [
+                {
+                  "id": "accept",
+                  "token": {"emoji": "👍", "color": "#D9EAD3"},
+                  "say": "حسنًا، سأبحث عن فرشاة أخرى",
+                  "reveal": "قال الثعلب: شكرًا لأنك فهمتني."
+                },
+                {
+                  "id": "take",
+                  "token": {"emoji": "🖌️", "color": "#E0E0E0"},
+                  "say": "آخذها مع ذلك",
+                  "reveal": "قال الثعلب «لا»، فنحترم كلامه وتبقى فرشاته معه."
+                },
+                {
+                  "id": "insist",
+                  "token": {"emoji": "🗣️", "color": "#E0E0E0"},
+                  "say": "أصرّ حتى يقول نعم",
+                  "reveal": "الإصرار لا يحترم رفضه. نبحث عن بديل."
+                }
+              ],
+              "answer": ["accept"],
+              "hints": ["ماذا قال الثعلب؟", "عندما يقول صاحب الشيء «لا»، نحترم ذلك ونبحث عن بديل."],
+              "solution": [{"pick": "accept"}]
+            },
+            {
+              "type": "place",
+              "layout": "grid",
+              "say": "على الرف فرش أخرى. اختر فرشاة من الرف وضعها في المرسم، وتبقى فرشاة الثعلب معه.",
+              "board": {
+                "rows": 2,
+                "cols": 3,
+                "axis": "none",
+                "cells": [{"r": 0, "c": 0, "token": {"emoji": "🖼️"}}, {"r": 0, "c": 2, "token": {"emoji": "🦊"}}]
+              },
+              "slots": [
+                {"id": "studio", "r": 1, "c": 0, "accepts": {"tags": ["shelf"]}, "color": "#FFE5A2"},
+                {"id": "foxSpot", "r": 1, "c": 2, "accepts": {"any": true}}
+              ],
+              "fixed": [
+                {
+                  "slot": "foxSpot",
+                  "token": {"id": "foxBrush", "emoji": "🖌️", "color": "#F6C1C1", "say": "فرشاة الثعلب"}
+                }
+              ],
+              "tray": [
+                {
+                  "id": "blueBrush",
+                  "emoji": "🖌️",
+                  "color": "#BFE0F7",
+                  "tags": ["brush", "shelf"],
+                  "say": "فرشاة من الرف"
+                },
+                {
+                  "id": "greenBrush",
+                  "emoji": "🖌️",
+                  "color": "#D9EAD3",
+                  "tags": ["brush", "shelf"],
+                  "say": "فرشاة من الرف"
+                }
+              ],
+              "goal": {"type": "allSlots"},
+              "hints": ["فرشاة الثعلب في مكانها عنده. أين الفرش الأخرى؟", "اسحب أي فرشاة من الرف إلى المرسم."],
+              "solution": [{"token": "greenBrush", "slot": "studio"}]
+            }
+          ],
+          "success": "رسمت بفرشاة من الرف، وبقيت فرشاة الثعلب في مكانها.",
+          "fixtureStatus": "draft"
+        },
+        {
+          "id": "J12G05L03",
+          "number": 3,
+          "title": "من يساعدني؟",
+          "source": "اطلب مساعدة في حمل صندوق؛ إذا لم يرغب الصديق اختر عربة أو صديقًا آخر موافقًا.",
+          "steps": [
+            {
+              "type": "choose",
+              "say": "الصندوق ثقيل. كيف تطلب من الأرنب أن يساعدك؟",
+              "prompt": {"tokens": [{"id": "box", "emoji": "📦"}, {"id": "rabbit", "emoji": "🐰", "say": "الأرنب"}]},
+              "options": [
+                {
+                  "id": "ask",
+                  "token": {"emoji": "💬", "color": "#D9EAD3"},
+                  "say": "هل تساعدني في حمل الصندوق؟",
+                  "reveal": "سؤال لطيف يترك للأرنب أن يختار."
+                },
+                {
+                  "id": "order",
+                  "token": {"emoji": "📢", "color": "#E0E0E0"},
+                  "say": "احمله معي الآن!",
+                  "reveal": "هذا أمر لا سؤال. نسأل ونترك له أن يختار."
+                }
+              ],
+              "answer": ["ask"],
+              "hints": ["السؤال يترك للأرنب أن يختار.", "اختر الجملة التي تسأله: «هل تساعدني؟»"],
+              "solution": [{"pick": "ask"}]
+            },
+            {
+              "type": "place",
+              "layout": "grid",
+              "say": "قال الأرنب: «لا، أنا متعب الآن». اختر مساعدًا آخر، صديقًا موافقًا أو عربة، وضعه عند الصندوق.",
+              "board": {"rows": 2, "cols": 1, "axis": "none", "cells": [{"r": 0, "c": 0, "token": {"emoji": "📦"}}]},
+              "slots": [{"id": "helper", "r": 1, "c": 0, "accepts": {"tags": ["willing"]}, "color": "#FFE5A2"}],
+              "tray": [
+                {"id": "rabbit", "emoji": "🐰", "tags": ["refused"], "say": "الأرنب: لا، أنا متعب الآن"},
+                {"id": "cart", "emoji": "🛒", "tags": ["willing"], "say": "عربة لحمل الصناديق"},
+                {"id": "bear", "emoji": "🐻", "tags": ["willing"], "say": "الدب: نعم، سأساعدك بسرور"}
+              ],
+              "goal": {"type": "allSlots"},
+              "hints": ["المس كل صديق لتسمع جوابه.", "الدب قال «نعم»، والعربة جاهزة؛ اختر واحدًا منهما."],
+              "solution": [{"token": "bear", "slot": "helper"}]
+            }
+          ],
+          "success": "احترمت جواب الأرنب، وحُمل الصندوق بمساعدة من وافق.",
+          "fixtureStatus": "draft"
+        },
+        {
+          "id": "J12G05L04",
+          "number": 4,
+          "title": "لعبتي الخاصة",
+          "source": "اختر ردًا محترمًا عندما تطلب شخصية لمس لعبتك الخاصة؛ نعم أو لا كلاهما مقبول، وتُحترم الاستجابة.",
+          "steps": [
+            {
+              "type": "choose",
+              "say": "الثعلب يسألك عن لعبتك الخاصة. اختر ردًّا محترمًا؛ «نعم» و«لا» كلاهما مقبول.",
+              "prompt": {
+                "say": "هل أستطيع أن ألمس دبّك الصغير؟",
+                "tokens": [{"id": "fox", "emoji": "🦊", "say": "الثعلب"}, {"id": "toy", "emoji": "🧸"}]
+              },
+              "options": [
+                {
+                  "id": "yes",
+                  "token": {"emoji": "👍", "color": "#D9EAD3"},
+                  "say": "نعم، تفضّل، المسه برفق",
+                  "reveal": "قال الثعلب: شكرًا لك!"
+                },
+                {
+                  "id": "no",
+                  "token": {"emoji": "✋", "color": "#BFE0F7"},
+                  "say": "لا، شكرًا. أفضّل أن يبقى معي",
+                  "reveal": "قال الثعلب: حسنًا، أحترم ذلك."
+                },
+                {
+                  "id": "rude",
+                  "token": {"emoji": "💢", "color": "#E0E0E0"},
+                  "say": "اذهب، أنت مزعج!",
+                  "reveal": "هذا الرد يجرح الثعلب. نستطيع أن نقول «لا» بلطف."
+                }
+              ],
+              "answer": ["yes", "no"],
+              "hints": ["الرد المحترم يقول رأيك دون أن يجرح.", "اختر «نعم، تفضّل» أو «لا، شكرًا»."],
+              "solution": [{"pick": "no"}]
+            }
+          ],
+          "success": "قلت رأيك باحترام، واحترم الثعلب جوابك.",
+          "fixtureStatus": "draft"
+        },
+        {
+          "id": "J12G05L05",
+          "number": 5,
+          "title": "أداة يريدها اثنان",
+          "source": "حل موقفًا يريد فيه صديقان الأدوات نفسها: اطلب الإذن، واقبل الرفض، واختر بديلًا متاحًا أو تبادلًا برضا الطرفين؛ تقبل كل نهاية تحقق الحدود.",
+          "steps": [
+            {
+              "type": "choose",
+              "say": "أنت والقطة تريدان قلم التلوين الأحمر، وهو مع القطة. ماذا تفعل أولًا؟",
+              "prompt": {
+                "tokens": [{"id": "cat", "emoji": "🐱", "say": "القطة"}, {"id": "crayon", "emoji": "🖍️", "color": "#F6C1C1"}]
+              },
+              "options": [
+                {
+                  "id": "ask",
+                  "token": {"emoji": "💬", "color": "#D9EAD3"},
+                  "say": "هل أستطيع أن أستعمل قلمك الأحمر؟",
+                  "reveal": "سؤال لطيف؛ لننتظر جوابها."
+                },
+                {
+                  "id": "grab",
+                  "token": {"emoji": "🖍️", "color": "#E0E0E0"},
+                  "say": "أشدّه من يدها",
+                  "reveal": "القلم مع القطة؛ نسألها أولًا."
+                }
+              ],
+              "answer": ["ask"],
+              "hints": ["القلم الآن مع القطة.", "نبدأ بطلب الإذن."],
+              "solution": [{"pick": "ask"}]
+            },
+            {
+              "type": "choose",
+              "say": "قالت القطة: «لا، ما زلت أستعمله». ماذا تقول؟",
+              "prompt": {"say": "لا، ما زلت أستعمله.", "tokens": [{"id": "cat", "emoji": "🐱", "say": "القطة"}]},
+              "options": [
+                {
+                  "id": "accept",
+                  "token": {"emoji": "👍", "color": "#D9EAD3"},
+                  "say": "حسنًا، لا بأس",
+                  "reveal": "قالت القطة: شكرًا لأنك قبلت."
+                },
+                {
+                  "id": "insist",
+                  "token": {"emoji": "🗣️", "color": "#E0E0E0"},
+                  "say": "أعطيني إياه الآن!",
+                  "reveal": "قالت القطة «لا»؛ نقبل رفضها ونبحث عن حل آخر."
+                }
+              ],
+              "answer": ["accept"],
+              "hints": ["ماذا قالت القطة؟", "نقبل «لا» بهدوء."],
+              "solution": [{"pick": "accept"}]
+            },
+            {
+              "type": "place",
+              "layout": "grid",
+              "say": "اختر حلًّا يحترم رأي الطرفين: قلمًا متاحًا من العلبة، أو تبادلًا وافقت عليه القطة.",
+              "board": {"rows": 2, "cols": 1, "axis": "none", "cells": [{"r": 0, "c": 0, "token": {"emoji": "🖼️"}}]},
+              "slots": [{"id": "mine", "r": 1, "c": 0, "accepts": {"tags": ["ok"]}, "color": "#FFE5A2"}],
+              "tray": [
+                {
+                  "id": "swap",
+                  "emoji": "🔄",
+                  "color": "#D9EAD3",
+                  "tags": ["ok"],
+                  "say": "قالت القطة: حين أنتهي أعطيك الأحمر وتعطيني الأزرق"
+                },
+                {
+                  "id": "catCrayon",
+                  "emoji": "🖍️",
+                  "color": "#F6C1C1",
+                  "tags": ["cats"],
+                  "say": "قلم القطة، قالت عنه: لا"
+                },
+                {"id": "boxCrayon", "emoji": "🖍️", "color": "#FFE5A2", "tags": ["ok"], "say": "قلم آخر من العلبة"}
+              ],
+              "goal": {"type": "allSlots"},
+              "hints": ["المس كل خيار لتسمعه.", "قلم القطة معها؛ اختر قلم العلبة أو التبادل الذي وافقت عليه."],
+              "solution": [{"token": "boxCrayon", "slot": "mine"}]
+            }
+          ],
+          "success": "طلبت الإذن، وقبلت الرفض، ووجدت حلًّا يرضي الطرفين.",
+          "fixtureStatus": "draft"
+        }
+      ]
+    }
+  ]
+}

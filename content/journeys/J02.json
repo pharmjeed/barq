@@ -1,0 +1,1440 @@
+{
+  "journey": {
+    "id": "J02",
+    "number": 2,
+    "title": "وادي الأرقام",
+    "guides": ["uqdah"],
+    "color": "#4C9FD8",
+    "icon": "🔢",
+    "story": "حين تفرّقت شرارات برق اختلطت الكميات في وادي الأرقام. ساعد عقدة وأهل الوادي في توزيع الأشياء ومقارنة الكميات، فكل لعبة تكملها تعيد شرارة إلى برق.",
+    "skillSummary": "المساواة ونقل الكميات / المقابلة واحدًا لواحد وثبات العدد / تركيب العدد بطرق متعددة / التسلسل وتوقع النتائج / ثبات العدد",
+    "origin": "source"
+  },
+  "games": [
+    {
+      "id": "J02G01",
+      "journeyId": "J02",
+      "number": 1,
+      "title": "ميزان الحصى",
+      "skill": "المساواة ونقل الكميات",
+      "icon": "⚖️",
+      "summary": "يجرّ الطفل حصيات متساوية الكتلة بين الكفتين والسلة، فيميل الميزان مع كل حركة وتعبر النملة حين تستوي الكفتان.",
+      "origin": "source",
+      "ideaStatus": "idea_approved",
+      "levels": [
+        {
+          "id": "J02G01L01",
+          "number": 1,
+          "title": "اصنع مثلها",
+          "source": "اصنع مثلها   يضيف من السلة إلى الكفة الفارغة. في الأخرى ثلاث حصيات. يضيف ثلاثًا.",
+          "steps": [
+            {
+              "type": "balance",
+              "say": "في كِفّة ثلاث حصيات، والأخرى فارغة. أضف من السلة إلى الكفة الفارغة حتى تتساوى الكِفّتان.",
+              "scene": {"emoji": "🐜", "caption": "نملة تنتظر عند الممر"},
+              "left": 3,
+              "right": 0,
+              "item": {"id": "stone", "emoji": "🪨"},
+              "allow": ["add"],
+              "goal": {"equal": true},
+              "creature": "🐜",
+              "hints": ["انظر: أي كفة نزلت، وأيها فارغة؟", "ضع في الكفة الفارغة حصاة بعد حصاة حتى تصير مثل الأخرى."],
+              "solution": [{"op": "add", "to": "right"}, {"op": "add", "to": "right"}, {"op": "add", "to": "right"}]
+            }
+          ],
+          "success": "عبرت النملة! صارت الكفتان ثلاثًا وثلاثًا.",
+          "fixtureStatus": "draft"
+        },
+        {
+          "id": "J02G01L02",
+          "number": 2,
+          "title": "أكمل الناقص",
+          "source": "أكمل الناقص   يقارن خمسًا باثنتين ويضيف إلى الكفة الأخف. يضيف ثلاثًا فتصبح خمسًا مقابل خمس.",
+          "steps": [
+            {
+              "type": "balance",
+              "say": "في كِفّة خمس حصيات وفي الأخرى اثنتان. أضف من السلة إلى الكفة الأخف حتى تتساوى الكِفّتان.",
+              "scene": {"emoji": "🐜", "caption": "نملة تنتظر عند الممر"},
+              "left": 5,
+              "right": 2,
+              "item": {"id": "stone", "emoji": "🪨"},
+              "allow": ["add"],
+              "goal": {"equal": true},
+              "creature": "🐜",
+              "hints": ["انظر: أي كفة ارتفعت إلى الأعلى؟ هي الأخف.", "أضف إلى الكفة المرتفعة حصاة بعد حصاة وراقب الميزان."],
+              "solution": [{"op": "add", "to": "right"}, {"op": "add", "to": "right"}, {"op": "add", "to": "right"}]
+            }
+          ],
+          "success": "عبرت النملة! صارت الكفتان خمسًا وخمسًا.",
+          "fixtureStatus": "draft"
+        },
+        {
+          "id": "J02G01L03",
+          "number": 3,
+          "title": "أنقص الزائد",
+          "source": "أنقص الزائد   يقارن ثلاثًا بخمس ويزيل حصى من الكفة الأثقل. يزيل اثنتين.",
+          "steps": [
+            {
+              "type": "balance",
+              "say": "في كِفّة ثلاث حصيات وفي الأخرى خمس. أعِد حصى من الكفة الأثقل إلى السلة حتى تتساوى الكِفّتان.",
+              "scene": {"emoji": "🐜", "caption": "نملة تنتظر عند الممر"},
+              "left": 3,
+              "right": 5,
+              "item": {"id": "stone", "emoji": "🪨"},
+              "allow": ["remove"],
+              "goal": {"equal": true},
+              "creature": "🐜",
+              "hints": ["انظر: أي كفة نزلت إلى الأسفل؟ هي الأثقل.", "خذ من الكفة النازلة حصاة إلى السلة، ثم انظر إلى الميزان."],
+              "solution": [{"op": "remove", "from": "right"}, {"op": "remove", "from": "right"}]
+            }
+          ],
+          "success": "عبرت النملة! صارت الكفتان ثلاثًا وثلاثًا.",
+          "fixtureStatus": "draft"
+        },
+        {
+          "id": "J02G01L04",
+          "number": 4,
+          "title": "انقل بين الكفتين",
+          "source": "انقل بين الكفتين   يبدأ بست مقابل اثنتين وينقل الحصى من الأثقل إلى الأخف. بعد نقلة تصبحان خمسًا وثلاثًا، وبعد الثانية أربعًا وأربعًا.",
+          "steps": [
+            {
+              "type": "balance",
+              "say": "انقل الحصى من الكفة الثقيلة إلى الخفيفة حتى تتساوى الكفتان وتعبر النملة.",
+              "scene": {"emoji": "🐜", "caption": "نملة تنتظر عند الممر"},
+              "left": 6,
+              "right": 2,
+              "item": {"id": "stone", "emoji": "🪨"},
+              "allow": ["move"],
+              "goal": {"equal": true},
+              "creature": "🐜",
+              "hints": ["انظر: أي كفة نزلت إلى الأسفل؟", "خذ حصاة من الكفة النازلة وضعها في الكفة الأخرى."],
+              "solution": [{"op": "move", "from": "left", "to": "right"}, {"op": "move", "from": "left", "to": "right"}]
+            }
+          ],
+          "success": "عبرت النملة! صارت الكفتان أربعًا وأربعًا.",
+          "fixtureStatus": "draft"
+        },
+        {
+          "id": "J02G01L05",
+          "number": 5,
+          "title": "توقّع ثم اختبر",
+          "source": "توقّع ثم اختبر   يبدأ بسبع مقابل واحدة. يتوقّع عدد النقلات قبل تحريك الحصى ثم يختبر توقعه. ثلاث نقلات من الأثقل إلى الأخف توصله إلى أربع مقابل أربع. يقارن توقّعه بما حدث.",
+          "steps": [
+            {
+              "type": "choose",
+              "graded": false,
+              "compareWith": "moves",
+              "say": "في الكفة سبع حصيات وفي الأخرى واحدة. كم نقلة نحتاج حتى تتساويا؟ اختر توقعك.",
+              "prompt": {"tokens": [{"id": "l", "emoji": "🪨", "label": "٧"}, {"id": "r", "emoji": "🪨", "label": "١"}]},
+              "options": [
+                {
+                  "id": "1",
+                  "value": 1,
+                  "token": {"label": "١", "shape": "circle", "color": "#FFE5A2"},
+                  "say": "نقلة واحدة"
+                },
+                {
+                  "id": "2",
+                  "value": 2,
+                  "token": {"label": "٢", "shape": "circle", "color": "#FFE5A2"},
+                  "say": "نقلتان"
+                },
+                {
+                  "id": "3",
+                  "value": 3,
+                  "token": {"label": "٣", "shape": "circle", "color": "#FFE5A2"},
+                  "say": "ثلاث نقلات"
+                },
+                {
+                  "id": "4",
+                  "value": 4,
+                  "token": {"label": "٤", "shape": "circle", "color": "#FFE5A2"},
+                  "say": "أربع نقلات"
+                }
+              ],
+              "answer": ["3"],
+              "hints": ["لا يوجد توقع خاطئ هنا. اختر ما تظنه.", "فكر: كم حصاة يجب أن تبقى في كل كفة؟"],
+              "solution": [{"pick": "2"}]
+            },
+            {
+              "type": "balance",
+              "say": "الآن اختبر توقعك: انقل الحصى من الكفة الثقيلة إلى الخفيفة حتى تتساوى الكِفّتان.",
+              "scene": {"emoji": "🐜", "caption": "نملة تنتظر عند الممر"},
+              "left": 7,
+              "right": 1,
+              "item": {"id": "stone", "emoji": "🪨"},
+              "allow": ["move"],
+              "goal": {"equal": true},
+              "creature": "🐜",
+              "hints": [
+                "عُدّ النقلات وأنت تنقل، وانظر إلى الميزان بعد كل نقلة.",
+                "خذ من الكفة النازلة وضع في المرتفعة حتى يصير في كل كفة أربع."
+              ],
+              "solution": [
+                {"op": "move", "from": "left", "to": "right"},
+                {"op": "move", "from": "left", "to": "right"},
+                {"op": "move", "from": "left", "to": "right"}
+              ]
+            }
+          ],
+          "success": "عبرت النملة بعد ثلاث نقلات! صارت الكفتان أربعًا وأربعًا.",
+          "fixtureStatus": "draft"
+        }
+      ]
+    },
+    {
+      "id": "J02G02",
+      "journeyId": "J02",
+      "number": 2,
+      "title": "قطار المقاعد",
+      "skill": "المقابلة واحدًا لواحد وثبات العدد",
+      "icon": "🚂",
+      "summary": "يسحب الطفل كل راكب إلى مقعد في عربتَي القطار، ويتتبع ما يحدث للعدد حين ينتقل أحدهم.",
+      "origin": "source",
+      "ideaStatus": "review",
+      "levels": [
+        {
+          "id": "J02G02L01",
+          "number": 1,
+          "title": "مقعد لعقدة",
+          "source": "مقعد لعقدة   أجلس ثلاثة ركّاب في أربعة مقاعد، ثم المس المكان المتبقي. يجلس كل راكب في مقعد مستقل ويحدّد الطفل المقعد الفارغ.",
+          "adaptation": "بدل أن يلمس الطفل المقعد الباقي ليجلس فيه عقدة، يسحب عقدة إليه بنفسه، لأن الجلوس في المحرك يكون بالسحب.",
+          "steps": [
+            {
+              "type": "place",
+              "layout": "grid",
+              "say": "ثلاثة ركّاب وأربعة مقاعد. أجلس كل راكب في مقعد وحده، ثم أجلس عُقدة في المقعد الباقي.",
+              "scene": {"emoji": "🚂", "caption": "قطار ينتظر ركّابه"},
+              "board": {"rows": 1, "cols": 4, "axis": "none", "cells": []},
+              "slots": [
+                {"id": "s1", "r": 0, "c": 0, "color": "#FFE5A2", "accepts": {"any": true}},
+                {"id": "s2", "r": 0, "c": 1, "color": "#FFE5A2", "accepts": {"any": true}},
+                {"id": "s3", "r": 0, "c": 2, "color": "#FFE5A2", "accepts": {"any": true}},
+                {"id": "s4", "r": 0, "c": 3, "color": "#FFE5A2", "accepts": {"any": true}}
+              ],
+              "tray": [
+                {"id": "rabbit", "emoji": "🐰", "say": "أرنب"},
+                {"id": "fox", "emoji": "🦊", "say": "ثعلب"},
+                {"id": "bear", "emoji": "🐻", "say": "دب"},
+                {"id": "uqdah", "emoji": "🧩", "color": "#F2913D", "say": "عُقدة"}
+              ],
+              "goal": {"type": "allSlots"},
+              "hints": ["لكل راكب مقعد واحد فقط.", "بعد الركّاب الثلاثة يبقى مقعد واحد فارغ: هو مقعد عُقدة."],
+              "solution": [
+                {"token": "rabbit", "slot": "s1"},
+                {"token": "fox", "slot": "s2"},
+                {"token": "bear", "slot": "s3"},
+                {"token": "uqdah", "slot": "s4"}
+              ]
+            }
+          ],
+          "success": "جلس كل راكب في مقعده، وجلس عقدة في المقعد الباقي.",
+          "fixtureStatus": "draft"
+        },
+        {
+          "id": "J02G02L02",
+          "number": 2,
+          "title": "مَن ينقصنا؟",
+          "source": "مَن ينقصنا؟   في العربة راكبان وأربعة مقاعد. اجلب من الرصيف من يكملون العربة. يضيف راكبين.",
+          "steps": [
+            {
+              "type": "place",
+              "layout": "grid",
+              "say": "في العربة راكبان وأربعة مقاعد. اجلب من الرصيف مَن يُكملون العربة.",
+              "scene": {"emoji": "🚉", "caption": "ركّاب ينتظرون على الرصيف"},
+              "board": {"rows": 1, "cols": 4, "axis": "none", "cells": []},
+              "slots": [
+                {"id": "s1", "r": 0, "c": 0, "color": "#FFE5A2", "accepts": {"any": true}},
+                {"id": "s2", "r": 0, "c": 1, "color": "#FFE5A2", "accepts": {"any": true}},
+                {"id": "s3", "r": 0, "c": 2, "color": "#FFE5A2", "accepts": {"any": true}},
+                {"id": "s4", "r": 0, "c": 3, "color": "#FFE5A2", "accepts": {"any": true}}
+              ],
+              "fixed": [
+                {"slot": "s1", "token": {"id": "rabbit", "emoji": "🐰", "say": "أرنب"}},
+                {"slot": "s3", "token": {"id": "fox", "emoji": "🦊", "say": "ثعلب"}}
+              ],
+              "tray": [
+                {"id": "bear", "emoji": "🐻", "say": "دب"},
+                {"id": "panda", "emoji": "🐼", "say": "باندا"},
+                {"id": "cat", "emoji": "🐱", "say": "قطة"},
+                {"id": "dog", "emoji": "🐶", "say": "كلب"}
+              ],
+              "goal": {"type": "allSlots"},
+              "hints": ["عُدّ المقاعد الفارغة.", "مقعدان فارغان، فنحتاج راكبين من الرصيف."],
+              "solution": [{"token": "bear", "slot": "s2"}, {"token": "panda", "slot": "s4"}]
+            }
+          ],
+          "success": "امتلأت المقاعد الأربعة، وبقي على الرصيف راكبان.",
+          "fixtureStatus": "draft"
+        },
+        {
+          "id": "J02G02L03",
+          "number": 3,
+          "title": "عربة الشمس أولًا",
+          "source": "عربة الشمس أولًا   وزّع خمسة ركّاب بين عربتين، تسع كل منهما ثلاثة. املأ عربة الشمس أولًا. ثلاثة في الشمس واثنان في القمر.",
+          "steps": [
+            {
+              "type": "place",
+              "layout": "bins",
+              "say": "وزّع خمسة ركّاب على عربتين، في كل عربة ثلاثة مقاعد. املأ عربة الشمس أولًا.",
+              "scene": {"emoji": "🚂", "caption": "قطار ينتظر ركّابه"},
+              "slots": [
+                {
+                  "id": "sun",
+                  "label": "☀️ الشمس",
+                  "color": "#F2C94C",
+                  "capacity": 3,
+                  "fillTo": 3,
+                  "accepts": {"any": true}
+                },
+                {
+                  "id": "moon",
+                  "label": "🌙 القمر",
+                  "color": "#415B8A",
+                  "capacity": 3,
+                  "fillTo": 2,
+                  "accepts": {"any": true}
+                }
+              ],
+              "tray": [
+                {"id": "rabbit", "emoji": "🐰", "say": "أرنب"},
+                {"id": "fox", "emoji": "🦊", "say": "ثعلب"},
+                {"id": "bear", "emoji": "🐻", "say": "دب"},
+                {"id": "panda", "emoji": "🐼", "say": "باندا"},
+                {"id": "cat", "emoji": "🐱", "say": "قطة"}
+              ],
+              "goal": {"type": "allSlots"},
+              "hints": ["كم مقعدًا في عربة الشمس؟", "ثلاثة في عربة الشمس، ومن بقي يجلس في عربة القمر."],
+              "solution": [
+                {"token": "rabbit", "slot": "sun"},
+                {"token": "fox", "slot": "sun"},
+                {"token": "bear", "slot": "sun"},
+                {"token": "panda", "slot": "moon"},
+                {"token": "cat", "slot": "moon"}
+              ]
+            }
+          ],
+          "success": "امتلأت عربة الشمس بثلاثة، وجلس اثنان في عربة القمر.",
+          "fixtureStatus": "draft"
+        },
+        {
+          "id": "J02G02L04",
+          "number": 4,
+          "title": "مقعد فارغ في كل عربة",
+          "source": "مقعد فارغ في كل عربة   وزّع ستة ركّاب على عربتين تسع كل منهما أربعة. اترك مقعدًا فارغًا في كل عربة. ثلاثة في كل عربة.",
+          "steps": [
+            {
+              "type": "place",
+              "layout": "bins",
+              "say": "وزّع ستة ركّاب على عربتين، في كل عربة أربعة مقاعد. اترك مقعدًا فارغًا في كل عربة.",
+              "scene": {"emoji": "🚂", "caption": "قطار ينتظر ركّابه"},
+              "slots": [
+                {
+                  "id": "sun",
+                  "label": "☀️ الشمس",
+                  "color": "#F2C94C",
+                  "capacity": 4,
+                  "fillTo": 3,
+                  "accepts": {"any": true}
+                },
+                {
+                  "id": "moon",
+                  "label": "🌙 القمر",
+                  "color": "#415B8A",
+                  "capacity": 4,
+                  "fillTo": 3,
+                  "accepts": {"any": true}
+                }
+              ],
+              "tray": [
+                {"id": "rabbit", "emoji": "🐰", "say": "أرنب"},
+                {"id": "fox", "emoji": "🦊", "say": "ثعلب"},
+                {"id": "bear", "emoji": "🐻", "say": "دب"},
+                {"id": "panda", "emoji": "🐼", "say": "باندا"},
+                {"id": "cat", "emoji": "🐱", "say": "قطة"},
+                {"id": "dog", "emoji": "🐶", "say": "كلب"}
+              ],
+              "goal": {"type": "allSlots"},
+              "hints": [
+                "إذا بقي في العربة مقعد فارغ من أربعة، فكم راكبًا يجلس فيها؟",
+                "ثلاثة في عربة الشمس وثلاثة في عربة القمر."
+              ],
+              "solution": [
+                {"token": "rabbit", "slot": "sun"},
+                {"token": "fox", "slot": "sun"},
+                {"token": "bear", "slot": "sun"},
+                {"token": "panda", "slot": "moon"},
+                {"token": "cat", "slot": "moon"},
+                {"token": "dog", "slot": "moon"}
+              ]
+            }
+          ],
+          "success": "جلس ثلاثة في كل عربة، وبقي في كل عربة مقعد فارغ.",
+          "fixtureStatus": "draft"
+        },
+        {
+          "id": "J02G02L05",
+          "number": 5,
+          "title": "هل توجد طريقة أخرى؟",
+          "source": "هل توجد طريقة أخرى؟   احفظ صورة توزيع ثلاثة وثلاثة، ثم انقل راكبًا إلى العربة الأخرى وقارن الصورتين. اثنان في الشمس وأربعة في القمر أو العكس. يسأل برق «تغيّر مكان راكب. هل تغيّر عدد ركّاب القطار؟» يستطيع الطفل لمس ركّابه للتحقق، ويضيء كل راكب مرة واحدة.",
+          "adaptation": "لا يحمل المحرك صورة الطفل من خطوة إلى أخرى، فتظهر صورة ثلاثة وثلاثة بطاقةً ثابتة ويبدأ النقل براكب قام من عربة الشمس، فتُقبل اثنان وأربعة دون العكس.",
+          "steps": [
+            {
+              "type": "place",
+              "layout": "bins",
+              "say": "هذه صورتنا المحفوظة: ثلاثة في كل عربة. قام راكب من عربة الشمس، فانقله إلى عربة القمر.",
+              "scene": {"emoji": "🚂", "caption": "قطار ينتظر ركّابه"},
+              "legend": [
+                {
+                  "left": {"shape": "circle", "color": "#F2C94C", "label": "٣"},
+                  "right": {"shape": "circle", "color": "#415B8A", "label": "٣"}
+                }
+              ],
+              "slots": [
+                {
+                  "id": "sun",
+                  "label": "☀️ الشمس",
+                  "color": "#F2C94C",
+                  "capacity": 4,
+                  "fillTo": 2,
+                  "accepts": {"any": true}
+                },
+                {
+                  "id": "moon",
+                  "label": "🌙 القمر",
+                  "color": "#415B8A",
+                  "capacity": 4,
+                  "fillTo": 4,
+                  "accepts": {"any": true}
+                }
+              ],
+              "fixed": [
+                {"slot": "sun", "token": {"id": "rabbit", "emoji": "🐰", "say": "أرنب"}},
+                {"slot": "sun", "token": {"id": "fox", "emoji": "🦊", "say": "ثعلب"}},
+                {"slot": "moon", "token": {"id": "bear", "emoji": "🐻", "say": "دب"}},
+                {"slot": "moon", "token": {"id": "panda", "emoji": "🐼", "say": "باندا"}},
+                {"slot": "moon", "token": {"id": "cat", "emoji": "🐱", "say": "قطة"}}
+              ],
+              "tray": [{"id": "dog", "emoji": "🐶", "say": "كلب"}],
+              "goal": {"type": "allSlots"},
+              "hints": ["الراكب الواقف كان في عربة الشمس؛ إلى أي عربة ينتقل؟", "ضع الراكب الواقف في عربة القمر."],
+              "solution": [{"token": "dog", "slot": "moon"}]
+            },
+            {
+              "type": "tap",
+              "layout": "grid",
+              "cols": 5,
+              "say": "تغيّر مكان راكب. المس كل راكب في العربتين ليضيء، وعُدّهم معي.",
+              "scene": {"emoji": "🚂", "caption": "قطار ينتظر ركّابه"},
+              "items": [
+                {"id": "sunSign", "states": [{"emoji": "☀️"}], "r": 0, "c": 4, "locked": true},
+                {"id": "rabbit", "states": [{"emoji": "🐰"}, {"emoji": "🐰", "color": "#FFC94D"}], "r": 0, "c": 3},
+                {"id": "fox", "states": [{"emoji": "🦊"}, {"emoji": "🦊", "color": "#FFC94D"}], "r": 0, "c": 2},
+                {"id": "moonSign", "states": [{"emoji": "🌙"}], "r": 1, "c": 4, "locked": true},
+                {"id": "bear", "states": [{"emoji": "🐻"}, {"emoji": "🐻", "color": "#FFC94D"}], "r": 1, "c": 3},
+                {"id": "panda", "states": [{"emoji": "🐼"}, {"emoji": "🐼", "color": "#FFC94D"}], "r": 1, "c": 2},
+                {"id": "cat", "states": [{"emoji": "🐱"}, {"emoji": "🐱", "color": "#FFC94D"}], "r": 1, "c": 1},
+                {"id": "dog", "states": [{"emoji": "🐶"}, {"emoji": "🐶", "color": "#FFC94D"}], "r": 1, "c": 0}
+              ],
+              "goal": {"countState": {"state": 1, "equals": 6}},
+              "hints": ["المس كل راكب مرة واحدة فقط.", "ما زال راكب لم يُضِئ بعد؛ ابحث عنه في العربتين."],
+              "solution": [{"tap": "rabbit"}, {"tap": "fox"}, {"tap": "bear"}, {"tap": "panda"}, {"tap": "cat"}, {"tap": "dog"}]
+            },
+            {
+              "type": "choose",
+              "say": "تغيّر مكان راكب. هل تغيّر عدد ركّاب القطار؟",
+              "scene": {"emoji": "🚂", "caption": "قطار ينتظر ركّابه"},
+              "prompt": {
+                "tokens": [
+                  {"id": "sun", "shape": "circle", "color": "#F2C94C", "label": "٢"},
+                  {"id": "moon", "shape": "circle", "color": "#415B8A", "label": "٤"}
+                ]
+              },
+              "options": [
+                {
+                  "id": "five",
+                  "token": {"shape": "circle", "color": "#FFE5A2", "label": "٥"},
+                  "say": "نعم، صاروا خمسة",
+                  "reveal": "لم ينزل أحد من القطار؛ انتقل راكب من عربة إلى أخرى فقط."
+                },
+                {
+                  "id": "six",
+                  "token": {"shape": "circle", "color": "#FFE5A2", "label": "٦"},
+                  "say": "لا، ما زالوا ستة"
+                },
+                {
+                  "id": "seven",
+                  "token": {"shape": "circle", "color": "#FFE5A2", "label": "٧"},
+                  "say": "نعم، صاروا سبعة",
+                  "reveal": "لم يصعد راكب جديد؛ عُدّ الركّاب مرة أخرى."
+                }
+              ],
+              "answer": ["six"],
+              "hints": ["تذكّر: كم راكبًا أضأت قبل قليل؟", "انتقل راكب من عربة إلى عربة، ولم يصعد أحد ولم ينزل أحد."],
+              "solution": [{"pick": "six"}]
+            }
+          ],
+          "success": "انتقل راكب واحد، فصار اثنان في الشمس وأربعة في القمر، وبقي الركّاب ستة.",
+          "fixtureStatus": "draft"
+        }
+      ]
+    },
+    {
+      "id": "J02G03",
+      "journeyId": "J02",
+      "number": 3,
+      "title": "دكّان الأزرار",
+      "skill": "تركيب العدد بطرق متعددة",
+      "icon": "🔘",
+      "summary": "يسحب الطفل قطع الدفع إلى الصينية حتى تساوي نقاطها ثمن الزر، ويجرّب أكثر من طريقة للمبلغ نفسه.",
+      "origin": "source",
+      "ideaStatus": "review",
+      "levels": [
+        {
+          "id": "J02G03L01",
+          "number": 1,
+          "title": "نقطةً نقطة",
+          "source": "نقطةً نقطة   اشترِ زرًّا بثلاث نقاط بقطع فئة الواحدة. ثلاث قطع، لكل منها نقطة واحدة.",
+          "steps": [
+            {
+              "type": "place",
+              "layout": "bins",
+              "say": "يريد عُقدة زرًّا ثمنه ثلاث نقاط. ضع في الصينية قطعًا لكل منها نقطة واحدة حتى يكتمل الثمن.",
+              "scene": {"emoji": "🧩", "caption": "عقدة في دكّان الأزرار"},
+              "legend": [{"left": {"emoji": "🔘"}, "right": {"shape": "rect", "color": "#FFE5A2", "label": "٣"}}],
+              "slots": [{"id": "pay", "label": "الصينية", "capacity": 6, "accepts": {"any": true}}],
+              "tray": [
+                {
+                  "id": "a",
+                  "shape": "circle",
+                  "color": "#F2B33D",
+                  "label": "●",
+                  "value": 1,
+                  "tags": ["v1"],
+                  "say": "نقطة واحدة"
+                },
+                {
+                  "id": "b",
+                  "shape": "circle",
+                  "color": "#F2B33D",
+                  "label": "●",
+                  "value": 1,
+                  "tags": ["v1"],
+                  "say": "نقطة واحدة"
+                },
+                {
+                  "id": "c",
+                  "shape": "circle",
+                  "color": "#F2B33D",
+                  "label": "●",
+                  "value": 1,
+                  "tags": ["v1"],
+                  "say": "نقطة واحدة"
+                },
+                {
+                  "id": "d",
+                  "shape": "circle",
+                  "color": "#F2B33D",
+                  "label": "●",
+                  "value": 1,
+                  "tags": ["v1"],
+                  "say": "نقطة واحدة"
+                }
+              ],
+              "goal": {"type": "sum", "slot": "pay", "equals": 3},
+              "hints": ["عُدّ النقاط في الصينية وقارنها ببطاقة الثمن.", "ثلاث قطع، في كل قطعة نقطة واحدة."],
+              "solution": [{"token": "a", "slot": "pay"}, {"token": "b", "slot": "pay"}, {"token": "c", "slot": "pay"}]
+            }
+          ],
+          "success": "أضاءت نقاط الثمن الثلاث، فاشترى عقدة الزر.",
+          "fixtureStatus": "draft"
+        },
+        {
+          "id": "J02G03L02",
+          "number": 2,
+          "title": "قطعتان مختلفتان",
+          "source": "قطعتان مختلفتان   اشترِ الزرّ نفسه بقطعتين مختلفتي القيمة. قطعة بنقطة وأخرى بنقطتين.",
+          "steps": [
+            {
+              "type": "place",
+              "layout": "bins",
+              "say": "اشترِ الزر نفسه بقطعتين فقط، ولكل قطعة قيمة مختلفة.",
+              "scene": {"emoji": "🧩", "caption": "عقدة في دكّان الأزرار"},
+              "legend": [{"left": {"emoji": "🔘"}, "right": {"shape": "rect", "color": "#FFE5A2", "label": "٣"}}],
+              "slots": [{"id": "pay", "label": "الصينية", "capacity": 2, "accepts": {"any": true}}],
+              "tray": [
+                {
+                  "id": "one1",
+                  "shape": "circle",
+                  "color": "#F2B33D",
+                  "label": "●",
+                  "value": 1,
+                  "tags": ["v1"],
+                  "say": "نقطة واحدة"
+                },
+                {
+                  "id": "two1",
+                  "shape": "circle",
+                  "color": "#F2B33D",
+                  "label": "●●",
+                  "value": 2,
+                  "tags": ["v2"],
+                  "say": "نقطتان"
+                },
+                {
+                  "id": "one2",
+                  "shape": "circle",
+                  "color": "#F2B33D",
+                  "label": "●",
+                  "value": 1,
+                  "tags": ["v1"],
+                  "say": "نقطة واحدة"
+                },
+                {
+                  "id": "two2",
+                  "shape": "circle",
+                  "color": "#F2B33D",
+                  "label": "●●",
+                  "value": 2,
+                  "tags": ["v2"],
+                  "say": "نقطتان"
+                }
+              ],
+              "goal": {"type": "sum", "slot": "pay", "equals": 3},
+              "hints": ["في الصينية مكانان فقط؛ اجمع نقاط القطعتين معًا.", "جرّب قطعة بنقطة واحدة وقطعة بنقطتين."],
+              "solution": [{"token": "one1", "slot": "pay"}, {"token": "two1", "slot": "pay"}]
+            }
+          ],
+          "success": "صارت نقطة ونقطتان ثلاث نقاط، فاشترى عقدة الزر.",
+          "fixtureStatus": "draft"
+        },
+        {
+          "id": "J02G03L03",
+          "number": 3,
+          "title": "اختر طريقتك",
+          "source": "اختر طريقتك   ادفع أربع نقاط بقطعتين من فئات ١ و٢ و٣. ٢ و٢ أو ١ و٣، بأي ترتيب. يحفظ الدكّان أول توزيع ناجح وصورته للمستوى التالي.",
+          "adaptation": "لا يحفظ المحرك الدفعة الناجحة وصورتها للمستوى التالي؛ يبقى الدفع نفسه كما في المصدر، ويعرض المستوى الرابع دفعة سابقة ثابتة.",
+          "steps": [
+            {
+              "type": "place",
+              "layout": "bins",
+              "say": "ثمن هذا الزر أربع نقاط. ادفعه بقطعتين تختارهما أنت.",
+              "scene": {"emoji": "🧩", "caption": "عقدة في دكّان الأزرار"},
+              "legend": [{"left": {"emoji": "🔘"}, "right": {"shape": "rect", "color": "#FFE5A2", "label": "٤"}}],
+              "slots": [{"id": "pay", "label": "الصينية", "capacity": 2, "accepts": {"any": true}}],
+              "tray": [
+                {
+                  "id": "three1",
+                  "shape": "circle",
+                  "color": "#F2B33D",
+                  "label": "●●●",
+                  "value": 3,
+                  "tags": ["v3"],
+                  "say": "ثلاث نقاط"
+                },
+                {
+                  "id": "one",
+                  "shape": "circle",
+                  "color": "#F2B33D",
+                  "label": "●",
+                  "value": 1,
+                  "tags": ["v1"],
+                  "say": "نقطة واحدة"
+                },
+                {
+                  "id": "two1",
+                  "shape": "circle",
+                  "color": "#F2B33D",
+                  "label": "●●",
+                  "value": 2,
+                  "tags": ["v2"],
+                  "say": "نقطتان"
+                },
+                {
+                  "id": "three2",
+                  "shape": "circle",
+                  "color": "#F2B33D",
+                  "label": "●●●",
+                  "value": 3,
+                  "tags": ["v3"],
+                  "say": "ثلاث نقاط"
+                },
+                {
+                  "id": "two2",
+                  "shape": "circle",
+                  "color": "#F2B33D",
+                  "label": "●●",
+                  "value": 2,
+                  "tags": ["v2"],
+                  "say": "نقطتان"
+                }
+              ],
+              "goal": {"type": "sum", "slot": "pay", "equals": 4},
+              "hints": ["اجمع نقاط القطعتين وقارنها ببطاقة الثمن.", "تصلح اثنتان واثنتان، وتصلح واحدة وثلاث."],
+              "solution": [{"token": "two1", "slot": "pay"}, {"token": "two2", "slot": "pay"}]
+            }
+          ],
+          "success": "اكتمل الثمن أربع نقاط بقطعتين، فاشترى عقدة الزر.",
+          "fixtureStatus": "draft"
+        },
+        {
+          "id": "J02G03L04",
+          "number": 4,
+          "title": "جد طريقة أخرى",
+          "source": "جد طريقة أخرى   اعرض صورة دفعة الطفل الفعلية من المستوى الثالث. يطلب عقدة شراء زرّ آخر بالثمن نفسه وبقطعتين بطريقة أخرى. بعد ٢ و٢ تُقبل ١ و٣. وبعد ١ و٣ تُقبل ٢ و٢. اختلاف موضع القطعتين وحده يعطي الدفع السابق نفسه.",
+          "adaptation": "لا يحمل المحرك دفعة الطفل الفعلية من المستوى الثالث، فتظهر دفعة سابقة ثابتة هي اثنتان واثنتان، فتُقبل واحدة وثلاث ولا تُقبل قطعتا الاثنتين.",
+          "steps": [
+            {
+              "type": "place",
+              "layout": "bins",
+              "say": "دفعتَ قبل قليل اثنتين واثنتين. ادفع الثمن نفسه بقطعتين، ولكن بطريقة أخرى.",
+              "scene": {"emoji": "🧩", "caption": "عقدة في دكّان الأزرار"},
+              "legend": [
+                {"left": {"emoji": "🔘"}, "right": {"shape": "rect", "color": "#FFE5A2", "label": "٤"}},
+                {
+                  "left": {
+                    "id": "old1",
+                    "shape": "circle",
+                    "color": "#F2B33D",
+                    "label": "●●",
+                    "value": 2,
+                    "tags": ["v2"],
+                    "say": "نقطتان"
+                  },
+                  "right": {
+                    "id": "old2",
+                    "shape": "circle",
+                    "color": "#F2B33D",
+                    "label": "●●",
+                    "value": 2,
+                    "tags": ["v2"],
+                    "say": "نقطتان"
+                  }
+                }
+              ],
+              "slots": [{"id": "pay", "label": "الصينية", "capacity": 2, "accepts": {"anyTags": ["v1", "v3"]}}],
+              "tray": [
+                {
+                  "id": "two1",
+                  "shape": "circle",
+                  "color": "#F2B33D",
+                  "label": "●●",
+                  "value": 2,
+                  "tags": ["v2"],
+                  "say": "نقطتان"
+                },
+                {
+                  "id": "three",
+                  "shape": "circle",
+                  "color": "#F2B33D",
+                  "label": "●●●",
+                  "value": 3,
+                  "tags": ["v3"],
+                  "say": "ثلاث نقاط"
+                },
+                {
+                  "id": "two2",
+                  "shape": "circle",
+                  "color": "#F2B33D",
+                  "label": "●●",
+                  "value": 2,
+                  "tags": ["v2"],
+                  "say": "نقطتان"
+                },
+                {
+                  "id": "one",
+                  "shape": "circle",
+                  "color": "#F2B33D",
+                  "label": "●",
+                  "value": 1,
+                  "tags": ["v1"],
+                  "say": "نقطة واحدة"
+                }
+              ],
+              "goal": {"type": "sum", "slot": "pay", "equals": 4},
+              "hints": ["قطعتا الاثنتين هما الطريقة السابقة؛ جرّب قطعتين مختلفتين.", "واحدة وثلاث تصنعان أربع نقاط."],
+              "solution": [{"token": "one", "slot": "pay"}, {"token": "three", "slot": "pay"}]
+            }
+          ],
+          "success": "دفعت أربع نقاط بطريقة جديدة: واحدة وثلاث، فاشترى عقدة زرًّا آخر.",
+          "fixtureStatus": "draft"
+        },
+        {
+          "id": "J02G03L05",
+          "number": 5,
+          "title": "اشترِ الشريط مرتين",
+          "source": "اشترِ الشريط مرتين   كوّن ست نقاط بقطعتين ثم بثلاث، من الفئات نفسها. بقطعتين ٣ و٣. وبثلاث قطع ٢ و٢ و٢ أو ١ و٢ و٣، بأي ترتيب.",
+          "steps": [
+            {
+              "type": "place",
+              "layout": "bins",
+              "say": "ثمن الشريط ست نقاط. ادفعه بقطعتين.",
+              "scene": {"emoji": "🧩", "caption": "عقدة في دكّان الأزرار"},
+              "legend": [{"left": {"emoji": "🎀"}, "right": {"shape": "rect", "color": "#FFE5A2", "label": "٦"}}],
+              "slots": [{"id": "pay", "label": "الصينية", "capacity": 2, "accepts": {"any": true}}],
+              "tray": [
+                {
+                  "id": "two1",
+                  "shape": "circle",
+                  "color": "#F2B33D",
+                  "label": "●●",
+                  "value": 2,
+                  "tags": ["v2"],
+                  "say": "نقطتان"
+                },
+                {
+                  "id": "three1",
+                  "shape": "circle",
+                  "color": "#F2B33D",
+                  "label": "●●●",
+                  "value": 3,
+                  "tags": ["v3"],
+                  "say": "ثلاث نقاط"
+                },
+                {
+                  "id": "one",
+                  "shape": "circle",
+                  "color": "#F2B33D",
+                  "label": "●",
+                  "value": 1,
+                  "tags": ["v1"],
+                  "say": "نقطة واحدة"
+                },
+                {
+                  "id": "three2",
+                  "shape": "circle",
+                  "color": "#F2B33D",
+                  "label": "●●●",
+                  "value": 3,
+                  "tags": ["v3"],
+                  "say": "ثلاث نقاط"
+                },
+                {
+                  "id": "two2",
+                  "shape": "circle",
+                  "color": "#F2B33D",
+                  "label": "●●",
+                  "value": 2,
+                  "tags": ["v2"],
+                  "say": "نقطتان"
+                }
+              ],
+              "goal": {"type": "sum", "slot": "pay", "equals": 6},
+              "hints": ["أي القطع فيها أكثر النقاط؟ جرّب قطعتين منها.", "ثلاث نقاط وثلاث نقاط تصنعان ستًّا."],
+              "solution": [{"token": "three1", "slot": "pay"}, {"token": "three2", "slot": "pay"}]
+            },
+            {
+              "type": "place",
+              "layout": "bins",
+              "say": "اشترِ شريطًا آخر بالثمن نفسه، ولكن بثلاث قطع.",
+              "scene": {"emoji": "🧩", "caption": "عقدة في دكّان الأزرار"},
+              "legend": [{"left": {"emoji": "🎀"}, "right": {"shape": "rect", "color": "#FFE5A2", "label": "٦"}}],
+              "slots": [{"id": "pay", "label": "الصينية", "capacity": 3, "accepts": {"any": true}}],
+              "tray": [
+                {
+                  "id": "two1",
+                  "shape": "circle",
+                  "color": "#F2B33D",
+                  "label": "●●",
+                  "value": 2,
+                  "tags": ["v2"],
+                  "say": "نقطتان"
+                },
+                {
+                  "id": "one",
+                  "shape": "circle",
+                  "color": "#F2B33D",
+                  "label": "●",
+                  "value": 1,
+                  "tags": ["v1"],
+                  "say": "نقطة واحدة"
+                },
+                {
+                  "id": "two2",
+                  "shape": "circle",
+                  "color": "#F2B33D",
+                  "label": "●●",
+                  "value": 2,
+                  "tags": ["v2"],
+                  "say": "نقطتان"
+                },
+                {
+                  "id": "three",
+                  "shape": "circle",
+                  "color": "#F2B33D",
+                  "label": "●●●",
+                  "value": 3,
+                  "tags": ["v3"],
+                  "say": "ثلاث نقاط"
+                },
+                {
+                  "id": "two3",
+                  "shape": "circle",
+                  "color": "#F2B33D",
+                  "label": "●●",
+                  "value": 2,
+                  "tags": ["v2"],
+                  "say": "نقطتان"
+                }
+              ],
+              "goal": {"type": "sum", "slot": "pay", "equals": 6},
+              "hints": [
+                "في الصينية ثلاثة أماكن؛ اجمع نقاط القطع الثلاث.",
+                "جرّب ثلاث قطع فيها نقطتان، أو واحدة واثنتين وثلاثًا."
+              ],
+              "solution": [{"token": "two1", "slot": "pay"}, {"token": "two2", "slot": "pay"}, {"token": "two3", "slot": "pay"}]
+            }
+          ],
+          "success": "اشترى عقدة الشريط مرتين: بقطعتين ثم بثلاث قطع، والثمن ست نقاط في المرتين.",
+          "fixtureStatus": "draft"
+        }
+      ]
+    },
+    {
+      "id": "J02G04",
+      "journeyId": "J02",
+      "number": 4,
+      "title": "سباق على إيقاعك",
+      "skill": "التسلسل وتوقع النتائج",
+      "icon": "🦆",
+      "summary": "يصفّ الطفل قطعًا ملونة في صندوق موسيقي ثم يدير المقبض، فتحرك كل قطعة البطة التي بلونها خطوة واحدة.",
+      "origin": "source",
+      "ideaStatus": "review",
+      "levels": [
+        {
+          "id": "J02G04L01",
+          "number": 1,
+          "title": "أيقظ البطّة",
+          "source": "أيقظ البطّة   اختر قطعة وراقب مَن تتحرك. كل لون يحرك بطته خطوة واحدة، ولو أدار الطفل المقبض ببطء.",
+          "adaptation": "لا يرسم المحرك سباق البطتين؛ يتحرك رمز النغمة نحو البطة التي بلون القطعة، ويبقى أثر كل تجربة ظاهرًا.",
+          "steps": [
+            {
+              "type": "experiment",
+              "say": "ضع قطعة في الصندوق وأدِر المقبض، وراقب أي بَطّة تتحرك. جرّب القطعتين.",
+              "scene": {"emoji": "🦆", "caption": "بطتان تنتظران الإيقاع"},
+              "settings": [
+                {
+                  "id": "red",
+                  "label": "حمراء",
+                  "token": {"shape": "circle", "color": "#E05A4F", "say": "قطعة حمراء"},
+                  "outcome": 0
+                },
+                {
+                  "id": "blue",
+                  "label": "زرقاء",
+                  "token": {"shape": "circle", "color": "#4C9FD8", "say": "قطعة زرقاء"},
+                  "outcome": 10
+                }
+              ],
+              "scale": {
+                "kind": "categories",
+                "min": 0,
+                "max": 10,
+                "categories": [
+                  {"value": 0, "label": "تحركت البطة الحمراء", "token": {"emoji": "🦆", "color": "#E05A4F"}},
+                  {"value": 10, "label": "تحركت البطة الزرقاء", "token": {"emoji": "🦆", "color": "#4C9FD8"}}
+                ]
+              },
+              "actor": {"emoji": "🎵"},
+              "goal": {"tryAll": true},
+              "hints": ["جرّب القطعة الحمراء وانظر إلى البطتين.", "جرّب الآن القطعة الأخرى: أي بطة تحركت هذه المرة؟"],
+              "solution": [{"run": "red"}, {"run": "blue"}]
+            }
+          ],
+          "success": "تحركت كل بطة خطوة حين جاءت قطعة بلونها.",
+          "fixtureStatus": "draft"
+        },
+        {
+          "id": "J02G04L02",
+          "number": 2,
+          "title": "اجعلهما تلتقيان",
+          "source": "اجعلهما تلتقيان   الزرقاء متقدمة بعلامتين. ضع قطعتين لتعادلها الحمراء. حمراء ثم حمراء. تجتمع البطتان عند العلامة الثانية في مسارين متوازيين.",
+          "adaptation": "لا يرسم المحرك مسارَي البطتين؛ يمر رمز النغمة على الخانات من اليمين ويتوقف عند أول قطعة لا تحقق الهدف.",
+          "steps": [
+            {
+              "type": "sequence",
+              "mode": "palette",
+              "length": 2,
+              "say": "البطة الزرقاء متقدمة بعلامتين. ضع قطعتين لتلحق بها الحمراء، ثم أدِر المقبض.",
+              "scene": {"emoji": "🦆", "caption": "بطتان تنتظران الإيقاع"},
+              "palette": [
+                {"id": "r", "shape": "circle", "color": "#E05A4F", "say": "حمراء"},
+                {"id": "b", "shape": "circle", "color": "#4C9FD8", "say": "زرقاء"}
+              ],
+              "goal": {"orders": [["r", "r"]]},
+              "run": {"label": "أدِر", "actor": "🎵"},
+              "hints": ["كل قطعة حمراء تحرك البطة الحمراء خطوة واحدة.", "تحتاج الحمراء خطوتين: حمراء ثم حمراء."],
+              "solution": [{"token": "r", "index": 0}, {"token": "r", "index": 1}]
+            }
+          ],
+          "success": "اجتمعت البطتان عند العلامة الثانية في مسارين متجاورين.",
+          "fixtureStatus": "draft"
+        },
+        {
+          "id": "J02G04L03",
+          "number": 3,
+          "title": "صوّر النهاية",
+          "source": "صوّر النهاية   تبدآن جنبًا إلى جنب. في أربع نغمات، اجعل الحمراء عند العلامة الثالثة والزرقاء عند الأولى. يقبل الصندوق أي ترتيب لثلاث قطع حمراء وواحدة زرقاء؛ أربعة ترتيبات.",
+          "adaptation": "لا يرسم المحرك مسارَي البطتين؛ يمر رمز النغمة على الخانات من اليمين ويتوقف عند أول قطعة لا تحقق الهدف.",
+          "steps": [
+            {
+              "type": "sequence",
+              "mode": "palette",
+              "length": 4,
+              "say": "تبدأ البطتان معًا. في أربع نغمات، اجعل الحمراء عند العلامة الثالثة والزرقاء عند الأولى.",
+              "scene": {"emoji": "🦆", "caption": "بطتان تنتظران الإيقاع"},
+              "palette": [
+                {"id": "r", "shape": "circle", "color": "#E05A4F", "say": "حمراء"},
+                {"id": "b", "shape": "circle", "color": "#4C9FD8", "say": "زرقاء"}
+              ],
+              "goal": {"orders": [["b", "r", "r", "r"], ["r", "b", "r", "r"], ["r", "r", "b", "r"], ["r", "r", "r", "b"]]},
+              "run": {"label": "أدِر", "actor": "🎵"},
+              "hints": [
+                "كم خطوة تحتاج الحمراء لتصل إلى الثالثة؟ وكم خطوة تحتاج الزرقاء؟",
+                "ثلاث قطع حمراء وقطعة زرقاء واحدة، بأي ترتيب."
+              ],
+              "solution": [
+                {"token": "r", "index": 0},
+                {"token": "r", "index": 1},
+                {"token": "r", "index": 2},
+                {"token": "b", "index": 3}
+              ]
+            }
+          ],
+          "success": "انتهى السباق والحمراء عند العلامة الثالثة والزرقاء عند الأولى.",
+          "fixtureStatus": "draft"
+        },
+        {
+          "id": "J02G04L04",
+          "number": 4,
+          "title": "غيّر منتصف السباق",
+          "source": "غيّر منتصف السباق   شاهد الترتيب حمراء، زرقاء، حمراء، زرقاء. تتعادلان عند الثانية والرابعة. بدّل مكان قطعتين حتى تتقدم الحمراء عند الثانية وتبقى النهاية تعادلًا. بدّل الثانية والثالثة ليصبح الترتيب حمراء، حمراء، زرقاء، زرقاء.",
+          "adaptation": "لا يبدأ الصندوق بقطع يمكن تحريكها، فيختار الطفل القطعتين اللتين يبدّلهما ثم يضعهما في مكانيهما الجديدين، ولا يرسم المحرك مسارَي البطتين.",
+          "steps": [
+            {
+              "type": "choose",
+              "multi": true,
+              "say": "في الصندوق: حمراء، زرقاء، حمراء، زرقاء. المس قطعتين تبدّلهما لتتقدم الحمراء عند الثانية وتبقى النهاية تعادلًا.",
+              "scene": {"emoji": "🦆", "caption": "بطتان تنتظران الإيقاع"},
+              "options": [
+                {
+                  "id": "p1",
+                  "token": {"shape": "circle", "color": "#E05A4F"},
+                  "say": "الأولى: حمراء",
+                  "reveal": "القطعة الأولى حمراء أصلًا، فتبقى في مكانها."
+                },
+                {"id": "p2", "token": {"shape": "circle", "color": "#4C9FD8"}, "say": "الثانية: زرقاء"},
+                {"id": "p3", "token": {"shape": "circle", "color": "#E05A4F"}, "say": "الثالثة: حمراء"},
+                {
+                  "id": "p4",
+                  "token": {"shape": "circle", "color": "#4C9FD8"},
+                  "say": "الرابعة: زرقاء",
+                  "reveal": "القطعة الأخيرة تحفظ التعادل في النهاية."
+                }
+              ],
+              "answer": ["p2", "p3"],
+              "hints": ["لتتقدم الحمراء بعد نغمتين، يجب أن تكون أول قطعتين حمراوين.", "بدّل القطعة الثانية بالثالثة."],
+              "solution": [{"toggle": "p2"}, {"toggle": "p3"}, {"submit": true}]
+            },
+            {
+              "type": "sequence",
+              "mode": "palette",
+              "length": 4,
+              "say": "ضع القطعتين في مكانيهما الجديدين، ثم أدِر المقبض وشاهد السباق.",
+              "scene": {"emoji": "🦆", "caption": "بطتان تنتظران الإيقاع"},
+              "palette": [
+                {"id": "r", "shape": "circle", "color": "#E05A4F", "say": "حمراء"},
+                {"id": "b", "shape": "circle", "color": "#4C9FD8", "say": "زرقاء"}
+              ],
+              "fixed": [
+                {"index": 0, "token": {"id": "r0", "shape": "circle", "color": "#E05A4F"}},
+                {"index": 3, "token": {"id": "b3", "shape": "circle", "color": "#4C9FD8"}}
+              ],
+              "goal": {"orders": [["r0", "r", "b", "b3"]]},
+              "run": {"label": "أدِر", "actor": "🎵"},
+              "hints": ["بعد القطعة الحمراء الأولى تأتي حمراء أخرى.", "الترتيب الجديد: حمراء، حمراء، زرقاء، زرقاء."],
+              "solution": [{"token": "r", "index": 1}, {"token": "b", "index": 2}]
+            }
+          ],
+          "success": "تقدمت الحمراء عند الثانية، ثم لحقت بها الزرقاء فانتهى السباق بالتعادل.",
+          "fixtureStatus": "draft"
+        },
+        {
+          "id": "J02G04L05",
+          "number": 5,
+          "title": "ألّف المفاجأة",
+          "source": "ألّف المفاجأة   يريد عقدة أن تتقدّم الحمراء أولًا، ثم تتقدّم الزرقاء قبل النهاية، ثم تتعادلا عند الرابعة. بالترتيب الزمني حمراء، زرقاء، زرقاء، حمراء. تُقرأ المراكز بعد كل نغمة، وعند النهاية تكون كل بطة قد تحركت مرتين.",
+          "adaptation": "لا يرسم المحرك مسارَي البطتين؛ يمر رمز النغمة على الخانات من اليمين ويتوقف عند أول قطعة لا تحقق الهدف.",
+          "steps": [
+            {
+              "type": "sequence",
+              "mode": "palette",
+              "length": 4,
+              "say": "يريد عُقدة أن تتقدم الحمراء أولًا، ثم الزرقاء قبل النهاية، ثم تتعادلا عند الرابعة. ألّف الترتيب وأدِر المقبض.",
+              "scene": {"emoji": "🦆", "caption": "بطتان تنتظران الإيقاع"},
+              "palette": [
+                {"id": "r", "shape": "circle", "color": "#E05A4F", "say": "حمراء"},
+                {"id": "b", "shape": "circle", "color": "#4C9FD8", "say": "زرقاء"}
+              ],
+              "goal": {"orders": [["r", "b", "b", "r"]]},
+              "run": {"label": "أدِر", "actor": "🎵"},
+              "hints": ["فكّر بعد كل نغمة: أي بطة متقدمة الآن؟", "حمراء، ثم زرقاء، ثم زرقاء، ثم حمراء."],
+              "solution": [
+                {"token": "r", "index": 0},
+                {"token": "b", "index": 1},
+                {"token": "b", "index": 2},
+                {"token": "r", "index": 3}
+              ]
+            }
+          ],
+          "success": "تقدمت الحمراء ثم الزرقاء، وانتهى السباق بالتعادل بعد خطوتين لكل بطة.",
+          "fixtureStatus": "draft"
+        }
+      ]
+    },
+    {
+      "id": "J02G05",
+      "journeyId": "J02",
+      "number": 5,
+      "title": "مُصوّر الجموع",
+      "skill": "ثبات العدد",
+      "icon": "📷",
+      "summary": "يصوّر الطفل مجموعات الفراشات والحصى ويلمس كل واحدة ليعدّها، ويقارن صورتين ليرى أن العدد يبقى ثابتًا حين يتغير المكان.",
+      "origin": "source",
+      "ideaStatus": "review",
+      "levels": [
+        {
+          "id": "J02G05L01",
+          "number": 1,
+          "title": "التقط أربعًا",
+          "source": "التقط أربعًا   يختار غصنًا بين مجموعة من ثلاث فراشات ومجموعة من أربع. يلتقط صورة مجموعة الأربع كاملة.",
+          "steps": [
+            {
+              "type": "tap",
+              "layout": "grid",
+              "cols": 5,
+              "say": "على غصنين مجموعتان من الفراشات. صوّر الغصن الذي عليه أربع فراشات: المس الكاميرا بجانبه.",
+              "scene": {"emoji": "📷", "caption": "كاميرا المصوّر"},
+              "items": [
+                {"id": "a1", "states": [{"emoji": "🦋"}, {"emoji": "🦋", "color": "#FFC94D"}], "r": 0, "c": 0},
+                {"id": "a2", "states": [{"emoji": "🦋"}, {"emoji": "🦋", "color": "#FFC94D"}], "r": 0, "c": 1},
+                {"id": "a3", "states": [{"emoji": "🦋"}, {"emoji": "🦋", "color": "#FFC94D"}], "r": 0, "c": 2},
+                {"id": "camA", "states": [{"emoji": "📷"}, {"emoji": "📸", "color": "#FFE5A2"}], "r": 0, "c": 4},
+                {"id": "b1", "states": [{"emoji": "🦋"}, {"emoji": "🦋", "color": "#FFC94D"}], "r": 1, "c": 0},
+                {"id": "b2", "states": [{"emoji": "🦋"}, {"emoji": "🦋", "color": "#FFC94D"}], "r": 1, "c": 1},
+                {"id": "b3", "states": [{"emoji": "🦋"}, {"emoji": "🦋", "color": "#FFC94D"}], "r": 1, "c": 2},
+                {"id": "b4", "states": [{"emoji": "🦋"}, {"emoji": "🦋", "color": "#FFC94D"}], "r": 1, "c": 3},
+                {"id": "camB", "states": [{"emoji": "📷"}, {"emoji": "📸", "color": "#FFE5A2"}], "r": 1, "c": 4}
+              ],
+              "goal": {"states": {"camA": 0, "camB": 1}},
+              "hints": [
+                "المس كل فراشة لتضع عليها علامة، وعُدّ فراشات كل غصن.",
+                "غصن عليه ثلاث وغصن عليه أربع؛ المس الكاميرا بجانب الأربع."
+              ],
+              "solution": [{"tap": "camB"}]
+            }
+          ],
+          "success": "التقطت صورة الفراشات الأربع كاملة.",
+          "fixtureStatus": "draft"
+        },
+        {
+          "id": "J02G05L02",
+          "number": 2,
+          "title": "لكل فراشة رفيقة",
+          "source": "لكل فراشة رفيقة   يصل كل فراشة في صورة الأربع المتقاربة بنظيرة في صورة الأربع المتباعدة. أربع وصلات واحد إلى واحد؛ يستطيع فكّ وصلة وإعادة المحاولة.",
+          "adaptation": "لا يرسم المحرك خط وصل، فيضع الطفل كل فراشة من الصورة المتقاربة تحت نظيرتها في الصورة المتباعدة، ويعيدها إلى الصينية ليفك الوصلة.",
+          "steps": [
+            {
+              "type": "place",
+              "layout": "grid",
+              "say": "لكل فراشة من صورة المتقاربات رفيقة في صورة المتباعدات. ضع كل فراشة تحت رفيقة واحدة.",
+              "scene": {"emoji": "📷", "caption": "كاميرا المصوّر"},
+              "board": {
+                "rows": 4,
+                "cols": 6,
+                "axis": "none",
+                "cells": [
+                  {"r": 0, "c": 0, "token": {"emoji": "🦋", "color": "#BFE0F7"}},
+                  {"r": 0, "c": 4, "token": {"emoji": "🦋", "color": "#BFE0F7"}},
+                  {"r": 2, "c": 1, "token": {"emoji": "🦋", "color": "#BFE0F7"}},
+                  {"r": 2, "c": 5, "token": {"emoji": "🦋", "color": "#BFE0F7"}}
+                ]
+              },
+              "slots": [
+                {"id": "p1", "r": 1, "c": 0, "color": "#FFE5A2", "accepts": {"any": true}},
+                {"id": "p2", "r": 1, "c": 4, "color": "#FFE5A2", "accepts": {"any": true}},
+                {"id": "p3", "r": 3, "c": 1, "color": "#FFE5A2", "accepts": {"any": true}},
+                {"id": "p4", "r": 3, "c": 5, "color": "#FFE5A2", "accepts": {"any": true}}
+              ],
+              "tray": [
+                {"id": "c1", "emoji": "🦋", "color": "#FFE5A2", "tags": ["close"]},
+                {"id": "c2", "emoji": "🦋", "color": "#FFE5A2", "tags": ["close"]},
+                {"id": "c3", "emoji": "🦋", "color": "#FFE5A2", "tags": ["close"]},
+                {"id": "c4", "emoji": "🦋", "color": "#FFE5A2", "tags": ["close"]}
+              ],
+              "goal": {"type": "allSlots"},
+              "hints": ["تحت كل فراشة متباعدة مكان لفراشة واحدة فقط.", "ضع الفراشات واحدة واحدة حتى لا تبقى رفيقة وحدها."],
+              "solution": [
+                {"token": "c1", "slot": "p1"},
+                {"token": "c2", "slot": "p2"},
+                {"token": "c3", "slot": "p3"},
+                {"token": "c4", "slot": "p4"}
+              ]
+            }
+          ],
+          "success": "صارت لكل فراشة رفيقة ولم تبقَ فراشة وحدها: أربع وأربع.",
+          "fixtureStatus": "draft"
+        },
+        {
+          "id": "J02G05L03",
+          "number": 3,
+          "title": "ابحث عن الصورتين",
+          "source": "ابحث عن الصورتين   يصور مجموعتين متساويتين من مجموعات أعدادها أربع وأربع وخمس. يختار مجموعتي الأربع بأي ترتيب ثم يتحقق بالمطابقة.",
+          "steps": [
+            {
+              "type": "tap",
+              "layout": "grid",
+              "cols": 6,
+              "say": "صوّر مجموعتين متساويتين من الفراشات. المس الكاميرا بجانب كل مجموعة تختارها.",
+              "scene": {"emoji": "📷", "caption": "كاميرا المصوّر"},
+              "items": [
+                {"id": "a1", "states": [{"emoji": "🦋"}, {"emoji": "🦋", "color": "#FFC94D"}], "r": 0, "c": 0},
+                {"id": "a2", "states": [{"emoji": "🦋"}, {"emoji": "🦋", "color": "#FFC94D"}], "r": 0, "c": 1},
+                {"id": "a3", "states": [{"emoji": "🦋"}, {"emoji": "🦋", "color": "#FFC94D"}], "r": 0, "c": 2},
+                {"id": "a4", "states": [{"emoji": "🦋"}, {"emoji": "🦋", "color": "#FFC94D"}], "r": 0, "c": 3},
+                {"id": "camA", "states": [{"emoji": "📷"}, {"emoji": "📸", "color": "#FFE5A2"}], "r": 0, "c": 5},
+                {"id": "b1", "states": [{"emoji": "🦋"}, {"emoji": "🦋", "color": "#FFC94D"}], "r": 1, "c": 0},
+                {"id": "b2", "states": [{"emoji": "🦋"}, {"emoji": "🦋", "color": "#FFC94D"}], "r": 1, "c": 1},
+                {"id": "b3", "states": [{"emoji": "🦋"}, {"emoji": "🦋", "color": "#FFC94D"}], "r": 1, "c": 2},
+                {"id": "b4", "states": [{"emoji": "🦋"}, {"emoji": "🦋", "color": "#FFC94D"}], "r": 1, "c": 3},
+                {"id": "b5", "states": [{"emoji": "🦋"}, {"emoji": "🦋", "color": "#FFC94D"}], "r": 1, "c": 4},
+                {"id": "camB", "states": [{"emoji": "📷"}, {"emoji": "📸", "color": "#FFE5A2"}], "r": 1, "c": 5},
+                {"id": "c1", "states": [{"emoji": "🦋"}, {"emoji": "🦋", "color": "#FFC94D"}], "r": 2, "c": 0},
+                {"id": "c2", "states": [{"emoji": "🦋"}, {"emoji": "🦋", "color": "#FFC94D"}], "r": 2, "c": 1},
+                {"id": "c3", "states": [{"emoji": "🦋"}, {"emoji": "🦋", "color": "#FFC94D"}], "r": 2, "c": 3},
+                {"id": "c4", "states": [{"emoji": "🦋"}, {"emoji": "🦋", "color": "#FFC94D"}], "r": 2, "c": 4},
+                {"id": "camC", "states": [{"emoji": "📷"}, {"emoji": "📸", "color": "#FFE5A2"}], "r": 2, "c": 5}
+              ],
+              "goal": {"states": {"camA": 1, "camB": 0, "camC": 1}},
+              "hints": ["المس الفراشات لتعدّها: كم فراشة على كل غصن؟", "غصنان عليهما أربع فراشات، وغصن عليه خمس."],
+              "solution": [{"tap": "camA"}, {"tap": "camC"}]
+            },
+            {
+              "type": "place",
+              "layout": "grid",
+              "say": "تحقّق بالمطابقة: ضع كل فراشة من الصورة الأولى تحت فراشة من الصورة الثانية.",
+              "scene": {"emoji": "📷", "caption": "كاميرا المصوّر"},
+              "board": {
+                "rows": 2,
+                "cols": 6,
+                "axis": "none",
+                "cells": [
+                  {"r": 0, "c": 0, "token": {"emoji": "🦋", "color": "#BFE0F7"}},
+                  {"r": 0, "c": 1, "token": {"emoji": "🦋", "color": "#BFE0F7"}},
+                  {"r": 0, "c": 3, "token": {"emoji": "🦋", "color": "#BFE0F7"}},
+                  {"r": 0, "c": 4, "token": {"emoji": "🦋", "color": "#BFE0F7"}}
+                ]
+              },
+              "slots": [
+                {"id": "p1", "r": 1, "c": 0, "color": "#FFE5A2", "accepts": {"any": true}},
+                {"id": "p2", "r": 1, "c": 1, "color": "#FFE5A2", "accepts": {"any": true}},
+                {"id": "p3", "r": 1, "c": 3, "color": "#FFE5A2", "accepts": {"any": true}},
+                {"id": "p4", "r": 1, "c": 4, "color": "#FFE5A2", "accepts": {"any": true}}
+              ],
+              "tray": [
+                {"id": "a1", "emoji": "🦋", "color": "#FFE5A2", "tags": ["close"]},
+                {"id": "a2", "emoji": "🦋", "color": "#FFE5A2", "tags": ["close"]},
+                {"id": "a3", "emoji": "🦋", "color": "#FFE5A2", "tags": ["close"]},
+                {"id": "a4", "emoji": "🦋", "color": "#FFE5A2", "tags": ["close"]}
+              ],
+              "goal": {"type": "allSlots"},
+              "hints": ["فراشة واحدة تحت كل فراشة.", "إذا امتلأت الأماكن ولم تبقَ فراشة، فالمجموعتان متساويتان."],
+              "solution": [
+                {"token": "a1", "slot": "p1"},
+                {"token": "a2", "slot": "p2"},
+                {"token": "a3", "slot": "p3"},
+                {"token": "a4", "slot": "p4"}
+              ]
+            }
+          ],
+          "success": "صوّرت مجموعتي الأربع، وتقابلت فراشاتهما واحدة بواحدة.",
+          "fixtureStatus": "draft"
+        },
+        {
+          "id": "J02G05L04",
+          "number": 4,
+          "title": "أيّ غصن فيه أكثر؟",
+          "source": "أيّ غصن فيه أكثر؟   يقارن أربع فراشات متباعدة بخمس متقاربة، ويصور الأكثر. بعد مقابلة أربع بأربع تبقى فراشة من مجموعة الخمس.",
+          "adaptation": "تظهر الفراشات المتقاربة في الصينية بدل غصن ثانٍ، ويقابلها الطفل بالمتباعدة بالسحب، ثم يختار الغصن الأكثر من بطاقتين بلونَي المجموعتين.",
+          "steps": [
+            {
+              "type": "place",
+              "layout": "grid",
+              "say": "على غصن أربع فراشات متباعدة، وعلى آخر فراشات متقاربة. ضع كل فراشة متقاربة تحت فراشة متباعدة.",
+              "scene": {"emoji": "📷", "caption": "كاميرا المصوّر"},
+              "board": {
+                "rows": 4,
+                "cols": 6,
+                "axis": "none",
+                "cells": [
+                  {"r": 0, "c": 0, "token": {"emoji": "🦋", "color": "#BFE0F7"}},
+                  {"r": 0, "c": 4, "token": {"emoji": "🦋", "color": "#BFE0F7"}},
+                  {"r": 2, "c": 1, "token": {"emoji": "🦋", "color": "#BFE0F7"}},
+                  {"r": 2, "c": 5, "token": {"emoji": "🦋", "color": "#BFE0F7"}}
+                ]
+              },
+              "slots": [
+                {"id": "p1", "r": 1, "c": 0, "color": "#FFE5A2", "accepts": {"any": true}},
+                {"id": "p2", "r": 1, "c": 4, "color": "#FFE5A2", "accepts": {"any": true}},
+                {"id": "p3", "r": 3, "c": 1, "color": "#FFE5A2", "accepts": {"any": true}},
+                {"id": "p4", "r": 3, "c": 5, "color": "#FFE5A2", "accepts": {"any": true}}
+              ],
+              "tray": [
+                {"id": "c1", "emoji": "🦋", "color": "#FFE5A2", "tags": ["close"]},
+                {"id": "c2", "emoji": "🦋", "color": "#FFE5A2", "tags": ["close"]},
+                {"id": "c3", "emoji": "🦋", "color": "#FFE5A2", "tags": ["close"]},
+                {"id": "c4", "emoji": "🦋", "color": "#FFE5A2", "tags": ["close"]},
+                {"id": "c5", "emoji": "🦋", "color": "#FFE5A2", "tags": ["close"]}
+              ],
+              "goal": {"type": "allSlots"},
+              "hints": ["فراشة واحدة تحت كل فراشة متباعدة.", "حين تمتلئ الأماكن انظر: هل بقيت فراشة متقاربة بلا رفيقة؟"],
+              "solution": [
+                {"token": "c1", "slot": "p1"},
+                {"token": "c2", "slot": "p2"},
+                {"token": "c3", "slot": "p3"},
+                {"token": "c4", "slot": "p4"}
+              ]
+            },
+            {
+              "type": "choose",
+              "say": "أي غصن عليه فراشات أكثر؟ اختره لنصوّره.",
+              "scene": {"emoji": "📷", "caption": "كاميرا المصوّر"},
+              "options": [
+                {
+                  "id": "spread",
+                  "token": {"emoji": "🦋", "color": "#BFE0F7"},
+                  "say": "غصن الفراشات المتباعدة",
+                  "reveal": "المتباعدة تبدو أطول، لكن بقيت فراشة متقاربة بلا رفيقة."
+                },
+                {"id": "close", "token": {"emoji": "🦋", "color": "#FFE5A2"}, "say": "غصن الفراشات المتقاربة"},
+                {
+                  "id": "same",
+                  "token": {"shape": "circle", "color": "#FFF8E7", "label": "="},
+                  "say": "الغصنان متساويان",
+                  "reveal": "بقيت فراشة متقاربة بلا رفيقة، فليس الغصنان متساويين."
+                }
+              ],
+              "answer": ["close"],
+              "hints": ["تذكّر: هل بقيت فراشة بلا رفيقة؟ من أي غصن هي؟", "الغصن الذي بقيت منه فراشة عليه فراشات أكثر."],
+              "solution": [{"pick": "close"}]
+            }
+          ],
+          "success": "صوّرت غصن الفراشات الخمس المتقاربة؛ عليه فراشة أكثر مع أنه يبدو أقصر.",
+          "fixtureStatus": "draft"
+        },
+        {
+          "id": "J02G05L05",
+          "number": 5,
+          "title": "اخدع عين برق",
+          "source": "اخدع عين برق   يصوّر خمس حصيات في صف ثم يباعد بين الحصيات نفسها ويصوّرها مرة أخرى. يزداد امتداد الصف مع بقاء الحصيات الخمس نفسها. تُقبل ترتيبات متعددة.",
+          "adaptation": "لا تتجاوز اللوحة ست خانات عرضًا، فتتباعد الحصيات على لوحة من ثلاثة صفوف بدل صف واحد أطول.",
+          "steps": [
+            {
+              "type": "place",
+              "layout": "grid",
+              "say": "صُفّ الحصيات الخمس متلاصقة في صف، ثم نصوّرها.",
+              "scene": {"emoji": "📷", "caption": "كاميرا المصوّر"},
+              "board": {"rows": 1, "cols": 5, "axis": "none", "cells": []},
+              "slots": [
+                {"id": "s0", "r": 0, "c": 0, "color": "#FFE5A2", "accepts": {"any": true}},
+                {"id": "s1", "r": 0, "c": 1, "color": "#FFE5A2", "accepts": {"any": true}},
+                {"id": "s2", "r": 0, "c": 2, "color": "#FFE5A2", "accepts": {"any": true}},
+                {"id": "s3", "r": 0, "c": 3, "color": "#FFE5A2", "accepts": {"any": true}},
+                {"id": "s4", "r": 0, "c": 4, "color": "#FFE5A2", "accepts": {"any": true}}
+              ],
+              "tray": [
+                {"id": "p1", "emoji": "🪨", "color": "#E05A4F"},
+                {"id": "p2", "emoji": "🪨", "color": "#F2C94C"},
+                {"id": "p3", "emoji": "🪨", "color": "#6FA84B"},
+                {"id": "p4", "emoji": "🪨", "color": "#4C9FD8"},
+                {"id": "p5", "emoji": "🪨", "color": "#9B6FC8"}
+              ],
+              "goal": {"type": "allSlots"},
+              "hints": ["حصاة واحدة في كل مكان.", "املأ الأماكن الخمسة المتجاورة بأي ترتيب."],
+              "solution": [
+                {"token": "p1", "slot": "s0"},
+                {"token": "p2", "slot": "s1"},
+                {"token": "p3", "slot": "s2"},
+                {"token": "p4", "slot": "s3"},
+                {"token": "p5", "slot": "s4"}
+              ]
+            },
+            {
+              "type": "place",
+              "layout": "grid",
+              "say": "والآن باعد بين الحصيات نفسها في اللوحة الكبيرة، ثم نصوّرها مرة أخرى.",
+              "scene": {"emoji": "📷", "caption": "كاميرا المصوّر"},
+              "board": {"rows": 3, "cols": 6, "axis": "none", "cells": []},
+              "slots": [
+                {"id": "x00", "r": 0, "c": 0, "color": "#FFE5A2", "accepts": {"any": true}},
+                {"id": "x02", "r": 0, "c": 2, "color": "#FFE5A2", "accepts": {"any": true}},
+                {"id": "x04", "r": 0, "c": 4, "color": "#FFE5A2", "accepts": {"any": true}},
+                {"id": "x11", "r": 1, "c": 1, "color": "#FFE5A2", "accepts": {"any": true}},
+                {"id": "x13", "r": 1, "c": 3, "color": "#FFE5A2", "accepts": {"any": true}},
+                {"id": "x15", "r": 1, "c": 5, "color": "#FFE5A2", "accepts": {"any": true}},
+                {"id": "x20", "r": 2, "c": 0, "color": "#FFE5A2", "accepts": {"any": true}},
+                {"id": "x22", "r": 2, "c": 2, "color": "#FFE5A2", "accepts": {"any": true}},
+                {"id": "x24", "r": 2, "c": 4, "color": "#FFE5A2", "accepts": {"any": true}}
+              ],
+              "tray": [
+                {"id": "p1", "emoji": "🪨", "color": "#E05A4F"},
+                {"id": "p2", "emoji": "🪨", "color": "#F2C94C"},
+                {"id": "p3", "emoji": "🪨", "color": "#6FA84B"},
+                {"id": "p4", "emoji": "🪨", "color": "#4C9FD8"},
+                {"id": "p5", "emoji": "🪨", "color": "#9B6FC8"}
+              ],
+              "goal": {"type": "allTokens"},
+              "hints": ["ضع كل حصاة في مكان بعيد عن جارتها.", "تصلح أي خمسة أماكن؛ المهم أن تتباعد الحصيات."],
+              "solution": [
+                {"token": "p1", "slot": "x00"},
+                {"token": "p2", "slot": "x02"},
+                {"token": "p3", "slot": "x04"},
+                {"token": "p4", "slot": "x22"},
+                {"token": "p5", "slot": "x24"}
+              ]
+            },
+            {
+              "type": "choose",
+              "say": "يقول برق: صار الصف أطول! هل صارت الحصيات أكثر؟",
+              "scene": {"emoji": "📷", "caption": "كاميرا المصوّر"},
+              "options": [
+                {
+                  "id": "four",
+                  "token": {"shape": "circle", "color": "#FFE5A2", "label": "٤"},
+                  "say": "صارت أربعًا",
+                  "reveal": "لم نأخذ حصاة؛ تتبّع كل حصاة بلونها وعُدّها."
+                },
+                {
+                  "id": "five",
+                  "token": {"shape": "circle", "color": "#FFE5A2", "label": "٥"},
+                  "say": "لا، ما زالت خمسًا"
+                },
+                {
+                  "id": "six",
+                  "token": {"shape": "circle", "color": "#FFE5A2", "label": "٦"},
+                  "say": "نعم، صارت ستًّا",
+                  "reveal": "تبدو أطول، لكن لم نضف حصاة؛ الحمراء هي نفسها والزرقاء هي نفسها."
+                }
+              ],
+              "answer": ["five"],
+              "hints": ["تتبّع كل حصاة بلونها: هل اختفت واحدة أو جاءت واحدة جديدة؟", "الحصيات نفسها، باعدنا بينها فقط."],
+              "solution": [{"pick": "five"}]
+            }
+          ],
+          "success": "باعدت بين الحصيات فبدا الصف أطول، لكنها بقيت الحصيات الخمس نفسها.",
+          "fixtureStatus": "draft"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1282 @@
+{
+  "journey": {
+    "id": "J01",
+    "number": 1,
+    "title": "مملكة الألوان",
+    "guides": ["tayf"],
+    "color": "#EF6F5A",
+    "icon": "🎨",
+    "story": "حين انطفأ نور برق بهتت ألوان المملكة، فتمزّقت رايتها وخبت فوانيسها. يرافقك طيف لتعيد الألوان إلى رايتها وفوانيسها، وكل لعبة تكملها تعيد شرارة إلى برق.",
+    "skillSummary": "التناظر اللوني / فك الترميز / المطابقة والتمييز البصري / الترتيب التدريجي / التصنيف بشرطين",
+    "origin": "source"
+  },
+  "games": [
+    {
+      "id": "J01G01",
+      "journeyId": "J01",
+      "number": 1,
+      "title": "ترميم الراية",
+      "skill": "التناظر اللوني",
+      "icon": "🚩",
+      "summary": "يسحب الطفل رقع القماش إلى الراية ويقارن جانبيها حول خط الطيّ حتى يكتمل الترميم وترتفع الراية.",
+      "origin": "source",
+      "ideaStatus": "review",
+      "levels": [
+        {
+          "id": "J01G01L01",
+          "number": 1,
+          "title": "رقعة زرقاء",
+          "source": "يطابق رقعة زرقاء مع فتحة بحجمها في راية زرقاء.",
+          "steps": [
+            {
+              "type": "place",
+              "layout": "grid",
+              "say": "في الراية فتحة. اسحب الرقعة الزرقاء إلى الفتحة التي بحجمها.",
+              "board": {
+                "rows": 2,
+                "cols": 4,
+                "axis": "none",
+                "cells": [
+                  {"r": 0, "c": 0, "color": "#4C9FD8"},
+                  {"r": 0, "c": 1, "color": "#4C9FD8"},
+                  {"r": 0, "c": 3, "color": "#4C9FD8"},
+                  {"r": 1, "c": 0, "color": "#4C9FD8"},
+                  {"r": 1, "c": 1, "color": "#4C9FD8"},
+                  {"r": 1, "c": 2, "color": "#4C9FD8"},
+                  {"r": 1, "c": 3, "color": "#4C9FD8"}
+                ]
+              },
+              "slots": [{"id": "hole", "r": 0, "c": 2, "accepts": {"tags": ["blue"]}}],
+              "tray": [
+                {"id": "blue", "shape": "square", "color": "#4C9FD8", "tags": ["blue"]},
+                {"id": "yellow", "shape": "square", "color": "#F2C94C", "tags": ["yellow"], "distractor": true}
+              ],
+              "goal": {"type": "allSlots"},
+              "hints": ["انظر إلى لون الراية حول الفتحة.", "الرقعة التي تشبه لون الراية تملأ الفتحة."],
+              "solution": [{"token": "blue", "slot": "hole"}]
+            }
+          ],
+          "success": "اكتملت الراية الزرقاء وارتفعت عاليًا.",
+          "fixtureStatus": "draft"
+        },
+        {
+          "id": "J01G01L02",
+          "number": 2,
+          "title": "الشريط الأصفر",
+          "source": "يضع الرقعة الصفراء في الفتحة الواقعة داخل الشريط الأصفر.",
+          "steps": [
+            {
+              "type": "place",
+              "layout": "grid",
+              "say": "في الراية فتحة داخل أحد الشرائط. اسحب الرُّقعة التي تُكمل ذلك الشريط.",
+              "scene": {"emoji": "🚩", "caption": "راية المملكة تنتظر الترميم"},
+              "board": {
+                "rows": 3,
+                "cols": 4,
+                "axis": "none",
+                "cells": [
+                  {"r": 0, "c": 0, "color": "#4C9FD8"},
+                  {"r": 0, "c": 1, "color": "#4C9FD8"},
+                  {"r": 0, "c": 2, "color": "#4C9FD8"},
+                  {"r": 0, "c": 3, "color": "#4C9FD8"},
+                  {"r": 1, "c": 0, "color": "#F2C94C"},
+                  {"r": 1, "c": 1, "color": "#F2C94C"},
+                  {"r": 1, "c": 3, "color": "#F2C94C"},
+                  {"r": 2, "c": 0, "color": "#4C9FD8"},
+                  {"r": 2, "c": 1, "color": "#4C9FD8"},
+                  {"r": 2, "c": 2, "color": "#4C9FD8"},
+                  {"r": 2, "c": 3, "color": "#4C9FD8"}
+                ]
+              },
+              "slots": [{"id": "hole", "r": 1, "c": 2, "accepts": {"tags": ["yellow"]}}],
+              "tray": [
+                {"id": "blue", "shape": "square", "color": "#4C9FD8", "tags": ["blue"], "distractor": true},
+                {"id": "yellow", "shape": "square", "color": "#F2C94C", "tags": ["yellow"]}
+              ],
+              "goal": {"type": "allSlots"},
+              "hints": ["انظر إلى لون الشريط الذي حول الفتحة.", "الفتحة في الشريط الأصفر، فالرقعة الصفراء تُكمله."],
+              "solution": [{"token": "yellow", "slot": "hole"}]
+            }
+          ],
+          "success": "عاد الشريط الأصفر كاملًا وارتفعت الراية.",
+          "fixtureStatus": "draft"
+        },
+        {
+          "id": "J01G01L03",
+          "number": 3,
+          "title": "الشريط المقابل",
+          "source": "يستنتج لون الخانة المقابلة عند طي أربعة شرائط متناظرة.",
+          "adaptation": "لا يطوي المحرك الراية فعليًا؛ يُرسم خط الطيّ ويقارن الطفل الشريط الناقص بالشريط المقابل له بعينه.",
+          "steps": [
+            {
+              "type": "place",
+              "layout": "grid",
+              "say": "الراية متناظرة حول خط الطَّيّ، وفيها شريط ناقص. اطوِها في خيالك واملأه بلون الشريط المقابل له.",
+              "scene": {"emoji": "🚩", "caption": "راية المملكة تنتظر الترميم"},
+              "board": {
+                "rows": 2,
+                "cols": 4,
+                "axis": "vertical",
+                "cells": [
+                  {"r": 0, "c": 0, "color": "#E05A4F"},
+                  {"r": 0, "c": 1, "color": "#6FA84B"},
+                  {"r": 0, "c": 2, "color": "#6FA84B"},
+                  {"r": 1, "c": 0, "color": "#E05A4F"},
+                  {"r": 1, "c": 1, "color": "#6FA84B"},
+                  {"r": 1, "c": 2, "color": "#6FA84B"}
+                ]
+              },
+              "slots": [
+                {"id": "h1", "r": 0, "c": 3, "accepts": {"tags": ["red"]}},
+                {"id": "h2", "r": 1, "c": 3, "accepts": {"tags": ["red"]}}
+              ],
+              "tray": [
+                {"id": "green", "shape": "square", "color": "#6FA84B", "tags": ["green"], "distractor": true},
+                {"id": "red1", "shape": "square", "color": "#E05A4F", "tags": ["red"]},
+                {"id": "yellow", "shape": "square", "color": "#F2C94C", "tags": ["yellow"], "distractor": true},
+                {"id": "red2", "shape": "square", "color": "#E05A4F", "tags": ["red"]}
+              ],
+              "goal": {"type": "allSlots"},
+              "hints": [
+                "لو طويت الراية على الخط، أي شريط يقع فوق الشريط الناقص؟",
+                "الشريط الناقص يقابل الشريط الأحمر في الطرف الآخر."
+              ],
+              "solution": [{"token": "red1", "slot": "h1"}, {"token": "red2", "slot": "h2"}]
+            }
+          ],
+          "success": "اكتمل الشريط الأحمر، فتطابق جانبا الراية حول خط الطيّ.",
+          "fixtureStatus": "draft"
+        },
+        {
+          "id": "J01G01L04",
+          "number": 4,
+          "title": "فراغان حول الثنية",
+          "source": "يرمّم فراغين على جانبي الثنية مستدلًا باللون المقابل لكل منهما.",
+          "steps": [
+            {
+              "type": "place",
+              "layout": "grid",
+              "say": "في الراية فراغان على جانبَي خط الطَّيّ. املأ كل فراغ بلون الخانة المقابلة له.",
+              "scene": {"emoji": "🚩", "caption": "راية المملكة تنتظر الترميم"},
+              "board": {
+                "rows": 2,
+                "cols": 6,
+                "axis": "vertical",
+                "cells": [
+                  {"r": 0, "c": 0, "color": "#E05A4F"},
+                  {"r": 0, "c": 1, "color": "#F2C94C"},
+                  {"r": 0, "c": 2, "color": "#4C9FD8"},
+                  {"r": 0, "c": 3, "color": "#4C9FD8"},
+                  {"r": 0, "c": 5, "color": "#E05A4F"},
+                  {"r": 1, "c": 1, "color": "#E05A4F"},
+                  {"r": 1, "c": 2, "color": "#F2C94C"},
+                  {"r": 1, "c": 3, "color": "#F2C94C"},
+                  {"r": 1, "c": 4, "color": "#E05A4F"},
+                  {"r": 1, "c": 5, "color": "#6FA84B"}
+                ]
+              },
+              "slots": [
+                {"id": "h1", "r": 0, "c": 4, "accepts": {"tags": ["yellow"]}},
+                {"id": "h2", "r": 1, "c": 0, "accepts": {"tags": ["green"]}}
+              ],
+              "tray": [
+                {"id": "red", "shape": "square", "color": "#E05A4F", "tags": ["red"], "distractor": true},
+                {"id": "green", "shape": "square", "color": "#6FA84B", "tags": ["green"]},
+                {"id": "blue", "shape": "square", "color": "#4C9FD8", "tags": ["blue"], "distractor": true},
+                {"id": "yellow", "shape": "square", "color": "#F2C94C", "tags": ["yellow"]}
+              ],
+              "goal": {"type": "allSlots"},
+              "hints": [
+                "خذ فراغًا واحدًا، وابحث عن الخانة التي تقابله في الجانب الآخر من الخط.",
+                "الفراغ العلوي يقابل خانة صفراء، والفراغ السفلي يقابل خانة خضراء."
+              ],
+              "solution": [{"token": "yellow", "slot": "h1"}, {"token": "green", "slot": "h2"}]
+            }
+          ],
+          "success": "امتلأ الفراغان، فصار كل جانب من الراية مثل الآخر.",
+          "fixtureStatus": "draft"
+        },
+        {
+          "id": "J01G01L05",
+          "number": 5,
+          "title": "بدّل رقعتين",
+          "source": "يقارن رايته بالنموذج ويبدّل رقعتين في حركة واحدة.",
+          "adaptation": "لا يبدأ المحرك برقع موضوعة يمكن تحريكها، فيحدد الطفل الرقعتين المتبادلتين أولًا ثم يعيدهما إلى مكانيهما بدل تبديلهما بحركة واحدة.",
+          "steps": [
+            {
+              "type": "choose",
+              "multi": true,
+              "say": "قارن رايتك بالنموذج، ففيها رقعتان تبادلتا مكانيهما. المس الرقعتين ثم أكّد اختيارك.",
+              "scene": {"emoji": "🚩", "caption": "راية المملكة تنتظر الترميم"},
+              "prompt": {
+                "say": "هذا هو النموذج.",
+                "tokens": [
+                  {"id": "m1", "shape": "square", "color": "#E05A4F"},
+                  {"id": "m2", "shape": "square", "color": "#F2C94C"},
+                  {"id": "m3", "shape": "square", "color": "#6FA84B"},
+                  {"id": "m4", "shape": "square", "color": "#4C9FD8"}
+                ]
+              },
+              "options": [
+                {
+                  "id": "p1",
+                  "token": {"shape": "square", "color": "#E05A4F"},
+                  "say": "رقعة حمراء",
+                  "reveal": "الرقعة الحمراء في مكانها كما في النموذج."
+                },
+                {"id": "p2", "token": {"shape": "square", "color": "#6FA84B"}, "say": "رقعة خضراء"},
+                {"id": "p3", "token": {"shape": "square", "color": "#F2C94C"}, "say": "رقعة صفراء"},
+                {
+                  "id": "p4",
+                  "token": {"shape": "square", "color": "#4C9FD8"},
+                  "say": "رقعة زرقاء",
+                  "reveal": "الرقعة الزرقاء في مكانها كما في النموذج."
+                }
+              ],
+              "answer": ["p2", "p3"],
+              "hints": [
+                "قارن كل رقعة في رايتك بالرقعة التي في مكانها من النموذج.",
+                "الرقعتان اللتان في الوسط تبادلتا مكانيهما."
+              ],
+              "solution": [{"toggle": "p2"}, {"toggle": "p3"}, {"submit": true}]
+            },
+            {
+              "type": "place",
+              "layout": "grid",
+              "say": "رفعنا الرقعتين من رايتك. ضع كل رقعة تحت مثيلتها في النموذج.",
+              "scene": {"emoji": "🚩", "caption": "راية المملكة تنتظر الترميم"},
+              "board": {
+                "rows": 2,
+                "cols": 4,
+                "axis": "none",
+                "cells": [
+                  {"r": 0, "c": 0, "color": "#4C9FD8"},
+                  {"r": 0, "c": 1, "color": "#6FA84B"},
+                  {"r": 0, "c": 2, "color": "#F2C94C"},
+                  {"r": 0, "c": 3, "color": "#E05A4F"},
+                  {"r": 1, "c": 0, "color": "#4C9FD8"},
+                  {"r": 1, "c": 3, "color": "#E05A4F"}
+                ]
+              },
+              "slots": [
+                {"id": "a", "r": 1, "c": 2, "accepts": {"tags": ["yellow"]}},
+                {"id": "b", "r": 1, "c": 1, "accepts": {"tags": ["green"]}}
+              ],
+              "tray": [
+                {"id": "green", "shape": "square", "color": "#6FA84B", "tags": ["green"]},
+                {"id": "yellow", "shape": "square", "color": "#F2C94C", "tags": ["yellow"]}
+              ],
+              "goal": {"type": "allSlots"},
+              "hints": ["النموذج في الصف العلوي؛ انظر إلى ما فوق كل فراغ.", "الصفراء تحت الصفراء، والخضراء تحت الخضراء."],
+              "solution": [{"token": "yellow", "slot": "a"}, {"token": "green", "slot": "b"}]
+            }
+          ],
+          "success": "صارت رايتك مثل النموذج تمامًا، فارتفعت عالية.",
+          "fixtureStatus": "draft"
+        }
+      ]
+    },
+    {
+      "id": "J01G02",
+      "journeyId": "J01",
+      "number": 2,
+      "title": "رسالة الفوانيس",
+      "skill": "فك الترميز",
+      "icon": "🏮",
+      "summary": "يستخدم الطفل مفتاح الرموز ليضيء كل فانوس باللون المطلوب، فتتحرك العربة حين تكتمل الرسالة.",
+      "origin": "source",
+      "ideaStatus": "review",
+      "levels": [
+        {
+          "id": "J01G02L01",
+          "number": 1,
+          "title": "فانوس النجمة",
+          "source": "يضيء فانوس النجمة بالأصفر.",
+          "steps": [
+            {
+              "type": "tap",
+              "layout": "row",
+              "say": "المفتاح يقول: النجمة صفراء. المس الفانوس حتى يضيء بالأصفر.",
+              "legend": [{"left": {"emoji": "⭐"}, "right": {"shape": "circle", "color": "#F2C94C"}}],
+              "items": [
+                {
+                  "id": "lantern",
+                  "states": [
+                    {"emoji": "🏮", "color": "#D9D9D9"},
+                    {"emoji": "🏮", "color": "#6FA84B"},
+                    {"emoji": "🏮", "color": "#F2C94C"}
+                  ],
+                  "start": 0
+                }
+              ],
+              "goal": {"states": {"lantern": 2}},
+              "hints": ["انظر إلى المفتاح: ما لون النجمة؟", "المس الفانوس أكثر من مرة حتى يصير أصفر."],
+              "solution": [{"tap": "lantern"}, {"tap": "lantern"}]
+            }
+          ],
+          "success": "أضاء فانوس النجمة بالأصفر، فتحركت العربة.",
+          "fixtureStatus": "draft"
+        },
+        {
+          "id": "J01G02L02",
+          "number": 2,
+          "title": "رمزان متتاليان",
+          "source": "يتبع رمزين بالتتابع ابتداءً من الطرف المعلّم.",
+          "steps": [
+            {
+              "type": "tap",
+              "layout": "grid",
+              "cols": 3,
+              "say": "ابدأ من الراية واقرأ الرمزين واحدًا بعد الآخر. أضئ تحت كل رمز فانوسًا بلونه في المفتاح.",
+              "scene": {"emoji": "🚃", "caption": "العربة تنتظر الرسالة"},
+              "legend": [
+                {"left": {"shape": "star", "color": "#696E78"}, "right": {"shape": "circle", "color": "#F2C94C"}},
+                {"left": {"shape": "leaf", "color": "#696E78"}, "right": {"shape": "circle", "color": "#6FA84B"}}
+              ],
+              "items": [
+                {"id": "start", "states": [{"emoji": "🚩"}], "r": 0, "c": 2, "locked": true},
+                {"id": "m1", "states": [{"shape": "star", "color": "#696E78"}], "r": 0, "c": 1, "locked": true},
+                {"id": "m2", "states": [{"shape": "leaf", "color": "#696E78"}], "r": 0, "c": 0, "locked": true},
+                {
+                  "id": "l1",
+                  "states": [
+                    {"emoji": "🏮", "color": "#D9D9D9"},
+                    {"emoji": "🏮", "color": "#6FA84B"},
+                    {"emoji": "🏮", "color": "#F2C94C"},
+                    {"emoji": "🏮", "color": "#E05A4F"}
+                  ],
+                  "r": 1,
+                  "c": 1
+                },
+                {
+                  "id": "l2",
+                  "states": [
+                    {"emoji": "🏮", "color": "#D9D9D9"},
+                    {"emoji": "🏮", "color": "#6FA84B"},
+                    {"emoji": "🏮", "color": "#F2C94C"},
+                    {"emoji": "🏮", "color": "#E05A4F"}
+                  ],
+                  "r": 1,
+                  "c": 0
+                }
+              ],
+              "goal": {"states": {"l1": 2, "l2": 1}},
+              "hints": [
+                "انظر إلى المفتاح: ما لون النجمة؟ وما لون الورقة؟",
+                "الفانوس الأول قرب الراية تحت النجمة فيضيء بالأصفر، والذي بعده بالأخضر."
+              ],
+              "solution": [{"tap": "l1"}, {"tap": "l1"}, {"tap": "l2"}]
+            }
+          ],
+          "success": "أضاء الفانوسان بالأصفر ثم بالأخضر، فتقدمت العربة.",
+          "fixtureStatus": "draft"
+        },
+        {
+          "id": "J01G02L03",
+          "number": 3,
+          "title": "ورقة ونجمة وورقة",
+          "source": "يقرأ ورقة ثم نجمة ثم ورقة ويضيء أخضر ثم أصفر ثم أخضر.",
+          "steps": [
+            {
+              "type": "tap",
+              "layout": "grid",
+              "cols": 4,
+              "say": "اقرأ الرسالة من الراية: ورقة، ثم نجمة، ثم ورقة. أضئ كل فانوس بلون رمزه.",
+              "scene": {"emoji": "🚃", "caption": "العربة تنتظر الرسالة"},
+              "legend": [
+                {"left": {"shape": "star", "color": "#696E78"}, "right": {"shape": "circle", "color": "#F2C94C"}},
+                {"left": {"shape": "leaf", "color": "#696E78"}, "right": {"shape": "circle", "color": "#6FA84B"}}
+              ],
+              "items": [
+                {"id": "start", "states": [{"emoji": "🚩"}], "r": 0, "c": 3, "locked": true},
+                {"id": "m1", "states": [{"shape": "leaf", "color": "#696E78"}], "r": 0, "c": 2, "locked": true},
+                {"id": "m2", "states": [{"shape": "star", "color": "#696E78"}], "r": 0, "c": 1, "locked": true},
+                {"id": "m3", "states": [{"shape": "leaf", "color": "#696E78"}], "r": 0, "c": 0, "locked": true},
+                {
+                  "id": "l1",
+                  "states": [
+                    {"emoji": "🏮", "color": "#D9D9D9"},
+                    {"emoji": "🏮", "color": "#6FA84B"},
+                    {"emoji": "🏮", "color": "#F2C94C"},
+                    {"emoji": "🏮", "color": "#E05A4F"}
+                  ],
+                  "r": 1,
+                  "c": 2
+                },
+                {
+                  "id": "l2",
+                  "states": [
+                    {"emoji": "🏮", "color": "#D9D9D9"},
+                    {"emoji": "🏮", "color": "#6FA84B"},
+                    {"emoji": "🏮", "color": "#F2C94C"},
+                    {"emoji": "🏮", "color": "#E05A4F"}
+                  ],
+                  "r": 1,
+                  "c": 1
+                },
+                {
+                  "id": "l3",
+                  "states": [
+                    {"emoji": "🏮", "color": "#D9D9D9"},
+                    {"emoji": "🏮", "color": "#6FA84B"},
+                    {"emoji": "🏮", "color": "#F2C94C"},
+                    {"emoji": "🏮", "color": "#E05A4F"}
+                  ],
+                  "r": 1,
+                  "c": 0
+                }
+              ],
+              "goal": {"states": {"l1": 1, "l2": 2, "l3": 1}},
+              "hints": [
+                "انظر إلى الرمز فوق كل فانوس، ثم ابحث عنه في المفتاح.",
+                "الورقة خضراء والنجمة صفراء: أخضر، ثم أصفر، ثم أخضر."
+              ],
+              "solution": [{"tap": "l1"}, {"tap": "l2"}, {"tap": "l2"}, {"tap": "l3"}]
+            }
+          ],
+          "success": "أضاءت الرسالة أخضر ثم أصفر ثم أخضر، فسارت العربة.",
+          "fixtureStatus": "draft"
+        },
+        {
+          "id": "J01G02L04",
+          "number": 4,
+          "title": "الفانوس المخالف",
+          "source": "يصحّح الفانوس الوحيد المخالف للرسالة.",
+          "steps": [
+            {
+              "type": "tap",
+              "layout": "grid",
+              "cols": 5,
+              "say": "فانوس واحد لا يوافق الرسالة. جِده وأصلح لونه.",
+              "scene": {"emoji": "🚃", "caption": "العربة تنتظر الرسالة"},
+              "legend": [
+                {"left": {"shape": "star", "color": "#696E78"}, "right": {"shape": "circle", "color": "#F2C94C"}},
+                {"left": {"shape": "leaf", "color": "#696E78"}, "right": {"shape": "circle", "color": "#6FA84B"}}
+              ],
+              "items": [
+                {"id": "start", "states": [{"emoji": "🚩"}], "r": 0, "c": 4, "locked": true},
+                {"id": "m1", "states": [{"shape": "star", "color": "#696E78"}], "r": 0, "c": 3, "locked": true},
+                {"id": "m2", "states": [{"shape": "leaf", "color": "#696E78"}], "r": 0, "c": 2, "locked": true},
+                {"id": "m3", "states": [{"shape": "star", "color": "#696E78"}], "r": 0, "c": 1, "locked": true},
+                {"id": "m4", "states": [{"shape": "leaf", "color": "#696E78"}], "r": 0, "c": 0, "locked": true},
+                {
+                  "id": "l1",
+                  "states": [
+                    {"emoji": "🏮", "color": "#D9D9D9"},
+                    {"emoji": "🏮", "color": "#6FA84B"},
+                    {"emoji": "🏮", "color": "#F2C94C"},
+                    {"emoji": "🏮", "color": "#E05A4F"}
+                  ],
+                  "r": 1,
+                  "c": 3,
+                  "start": 2
+                },
+                {
+                  "id": "l2",
+                  "states": [
+                    {"emoji": "🏮", "color": "#D9D9D9"},
+                    {"emoji": "🏮", "color": "#6FA84B"},
+                    {"emoji": "🏮", "color": "#F2C94C"},
+                    {"emoji": "🏮", "color": "#E05A4F"}
+                  ],
+                  "r": 1,
+                  "c": 2,
+                  "start": 1
+                },
+                {
+                  "id": "l3",
+                  "states": [
+                    {"emoji": "🏮", "color": "#D9D9D9"},
+                    {"emoji": "🏮", "color": "#6FA84B"},
+                    {"emoji": "🏮", "color": "#F2C94C"},
+                    {"emoji": "🏮", "color": "#E05A4F"}
+                  ],
+                  "r": 1,
+                  "c": 1,
+                  "start": 1
+                },
+                {
+                  "id": "l4",
+                  "states": [
+                    {"emoji": "🏮", "color": "#D9D9D9"},
+                    {"emoji": "🏮", "color": "#6FA84B"},
+                    {"emoji": "🏮", "color": "#F2C94C"},
+                    {"emoji": "🏮", "color": "#E05A4F"}
+                  ],
+                  "r": 1,
+                  "c": 0,
+                  "start": 1
+                }
+              ],
+              "goal": {"states": {"l1": 2, "l2": 1, "l3": 2, "l4": 1}},
+              "hints": ["قارن كل فانوس بالرمز الذي فوقه وبالمفتاح.", "انظر إلى الفانوس الثالث من الراية: فوقه نجمة."],
+              "solution": [{"tap": "l3"}]
+            }
+          ],
+          "success": "صار كل فانوس يوافق رمزه، فانطلقت العربة.",
+          "fixtureStatus": "draft"
+        },
+        {
+          "id": "J01G02L05",
+          "number": 5,
+          "title": "اكتب الرسالة",
+          "source": "يؤلّف رسالة بالأشكال تقابل أضواء أحمر ثم أخضر ثم أحمر.",
+          "steps": [
+            {
+              "type": "place",
+              "layout": "grid",
+              "say": "الفوانيس تضيء أحمر، ثم أخضر، ثم أحمر. اكتب فوقها الرسالة برموز المفتاح.",
+              "scene": {"emoji": "🚃", "caption": "العربة تنتظر الرسالة"},
+              "legend": [
+                {"left": {"shape": "star", "color": "#696E78"}, "right": {"shape": "circle", "color": "#F2C94C"}},
+                {"left": {"shape": "leaf", "color": "#696E78"}, "right": {"shape": "circle", "color": "#6FA84B"}},
+                {"left": {"shape": "heart", "color": "#696E78"}, "right": {"shape": "circle", "color": "#E05A4F"}}
+              ],
+              "board": {
+                "rows": 2,
+                "cols": 4,
+                "axis": "none",
+                "cells": [
+                  {"r": 0, "c": 3, "token": {"emoji": "🚩"}},
+                  {"r": 1, "c": 2, "token": {"emoji": "🏮", "color": "#E05A4F"}},
+                  {"r": 1, "c": 1, "token": {"emoji": "🏮", "color": "#6FA84B"}},
+                  {"r": 1, "c": 0, "token": {"emoji": "🏮", "color": "#E05A4F"}}
+                ]
+              },
+              "slots": [
+                {"id": "m1", "r": 0, "c": 2, "accepts": {"tags": ["heart"]}},
+                {"id": "m2", "r": 0, "c": 1, "accepts": {"tags": ["leaf"]}},
+                {"id": "m3", "r": 0, "c": 0, "accepts": {"tags": ["heart"]}}
+              ],
+              "tray": [
+                {"shape": "heart", "color": "#696E78", "id": "heart1", "tags": ["heart"]},
+                {"shape": "star", "color": "#696E78", "id": "star", "tags": ["star"], "distractor": true},
+                {"shape": "leaf", "color": "#696E78", "id": "leaf", "tags": ["leaf"]},
+                {"shape": "heart", "color": "#696E78", "id": "heart2", "tags": ["heart"]}
+              ],
+              "goal": {"type": "allSlots"},
+              "hints": [
+                "انظر إلى المفتاح: أي رمز يعني الأحمر؟ وأيها يعني الأخضر؟",
+                "القلب للأحمر والورقة للأخضر: قلب، ثم ورقة، ثم قلب."
+              ],
+              "solution": [{"token": "heart1", "slot": "m1"}, {"token": "leaf", "slot": "m2"}, {"token": "heart2", "slot": "m3"}]
+            }
+          ],
+          "success": "صارت الرسالة قلبًا ثم ورقة ثم قلبًا، فقرأتها العربة وانطلقت.",
+          "fixtureStatus": "draft"
+        }
+      ]
+    },
+    {
+      "id": "J01G03",
+      "journeyId": "J01",
+      "number": 3,
+      "title": "مَن اختفى في الحديقة؟",
+      "skill": "المطابقة والتمييز البصري",
+      "icon": "🌷",
+      "summary": "يسحب الطفل الأقراص فوق رقع الحديقة الملونة، فيختفي القرص حين يطابق لونه لون الرقعة ويستطيع استرجاعه.",
+      "origin": "source",
+      "ideaStatus": "review",
+      "levels": [
+        {
+          "id": "J01G03L01",
+          "number": 1,
+          "title": "قرص أزرق",
+          "source": "يخفي قرصًا أزرق فوق الرقعة الزرقاء.",
+          "steps": [
+            {
+              "type": "place",
+              "layout": "grid",
+              "say": "خبّئ القُرص الأزرق في الحديقة. ضعه على الرقعة التي يختفي فوقها.",
+              "scene": {"emoji": "🌷", "caption": "حديقة الرقع الملونة"},
+              "board": {
+                "rows": 2,
+                "cols": 3,
+                "axis": "none",
+                "cells": [
+                  {"r": 0, "c": 0, "color": "#F2C94C"},
+                  {"r": 0, "c": 1, "color": "#4C9FD8"},
+                  {"r": 0, "c": 2, "color": "#E05A4F"},
+                  {"r": 1, "c": 0, "color": "#6FA84B"},
+                  {"r": 1, "c": 1, "color": "#E05A4F"},
+                  {"r": 1, "c": 2, "color": "#F2C94C"}
+                ]
+              },
+              "slots": [
+                {"id": "s00", "r": 0, "c": 0, "color": "#F2C94C", "accepts": {"tags": ["yellow"]}},
+                {"id": "s01", "r": 0, "c": 1, "color": "#4C9FD8", "accepts": {"tags": ["blue"]}},
+                {"id": "s02", "r": 0, "c": 2, "color": "#E05A4F", "accepts": {"tags": ["red"]}},
+                {"id": "s10", "r": 1, "c": 0, "color": "#6FA84B", "accepts": {"tags": ["green"]}},
+                {"id": "s11", "r": 1, "c": 1, "color": "#E05A4F", "accepts": {"tags": ["red"]}},
+                {"id": "s12", "r": 1, "c": 2, "color": "#F2C94C", "accepts": {"tags": ["yellow"]}}
+              ],
+              "tray": [{"id": "blue", "shape": "circle", "color": "#4C9FD8", "tags": ["blue"]}],
+              "goal": {"type": "allTokens"},
+              "hints": ["ضع القرص فوق رقعة وانظر: هل ما زلت تراه؟", "يختفي القرص فوق رقعة بلونه نفسه: الزرقاء."],
+              "solution": [{"token": "blue", "slot": "s01"}]
+            }
+          ],
+          "success": "اختفى القرص الأزرق فوق الرقعة الزرقاء، فلم يبقَ له ظل ولا حدّ.",
+          "fixtureStatus": "draft"
+        },
+        {
+          "id": "J01G03L02",
+          "number": 2,
+          "title": "قرصان مختلفان",
+          "source": "يخفي قرصين مختلفين فوق لونيهما.",
+          "steps": [
+            {
+              "type": "place",
+              "layout": "grid",
+              "say": "خبّئ القُرصين الأحمر والأخضر. ضع كل قرص على رقعة يختفي فوقها.",
+              "scene": {"emoji": "🌷", "caption": "حديقة الرقع الملونة"},
+              "board": {
+                "rows": 2,
+                "cols": 3,
+                "axis": "none",
+                "cells": [
+                  {"r": 0, "c": 0, "color": "#E05A4F"},
+                  {"r": 0, "c": 1, "color": "#4C9FD8"},
+                  {"r": 0, "c": 2, "color": "#6FA84B"},
+                  {"r": 1, "c": 0, "color": "#F2C94C"},
+                  {"r": 1, "c": 1, "color": "#6FA84B"},
+                  {"r": 1, "c": 2, "color": "#E05A4F"}
+                ]
+              },
+              "slots": [
+                {"id": "s00", "r": 0, "c": 0, "color": "#E05A4F", "accepts": {"tags": ["red"]}},
+                {"id": "s01", "r": 0, "c": 1, "color": "#4C9FD8", "accepts": {"tags": ["blue"]}},
+                {"id": "s02", "r": 0, "c": 2, "color": "#6FA84B", "accepts": {"tags": ["green"]}},
+                {"id": "s10", "r": 1, "c": 0, "color": "#F2C94C", "accepts": {"tags": ["yellow"]}},
+                {"id": "s11", "r": 1, "c": 1, "color": "#6FA84B", "accepts": {"tags": ["green"]}},
+                {"id": "s12", "r": 1, "c": 2, "color": "#E05A4F", "accepts": {"tags": ["red"]}}
+              ],
+              "tray": [
+                {"id": "red", "shape": "circle", "color": "#E05A4F", "tags": ["red"]},
+                {"id": "green", "shape": "circle", "color": "#6FA84B", "tags": ["green"]}
+              ],
+              "goal": {"type": "allTokens"},
+              "hints": ["ضع قرصًا وانظر: هل اختفى حدّه أم بقي ظاهرًا؟", "الأحمر يختفي فوق رقعة حمراء، والأخضر فوق رقعة خضراء."],
+              "solution": [{"token": "red", "slot": "s00"}, {"token": "green", "slot": "s02"}]
+            }
+          ],
+          "success": "اختفى القرصان فوق لونيهما، فبدت الحديقة خالية.",
+          "fixtureStatus": "draft"
+        },
+        {
+          "id": "J01G03L03",
+          "number": 3,
+          "title": "درجتان متقاربتان",
+          "source": "يختار الدرجة المطابقة من درجتين متقاربتين.",
+          "steps": [
+            {
+              "type": "place",
+              "layout": "grid",
+              "say": "معك قُرصان أزرقان متقاربان، وواحد فقط يختفي فوق الرقعة الزرقاء. ضع القرص المطابق.",
+              "scene": {"emoji": "🌷", "caption": "حديقة الرقع الملونة"},
+              "board": {
+                "rows": 2,
+                "cols": 3,
+                "axis": "none",
+                "cells": [
+                  {"r": 0, "c": 0, "color": "#F2C94C"},
+                  {"r": 0, "c": 1, "color": "#4C9FD8"},
+                  {"r": 0, "c": 2, "color": "#6FA84B"},
+                  {"r": 1, "c": 0, "color": "#E05A4F"},
+                  {"r": 1, "c": 1, "color": "#F2C94C"},
+                  {"r": 1, "c": 2, "color": "#6FA84B"}
+                ]
+              },
+              "slots": [{"id": "patch", "r": 0, "c": 1, "color": "#4C9FD8", "accepts": {"tags": ["match"]}}],
+              "tray": [
+                {"id": "light", "shape": "circle", "color": "#7DB9E6", "tags": ["near"], "distractor": true},
+                {"id": "same", "shape": "circle", "color": "#4C9FD8", "tags": ["match"]}
+              ],
+              "goal": {"type": "allSlots"},
+              "hints": [
+                "ضع قرصًا على الرقعة وانظر إلى حدّه: هل ما زال ظاهرًا؟",
+                "القرص الأفتح يبقى حدّه ظاهرًا؛ جرّب القرص الآخر."
+              ],
+              "solution": [{"token": "same", "slot": "patch"}]
+            }
+          ],
+          "success": "اختفى القرص المطابق فوق الرقعة الزرقاء تمامًا.",
+          "fixtureStatus": "draft"
+        },
+        {
+          "id": "J01G03L04",
+          "number": 4,
+          "title": "نصف ظاهر",
+          "source": "يضع قرصًا أحادي اللون على الحد ليظهر نصفه.",
+          "adaptation": "لا يستطيع المحرك وضع قرص على حدٍّ بين خانتين، فيجرّب الطفل ثلاثة أماكن للقرص ويرى على المقياس كم يظهر منه.",
+          "steps": [
+            {
+              "type": "experiment",
+              "say": "نريد أن يختفي نصف القُرص الأزرق ويبقى نصفه ظاهرًا. جرّب أين تضعه.",
+              "scene": {"emoji": "🌷", "caption": "حديقة الرقع الملونة"},
+              "settings": [
+                {"id": "onBlue", "label": "على الأزرق", "token": {"emoji": "🟦", "say": "على الأزرق"}, "outcome": 0},
+                {
+                  "id": "onEdge",
+                  "label": "على الحدّ",
+                  "token": {"emoji": "🟨", "color": "#4C9FD8", "say": "على الحدّ بين الأزرق والأصفر"},
+                  "outcome": 5
+                },
+                {"id": "onYellow", "label": "على الأصفر", "token": {"emoji": "🟨", "say": "على الأصفر"}, "outcome": 10}
+              ],
+              "scale": {
+                "kind": "categories",
+                "min": 0,
+                "max": 10,
+                "zone": {"from": 4, "to": 6, "label": "نصفه ظاهر"},
+                "categories": [
+                  {"value": 0, "label": "اختفى كله", "token": {"emoji": "🟦"}},
+                  {"value": 5, "label": "ظهر نصفه", "token": {"emoji": "🌗"}},
+                  {"value": 10, "label": "ظهر كله", "token": {"shape": "circle", "color": "#4C9FD8"}}
+                ]
+              },
+              "actor": {"shape": "circle", "color": "#4C9FD8"},
+              "goal": {"zone": true},
+              "hints": ["جرّب مكانًا وانظر: كم ظهر من القرص؟", "ضع القرص على الحَدّ بين الأزرق والأصفر."],
+              "solution": [{"run": "onYellow"}, {"run": "onEdge"}]
+            }
+          ],
+          "success": "وقف القرص على الحدّ، فاختفى نصفه في الأزرق وظهر نصفه على الأصفر.",
+          "fixtureStatus": "draft"
+        },
+        {
+          "id": "J01G03L05",
+          "number": 5,
+          "title": "مخبأ لرفيقك",
+          "source": "يصمّم مخبأ يخفي قرصين تمامًا ويترك جزءًا من الثالث ليكتشفه رفيقه.",
+          "adaptation": "لا يستطيع المحرك وضع قرص على حدٍّ بين خانتين، فيخبّئ الطفل قرصين بالسحب ثم يجرّب أماكن القرص الثالث ويرى كم يظهر منه، بدل تصميم المخبأ بحرية كاملة.",
+          "steps": [
+            {
+              "type": "place",
+              "layout": "grid",
+              "say": "صمّم مخبأً لرفيقك. خبّئ أولًا القُرصين الأحمر والأخضر تمامًا.",
+              "scene": {"emoji": "🌷", "caption": "حديقة الرقع الملونة"},
+              "board": {
+                "rows": 2,
+                "cols": 3,
+                "axis": "none",
+                "cells": [
+                  {"r": 0, "c": 0, "color": "#E05A4F"},
+                  {"r": 0, "c": 1, "color": "#F2C94C"},
+                  {"r": 0, "c": 2, "color": "#6FA84B"},
+                  {"r": 1, "c": 0, "color": "#4C9FD8"},
+                  {"r": 1, "c": 1, "color": "#F2C94C"},
+                  {"r": 1, "c": 2, "color": "#E05A4F"}
+                ]
+              },
+              "slots": [
+                {"id": "s00", "r": 0, "c": 0, "color": "#E05A4F", "accepts": {"tags": ["red"]}},
+                {"id": "s01", "r": 0, "c": 1, "color": "#F2C94C", "accepts": {"tags": ["yellow"]}},
+                {"id": "s02", "r": 0, "c": 2, "color": "#6FA84B", "accepts": {"tags": ["green"]}},
+                {"id": "s10", "r": 1, "c": 0, "color": "#4C9FD8", "accepts": {"tags": ["blue"]}},
+                {"id": "s11", "r": 1, "c": 1, "color": "#F2C94C", "accepts": {"tags": ["yellow"]}},
+                {"id": "s12", "r": 1, "c": 2, "color": "#E05A4F", "accepts": {"tags": ["red"]}}
+              ],
+              "tray": [
+                {"id": "green", "shape": "circle", "color": "#6FA84B", "tags": ["green"]},
+                {"id": "red", "shape": "circle", "color": "#E05A4F", "tags": ["red"]}
+              ],
+              "goal": {"type": "allTokens"},
+              "hints": ["ضع كل قرص وانظر: هل اختفى حدّه كله؟", "الأحمر فوق رقعة حمراء، والأخضر فوق رقعة خضراء."],
+              "solution": [{"token": "red", "slot": "s00"}, {"token": "green", "slot": "s02"}]
+            },
+            {
+              "type": "experiment",
+              "say": "والآن القُرص الأزرق: اترك جزءًا منه ظاهرًا ليكتشفه رفيقك. جرّب أين تضعه.",
+              "scene": {"emoji": "🌷", "caption": "حديقة الرقع الملونة"},
+              "settings": [
+                {"id": "onBlue", "label": "على الأزرق", "token": {"emoji": "🟦", "say": "على الأزرق"}, "outcome": 0},
+                {
+                  "id": "edgeYellow",
+                  "label": "على حدّ الأصفر",
+                  "token": {"emoji": "🟨", "color": "#4C9FD8", "say": "على الحدّ بين الأزرق والأصفر"},
+                  "outcome": 5
+                },
+                {
+                  "id": "edgeRed",
+                  "label": "على حدّ الأحمر",
+                  "token": {"emoji": "🟥", "color": "#4C9FD8", "say": "على الحدّ بين الأزرق والأحمر"},
+                  "outcome": 5
+                },
+                {"id": "onYellow", "label": "على الأصفر", "token": {"emoji": "🟨", "say": "على الأصفر"}, "outcome": 10}
+              ],
+              "scale": {
+                "kind": "categories",
+                "min": 0,
+                "max": 10,
+                "zone": {"from": 3, "to": 7, "label": "جزء ظاهر"},
+                "categories": [
+                  {"value": 0, "label": "اختفى كله", "token": {"emoji": "🟦"}},
+                  {"value": 5, "label": "ظهر جزء منه", "token": {"emoji": "🌗"}},
+                  {"value": 10, "label": "ظهر كله", "token": {"shape": "circle", "color": "#4C9FD8"}}
+                ]
+              },
+              "actor": {"shape": "circle", "color": "#4C9FD8"},
+              "goal": {"zone": true},
+              "hints": [
+                "إذا اختفى القرص كله فلن يجده رفيقك، وإذا ظهر كله فليس مخبأً.",
+                "ضع القرص على حَدٍّ بين الأزرق ولون آخر."
+              ],
+              "solution": [{"run": "edgeRed"}]
+            }
+          ],
+          "success": "اختفى قرصان تمامًا، وبقي جزء من القرص الأزرق ظاهرًا ليكتشفه رفيقك.",
+          "fixtureStatus": "draft"
+        }
+      ]
+    },
+    {
+      "id": "J01G04",
+      "journeyId": "J01",
+      "number": 4,
+      "title": "سُلّم الدرجات",
+      "skill": "الترتيب التدريجي",
+      "icon": "🐛",
+      "summary": "يرتب الطفل درجات الأزرق من الفاتح إلى الداكن، فتسير اليرقة على التدرج وتتوقف حيث ينقطع حتى يصلحه.",
+      "origin": "source",
+      "ideaStatus": "review",
+      "levels": [
+        {
+          "id": "J01G04L01",
+          "number": 1,
+          "title": "عند الشمس",
+          "source": "يضع الأفتح بين درجتين عند رمز الشمس.",
+          "steps": [
+            {
+              "type": "sequence",
+              "mode": "tray",
+              "length": 3,
+              "say": "ضع الدرجة الأفتح عند الشمس، والأغمق بعدها. ثم اضغط شغّل.",
+              "scene": {"emoji": "🐛", "caption": "يرقة تنتظر سلّمها"},
+              "fixed": [{"index": 0, "token": {"id": "sun", "emoji": "☀️", "value": 0}}],
+              "tray": [
+                {"id": "dark", "shape": "rect", "color": "#1F4E8C", "value": 5},
+                {"id": "light", "shape": "rect", "color": "#CFE6F7", "value": 1}
+              ],
+              "goal": {"ascending": "value"},
+              "run": {"label": "شغّل", "actor": "🐛"},
+              "hints": ["قارن الدرجتين: أيهما أقرب إلى لون ضوء الشمس؟", "الدرجة الفاتحة تجاور الشمس مباشرة."],
+              "solution": [{"token": "light", "index": 1}, {"token": "dark", "index": 2}]
+            }
+          ],
+          "success": "مشت اليرقة من الشمس على الدرجة الفاتحة ثم الداكنة.",
+          "fixtureStatus": "draft"
+        },
+        {
+          "id": "J01G04L02",
+          "number": 2,
+          "title": "من الفاتح إلى الداكن",
+          "source": "يرتب ثلاث درجات من الفاتح إلى الداكن.",
+          "steps": [
+            {
+              "type": "sequence",
+              "mode": "tray",
+              "length": 3,
+              "say": "رتّب الدرجات من الفاتح إلى الداكن لتمشي اليرقة.",
+              "tray": [
+                {"id": "d3", "shape": "rect", "color": "#1F4E8C", "value": 3},
+                {"id": "d1", "shape": "rect", "color": "#BFE0F7", "value": 1},
+                {"id": "d2", "shape": "rect", "color": "#4C9FD8", "value": 2}
+              ],
+              "goal": {"ascending": "value"},
+              "run": {"label": "شغّل", "actor": "🐛"},
+              "hints": ["ابدأ بالدرجة الأفتح عند اليرقة.", "بعد الأفتح تأتي المتوسطة، ثم الداكنة."],
+              "solution": [{"token": "d1", "index": 0}, {"token": "d2", "index": 1}, {"token": "d3", "index": 2}]
+            }
+          ],
+          "success": "مشت اليرقة على الدرجات الثلاث من الفاتح إلى الداكن.",
+          "fixtureStatus": "draft"
+        },
+        {
+          "id": "J01G04L03",
+          "number": 3,
+          "title": "الدرجة الوسطى",
+          "source": "يضيف الدرجة الوسطى المفقودة بين طرفين ثابتين.",
+          "steps": [
+            {
+              "type": "sequence",
+              "mode": "tray",
+              "length": 3,
+              "say": "في السلّم درجة ناقصة بين طرفين ثابتين. ضع الدرجة التي تناسب الوسط، ثم اضغط شغّل.",
+              "scene": {"emoji": "🐛", "caption": "يرقة تنتظر سلّمها"},
+              "fixed": [
+                {"index": 0, "token": {"id": "a", "shape": "rect", "color": "#CFE6F7", "value": 1}},
+                {"index": 2, "token": {"id": "c", "shape": "rect", "color": "#1F4E8C", "value": 5}}
+              ],
+              "tray": [
+                {"id": "deep", "shape": "rect", "color": "#0E2747", "value": 6},
+                {"id": "mid", "shape": "rect", "color": "#6FB2E4", "value": 3},
+                {"id": "pale", "shape": "rect", "color": "#EEF7FD", "value": 0}
+              ],
+              "goal": {"ascending": "value"},
+              "run": {"label": "شغّل", "actor": "🐛"},
+              "hints": [
+                "الدرجة الوسطى أغمق من الطرف الفاتح وأفتح من الطرف الداكن.",
+                "لا تصلح الدرجة الأفتح من الطرف الفاتح، ولا الأغمق من الطرف الداكن."
+              ],
+              "solution": [{"token": "mid", "index": 1}]
+            }
+          ],
+          "success": "اكتمل السلّم، فمشت اليرقة من الفاتح إلى الداكن دون توقف.",
+          "fixtureStatus": "draft"
+        },
+        {
+          "id": "J01G04L04",
+          "number": 4,
+          "title": "درجتان معكوستان",
+          "source": "يصحح درجتين متجاورتين معكوستين في سلّم من خمس.",
+          "adaptation": "لا يبدأ السلّم في المحرك بدرجات يمكن تحريكها، فيحدد الطفل الدرجتين المعكوستين ثم يعيد وضعهما بالترتيب الصحيح.",
+          "steps": [
+            {
+              "type": "choose",
+              "multi": true,
+              "say": "في هذا السلّم درجتان متجاورتان انعكس مكانهما. المسهما ثم أكّد اختيارك.",
+              "scene": {"emoji": "🐛", "caption": "يرقة تنتظر سلّمها"},
+              "prompt": {
+                "tokens": [
+                  {"id": "k1", "shape": "rect", "color": "#CFE6F7", "value": 1},
+                  {"id": "k2", "shape": "rect", "color": "#A3CDEE", "value": 2},
+                  {"id": "k3", "shape": "rect", "color": "#3B86C6", "value": 4},
+                  {"id": "k4", "shape": "rect", "color": "#6FB2E4", "value": 3},
+                  {"id": "k5", "shape": "rect", "color": "#1F4E8C", "value": 5}
+                ]
+              },
+              "options": [
+                {
+                  "id": "o2",
+                  "token": {"shape": "rect", "color": "#A3CDEE"},
+                  "reveal": "هذه الدرجة أغمق من التي قبلها، فهي في مكانها."
+                },
+                {"id": "o3", "token": {"shape": "rect", "color": "#3B86C6"}},
+                {"id": "o4", "token": {"shape": "rect", "color": "#6FB2E4"}},
+                {
+                  "id": "o5",
+                  "token": {"shape": "rect", "color": "#1F4E8C"},
+                  "reveal": "هذه أغمق درجة، ومكانها في آخر السلّم."
+                }
+              ],
+              "answer": ["o3", "o4"],
+              "hints": [
+                "امشِ بعينك من الدرجة الأفتح: أين يصير اللون أفتح بدل أن يغمق؟",
+                "الدرجتان في وسط السلّم تبادلتا مكانيهما."
+              ],
+              "solution": [{"toggle": "o3"}, {"toggle": "o4"}, {"submit": true}]
+            },
+            {
+              "type": "sequence",
+              "mode": "tray",
+              "length": 5,
+              "say": "رفعنا الدرجتين المعكوستين. ضعهما في مكانيهما الصحيحين، ثم اضغط شغّل.",
+              "scene": {"emoji": "🐛", "caption": "يرقة تنتظر سلّمها"},
+              "fixed": [
+                {"index": 0, "token": {"id": "k1", "shape": "rect", "color": "#CFE6F7", "value": 1}},
+                {"index": 1, "token": {"id": "k2", "shape": "rect", "color": "#A3CDEE", "value": 2}},
+                {"index": 4, "token": {"id": "k5", "shape": "rect", "color": "#1F4E8C", "value": 5}}
+              ],
+              "tray": [
+                {"id": "k3", "shape": "rect", "color": "#3B86C6", "value": 4},
+                {"id": "k4", "shape": "rect", "color": "#6FB2E4", "value": 3}
+              ],
+              "goal": {"ascending": "value"},
+              "run": {"label": "شغّل", "actor": "🐛"},
+              "hints": ["بعد كل درجة تأتي درجة أغمق منها قليلًا.", "ضع الأفتح من الدرجتين قبل الأغمق."],
+              "solution": [{"token": "k4", "index": 2}, {"token": "k3", "index": 3}]
+            }
+          ],
+          "success": "صار السلّم متدرجًا، فعبرت اليرقة درجاته الخمس.",
+          "fixtureStatus": "draft"
+        },
+        {
+          "id": "J01G04L05",
+          "number": 5,
+          "title": "مسار اليرقة",
+          "source": "يبني مسار اليرقة بترتيب ثلاث درجات بين طرفين ثابتين.",
+          "steps": [
+            {
+              "type": "sequence",
+              "mode": "tray",
+              "length": 5,
+              "say": "ابنِ مسار اليَرَقة: رتّب ثلاث درجات بين الطرفين من الفاتح إلى الداكن، ثم اضغط شغّل.",
+              "scene": {"emoji": "🐛", "caption": "يرقة تنتظر سلّمها"},
+              "fixed": [
+                {"index": 0, "token": {"id": "e1", "shape": "rect", "color": "#CFE6F7", "value": 1}},
+                {"index": 4, "token": {"id": "e5", "shape": "rect", "color": "#1F4E8C", "value": 5}}
+              ],
+              "tray": [
+                {"id": "m3", "shape": "rect", "color": "#6FB2E4", "value": 3},
+                {"id": "x6", "shape": "rect", "color": "#0E2747", "value": 6},
+                {"id": "m2", "shape": "rect", "color": "#A3CDEE", "value": 2},
+                {"id": "m4", "shape": "rect", "color": "#3B86C6", "value": 4}
+              ],
+              "goal": {"ascending": "value"},
+              "run": {"label": "شغّل", "actor": "🐛"},
+              "hints": [
+                "ابدأ من الطرف الفاتح، وضع بعده أفتح درجة في الصينية.",
+                "في الصينية درجة أغمق من الطرف الداكن، فلن تحتاجها."
+              ],
+              "solution": [{"token": "m2", "index": 1}, {"token": "m3", "index": 2}, {"token": "m4", "index": 3}]
+            }
+          ],
+          "success": "امتد المسار متدرجًا، فعبرته اليرقة من أوله إلى آخره.",
+          "fixtureStatus": "draft"
+        }
+      ]
+    },
+    {
+      "id": "J01G05",
+      "journeyId": "J01",
+      "number": 5,
+      "title": "تذكرة بلونين",
+      "skill": "التصنيف بشرطين",
+      "icon": "🎫",
+      "summary": "يضع الطفل إطار التذكرة ويختم قلبها، فيفحص قارئ البوابة الإطار ثم القلب وتُفتح البوابة حين يطابقان طلبها.",
+      "origin": "source",
+      "ideaStatus": "review",
+      "levels": [
+        {
+          "id": "J01G05L01",
+          "number": 1,
+          "title": "إطار أصفر",
+          "source": "يختار إطارًا أصفر.",
+          "steps": [
+            {
+              "type": "place",
+              "layout": "grid",
+              "say": "البوابة تطلب تذكرة بإطار أصفر. اسحب الإطار الذي تطلبه إلى التذكرة.",
+              "scene": {"emoji": "🚪", "caption": "بوابة تقرأ التذاكر"},
+              "legend": [{"left": {"emoji": "🚪"}, "right": {"shape": "square", "color": "#F2C94C"}}],
+              "board": {"rows": 1, "cols": 1, "axis": "none", "cells": []},
+              "slots": [{"id": "frame", "r": 0, "c": 0, "accepts": {"tags": ["frame", "yellow"]}}],
+              "tray": [
+                {"id": "fRed", "shape": "square", "color": "#E05A4F", "tags": ["frame", "red"], "say": "إطار أحمر"},
+                {
+                  "id": "fYellow",
+                  "shape": "square",
+                  "color": "#F2C94C",
+                  "tags": ["frame", "yellow"],
+                  "say": "إطار أصفر"
+                },
+                {"id": "fBlue", "shape": "square", "color": "#4C9FD8", "tags": ["frame", "blue"], "say": "إطار أزرق"}
+              ],
+              "goal": {"type": "allSlots"},
+              "hints": ["انظر إلى بطاقة البوابة: ما لون الإطار فيها؟", "الإطار الأصفر هو الذي يفتح البوابة."],
+              "solution": [{"token": "fYellow", "slot": "frame"}]
+            }
+          ],
+          "success": "قرأ القارئ الإطار الأصفر، فانفتحت البوابة.",
+          "fixtureStatus": "draft"
+        },
+        {
+          "id": "J01G05L02",
+          "number": 2,
+          "title": "قلب أحمر",
+          "source": "يطبع قلبًا أحمر داخل الإطار الأصفر.",
+          "adaptation": "يظهر القلب في خانة بجانب الإطار على التذكرة نفسها بدل أن يُختم داخله، ليبقى شكل التذكرة واحدًا في كل المستويات.",
+          "steps": [
+            {
+              "type": "place",
+              "layout": "grid",
+              "say": "إطار التذكرة أصفر. اختم عليها القلب الذي تطلبه البوابة.",
+              "scene": {"emoji": "🚪", "caption": "بوابة تقرأ التذاكر"},
+              "legend": [
+                {"left": {"emoji": "🚪"}, "right": {"shape": "square", "color": "#F2C94C"}},
+                {"left": {"emoji": "🚪"}, "right": {"shape": "heart", "color": "#E05A4F"}}
+              ],
+              "board": {"rows": 1, "cols": 2, "axis": "none", "cells": []},
+              "slots": [
+                {"id": "frame", "r": 0, "c": 1, "accepts": {"tags": ["frame", "yellow"]}},
+                {"id": "heart", "r": 0, "c": 0, "accepts": {"tags": ["heart", "red"]}}
+              ],
+              "fixed": [
+                {
+                  "slot": "frame",
+                  "token": {
+                    "id": "fYellow",
+                    "shape": "square",
+                    "color": "#F2C94C",
+                    "tags": ["frame", "yellow"],
+                    "say": "إطار أصفر"
+                  }
+                }
+              ],
+              "tray": [
+                {
+                  "id": "hYellow",
+                  "shape": "heart",
+                  "color": "#F2C94C",
+                  "tags": ["heart", "yellow"],
+                  "say": "قلب أصفر"
+                },
+                {"id": "hRed", "shape": "heart", "color": "#E05A4F", "tags": ["heart", "red"], "say": "قلب أحمر"},
+                {"id": "hBlue", "shape": "heart", "color": "#4C9FD8", "tags": ["heart", "blue"], "say": "قلب أزرق"}
+              ],
+              "goal": {"type": "allSlots"},
+              "hints": ["انظر إلى بطاقة البوابة: ما لون القلب فيها؟", "البوابة تطلب قلبًا أحمر."],
+              "solution": [{"token": "hRed", "slot": "heart"}]
+            }
+          ],
+          "success": "قرأ القارئ الإطار الأصفر ثم القلب الأحمر، فانفتحت البوابة.",
+          "fixtureStatus": "draft"
+        },
+        {
+          "id": "J01G05L03",
+          "number": 3,
+          "title": "البوابة المطابقة",
+          "source": "يختار البوابة التي تطابق الإطار والقلب معًا.",
+          "steps": [
+            {
+              "type": "place",
+              "layout": "grid",
+              "say": "معك تذكرة بإطار أصفر وقلب أحمر. ضعها عند البوابة التي تطلب الإطار والقلب معًا.",
+              "scene": {"emoji": "🚪", "caption": "بوابة تقرأ التذاكر"},
+              "board": {
+                "rows": 2,
+                "cols": 4,
+                "axis": "none",
+                "cells": [
+                  {"r": 0, "c": 0, "token": {"emoji": "❤️", "color": "#4C9FD8"}},
+                  {"r": 0, "c": 1, "token": {"emoji": "💛", "color": "#E05A4F"}},
+                  {"r": 0, "c": 2, "token": {"emoji": "❤️", "color": "#F2C94C"}},
+                  {"r": 0, "c": 3, "token": {"emoji": "💙", "color": "#F2C94C"}}
+                ]
+              },
+              "slots": [
+                {"id": "g0", "r": 1, "c": 0, "color": "#FFE5A2", "accepts": {"tags": ["fBlue", "hRed"]}},
+                {"id": "g1", "r": 1, "c": 1, "color": "#FFE5A2", "accepts": {"tags": ["fRed", "hYellow"]}},
+                {"id": "g2", "r": 1, "c": 2, "color": "#FFE5A2", "accepts": {"tags": ["fYellow", "hRed"]}},
+                {"id": "g3", "r": 1, "c": 3, "color": "#FFE5A2", "accepts": {"tags": ["fYellow", "hBlue"]}}
+              ],
+              "tray": [
+                {
+                  "id": "ticket",
+                  "emoji": "❤️",
+                  "color": "#F2C94C",
+                  "tags": ["fYellow", "hRed"],
+                  "say": "تذكرة بإطار أصفر وقلب أحمر"
+                }
+              ],
+              "goal": {"type": "allTokens"},
+              "hints": [
+                "افحص كل بوابة كما يفعل القارئ: الإطار أولًا، ثم القلب.",
+                "بوابتان تطلبان إطارًا أصفر، وواحدة منهما فقط تطلب قلبًا أحمر."
+              ],
+              "solution": [{"token": "ticket", "slot": "g2"}]
+            }
+          ],
+          "success": "طابق الإطار والقلب طلب البوابة، فانفتحت ومرّت التذكرة.",
+          "fixtureStatus": "draft"
+        },
+        {
+          "id": "J01G05L04",
+          "number": 4,
+          "title": "غيّر القلب",
+          "source": "يغيّر لون القلب مع الاحتفاظ بالإطار الصحيح.",
+          "steps": [
+            {
+              "type": "tap",
+              "layout": "grid",
+              "cols": 2,
+              "say": "الإطار صحيح، لكن القلب لا يطابق بطاقة البوابة. المس القلب حتى يتغير لونه، واترك الإطار كما هو.",
+              "scene": {"emoji": "🚪", "caption": "بوابة تقرأ التذاكر"},
+              "items": [
+                {
+                  "id": "wantFrame",
+                  "states": [{"shape": "square", "color": "#F2C94C"}],
+                  "r": 0,
+                  "c": 1,
+                  "locked": true
+                },
+                {
+                  "id": "wantHeart",
+                  "states": [{"shape": "heart", "color": "#E05A4F"}],
+                  "r": 0,
+                  "c": 0,
+                  "locked": true
+                },
+                {
+                  "id": "frame",
+                  "states": [
+                    {"shape": "square", "color": "#F2C94C"},
+                    {"shape": "square", "color": "#E05A4F"},
+                    {"shape": "square", "color": "#4C9FD8"}
+                  ],
+                  "r": 1,
+                  "c": 1
+                },
+                {
+                  "id": "heart",
+                  "states": [
+                    {"shape": "heart", "color": "#F2C94C"},
+                    {"shape": "heart", "color": "#4C9FD8"},
+                    {"shape": "heart", "color": "#E05A4F"}
+                  ],
+                  "r": 1,
+                  "c": 0
+                }
+              ],
+              "goal": {"states": {"frame": 0, "heart": 2}},
+              "hints": ["قارن تذكرتك ببطاقة البوابة فوقها: أي جزء مختلف؟", "المس القلب حتى يصير أحمر مثل قلب البطاقة."],
+              "solution": [{"tap": "heart"}, {"tap": "heart"}]
+            }
+          ],
+          "success": "صار القلب أحمر وبقي الإطار أصفر، فانفتحت البوابة.",
+          "fixtureStatus": "draft"
+        },
+        {
+          "id": "J01G05L05",
+          "number": 5,
+          "title": "اعكس اللونين",
+          "source": "يعكس دور اللونين فيصنع تذكرة حمراء الإطار ذات قلب أصفر.",
+          "steps": [
+            {
+              "type": "place",
+              "layout": "grid",
+              "say": "البوابة الأخيرة تعكس اللونين: إطار أحمر وقلب أصفر. اصنع لها التذكرة.",
+              "scene": {"emoji": "🚪", "caption": "بوابة تقرأ التذاكر"},
+              "legend": [
+                {"left": {"emoji": "🚪"}, "right": {"shape": "square", "color": "#E05A4F"}},
+                {"left": {"emoji": "🚪"}, "right": {"shape": "heart", "color": "#F2C94C"}}
+              ],
+              "board": {"rows": 1, "cols": 2, "axis": "none", "cells": []},
+              "slots": [
+                {"id": "frame", "r": 0, "c": 1, "accepts": {"tags": ["frame", "red"]}},
+                {"id": "heart", "r": 0, "c": 0, "accepts": {"tags": ["heart", "yellow"]}}
+              ],
+              "tray": [
+                {
+                  "id": "fYellow",
+                  "shape": "square",
+                  "color": "#F2C94C",
+                  "tags": ["frame", "yellow"],
+                  "say": "إطار أصفر"
+                },
+                {"id": "hRed", "shape": "heart", "color": "#E05A4F", "tags": ["heart", "red"], "say": "قلب أحمر"},
+                {"id": "fRed", "shape": "square", "color": "#E05A4F", "tags": ["frame", "red"], "say": "إطار أحمر"},
+                {
+                  "id": "hYellow",
+                  "shape": "heart",
+                  "color": "#F2C94C",
+                  "tags": ["heart", "yellow"],
+                  "say": "قلب أصفر"
+                }
+              ],
+              "goal": {"type": "allSlots"},
+              "hints": [
+                "ابدأ بالإطار: ما لونه في بطاقة البوابة؟ ثم القلب.",
+                "الإطار الأحمر في مكان الإطار، والقلب الأصفر في مكان القلب."
+              ],
+              "solution": [{"token": "fRed", "slot": "frame"}, {"token": "hYellow", "slot": "heart"}]
+            }
+          ],
+          "success": "قرأ القارئ إطارًا أحمر وقلبًا أصفر، فانفتحت البوابة الأخيرة.",
+          "fixtureStatus": "draft"
+        }
+      ]
+    }
+  ]
+}

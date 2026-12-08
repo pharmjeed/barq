@@ -1,0 +1,1149 @@
+{
+  "journey": {
+    "id": "J11",
+    "number": 11,
+    "title": "محطة المسارات",
+    "guides": ["uqdah", "wamdah"],
+    "color": "#5C7CC9",
+    "icon": "🚉",
+    "story": "في محطة الرسائل تتحرك العربات بخطط مرتّبة، لكن بعض الخطط تعطّلت. اختبر كل خطة قبل تشغيلها، وأصلح الجزء الذي سبّب المشكلة. كلما انطلقت عربة في طريقها الصحيح عادت إلى برق شرارة من نوره.",
+    "skillSummary": "التخطيط والتسلسل والتصحيح",
+    "origin": "proposed"
+  },
+  "games": [
+    {
+      "id": "J11G01",
+      "journeyId": "J11",
+      "number": 1,
+      "title": "عربة البريد",
+      "skill": "تسلسل الأوامر وتصحيح الخطأ",
+      "icon": "🚚",
+      "summary": "يرتّب الطفل أسهم الحركة في شريط ثم يشغّل عربة البريد على شبكة، فيرى أثر كل خطوة ويستطيع التنفيذ خطوة خطوة والتعديل.",
+      "origin": "proposed",
+      "ideaStatus": "proposed",
+      "levels": [
+        {
+          "id": "J11G01L01",
+          "number": 1,
+          "title": "أمران إلى الصندوق",
+          "source": "أوصل العربة إلى صندوق يبعد مربعين أمامها بأمرَي تقدم.",
+          "steps": [
+            {
+              "type": "path",
+              "say": "الصندوق أمام العربة بمربعين. ضع سهمين نحوه ثم اضغط شغّل.",
+              "rows": 3,
+              "cols": 4,
+              "start": {"r": 1, "c": 3},
+              "target": {"r": 1, "c": 1},
+              "walls": [],
+              "actor": "🚚",
+              "targetToken": {"emoji": "📮"},
+              "palette": ["up", "down", "left", "right"],
+              "maxCommands": 4,
+              "stepButton": true,
+              "hints": ["عُدّ المربعات بين العربة والصندوق.", "ضع سهمين يشيران إلى جهة الصندوق."],
+              "solution": [{"append": "left"}, {"append": "left"}]
+            }
+          ],
+          "success": "وصلت عربة البريد إلى الصندوق بخطوتين!",
+          "adaptation": "لا يوجد في المحرك أمر «تقدّم»؛ فالأوامر أسهم ثابتة الاتجاه، وسهمان نحو الصندوق يقومان مقام أمرَي التقدّم.",
+          "fixtureStatus": "draft"
+        },
+        {
+          "id": "J11G01L02",
+          "number": 2,
+          "title": "خطوة ثم انعطافة",
+          "source": "أوصلها إلى صندوق بعد تقدم ثم دوران يسار ثم تقدم؛ أي تسلسل متاح يصل دون اصطدام مقبول.",
+          "steps": [
+            {
+              "type": "path",
+              "say": "الصندوق في صف آخر. تقدّم خطوة ثم انعطف نحوه، ثم اضغط شغّل.",
+              "rows": 3,
+              "cols": 3,
+              "start": {"r": 0, "c": 2},
+              "target": {"r": 1, "c": 1},
+              "walls": [],
+              "actor": "🚚",
+              "targetToken": {"emoji": "📮"},
+              "palette": ["up", "down", "left", "right"],
+              "maxCommands": 4,
+              "stepButton": true,
+              "hints": [
+                "انظر: الصندوق ليس في صف العربة، فنحتاج أن نغيّر الاتجاه مرة.",
+                "جرّب سهمًا نحو اليسار ثم سهمًا نحو الأسفل."
+              ],
+              "solution": [{"append": "left"}, {"append": "down"}]
+            }
+          ],
+          "success": "تقدّمت العربة وانعطفت فوصلت إلى الصندوق.",
+          "adaptation": "لا يوجد أمر دوران في المحرك؛ فالدوران يسارًا صار سهمًا باتجاه جديد بعد السهم الأول.",
+          "fixtureStatus": "draft"
+        },
+        {
+          "id": "J11G01L03",
+          "number": 3,
+          "title": "حول الحاجز",
+          "source": "اختر مسارًا من أربع خطوات أو أقل يتجنب حاجزًا ثابتًا على شبكة ٣×٣.",
+          "steps": [
+            {
+              "type": "path",
+              "say": "في وسط الساحة حاجز. اصنع طريقًا من أربعة أسهم أو أقل يدور حوله.",
+              "rows": 3,
+              "cols": 3,
+              "start": {"r": 2, "c": 2},
+              "target": {"r": 0, "c": 0},
+              "walls": [{"r": 1, "c": 1}],
+              "actor": "🚚",
+              "targetToken": {"emoji": "📮"},
+              "palette": ["up", "down", "left", "right"],
+              "maxCommands": 4,
+              "stepButton": true,
+              "hints": [
+                "انظر إلى الحاجز في الوسط: العربة لا تمرّ منه.",
+                "سِر على طرف الساحة: سهمان في اتجاه، ثم سهمان في الاتجاه الآخر."
+              ],
+              "solution": [{"append": "left"}, {"append": "left"}, {"append": "up"}, {"append": "up"}]
+            }
+          ],
+          "success": "دارت العربة حول الحاجز ووصلت إلى الصندوق بأربع خطوات.",
+          "fixtureStatus": "draft"
+        },
+        {
+          "id": "J11G01L04",
+          "number": 4,
+          "title": "سهم واحد خاطئ",
+          "source": "أصلح أمرًا خاطئًا واحدًا في شريط جاهز؛ ترى العربة أين خرجت عن المسار.",
+          "steps": [
+            {
+              "type": "path",
+              "say": "في هذا الشريط الجاهز سهم واحد خاطئ. شغّله وانظر أين توقفت العربة، ثم بدّل ذلك السهم.",
+              "rows": 3,
+              "cols": 4,
+              "start": {"r": 2, "c": 3},
+              "target": {"r": 0, "c": 0},
+              "walls": [{"r": 0, "c": 2}, {"r": 0, "c": 3}, {"r": 1, "c": 2}, {"r": 1, "c": 3}],
+              "actor": "🚚",
+              "targetToken": {"emoji": "📮"},
+              "palette": ["up", "down", "left", "right"],
+              "maxCommands": 6,
+              "stepButton": true,
+              "program": ["left", "left", "up", "right", "left"],
+              "hints": [
+                "شغّل خطوة خطوة، وانظر عند أي سهم اصطدمت العربة.",
+                "السهم الرابع يأخذ العربة نحو المبنى؛ اجعله نحو الأعلى."
+              ],
+              "solution": [{"replaceAt": 3, "cmd": "up"}]
+            }
+          ],
+          "success": "عادت العربة إلى الطريق ووصلت إلى الصندوق بعد إصلاح سهم واحد.",
+          "fixtureStatus": "draft"
+        },
+        {
+          "id": "J11G01L05",
+          "number": 5,
+          "title": "طريقان مختلفان",
+          "source": "ضع صندوقًا في موقع متاح ثم أنشئ مسارين صالحين مختلفين إليه ضمن ٦ أوامر لكل مسار.",
+          "steps": [
+            {
+              "type": "path",
+              "say": "الصندوق خلف السور. اصنع طريقًا من ستة أسهم أو أقل يمرّ بالعلامة التي في الأعلى.",
+              "rows": 3,
+              "cols": 4,
+              "start": {"r": 1, "c": 3},
+              "target": {"r": 1, "c": 0},
+              "walls": [{"r": 1, "c": 1}, {"r": 1, "c": 2}],
+              "checkpoints": [{"r": 0, "c": 1}],
+              "actor": "🚚",
+              "targetToken": {"emoji": "📮"},
+              "palette": ["up", "down", "left", "right"],
+              "maxCommands": 6,
+              "stepButton": true,
+              "hints": ["السور في وسط الصف؛ لا بد أن تدور حوله.", "اصعد أولًا، ثم سِر نحو الصندوق، ثم انزل إليه."],
+              "solution": [{"append": "up"}, {"append": "left"}, {"append": "left"}, {"append": "left"}, {"append": "down"}]
+            },
+            {
+              "type": "path",
+              "say": "الآن طريق ثانٍ مختلف إلى الصندوق نفسه، يمرّ بالعلامة التي في الأسفل.",
+              "rows": 3,
+              "cols": 4,
+              "start": {"r": 1, "c": 3},
+              "target": {"r": 1, "c": 0},
+              "walls": [{"r": 1, "c": 1}, {"r": 1, "c": 2}],
+              "checkpoints": [{"r": 2, "c": 2}],
+              "actor": "🚚",
+              "targetToken": {"emoji": "📮"},
+              "palette": ["up", "down", "left", "right"],
+              "maxCommands": 6,
+              "stepButton": true,
+              "hints": ["هذه المرة يمرّ الطريق من تحت السور.", "انزل أولًا، ثم سِر نحو الصندوق، ثم اصعد إليه."],
+              "solution": [{"append": "down"}, {"append": "left"}, {"append": "left"}, {"append": "left"}, {"append": "up"}]
+            }
+          ],
+          "success": "وصلت العربة إلى الصندوق من طريقين مختلفين: من فوق السور ومن تحته.",
+          "adaptation": "المحرك لا يترك الطفل يضع الصندوق ولا يقارن بين مسارين؛ لذلك الصندوق في موقع ثابت، وعلامة مختلفة في كل خطوة تجعل المسارين مختلفين.",
+          "fixtureStatus": "draft"
+        }
+      ]
+    },
+    {
+      "id": "J11G02",
+      "journeyId": "J11",
+      "number": 2,
+      "title": "بوابات المحطة",
+      "skill": "ترتيب الاعتماديات",
+      "icon": "🚧",
+      "summary": "يرتّب الطفل أوامر رفع الجسر وفتح الحاجز والتقدّم في شريط، ثم يشغّل العربة فيرى الحالة قبل كل أمر وبعده.",
+      "origin": "proposed",
+      "ideaStatus": "proposed",
+      "levels": [
+        {
+          "id": "J11G02L01",
+          "number": 1,
+          "title": "الجسر أولًا",
+          "source": "ارفع الجسر ثم حرّك العربة إلى الضفة الأخرى.",
+          "steps": [
+            {
+              "type": "sequence",
+              "mode": "tray",
+              "length": 2,
+              "say": "بين العربة والضفة الأخرى نهر. ضع أمر رفع الجسر وأمر التقدّم بالترتيب ثم شغّل.",
+              "scene": {"emoji": "🌉", "caption": "جسر متحرك فوق النهر"},
+              "tray": [
+                {"id": "go", "emoji": "🚚", "color": "#D9EAD3", "say": "تقدّم"},
+                {"id": "bridge", "emoji": "🌉", "color": "#BFE0F7", "say": "ارفع الجسر"}
+              ],
+              "goal": {"orders": [["bridge", "go"]]},
+              "run": {"label": "شغّل", "actor": "🚚"},
+              "hints": ["هل تستطيع العربة أن تعبر قبل أن يرتفع الجسر؟", "ضع الجسر في الخانة الأولى قرب العربة، ثم التقدّم."],
+              "solution": [{"token": "bridge", "index": 0}, {"token": "go", "index": 1}]
+            }
+          ],
+          "success": "ارتفع الجسر، فعبرت العربة إلى الضفة الأخرى.",
+          "fixtureStatus": "draft"
+        },
+        {
+          "id": "J11G02L02",
+          "number": 2,
+          "title": "الحاجز قبل الحركة",
+          "source": "افتح الحاجز قبل أمر التقدم؛ توقف العربة بأمان إذا بقي مغلقًا.",
+          "steps": [
+            {
+              "type": "choose",
+              "graded": false,
+              "say": "توقّع: إذا تقدّمت العربة والحاجز مغلق، ماذا يحدث؟",
+              "prompt": {"tokens": [{"id": "t", "emoji": "🚚"}, {"id": "b", "emoji": "🚧"}]},
+              "options": [
+                {"id": "stop", "token": {"emoji": "🛑", "color": "#FFE5A2"}, "say": "تقف العربة بأمان أمام الحاجز"},
+                {"id": "pass", "token": {"emoji": "🚚", "color": "#D9EAD3"}, "say": "تعبر العربة"}
+              ],
+              "answer": ["stop"],
+              "hints": ["لا يوجد توقع خاطئ هنا. اختر ما تظنه.", "فكّر: ماذا يفعل الحاجز المغلق؟"],
+              "solution": [{"pick": "stop"}]
+            },
+            {
+              "type": "sequence",
+              "mode": "tray",
+              "length": 2,
+              "say": "الآن جرّب: ضع أمر فتح الحاجز وأمر التقدّم، ثم شغّل وانظر.",
+              "tray": [
+                {"id": "go", "emoji": "🚚", "color": "#D9EAD3", "say": "تقدّم"},
+                {"id": "barrier", "emoji": "🚧", "color": "#FFE5A2", "say": "افتح الحاجز"}
+              ],
+              "goal": {"orders": [["barrier", "go"]]},
+              "run": {"label": "شغّل", "actor": "🚚"},
+              "hints": ["إذا وقفت العربة أمام الحاجز، فما الذي لم يُفتح بعد؟", "افتح الحاجز في الخانة الأولى، ثم تقدّم."],
+              "solution": [{"token": "barrier", "index": 0}, {"token": "go", "index": 1}]
+            }
+          ],
+          "success": "انفتح الحاجز أولًا، فتقدّمت العربة دون أن تتوقف.",
+          "fixtureStatus": "draft"
+        },
+        {
+          "id": "J11G02L03",
+          "number": 3,
+          "title": "شرطان قبل الانطلاق",
+          "source": "رتب فتح الحاجز ورفع الجسر ثم التقدم؛ كلا ترتيبَي الفتح والرفع مقبول.",
+          "steps": [
+            {
+              "type": "sequence",
+              "mode": "tray",
+              "length": 3,
+              "say": "أمام العربة حاجز ثم نهر. افتح الحاجز وارفع الجسر بأي ترتيب، ثم تقدّم.",
+              "tray": [
+                {"id": "go", "emoji": "🚚", "color": "#D9EAD3", "say": "تقدّم"},
+                {"id": "bridge", "emoji": "🌉", "color": "#BFE0F7", "say": "ارفع الجسر"},
+                {"id": "barrier", "emoji": "🚧", "color": "#FFE5A2", "say": "افتح الحاجز"}
+              ],
+              "goal": {"orders": [["barrier", "bridge", "go"], ["bridge", "barrier", "go"]]},
+              "run": {"label": "شغّل", "actor": "🚚"},
+              "hints": [
+                "ما الذي يجب أن يحدث قبل أن تتحرك العربة؟",
+                "أمر التقدّم يأتي أخيرًا، والأمران الآخران قبله بأي ترتيب."
+              ],
+              "solution": [{"token": "bridge", "index": 0}, {"token": "barrier", "index": 1}, {"token": "go", "index": 2}]
+            }
+          ],
+          "success": "انفتح الحاجز وارتفع الجسر، ثم عبرت العربة بأمان.",
+          "fixtureStatus": "draft"
+        },
+        {
+          "id": "J11G02L04",
+          "number": 4,
+          "title": "أصلح الشريط",
+          "source": "أصلح شريطًا فيه تقدم سابق لأحد الشرطين؛ تصل العربة عند تحقق الاثنين قبل الحركة.",
+          "steps": [
+            {
+              "type": "choose",
+              "say": "في هذا الشريط فتحنا الحاجز، ثم تقدّمنا، ثم رفعنا الجسر، فوقفت العربة عند النهر. أي أمر جاء مبكرًا؟",
+              "prompt": {
+                "tokens": [
+                  {"id": "p1", "emoji": "🚧", "label": "١"},
+                  {"id": "p2", "emoji": "🚚", "label": "٢"},
+                  {"id": "p3", "emoji": "🌉", "label": "٣"}
+                ]
+              },
+              "options": [
+                {
+                  "id": "barrier",
+                  "token": {"emoji": "🚧", "color": "#FFE5A2"},
+                  "say": "فتح الحاجز",
+                  "reveal": "فتح الحاجز في مكانه، فقد عبرت العربة الحاجز."
+                },
+                {
+                  "id": "go",
+                  "token": {"emoji": "🚚", "color": "#D9EAD3"},
+                  "say": "التقدّم",
+                  "reveal": "نعم، تقدّمت العربة قبل أن يرتفع الجسر."
+                },
+                {
+                  "id": "bridge",
+                  "token": {"emoji": "🌉", "color": "#BFE0F7"},
+                  "say": "رفع الجسر",
+                  "reveal": "الجسر تأخّر لأن أمرًا آخر سبقه. أي أمر سبقه؟"
+                }
+              ],
+              "answer": ["go"],
+              "hints": ["العربة وقفت عند النهر لأن الجسر لم يرتفع بعد.", "ابحث عن أمر الحركة: هل جاء قبل رفع الجسر؟"],
+              "solution": [{"pick": "go"}]
+            },
+            {
+              "type": "sequence",
+              "mode": "tray",
+              "length": 3,
+              "say": "أبقينا فتح الحاجز في مكانه. أصلح بقية الشريط حتى تتحرك العربة بعد الشرطين، ثم شغّل.",
+              "fixed": [{"index": 0, "token": {"id": "barrier", "emoji": "🚧", "color": "#FFE5A2", "say": "افتح الحاجز"}}],
+              "tray": [
+                {"id": "go", "emoji": "🚚", "color": "#D9EAD3", "say": "تقدّم"},
+                {"id": "bridge", "emoji": "🌉", "color": "#BFE0F7", "say": "ارفع الجسر"}
+              ],
+              "goal": {"orders": [["barrier", "bridge", "go"]]},
+              "run": {"label": "شغّل", "actor": "🚚"},
+              "hints": ["ما الذي ينقص قبل أن تتقدّم العربة؟", "ضع رفع الجسر قبل التقدّم."],
+              "solution": [{"token": "bridge", "index": 1}, {"token": "go", "index": 2}]
+            }
+          ],
+          "success": "صار التقدّم بعد فتح الحاجز ورفع الجسر، فوصلت العربة.",
+          "adaptation": "المحرك لا يبدأ الشريط بأوامر يمكن نقلها؛ لذلك يُعرض الشريط الخاطئ صورةً يحدّد الطفل فيها الأمر المبكر، ثم يعيد ترتيب الأمرين ويبقى فتح الحاجز ثابتًا.",
+          "fixtureStatus": "draft"
+        },
+        {
+          "id": "J11G02L05",
+          "number": 5,
+          "title": "عربتان وبوابة",
+          "source": "ابنِ خطة من ٤ أوامر توصل عربتين لموقعيهما، مع شرط مشترك هو فتح البوابة قبل تحرك أي منهما؛ يقبل أي ترتيب صالح.",
+          "steps": [
+            {
+              "type": "sequence",
+              "mode": "tray",
+              "length": 4,
+              "say": "عربة البريد تحتاج خطوة، والشاحنة تحتاج خطوتين، والبوابة مغلقة. ابنِ خطة من أربعة أوامر توصلهما.",
+              "tray": [
+                {"id": "a1", "emoji": "🚚", "color": "#D9EAD3", "say": "عربة البريد تتقدّم"},
+                {"id": "b1", "emoji": "🚛", "color": "#BFE0F7", "say": "الشاحنة تتقدّم"},
+                {"id": "gate", "emoji": "🚪", "color": "#FFE5A2", "say": "افتح البوابة"},
+                {"id": "b2", "emoji": "🚛", "color": "#BFE0F7", "say": "الشاحنة تتقدّم"}
+              ],
+              "goal": {
+                "orders": [
+                  ["gate", "a1", "b1", "b2"],
+                  ["gate", "a1", "b2", "b1"],
+                  ["gate", "b1", "a1", "b2"],
+                  ["gate", "b1", "b2", "a1"],
+                  ["gate", "b2", "a1", "b1"],
+                  ["gate", "b2", "b1", "a1"]
+                ]
+              },
+              "run": {"label": "شغّل", "actor": "🚚"},
+              "hints": ["هل تستطيع أي عربة أن تتحرك والبوابة مغلقة؟", "افتح البوابة أولًا، ثم رتّب خطوات العربتين كما تشاء."],
+              "solution": [
+                {"token": "gate", "index": 0},
+                {"token": "b1", "index": 1},
+                {"token": "a1", "index": 2},
+                {"token": "b2", "index": 3}
+              ]
+            }
+          ],
+          "success": "انفتحت البوابة، ثم وصلت عربة البريد والشاحنة إلى موقفيهما.",
+          "fixtureStatus": "draft"
+        }
+      ]
+    },
+    {
+      "id": "J11G03",
+      "journeyId": "J11",
+      "number": 3,
+      "title": "صندوق الأدوات",
+      "skill": "تخطيط الموارد بناءً على وظيفة",
+      "icon": "🧰",
+      "summary": "يختار الطفل أدوات من الرف ويضعها في خانات العربة المحدودة، ثم يجرّب كل أداة عند مهمتها.",
+      "origin": "proposed",
+      "ideaStatus": "proposed",
+      "levels": [
+        {
+          "id": "J11G03L01",
+          "number": 1,
+          "title": "مفتاح للقفل",
+          "source": "اختر مفتاحًا من أداتين لفتح قفل مطابق.",
+          "steps": [
+            {
+              "type": "place",
+              "layout": "grid",
+              "say": "على باب المخزن قفل. اختر الأداة التي تفتحه وضعها تحت القفل.",
+              "board": {
+                "rows": 2,
+                "cols": 1,
+                "axis": "none",
+                "cells": [{"r": 0, "c": 0, "color": "#E8F1FB", "token": {"emoji": "🔒"}}]
+              },
+              "slots": [{"id": "open", "r": 1, "c": 0, "accepts": {"tags": ["open"]}, "color": "#FFE5A2"}],
+              "tray": [
+                {"id": "sponge", "emoji": "🧽", "tags": ["wipe"], "say": "إسفنجة", "distractor": true},
+                {"id": "key", "emoji": "🔑", "tags": ["open"], "say": "مفتاح"}
+              ],
+              "goal": {"type": "allSlots"},
+              "hints": ["انظر إلى القفل: أي أداة تدخل فيه؟", "المفتاح يفتح القفل؛ اسحبه إلى الخانة."],
+              "solution": [{"token": "key", "slot": "open"}]
+            }
+          ],
+          "success": "دار المفتاح وانفتح القفل!",
+          "fixtureStatus": "draft"
+        },
+        {
+          "id": "J11G03L02",
+          "number": 2,
+          "title": "أداتان لمهمتين",
+          "source": "اختر أداتين لمهمتين: إسفنجة لمسح قطرات ومفتاح لفتح قفل؛ نفّذهما.",
+          "steps": [
+            {
+              "type": "place",
+              "layout": "grid",
+              "say": "مهمتان: قطرات ماء على الأرض وقفل مغلق. ضع تحت كل مهمة الأداة التي تنجزها.",
+              "board": {
+                "rows": 2,
+                "cols": 2,
+                "axis": "none",
+                "cells": [
+                  {"r": 0, "c": 0, "color": "#E8F1FB", "token": {"emoji": "💧"}},
+                  {"r": 0, "c": 1, "color": "#E8F1FB", "token": {"emoji": "🔒"}}
+                ]
+              },
+              "slots": [
+                {"id": "wipe", "r": 1, "c": 0, "accepts": {"tags": ["wipe"]}, "color": "#FFE5A2"},
+                {"id": "open", "r": 1, "c": 1, "accepts": {"tags": ["open"]}, "color": "#FFE5A2"}
+              ],
+              "tray": [
+                {"id": "key", "emoji": "🔑", "tags": ["open"], "say": "مفتاح"},
+                {"id": "magnet", "emoji": "🧲", "tags": ["lift"], "say": "مغناطيس", "distractor": true},
+                {"id": "sponge", "emoji": "🧽", "tags": ["wipe", "reusable"], "say": "إسفنجة"}
+              ],
+              "goal": {"type": "allSlots"},
+              "hints": ["انظر إلى كل مهمة: بماذا نمسح؟ وبماذا نفتح؟", "الإسفنجة تحت القطرات، والمفتاح تحت القفل."],
+              "solution": [{"token": "sponge", "slot": "wipe"}, {"token": "key", "slot": "open"}]
+            },
+            {
+              "type": "tap",
+              "layout": "row",
+              "cols": 2,
+              "say": "الآن نفّذ: المس القطرات لتمسحها، والمس القفل لتفتحه.",
+              "items": [
+                {"id": "d1", "states": [{"emoji": "💧"}, {"emoji": "✨"}], "start": 0},
+                {"id": "lock", "states": [{"emoji": "🔒"}, {"emoji": "🔓"}], "start": 0}
+              ],
+              "goal": {"states": {"d1": 1, "lock": 1}},
+              "hints": ["المهمة التي لم تُنجز بعد ما زالت كما هي.", "المس كل مهمة مرة واحدة."],
+              "solution": [{"tap": "d1"}, {"tap": "lock"}]
+            }
+          ],
+          "success": "جفّت الأرض وانفتح القفل بالأداتين.",
+          "fixtureStatus": "draft"
+        },
+        {
+          "id": "J11G03L03",
+          "number": 3,
+          "title": "خانتان لثلاث مهام",
+          "source": "مع ثلاث مهام وخانتين، اختر أداة قابلة لإعادة الاستخدام لمسحين ومفتاحًا للقفل.",
+          "steps": [
+            {
+              "type": "place",
+              "layout": "grid",
+              "say": "ثلاث مهام وفي العربة خانتان فقط. اختر أداتين تكفيان: المنديل يمسح مرة واحدة، والإسفنجة تُعصر وتمسح من جديد.",
+              "board": {
+                "rows": 2,
+                "cols": 3,
+                "axis": "none",
+                "cells": [
+                  {"r": 0, "c": 0, "color": "#E8F1FB", "token": {"emoji": "💧"}},
+                  {"r": 0, "c": 1, "color": "#E8F1FB", "token": {"emoji": "💧"}},
+                  {"r": 0, "c": 2, "color": "#E8F1FB", "token": {"emoji": "🔒"}},
+                  {"r": 1, "c": 2, "token": {"emoji": "🛒"}}
+                ]
+              },
+              "slots": [
+                {"id": "c1", "r": 1, "c": 0, "accepts": {"anyTags": ["reusable", "open"]}, "color": "#FFE5A2"},
+                {"id": "c2", "r": 1, "c": 1, "accepts": {"anyTags": ["reusable", "open"]}, "color": "#FFE5A2"}
+              ],
+              "tray": [
+                {"id": "napkin", "emoji": "🧻", "tags": ["wipe", "once"], "say": "منديل ورقي"},
+                {"id": "key", "emoji": "🔑", "tags": ["open"], "say": "مفتاح"},
+                {"id": "sponge", "emoji": "🧽", "tags": ["wipe", "reusable"], "say": "إسفنجة"},
+                {"id": "magnet", "emoji": "🧲", "tags": ["lift"], "say": "مغناطيس", "distractor": true}
+              ],
+              "goal": {"type": "allSlots"},
+              "hints": ["كم بقعة سنمسح؟ وأي أداة تمسح أكثر من مرة؟", "ضع الإسفنجة والمفتاح في العربة."],
+              "solution": [{"token": "sponge", "slot": "c1"}, {"token": "key", "slot": "c2"}]
+            }
+          ],
+          "success": "مسحت الإسفنجة البقعتين وفتح المفتاح القفل، بخانتين فقط.",
+          "fixtureStatus": "draft"
+        },
+        {
+          "id": "J11G03L04",
+          "number": 4,
+          "title": "بدّل أداة واحدة",
+          "source": "صحح عربة تحمل أداتين لا تكفيان للمهام بتبديل أداة واحدة؛ تُختبر المهمات فعليًا.",
+          "steps": [
+            {
+              "type": "choose",
+              "say": "في العربة منديل ومفتاح، والمهام بقعتان وقفل. أي أداة نبدّلها؟",
+              "prompt": {
+                "tokens": [
+                  {"id": "n", "emoji": "🧻"},
+                  {"id": "k", "emoji": "🔑"},
+                  {"id": "t1", "emoji": "💧"},
+                  {"id": "t2", "emoji": "💧"},
+                  {"id": "t3", "emoji": "🔒"}
+                ]
+              },
+              "options": [
+                {
+                  "id": "napkin",
+                  "token": {"emoji": "🧻"},
+                  "say": "المنديل",
+                  "reveal": "نعم، المنديل يمسح بقعة واحدة فقط."
+                },
+                {"id": "key", "token": {"emoji": "🔑"}, "say": "المفتاح", "reveal": "المفتاح يفتح القفل، فنحتاجه."}
+              ],
+              "answer": ["napkin"],
+              "hints": ["المنديل يمسح بقعة واحدة فقط. كم بقعة عندنا؟", "الأداة التي لا تكفي للبقعتين هي التي نبدّلها."],
+              "solution": [{"pick": "napkin"}]
+            },
+            {
+              "type": "place",
+              "layout": "grid",
+              "say": "أعدنا المنديل إلى الرف وبقي المفتاح. ضع في الخانة الفارغة أداة تمسح البقعتين.",
+              "board": {
+                "rows": 2,
+                "cols": 3,
+                "axis": "none",
+                "cells": [
+                  {"r": 0, "c": 0, "color": "#E8F1FB", "token": {"emoji": "💧"}},
+                  {"r": 0, "c": 1, "color": "#E8F1FB", "token": {"emoji": "💧"}},
+                  {"r": 0, "c": 2, "color": "#E8F1FB", "token": {"emoji": "🔒"}},
+                  {"r": 1, "c": 2, "token": {"emoji": "🛒"}}
+                ]
+              },
+              "slots": [
+                {"id": "c1", "r": 1, "c": 0, "accepts": {"anyTags": ["reusable", "open"]}, "color": "#FFE5A2"},
+                {"id": "c2", "r": 1, "c": 1, "accepts": {"anyTags": ["reusable", "open"]}, "color": "#FFE5A2"}
+              ],
+              "fixed": [{"slot": "c2", "token": {"id": "key", "emoji": "🔑", "tags": ["open"], "say": "مفتاح"}}],
+              "tray": [
+                {"id": "napkin", "emoji": "🧻", "tags": ["wipe", "once"], "say": "منديل ورقي"},
+                {"id": "sponge", "emoji": "🧽", "tags": ["wipe", "reusable"], "say": "إسفنجة"},
+                {"id": "magnet", "emoji": "🧲", "tags": ["lift"], "say": "مغناطيس", "distractor": true}
+              ],
+              "goal": {"type": "allSlots"},
+              "hints": ["الخانة الفارغة لأداة المسح.", "الإسفنجة تمسح مرة بعد مرة."],
+              "solution": [{"token": "sponge", "slot": "c1"}]
+            },
+            {
+              "type": "tap",
+              "layout": "row",
+              "cols": 3,
+              "say": "اختبر العربة: المس كل مهمة لتنجزها بالأدوات.",
+              "items": [
+                {"id": "d1", "states": [{"emoji": "💧"}, {"emoji": "✨"}], "start": 0},
+                {"id": "d2", "states": [{"emoji": "💧"}, {"emoji": "✨"}], "start": 0},
+                {"id": "lock", "states": [{"emoji": "🔒"}, {"emoji": "🔓"}], "start": 0}
+              ],
+              "goal": {"states": {"d1": 1, "d2": 1, "lock": 1}},
+              "hints": ["انظر: أي مهمة لم تتغير بعد؟", "المس البقعتين والقفل."],
+              "solution": [{"tap": "d1"}, {"tap": "d2"}, {"tap": "lock"}]
+            }
+          ],
+          "success": "بعد تبديل المنديل بالإسفنجة أُنجزت المهام الثلاث.",
+          "adaptation": "المحرك لا يبدأ العربة بأدوات يمكن إخراجها؛ لذلك يختار الطفل أولًا الأداة التي لا تكفي، ثم يملأ مكانها والمفتاح ثابت، ثم يختبر المهام.",
+          "fixtureStatus": "draft"
+        },
+        {
+          "id": "J11G03L05",
+          "number": 5,
+          "title": "حزمتان مختلفتان",
+          "source": "أنجز مهمات خيارية بحد أقصى أداتين، وصمم حزمة ثانية مختلفة باستخدام أداة بديلة لها الوظيفة نفسها؛ كل الحزم التي تُنهي المهام مقبولة.",
+          "steps": [
+            {
+              "type": "place",
+              "layout": "grid",
+              "say": "مهمتان: بقعة وقفل، وفي العربة خانتان. جهّز حزمة تنجزهما.",
+              "board": {
+                "rows": 2,
+                "cols": 2,
+                "axis": "none",
+                "cells": [
+                  {"r": 0, "c": 0, "color": "#E8F1FB", "token": {"emoji": "💧"}},
+                  {"r": 0, "c": 1, "color": "#E8F1FB", "token": {"emoji": "🔒"}}
+                ]
+              },
+              "slots": [
+                {"id": "wipe", "r": 1, "c": 0, "accepts": {"tags": ["wipe"]}, "color": "#FFE5A2"},
+                {"id": "open", "r": 1, "c": 1, "accepts": {"tags": ["open"]}, "color": "#FFE5A2"}
+              ],
+              "tray": [
+                {"id": "magnet", "emoji": "🧲", "tags": ["lift"], "say": "مغناطيس", "distractor": true},
+                {"id": "sponge", "emoji": "🧽", "tags": ["wipe", "reusable"], "say": "إسفنجة"},
+                {"id": "key", "emoji": "🔑", "tags": ["open"], "say": "مفتاح"}
+              ],
+              "goal": {"type": "allSlots"},
+              "hints": ["لكل مهمة أداة تناسبها.", "أداة تمسح تحت البقعة، وأداة تفتح تحت القفل."],
+              "solution": [{"token": "sponge", "slot": "wipe"}, {"token": "key", "slot": "open"}]
+            },
+            {
+              "type": "place",
+              "layout": "grid",
+              "say": "أخذت عربة أخرى الإسفنجة. صمّم حزمة ثانية بأداة بديلة تؤدي العمل نفسه.",
+              "board": {
+                "rows": 2,
+                "cols": 2,
+                "axis": "none",
+                "cells": [
+                  {"r": 0, "c": 0, "color": "#E8F1FB", "token": {"emoji": "💧"}},
+                  {"r": 0, "c": 1, "color": "#E8F1FB", "token": {"emoji": "🔒"}}
+                ]
+              },
+              "slots": [
+                {"id": "wipe", "r": 1, "c": 0, "accepts": {"tags": ["wipe"]}, "color": "#FFE5A2"},
+                {"id": "open", "r": 1, "c": 1, "accepts": {"tags": ["open"]}, "color": "#FFE5A2"}
+              ],
+              "tray": [
+                {"id": "key", "emoji": "🔑", "tags": ["open"], "say": "مفتاح"},
+                {"id": "napkin", "emoji": "🧻", "tags": ["wipe", "once"], "say": "منديل ورقي"},
+                {"id": "magnet", "emoji": "🧲", "tags": ["lift"], "say": "مغناطيس", "distractor": true},
+                {"id": "oldkey", "emoji": "🗝️", "tags": ["open"], "say": "مفتاح قديم يفتح القفل نفسه"}
+              ],
+              "goal": {"type": "allSlots"},
+              "hints": ["أي أداة على الرف تمسح البقعة أيضًا؟", "المنديل يكفي لبقعة واحدة، وأي مفتاح يفتح القفل."],
+              "solution": [{"token": "napkin", "slot": "wipe"}, {"token": "oldkey", "slot": "open"}]
+            }
+          ],
+          "success": "أُنجزت المهمتان بحزمتين مختلفتين: الإسفنجة مرة، والمنديل مرة.",
+          "adaptation": "المحرك لا يقارن بين حزمتين؛ لذلك تُرفع الإسفنجة من الرف في الحزمة الثانية فتخرج مختلفة حتمًا، والمهمتان ثابتتان بدل أن يختارهما الطفل.",
+          "fixtureStatus": "draft"
+        }
+      ]
+    },
+    {
+      "id": "J11G04",
+      "journeyId": "J11",
+      "number": 4,
+      "title": "رصيف المواعيد",
+      "skill": "ترتيب المهام والتزامن المبسط",
+      "icon": "🕒",
+      "summary": "يضع الطفل رموز المهام في خانات زمنية مصوّرة على شريط، ثم يشغّل الجدول فيتحرك الجمل بحسبه.",
+      "origin": "proposed",
+      "ideaStatus": "proposed",
+      "levels": [
+        {
+          "id": "J11G04L01",
+          "number": 1,
+          "title": "التوصيل قبل الفتح",
+          "source": "ضع مهمة توصيل قبل مهمة فتح الهدية في خانتين.",
+          "steps": [
+            {
+              "type": "sequence",
+              "mode": "tray",
+              "length": 2,
+              "say": "لا نفتح الهدية قبل أن تصل. ضع التوصيل والفتح في الخانتين بالترتيب ثم شغّل.",
+              "tray": [
+                {"id": "open", "emoji": "🎁", "color": "#F6C1C1", "say": "فتح الهدية"},
+                {"id": "deliver", "emoji": "📦", "color": "#FFE5A2", "say": "توصيل الطرد"}
+              ],
+              "goal": {"orders": [["deliver", "open"]]},
+              "run": {"label": "شغّل", "actor": "🐪"},
+              "hints": ["ماذا يجب أن يحدث أولًا حتى تصير الهدية عندنا؟", "التوصيل في الخانة الأولى قرب الجمل، ثم فتح الهدية."],
+              "solution": [{"token": "deliver", "index": 0}, {"token": "open", "index": 1}]
+            }
+          ],
+          "success": "وصل الطرد أولًا، ثم فُتحت الهدية في وقتها.",
+          "fixtureStatus": "draft"
+        },
+        {
+          "id": "J11G04L02",
+          "number": 2,
+          "title": "الخبز قبل الإغلاق",
+          "source": "رتّب ثلاث مهام بحيث يصل الخبز قبل إغلاق الرصيف في الخانة الثالثة.",
+          "steps": [
+            {
+              "type": "sequence",
+              "mode": "tray",
+              "length": 3,
+              "say": "يُغلق الرصيف في الخانة الثالثة، ويجب أن يصل الخبز قبل الإغلاق. رتّب المهام الثلاث ثم شغّل.",
+              "tray": [
+                {"id": "close", "emoji": "🔒", "color": "#D9D9D9", "say": "إغلاق الرصيف"},
+                {"id": "bread", "emoji": "🍞", "color": "#FFE5A2", "say": "وصول الخبز"},
+                {"id": "sweep", "emoji": "🧹", "color": "#D9EAD3", "say": "كنس الرصيف"}
+              ],
+              "goal": {"orders": [["bread", "sweep", "close"], ["sweep", "bread", "close"]]},
+              "run": {"label": "شغّل", "actor": "🐪"},
+              "hints": ["متى يُغلق الرصيف؟ في آخر الشريط.", "ضع الإغلاق في الخانة الثالثة، والخبز والكنس قبله بأي ترتيب."],
+              "solution": [{"token": "close", "index": 2}, {"token": "bread", "index": 0}, {"token": "sweep", "index": 1}]
+            }
+          ],
+          "success": "وصل الخبز والرصيف مفتوح، ثم أُغلق في آخر الوقت.",
+          "fixtureStatus": "draft"
+        },
+        {
+          "id": "J11G04L03",
+          "number": 3,
+          "title": "طويلة وقصيرة",
+          "source": "ضع مهمة طويلة من خانتين وأخرى قصيرة من خانة في شريط ٣ خانات دون تداخل.",
+          "steps": [
+            {
+              "type": "sequence",
+              "mode": "tray",
+              "length": 3,
+              "say": "تحميل القطار مهمة طويلة تأخذ خانتين، وجمع الرسائل يأخذ خانة. رتّبها في ثلاث خانات دون أن تتداخل.",
+              "tray": [
+                {"id": "long1", "emoji": "🚂", "color": "#F7D6B5", "say": "تحميل القطار، مهمة طويلة"},
+                {"id": "letters", "emoji": "📮", "color": "#FFE5A2", "say": "جمع الرسائل"},
+                {"id": "long2", "emoji": "🚂", "color": "#F7D6B5", "say": "تحميل القطار، مهمة طويلة"}
+              ],
+              "goal": {
+                "orders": [
+                  ["long1", "long2", "letters"],
+                  ["long2", "long1", "letters"],
+                  ["letters", "long1", "long2"],
+                  ["letters", "long2", "long1"]
+                ]
+              },
+              "run": {"label": "شغّل", "actor": "🐪"},
+              "hints": ["هل بقيت خانتا القطار متجاورتين؟", "ضع خانتي القطار معًا، والرسائل قبلهما أو بعدهما."],
+              "solution": [{"token": "letters", "index": 0}, {"token": "long1", "index": 1}, {"token": "long2", "index": 2}]
+            }
+          ],
+          "success": "حُمّل القطار في خانتين متتاليتين، وجُمعت الرسائل في خانتها.",
+          "fixtureStatus": "draft"
+        },
+        {
+          "id": "J11G04L04",
+          "number": 4,
+          "title": "مهمتان في وقت واحد",
+          "source": "أصلح جدولًا يتداخل فيه وقتا مهمتين لشخصية واحدة؛ اجعل المهام متتابعة.",
+          "steps": [
+            {
+              "type": "choose",
+              "multi": true,
+              "say": "في جدول الجمل مهمتان في الوقت نفسه، والخانة الثانية فارغة. اختر المهمتين المتداخلتين.",
+              "prompt": {
+                "tokens": [
+                  {"id": "p", "emoji": "📦", "label": "١"},
+                  {"id": "b", "emoji": "🍞", "label": "١"},
+                  {"id": "g", "emoji": "🎁", "label": "٣"}
+                ]
+              },
+              "options": [
+                {"id": "deliver", "token": {"emoji": "📦", "label": "١"}, "say": "توصيل الطرد في الوقت الأول"},
+                {"id": "bread", "token": {"emoji": "🍞", "label": "١"}, "say": "وصول الخبز في الوقت الأول"},
+                {
+                  "id": "gift",
+                  "token": {"emoji": "🎁", "label": "٣"},
+                  "say": "فتح الهدية في الوقت الثالث",
+                  "reveal": "فتح الهدية وحده في الوقت الثالث."
+                }
+              ],
+              "answer": ["deliver", "bread"],
+              "hints": ["انظر إلى الرقم على كل مهمة: أي مهمتين لهما الرقم نفسه؟", "الطرد والخبز كلاهما في الوقت الأول."],
+              "solution": [{"toggle": "deliver"}, {"toggle": "bread"}, {"submit": true}]
+            },
+            {
+              "type": "sequence",
+              "mode": "tray",
+              "length": 3,
+              "say": "الجمل لا يستطيع عملين معًا. اجعل الطرد والخبز متتابعين قبل فتح الهدية، ثم شغّل.",
+              "fixed": [{"index": 2, "token": {"id": "gift", "emoji": "🎁", "color": "#F6C1C1", "say": "فتح الهدية"}}],
+              "tray": [
+                {"id": "bread", "emoji": "🍞", "color": "#FFE5A2", "say": "وصول الخبز"},
+                {"id": "deliver", "emoji": "📦", "color": "#FFE5A2", "say": "توصيل الطرد"}
+              ],
+              "goal": {"orders": [["deliver", "bread", "gift"], ["bread", "deliver", "gift"]]},
+              "run": {"label": "شغّل", "actor": "🐪"},
+              "hints": ["في كل خانة مهمة واحدة فقط.", "ضع إحدى المهمتين في الخانة الأولى والأخرى في الثانية."],
+              "solution": [{"token": "bread", "index": 0}, {"token": "deliver", "index": 1}]
+            }
+          ],
+          "success": "صار لكل مهمة وقتها، فأنجز الجمل المهام واحدة بعد واحدة.",
+          "adaptation": "المحرك لا يبدأ الشريط بمهمتين متداخلتين؛ لذلك يُعرض الجدول الخاطئ صورةً يحدّد فيها الطفل المهمتين المتداخلتين، ثم يضعهما متتابعتين.",
+          "fixtureStatus": "draft"
+        },
+        {
+          "id": "J11G04L05",
+          "number": 5,
+          "title": "جدولان للتسليم",
+          "source": "جد جدولين مختلفين لأربع خانات ينجزان مهمتين مستقلتين ثم مهمة تسليم أخيرة؛ شرط التسليم بعد اكتمالهما.",
+          "steps": [
+            {
+              "type": "sequence",
+              "mode": "tray",
+              "length": 4,
+              "say": "التسليم يكون بعد انتهاء مهمتي القطار والرسائل. بدأنا بتحميل القطار؛ أكمل الجدول ثم شغّل.",
+              "fixed": [
+                {
+                  "index": 0,
+                  "token": {"id": "long1", "emoji": "🚂", "color": "#F7D6B5", "say": "تحميل القطار، مهمة طويلة"}
+                }
+              ],
+              "tray": [
+                {"id": "handover", "emoji": "🤝", "color": "#D9EAD3", "say": "التسليم"},
+                {"id": "letters", "emoji": "📮", "color": "#FFE5A2", "say": "جمع الرسائل"},
+                {"id": "long2", "emoji": "🚂", "color": "#F7D6B5", "say": "تحميل القطار، مهمة طويلة"}
+              ],
+              "goal": {"orders": [["long1", "long2", "letters", "handover"]]},
+              "run": {"label": "شغّل", "actor": "🐪"},
+              "hints": [
+                "هل انتهى تحميل القطار قبل أن تبدأ مهمة أخرى؟",
+                "خانة القطار الثانية بعد الأولى، ثم الرسائل، ثم التسليم في الآخر."
+              ],
+              "solution": [{"token": "long2", "index": 1}, {"token": "letters", "index": 2}, {"token": "handover", "index": 3}]
+            },
+            {
+              "type": "sequence",
+              "mode": "tray",
+              "length": 4,
+              "say": "جدول ثانٍ مختلف يبدأ بجمع الرسائل. أكمله بحيث يأتي التسليم بعد المهمتين.",
+              "fixed": [{"index": 0, "token": {"id": "letters", "emoji": "📮", "color": "#FFE5A2", "say": "جمع الرسائل"}}],
+              "tray": [
+                {"id": "long1", "emoji": "🚂", "color": "#F7D6B5", "say": "تحميل القطار، مهمة طويلة"},
+                {"id": "handover", "emoji": "🤝", "color": "#D9EAD3", "say": "التسليم"},
+                {"id": "long2", "emoji": "🚂", "color": "#F7D6B5", "say": "تحميل القطار، مهمة طويلة"}
+              ],
+              "goal": {"orders": [["letters", "long1", "long2", "handover"], ["letters", "long2", "long1", "handover"]]},
+              "run": {"label": "شغّل", "actor": "🐪"},
+              "hints": ["أين يجب أن يكون التسليم؟", "ضع خانتي القطار متجاورتين، ثم التسليم في الخانة الأخيرة."],
+              "solution": [{"token": "long1", "index": 1}, {"token": "long2", "index": 2}, {"token": "handover", "index": 3}]
+            }
+          ],
+          "success": "صنعت جدولين مختلفين، وفي كليهما جاء التسليم بعد اكتمال المهمتين.",
+          "adaptation": "المحرك لا يقارن بين جدولين؛ لذلك تبدأ كل خطوة بمهمة أولى مختلفة مثبّتة، ويرتّب الطفل الباقي مع شرط التسليم في الآخر.",
+          "fixtureStatus": "draft"
+        }
+      ]
+    },
+    {
+      "id": "J11G05",
+      "journeyId": "J11",
+      "number": 5,
+      "title": "مصنع التعليمات",
+      "skill": "اكتشاف سبب العطل وعزله",
+      "icon": "🏭",
+      "summary": "يمر صندوق على محطات تلصق رمزًا وتضع هدية وتغلق الغطاء، فيرى الطفل الصندوق بعد كل محطة ويغيّر شيئًا واحدًا.",
+      "origin": "proposed",
+      "ideaStatus": "proposed",
+      "levels": [
+        {
+          "id": "J11G05L01",
+          "number": 1,
+          "title": "محطتان سليمتان",
+          "source": "شغّل محطتين سليمتين وشاهد الصندوق قبل كل خطوة وبعدها.",
+          "steps": [
+            {
+              "type": "tap",
+              "layout": "row",
+              "cols": 2,
+              "say": "المس كل محطة لتشغيلها، وانظر إلى الصندوق قبلها وبعدها.",
+              "scene": {"emoji": "🏭", "caption": "محطة الملصق ثم محطة الغطاء"},
+              "items": [
+                {
+                  "id": "sticker",
+                  "states": [{"emoji": "📦", "color": "#D9D9D9"}, {"emoji": "📦", "color": "#BFE3C4", "label": "★"}],
+                  "start": 0
+                },
+                {
+                  "id": "lid",
+                  "states": [{"emoji": "📦", "color": "#D9D9D9", "label": "★"}, {"emoji": "🎁", "color": "#BFE3C4", "label": "★"}],
+                  "start": 0
+                }
+              ],
+              "goal": {"states": {"sticker": 1, "lid": 1}},
+              "hints": ["الصندوق الرمادي ما زال ينتظر محطته.", "المس محطة الملصق، ثم محطة الغطاء."],
+              "solution": [{"tap": "sticker"}, {"tap": "lid"}]
+            }
+          ],
+          "success": "خرج صندوق مغلق عليه نجمة، ورأيت ما فعلته كل محطة.",
+          "fixtureStatus": "draft"
+        },
+        {
+          "id": "J11G05L02",
+          "number": 2,
+          "title": "أعد تشغيل المحطة",
+          "source": "أعد تشغيل محطة الملصق المتوقفة؛ يخرج صندوق يحمل الرمز المطلوب.",
+          "steps": [
+            {
+              "type": "choose",
+              "say": "الطلب صندوق عليه نجمة، لكن خرج صندوق بلا نجمة. أي محطة توقفت؟",
+              "prompt": {
+                "tokens": [
+                  {"id": "want", "emoji": "🎁", "label": "★", "color": "#BFE3C4"},
+                  {"id": "got", "emoji": "🎁", "color": "#D9D9D9"}
+                ]
+              },
+              "options": [
+                {
+                  "id": "sticker",
+                  "token": {"emoji": "🏷️"},
+                  "say": "محطة الملصق",
+                  "reveal": "نعم، محطة الملصق لم تضع النجمة."
+                },
+                {
+                  "id": "lid",
+                  "token": {"emoji": "🎀"},
+                  "say": "محطة الغطاء",
+                  "reveal": "الصندوق مغلق، فمحطة الغطاء تعمل."
+                }
+              ],
+              "answer": ["sticker"],
+              "hints": ["قارن الصندوقين: ما الذي ينقص؟", "النجمة ملصق؛ أي محطة تضع الملصقات؟"],
+              "solution": [{"pick": "sticker"}]
+            },
+            {
+              "type": "tap",
+              "layout": "row",
+              "cols": 2,
+              "say": "المس محطة الملصق المتوقفة لتعيد تشغيلها.",
+              "items": [
+                {
+                  "id": "sticker",
+                  "states": [{"emoji": "🏷️", "color": "#D9D9D9"}, {"emoji": "🏷️", "color": "#6FA84B"}],
+                  "start": 0
+                },
+                {"id": "lid", "states": [{"emoji": "🎀", "color": "#6FA84B"}], "start": 0, "locked": true}
+              ],
+              "goal": {"states": {"sticker": 1}},
+              "hints": ["المحطة الرمادية متوقفة، والخضراء تعمل.", "المس محطة الملصق مرة واحدة."],
+              "solution": [{"tap": "sticker"}]
+            }
+          ],
+          "success": "عادت محطة الملصق تعمل، فخرج الصندوق وعليه النجمة.",
+          "fixtureStatus": "draft"
+        },
+        {
+          "id": "J11G05L03",
+          "number": 3,
+          "title": "الملصق الخاطئ",
+          "source": "اكتشف محطة وضعت ملصقًا خاطئًا بين ثلاث محطات؛ بدّل اختيار الملصق فقط.",
+          "steps": [
+            {
+              "type": "tap",
+              "layout": "grid",
+              "cols": 3,
+              "say": "فوق كل محطة الملصق المطلوب منها. ابحث عن المحطة التي تلصق ملصقًا مختلفًا، والمسها حتى تصلحها.",
+              "items": [
+                {
+                  "id": "o1",
+                  "r": 0,
+                  "c": 0,
+                  "states": [{"shape": "star", "color": "#F2B33D", "size": 0.8}],
+                  "start": 0,
+                  "locked": true
+                },
+                {
+                  "id": "o2",
+                  "r": 0,
+                  "c": 1,
+                  "states": [{"shape": "heart", "color": "#E2484F", "size": 0.8}],
+                  "start": 0,
+                  "locked": true
+                },
+                {
+                  "id": "o3",
+                  "r": 0,
+                  "c": 2,
+                  "states": [{"shape": "circle", "color": "#4C9FD8", "size": 0.8}],
+                  "start": 0,
+                  "locked": true
+                },
+                {
+                  "id": "s1",
+                  "r": 1,
+                  "c": 0,
+                  "states": [
+                    {"shape": "star", "color": "#F2B33D"},
+                    {"shape": "heart", "color": "#E2484F"},
+                    {"shape": "circle", "color": "#4C9FD8"}
+                  ],
+                  "start": 0
+                },
+                {
+                  "id": "s2",
+                  "r": 1,
+                  "c": 1,
+                  "states": [
+                    {"shape": "star", "color": "#F2B33D"},
+                    {"shape": "heart", "color": "#E2484F"},
+                    {"shape": "circle", "color": "#4C9FD8"}
+                  ],
+                  "start": 0
+                },
+                {
+                  "id": "s3",
+                  "r": 1,
+                  "c": 2,
+                  "states": [
+                    {"shape": "star", "color": "#F2B33D"},
+                    {"shape": "heart", "color": "#E2484F"},
+                    {"shape": "circle", "color": "#4C9FD8"}
+                  ],
+                  "start": 2
+                }
+              ],
+              "goal": {"states": {"s1": 0, "s2": 1, "s3": 2}},
+              "hints": ["قارن كل محطة بالملصق الذي فوقها.", "المحطة الوسطى تلصق نجمة، والمطلوب قلب."],
+              "solution": [{"tap": "s2"}]
+            }
+          ],
+          "success": "صار كل ملصق مثل المطلوب، وبقيت المحطتان السليمتان كما هما.",
+          "fixtureStatus": "draft"
+        },
+        {
+          "id": "J11G05L04",
+          "number": 4,
+          "title": "الهدية قبل الغطاء",
+          "source": "أصلح ترتيبًا أغلق الصندوق قبل وضع هدية بداخله؛ غيّر ترتيب العمليتين ثم اختبر.",
+          "steps": [
+            {
+              "type": "choose",
+              "say": "في هذا الترتيب أُغلق الغطاء أولًا، ثم جاءت الهدية. أين صارت الهدية؟",
+              "prompt": {"tokens": [{"id": "p1", "emoji": "🎀", "label": "١"}, {"id": "p2", "emoji": "🧸", "label": "٢"}]},
+              "options": [
+                {
+                  "id": "out",
+                  "token": {"emoji": "🧸"},
+                  "say": "بقيت خارج الصندوق",
+                  "reveal": "نعم، لا تدخل الهدية صندوقًا مغلقًا."
+                },
+                {
+                  "id": "in",
+                  "token": {"emoji": "📦"},
+                  "say": "دخلت الصندوق",
+                  "reveal": "الغطاء كان مغلقًا، فلم تستطع الهدية أن تدخل."
+                }
+              ],
+              "answer": ["out"],
+              "hints": ["هل يدخل شيء صندوقًا مغلقًا؟", "الغطاء أُغلق أولًا، فبقيت الهدية في الخارج."],
+              "solution": [{"pick": "out"}]
+            },
+            {
+              "type": "sequence",
+              "mode": "tray",
+              "length": 3,
+              "say": "غيّر ترتيب العمليتين ثم شغّل لتختبر. محطة الملصق تبقى في آخر الشريط.",
+              "fixed": [{"index": 2, "token": {"id": "sticker", "emoji": "🏷️", "color": "#FFE5A2", "say": "ألصق النجمة"}}],
+              "tray": [
+                {"id": "close", "emoji": "🎀", "color": "#F6C1C1", "say": "أغلق الغطاء"},
+                {"id": "toy", "emoji": "🧸", "color": "#D9EAD3", "say": "ضع الهدية"}
+              ],
+              "goal": {"orders": [["toy", "close", "sticker"]]},
+              "run": {"label": "شغّل", "actor": "📦"},
+              "hints": ["ما الذي يجب أن يدخل قبل أن يُغلق الغطاء؟", "ضع الهدية في الخانة الأولى، ثم الغطاء."],
+              "solution": [{"token": "toy", "index": 0}, {"token": "close", "index": 1}]
+            }
+          ],
+          "success": "دخلت الهدية أولًا ثم أُغلق الغطاء، فخرج الصندوق كاملًا.",
+          "adaptation": "المحرك لا يبدأ الشريط بترتيب خاطئ يمكن تحريكه؛ لذلك يُعرض الترتيب الخاطئ صورةً، ثم يبني الطفل الترتيب الصحيح ويشغّله.",
+          "fixtureStatus": "draft"
+        },
+        {
+          "id": "J11G05L05",
+          "number": 5,
+          "title": "وصفتي وعطلها",
+          "source": "صمم وصفة بثلاث خطوات لمنتج يختاره الطفل، ثم اختبر عطلًا معلومًا في محطة واحدة وأصلحه مع بقاء بقية الخطوات.",
+          "steps": [
+            {
+              "type": "choose",
+              "graded": false,
+              "say": "صمّم منتجك: اختر ما تضعه المحطة في الصندوق.",
+              "prompt": {"tokens": [{"id": "box", "emoji": "📦"}]},
+              "options": [
+                {"id": "teddy", "token": {"emoji": "🧸"}, "say": "دمية"},
+                {"id": "ball", "token": {"emoji": "⚽"}, "say": "كرة"},
+                {"id": "book", "token": {"emoji": "📚"}, "say": "كتاب"}
+              ],
+              "answer": ["teddy", "ball", "book"],
+              "hints": ["كل الاختيارات مقبولة.", "اختر ما تحب أن يحمله الصندوق."],
+              "solution": [{"pick": "ball"}]
+            },
+            {
+              "type": "sequence",
+              "mode": "tray",
+              "length": 3,
+              "say": "رتّب وصفة من ثلاث خطوات: ضع المنتج، وألصق النجمة، وأغلق الغطاء، ثم شغّل.",
+              "tray": [
+                {"id": "close", "emoji": "🎀", "color": "#F6C1C1", "say": "أغلق الغطاء"},
+                {"id": "put", "emoji": "📥", "color": "#D9EAD3", "say": "ضع المنتج"},
+                {"id": "sticker", "emoji": "🏷️", "color": "#FFE5A2", "say": "ألصق النجمة"}
+              ],
+              "goal": {"orders": [["put", "sticker", "close"], ["sticker", "put", "close"], ["put", "close", "sticker"]]},
+              "run": {"label": "شغّل", "actor": "📦"},
+              "hints": ["هل يدخل المنتج بعد أن يُغلق الغطاء؟", "ضع المنتج قبل إغلاق الغطاء، والملصق قبل الغطاء أو بعده."],
+              "solution": [{"token": "put", "index": 0}, {"token": "sticker", "index": 1}, {"token": "close", "index": 2}]
+            },
+            {
+              "type": "tap",
+              "layout": "row",
+              "cols": 3,
+              "say": "حدث عطل: محطة الملصق تلصق قلبًا بدل النجمة. أصلحها وحدها، وتبقى بقية المحطات كما هي.",
+              "legend": [{"left": {"emoji": "📦"}, "right": {"shape": "star", "color": "#F2B33D"}}],
+              "items": [
+                {"id": "put", "states": [{"emoji": "📥", "color": "#6FA84B"}], "start": 0, "locked": true},
+                {
+                  "id": "sticker",
+                  "states": [
+                    {"shape": "heart", "color": "#E2484F"},
+                    {"shape": "star", "color": "#F2B33D"},
+                    {"shape": "circle", "color": "#4C9FD8"}
+                  ],
+                  "start": 0
+                },
+                {"id": "close", "states": [{"emoji": "🎀", "color": "#6FA84B"}], "start": 0, "locked": true}
+              ],
+              "goal": {"states": {"sticker": 1}},
+              "hints": ["انظر إلى بطاقة الطلب: أي ملصق نحتاج؟", "المس محطة الملصق حتى تظهر النجمة."],
+              "solution": [{"tap": "sticker"}]
+            }
+          ],
+          "success": "عملت وصفتك، وبعد إصلاح محطة الملصق خرج المنتج وعليه النجمة.",
+          "adaptation": "المحرك لا ينقل اختيار المنتج إلى الخطوات التالية؛ لذلك أمر «ضع المنتج» عام، والعطل محدد سلفًا في محطة الملصق.",
+          "fixtureStatus": "draft"
+        }
+      ]
+    }
+  ]
+}
