@@ -1,0 +1,1233 @@
+{
+  "journey": {
+    "id": "J13",
+    "number": 13,
+    "title": "مدينة الحياة الصغيرة",
+    "guides": ["nabd", "judhur", "uqdah"],
+    "color": "#4FA37C",
+    "icon": "🏙️",
+    "story": "في مدينة الحياة الصغيرة ينظّم الطفل يومًا مصغّرًا: يختار ما يحتاجه، ويرتّب أشياءه، ويحافظ على المكان. وحين يحتاج المساعدة يطلبها من كبير يعرفه. كل لعبة يكملها هنا تعيد إلى برق شرارة من نوره المفقود.",
+    "skillSummary": "الاستقلالية العملية واتخاذ القرار والسلامة",
+    "origin": "proposed"
+  },
+  "games": [
+    {
+      "id": "J13G01",
+      "journeyId": "J13",
+      "number": 1,
+      "title": "حقيبة الرحلة",
+      "skill": "اختيار ما يلائم الغرض تحت قيد",
+      "icon": "🎒",
+      "summary": "يرى الطفل وجهة مصوّرة وطقسها وحقيبة محدودة الجيوب، فيضع فيها ما يناسب ثم يجرّب استعماله عند الوصول.",
+      "origin": "proposed",
+      "ideaStatus": "proposed",
+      "levels": [
+        {
+          "id": "J13G01L01",
+          "number": 1,
+          "title": "قارورة للنزهة",
+          "source": "ضع قارورة ماء للنزهة التي تظهر فيها استراحة شرب؛ استخدمها في المشهد.",
+          "steps": [
+            {
+              "type": "place",
+              "layout": "bins",
+              "say": "في نزهتنا استراحةُ شُرب. ضع في الحقيبة ما نشرب منه.",
+              "scene": {"emoji": "🏞️", "caption": "نزهة فيها استراحة شرب"},
+              "slots": [{"id": "bag", "accepts": {"tags": ["drink"]}, "label": "🎒", "color": "#4FA37C"}],
+              "tray": [
+                {"id": "water", "emoji": "🥤", "tags": ["drink"], "say": "قارورة ماء"},
+                {"id": "bear", "emoji": "🧸", "tags": ["toy"], "say": "دُبّ لعبة", "distractor": true}
+              ],
+              "goal": {"type": "allSlots"},
+              "hints": ["انظر إلى المشهد: ماذا سنفعل في الاستراحة؟", "اسحب القارورة إلى الحقيبة."],
+              "solution": [{"token": "water", "slot": "bag"}]
+            },
+            {
+              "type": "tap",
+              "layout": "row",
+              "say": "وصلنا إلى الاستراحة. المس الحقيبة لنُخرج القارورة ونشرب.",
+              "items": [{"id": "bag", "states": [{"emoji": "🎒"}, {"emoji": "🥤", "color": "#BFE0F7"}], "start": 0}],
+              "goal": {"states": {"bag": 1}},
+              "hints": ["القارورة في الحقيبة التي جهّزتها.", "المس الحقيبة مرة واحدة."],
+              "solution": [{"tap": "bag"}]
+            }
+          ],
+          "success": "شربنا من القارورة في الاستراحة، فقد كانت في حقيبتك.",
+          "fixtureStatus": "draft"
+        },
+        {
+          "id": "J13G01L02",
+          "number": 2,
+          "title": "مظلة وقارورة",
+          "source": "اختر مظلة وقارورة لرحلة ممطرة تتطلبهما من أربعة أغراض.",
+          "steps": [
+            {
+              "type": "place",
+              "layout": "bins",
+              "say": "رحلتنا ممطرة وفيها استراحة شرب. اختر غرضين للحقيبة.",
+              "scene": {"emoji": "🌧️", "caption": "رحلة ممطرة فيها استراحة شرب"},
+              "slots": [
+                {
+                  "id": "bag",
+                  "accepts": {"anyTags": ["rain", "drink"]},
+                  "label": "🎒",
+                  "color": "#4FA37C",
+                  "capacity": 2
+                }
+              ],
+              "tray": [
+                {"id": "umb", "emoji": "🌂", "tags": ["rain"], "say": "مِظَلَّة"},
+                {"id": "water", "emoji": "🥤", "tags": ["drink"], "say": "قارورة ماء"},
+                {"id": "sung", "emoji": "🕶️", "tags": ["sun"], "say": "نظارة شمس"},
+                {"id": "ball", "emoji": "⚽", "tags": ["play"], "say": "كرة"}
+              ],
+              "goal": {"type": "count", "slot": "bag", "equals": 2},
+              "hints": ["انظر إلى السماء في المشهد، وتذكّر استراحة الشرب.", "نحتاج شيئًا يحمينا من المطر، وشيئًا نشرب منه."],
+              "solution": [{"token": "umb", "slot": "bag"}, {"token": "water", "slot": "bag"}]
+            },
+            {
+              "type": "tap",
+              "layout": "row",
+              "say": "بدأ المطر. المس المظلة لتنفتح.",
+              "items": [{"id": "umb", "states": [{"emoji": "🌂"}, {"emoji": "☔", "color": "#BFE0F7"}], "start": 0}],
+              "goal": {"states": {"umb": 1}},
+              "hints": ["المظلة ما زالت مطوية.", "المس المظلة مرة واحدة."],
+              "solution": [{"tap": "umb"}]
+            }
+          ],
+          "success": "انفتحت المظلة تحت المطر، والقارورة تنتظر الاستراحة.",
+          "fixtureStatus": "draft"
+        },
+        {
+          "id": "J13G01L03",
+          "number": 3,
+          "title": "ثلاث حاجات",
+          "source": "اختر ثلاثة أغراض لحقيبة من ثلاث خانات بناء على ثلاثة احتياجات واضحة؛ لا يُطلب حفظها.",
+          "steps": [
+            {
+              "type": "place",
+              "layout": "grid",
+              "say": "فوق كل جيب صورة حاجة. ضع في كل جيب غرضًا يلبّيها.",
+              "board": {
+                "rows": 2,
+                "cols": 3,
+                "axis": "none",
+                "cells": [
+                  {"r": 0, "c": 0, "color": "#FFE5A2", "token": {"id": "n_sun", "emoji": "☀️"}},
+                  {"r": 0, "c": 1, "color": "#FFE5A2", "token": {"id": "n_food", "emoji": "🍽️"}},
+                  {"r": 0, "c": 2, "color": "#D6DCEB", "token": {"id": "n_dark", "emoji": "🌙"}}
+                ]
+              },
+              "slots": [
+                {"id": "sun", "r": 1, "c": 0, "accepts": {"tags": ["sun"]}, "color": "#4FA37C"},
+                {"id": "food", "r": 1, "c": 1, "accepts": {"tags": ["food"]}, "color": "#4FA37C"},
+                {"id": "dark", "r": 1, "c": 2, "accepts": {"tags": ["light"]}, "color": "#4FA37C"}
+              ],
+              "tray": [
+                {"id": "cap", "emoji": "🧢", "tags": ["sun"], "say": "قُبَّعة"},
+                {"id": "sandwich", "emoji": "🥪", "tags": ["food"], "say": "شطيرة"},
+                {"id": "torch", "emoji": "🔦", "tags": ["light"], "say": "مِصباح يدوي"},
+                {"id": "apple", "emoji": "🍎", "tags": ["food"], "say": "تفاحة"},
+                {"id": "ball", "emoji": "⚽", "tags": ["play"], "say": "كرة", "distractor": true},
+                {"id": "bear", "emoji": "🧸", "tags": ["toy"], "say": "دُبّ لعبة", "distractor": true}
+              ],
+              "goal": {"type": "allSlots"},
+              "hints": ["انظر إلى الصور فوق الجيوب: شمس، وطعام، وليل.", "ابدأ بجيب الليل: ما الذي يضيء في العتمة؟"],
+              "solution": [
+                {"token": "cap", "slot": "sun"},
+                {"token": "sandwich", "slot": "food"},
+                {"token": "torch", "slot": "dark"}
+              ]
+            }
+          ],
+          "success": "امتلأت الجيوب الثلاثة، ولكل حاجة غرض يلبّيها.",
+          "fixtureStatus": "draft"
+        },
+        {
+          "id": "J13G01L04",
+          "number": 4,
+          "title": "تغيّر الطقس",
+          "source": "يتغير الطقس من مشمس إلى ممطر قبل الانطلاق؛ بدّل الغرض غير الملائم مع إبقاء البقية.",
+          "steps": [
+            {
+              "type": "choose",
+              "say": "صار الجو ممطرًا قبل الانطلاق. أي غرض في الحقيبة لم يعد مناسبًا؟",
+              "scene": {"emoji": "🌧️", "caption": "كان الجو مشمسًا ثم صار ممطرًا"},
+              "prompt": {"tokens": [{"id": "p1", "emoji": "🕶️"}, {"id": "p2", "emoji": "🥤"}, {"id": "p3", "emoji": "🥪"}]},
+              "options": [
+                {"id": "sung", "token": {"emoji": "🕶️"}, "say": "نظارة الشمس"},
+                {
+                  "id": "water",
+                  "token": {"emoji": "🥤"},
+                  "say": "قارورة الماء",
+                  "reveal": "نحتاج الماء في المطر وفي الشمس."
+                },
+                {"id": "food", "token": {"emoji": "🥪"}, "say": "الشطيرة", "reveal": "نحتاج الطعام مهما تغيّر الطقس."}
+              ],
+              "answer": ["sung"],
+              "hints": ["فكّر: ماذا نحتاج في الشمس ولا نحتاجه في المطر؟", "الماء والطعام نحتاجهما في كل طقس."],
+              "solution": [{"pick": "sung"}]
+            },
+            {
+              "type": "place",
+              "layout": "grid",
+              "say": "أخرجنا نظارة الشمس. ضع في جيبها ما يناسب المطر، وأبقِ الماء والطعام.",
+              "board": {"rows": 1, "cols": 3, "axis": "none", "cells": []},
+              "slots": [
+                {"id": "drink", "r": 0, "c": 0, "color": "#4FA37C"},
+                {"id": "food", "r": 0, "c": 1, "color": "#4FA37C"},
+                {"id": "weather", "r": 0, "c": 2, "accepts": {"tags": ["rain"]}, "color": "#4FA37C"}
+              ],
+              "fixed": [
+                {"slot": "drink", "token": {"id": "water", "emoji": "🥤", "tags": ["drink"], "say": "قارورة ماء"}},
+                {"slot": "food", "token": {"id": "sandwich", "emoji": "🥪", "tags": ["food"], "say": "شطيرة"}}
+              ],
+              "tray": [
+                {"id": "sung", "emoji": "🕶️", "tags": ["sun"], "say": "نظارة شمس"},
+                {"id": "umb", "emoji": "🌂", "tags": ["rain"], "say": "مِظَلَّة"},
+                {"id": "coat", "emoji": "🧥", "tags": ["rain"], "say": "مِعطف للمطر"},
+                {"id": "cap", "emoji": "🧢", "tags": ["sun"], "say": "قُبَّعة"}
+              ],
+              "goal": {"type": "allSlots"},
+              "hints": ["الجيب الفارغ كان للشمس، والسماء الآن تمطر.", "اختر ما يحمينا من المطر: المظلة أو المعطف."],
+              "solution": [{"token": "umb", "slot": "weather"}]
+            }
+          ],
+          "success": "صار في الحقيبة ما يحمي من المطر، وبقي الماء والطعام في مكانهما.",
+          "adaptation": "يبدأ جيب الطقس فارغًا بعد إخراج النظارة لأن المحرك لا يضع غرضًا متحركًا في الحقيبة عند البداية، فيختار الطفل أولًا الغرض غير الملائم ثم يضع بديله، وتُقبل المظلة أو المعطف.",
+          "fixtureStatus": "draft"
+        },
+        {
+          "id": "J13G01L05",
+          "number": 5,
+          "title": "حقيبتان بطريقتين",
+          "source": "اختر رحلة من وجهتين وجهّز حقيبتها بطريقتين باستخدام بديلين يؤديان وظيفة واحدة؛ تحقق من إشباع الاحتياجات المعلنة.",
+          "steps": [
+            {
+              "type": "choose",
+              "graded": false,
+              "say": "اختر وجهة رحلتك: الشاطئ أم الحديقة؟",
+              "options": [
+                {"id": "beach", "token": {"emoji": "🏖️"}, "say": "الشاطئ"},
+                {"id": "park", "token": {"emoji": "🏞️"}, "say": "الحديقة"}
+              ],
+              "hints": ["لا يوجد اختيار خاطئ هنا.", "في الوجهتين شمس قوية واستراحة شرب."],
+              "solution": [{"pick": "beach"}]
+            },
+            {
+              "type": "place",
+              "layout": "grid",
+              "say": "جهّز حقيبتين بطريقتين مختلفتين. في كل حقيبة شيء للشمس وشيء للشرب.",
+              "board": {
+                "rows": 2,
+                "cols": 5,
+                "axis": "none",
+                "cells": [
+                  {"r": 0, "c": 0, "color": "#FFE5A2", "token": {"id": "n1", "emoji": "☀️"}},
+                  {"r": 0, "c": 1, "color": "#BFE0F7", "token": {"id": "n2", "emoji": "💧"}},
+                  {"r": 0, "c": 3, "color": "#FFE5A2", "token": {"id": "n3", "emoji": "☀️"}},
+                  {"r": 0, "c": 4, "color": "#BFE0F7", "token": {"id": "n4", "emoji": "💧"}}
+                ]
+              },
+              "slots": [
+                {"id": "a_sun", "r": 1, "c": 0, "accepts": {"tags": ["sun"]}, "color": "#4FA37C"},
+                {"id": "a_drink", "r": 1, "c": 1, "accepts": {"tags": ["drink"]}, "color": "#4FA37C"},
+                {"id": "b_sun", "r": 1, "c": 3, "accepts": {"tags": ["sun"]}, "color": "#4C9FD8"},
+                {"id": "b_drink", "r": 1, "c": 4, "accepts": {"tags": ["drink"]}, "color": "#4C9FD8"}
+              ],
+              "tray": [
+                {"id": "cap", "emoji": "🧢", "tags": ["sun"], "say": "قُبَّعة"},
+                {"id": "shade", "emoji": "⛱️", "tags": ["sun"], "say": "مِظَلَّة شمس"},
+                {"id": "water", "emoji": "🥤", "tags": ["drink"], "say": "قارورة ماء"},
+                {"id": "juice", "emoji": "🧃", "tags": ["drink"], "say": "علبة عصير"},
+                {"id": "bear", "emoji": "🧸", "tags": ["toy"], "say": "دُبّ لعبة", "distractor": true},
+                {"id": "ball", "emoji": "⚽", "tags": ["play"], "say": "كرة", "distractor": true}
+              ],
+              "goal": {"type": "allSlots"},
+              "hints": [
+                "انظر إلى الصورة فوق كل جيب: شمس أو ماء.",
+                "للشمس قبعة ومظلة، وللشرب قارورة وعصير؛ ضع واحدًا من كل نوع في كل حقيبة."
+              ],
+              "solution": [
+                {"token": "cap", "slot": "a_sun"},
+                {"token": "water", "slot": "a_drink"},
+                {"token": "shade", "slot": "b_sun"},
+                {"token": "juice", "slot": "b_drink"}
+              ]
+            }
+          ],
+          "success": "جهّزت حقيبتين مختلفتين، وكل واحدة تحمي من الشمس وتروي العطش.",
+          "adaptation": "اختيار الوجهة لا يغيّر الحاجات لأن المحرك لا يفرّع الخطوات بحسب الاختيار، فللوجهتين الحاجتان نفسهما، وتظهر الطريقتان حقيبتين متجاورتين فيختلف البديل في كل منهما حتمًا.",
+          "fixtureStatus": "draft"
+        }
+      ]
+    },
+    {
+      "id": "J13G02",
+      "journeyId": "J13",
+      "number": 2,
+      "title": "ورشة الترتيب",
+      "skill": "التنظيم والوصول والفرز الوظيفي",
+      "icon": "🧰",
+      "summary": "يرتّب الطفل أدوات على رفوف مرئية بحسب استعمالها وتكرار الحاجة إليها، ويرى برقًا يحاول الوصول إليها وأين يعترضه العائق.",
+      "origin": "proposed",
+      "ideaStatus": "proposed",
+      "levels": [
+        {
+          "id": "J13G02L01",
+          "number": 1,
+          "title": "صندوق المكعبات",
+          "source": "ضع المكعبات في صندوقها المرسوم، ثم أغلقه.",
+          "steps": [
+            {
+              "type": "place",
+              "layout": "bins",
+              "say": "على الصندوق صورة مكعبات. ضع المكعبات فيه.",
+              "slots": [{"id": "box", "accepts": {"tags": ["block"]}, "label": "🟥🟦", "color": "#C88912", "capacity": 4}],
+              "tray": [
+                {"id": "b1", "shape": "square", "color": "#E2484F", "tags": ["block"], "say": "مُكَعَّب"},
+                {"id": "b2", "shape": "square", "color": "#4C9FD8", "tags": ["block"], "say": "مُكَعَّب"},
+                {"id": "b3", "shape": "square", "color": "#F2C94C", "tags": ["block"], "say": "مُكَعَّب"},
+                {"id": "bear", "emoji": "🧸", "tags": ["toy"], "say": "دُبّ لعبة", "distractor": true}
+              ],
+              "goal": {"type": "allTokens"},
+              "hints": ["انظر إلى الصورة المرسومة على الصندوق.", "المكعبات الثلاثة تذهب إلى الصندوق، والدبّ له مكان آخر."],
+              "solution": [{"token": "b1", "slot": "box"}, {"token": "b2", "slot": "box"}, {"token": "b3", "slot": "box"}]
+            },
+            {
+              "type": "tap",
+              "layout": "row",
+              "say": "المس الصندوق لتغلق غطاءه.",
+              "items": [
+                {
+                  "id": "lid",
+                  "states": [{"shape": "rect", "color": "#F2D49B", "label": "🟥🟦"}, {"emoji": "📦"}],
+                  "start": 0
+                }
+              ],
+              "goal": {"states": {"lid": 1}},
+              "hints": ["الصندوق ما زال مفتوحًا.", "المس الصندوق مرة واحدة."],
+              "solution": [{"tap": "lid"}]
+            }
+          ],
+          "success": "رجعت المكعبات إلى صندوقها وانغلق الغطاء.",
+          "fixtureStatus": "draft"
+        },
+        {
+          "id": "J13G02L02",
+          "number": 2,
+          "title": "درج ورف",
+          "source": "ضع أدوات الرسم في درج الرسم ومواد البناء في رف البناء.",
+          "steps": [
+            {
+              "type": "place",
+              "layout": "bins",
+              "say": "ضع أدوات الرسم في درج الرسم، ومواد البناء على رف البناء.",
+              "slots": [
+                {"id": "draw", "accepts": {"tags": ["draw"]}, "label": "🎨", "color": "#A98FDD", "capacity": 3},
+                {"id": "build", "accepts": {"tags": ["build"]}, "label": "🧱", "color": "#C88912", "capacity": 3}
+              ],
+              "tray": [
+                {"id": "crayon", "emoji": "🖍️", "tags": ["draw"], "say": "قلم تلوين"},
+                {"id": "brick", "emoji": "🧱", "tags": ["build"], "say": "طوبة"},
+                {"id": "pencil", "emoji": "✏️", "tags": ["draw"], "say": "قلم رصاص"},
+                {"id": "wood", "emoji": "🪵", "tags": ["build"], "say": "قطعة خشب"},
+                {"id": "brush", "emoji": "🖌️", "tags": ["draw"], "say": "فُرشاة"},
+                {"id": "cube", "shape": "square", "color": "#4C9FD8", "tags": ["build"], "say": "مُكَعَّب"}
+              ],
+              "goal": {"type": "allTokens"},
+              "hints": [
+                "المس كل غرض لتسمع اسمه، ثم فكّر: نرسم به أم نبني به؟",
+                "الأقلام والفرشاة للرسم، والطوبة والخشب والمكعب للبناء."
+              ],
+              "solution": [
+                {"token": "crayon", "slot": "draw"},
+                {"token": "pencil", "slot": "draw"},
+                {"token": "brush", "slot": "draw"},
+                {"token": "brick", "slot": "build"},
+                {"token": "wood", "slot": "build"},
+                {"token": "cube", "slot": "build"}
+              ]
+            }
+          ],
+          "success": "اجتمعت أدوات الرسم في درجها، ومواد البناء على رفها.",
+          "fixtureStatus": "draft"
+        },
+        {
+          "id": "J13G02L03",
+          "number": 3,
+          "title": "أداتان معًا",
+          "source": "ضع أداتين تستخدمان معًا في رف قريب ويمكن الوصول إليهما؛ يقبل أي ترتيب صالح.",
+          "steps": [
+            {
+              "type": "place",
+              "layout": "grid",
+              "say": "نرسم بالفرشاة ولوحة الألوان معًا. ضعهما على الرف القريب الذي يصل إليه برق.",
+              "scene": {"emoji": "🪜", "caption": "الرف العالي بعيد، والرف السفلي قريب من الطاولة"},
+              "board": {
+                "rows": 2,
+                "cols": 3,
+                "axis": "none",
+                "cells": [
+                  {"r": 0, "c": 0, "color": "#D9D9D9"},
+                  {"r": 0, "c": 1, "color": "#D9D9D9"},
+                  {"r": 0, "c": 2, "color": "#D9D9D9"},
+                  {"r": 1, "c": 0, "color": "#FFE5A2"},
+                  {"r": 1, "c": 1, "color": "#FFE5A2"},
+                  {"r": 1, "c": 2, "color": "#FFE5A2"}
+                ]
+              },
+              "slots": [
+                {"id": "h0", "r": 0, "c": 0, "accepts": {"tags": ["rare"]}, "required": false},
+                {"id": "h1", "r": 0, "c": 1, "accepts": {"tags": ["rare"]}, "required": false},
+                {"id": "h2", "r": 0, "c": 2, "accepts": {"tags": ["rare"]}, "required": false},
+                {"id": "n0", "r": 1, "c": 0, "accepts": {"any": true}, "required": false},
+                {"id": "n1", "r": 1, "c": 1, "accepts": {"any": true}, "required": false},
+                {"id": "n2", "r": 1, "c": 2, "accepts": {"any": true}, "required": false}
+              ],
+              "tray": [
+                {"id": "brush", "emoji": "🖌️", "tags": ["pair"], "say": "فُرشاة"},
+                {"id": "palette", "emoji": "🎨", "tags": ["pair"], "say": "لوحة الألوان"},
+                {"id": "balloon", "emoji": "🎈", "tags": ["rare"], "say": "بالون الحفلات", "distractor": true}
+              ],
+              "goal": {"type": "allTokens"},
+              "hints": ["انظر: أي رف قريب من الطاولة؟", "ضع الأداتين في أي مكان على الرف السفلي."],
+              "solution": [{"token": "brush", "slot": "n0"}, {"token": "palette", "slot": "n2"}]
+            }
+          ],
+          "success": "صارت الفرشاة ولوحة الألوان قريبتين معًا، فوصل إليهما برق بسهولة.",
+          "fixtureStatus": "draft"
+        },
+        {
+          "id": "J13G02L04",
+          "number": 4,
+          "title": "الصندوق الحاجز",
+          "source": "أصلح رفًا يحجب فيه صندوق ثقيل أداة خفيفة؛ انقل الحاجز إلى رف سفلي مناسب.",
+          "steps": [
+            {
+              "type": "choose",
+              "say": "يريد برق قلم التلوين ولا يصل إليه. ما الذي يحجبه؟",
+              "prompt": {
+                "tokens": [
+                  {"id": "p1", "emoji": "📚"},
+                  {"id": "p2", "emoji": "📦", "size": 1.4},
+                  {"id": "p3", "emoji": "🖍️", "size": 0.8}
+                ]
+              },
+              "options": [
+                {"id": "box", "token": {"emoji": "📦"}, "say": "الصندوق الثقيل"},
+                {
+                  "id": "crayon",
+                  "token": {"emoji": "🖍️"},
+                  "say": "قلم التلوين",
+                  "reveal": "القلم هو ما يريد برق الوصول إليه."
+                },
+                {
+                  "id": "books",
+                  "token": {"emoji": "📚"},
+                  "say": "الكتب",
+                  "reveal": "الكتب على رف آخر بعيدًا عن القلم."
+                }
+              ],
+              "answer": ["box"],
+              "hints": ["انظر: ما الذي يقف أمام القلم؟", "الشيء الكبير الثقيل يغطي القلم الصغير."],
+              "solution": [{"pick": "box"}]
+            },
+            {
+              "type": "place",
+              "layout": "grid",
+              "say": "رفعنا الصندوق عن الرف. ضعه على رف سفلي حتى لا يحجب شيئًا.",
+              "board": {
+                "rows": 3,
+                "cols": 3,
+                "axis": "none",
+                "cells": [
+                  {"r": 0, "c": 0, "color": "#D9D9D9"},
+                  {"r": 0, "c": 1, "color": "#D9D9D9"},
+                  {"r": 0, "c": 2, "color": "#D9D9D9"},
+                  {"r": 1, "c": 0, "color": "#FFE5A2"},
+                  {"r": 1, "c": 1, "color": "#FFE5A2"},
+                  {"r": 1, "c": 2, "color": "#FFE5A2"},
+                  {"r": 2, "c": 0, "color": "#C9A27E"},
+                  {"r": 2, "c": 1, "color": "#C9A27E"},
+                  {"r": 2, "c": 2, "color": "#C9A27E"}
+                ]
+              },
+              "slots": [
+                {"id": "t0", "r": 0, "c": 0},
+                {"id": "m1", "r": 1, "c": 1},
+                {"id": "t2", "r": 0, "c": 2, "accepts": {"tags": ["light"]}, "required": false},
+                {"id": "m0", "r": 1, "c": 0, "accepts": {"tags": ["light"]}, "required": false},
+                {"id": "m2", "r": 1, "c": 2, "accepts": {"tags": ["light"]}, "required": false},
+                {"id": "b1", "r": 2, "c": 1, "accepts": {"tags": ["heavy"]}, "required": false},
+                {"id": "b2", "r": 2, "c": 2, "accepts": {"tags": ["heavy"]}, "required": false}
+              ],
+              "fixed": [
+                {"slot": "t0", "token": {"id": "books", "emoji": "📚", "tags": ["light"], "say": "كتب"}},
+                {"slot": "m1", "token": {"id": "crayon", "emoji": "🖍️", "tags": ["light"], "say": "قلم تلوين"}}
+              ],
+              "tray": [{"id": "box", "emoji": "📦", "tags": ["heavy"], "say": "صندوق ثقيل", "size": 1.3}],
+              "goal": {"type": "allTokens"},
+              "hints": ["الصندوق ثقيل: أين يبقى ثابتًا ولا يغطي القلم؟", "الرف الأسفل يناسب الأشياء الثقيلة."],
+              "solution": [{"token": "box", "slot": "b1"}]
+            }
+          ],
+          "success": "استقر الصندوق الثقيل في الأسفل، وظهر قلم التلوين فأخذه برق.",
+          "adaptation": "يظهر الصندوق خارج الرف بعد رفعه لأن المحرك لا يبدأ بقطعة متحركة فوق الرف، فيحدد الطفل الحاجز أولًا ثم ينقله إلى رف سفلي، ويُقبل أي مكان سفلي.",
+          "fixtureStatus": "draft"
+        },
+        {
+          "id": "J13G02L05",
+          "number": 5,
+          "title": "ترتيبان للوصول",
+          "source": "صمم ترتيبين مختلفين يتيحان الوصول للأدوات الثلاث المطلوبة دون تحريك أدوات أخرى؛ اختبر محاولتي الوصول.",
+          "steps": [
+            {
+              "type": "place",
+              "layout": "grid",
+              "say": "يحتاج برق الفرشاة والمسطرة وقلم التلوين. ضعها حيث يصل إليها، دون تحريك الأشياء الأخرى.",
+              "board": {
+                "rows": 3,
+                "cols": 3,
+                "axis": "none",
+                "cells": [
+                  {"r": 0, "c": 0, "color": "#D9D9D9"},
+                  {"r": 0, "c": 1, "color": "#D9D9D9"},
+                  {"r": 0, "c": 2, "color": "#D9D9D9"},
+                  {"r": 1, "c": 0, "color": "#FFE5A2"},
+                  {"r": 1, "c": 1, "color": "#FFE5A2"},
+                  {"r": 1, "c": 2, "color": "#FFE5A2"},
+                  {"r": 2, "c": 0, "color": "#C9A27E"},
+                  {"r": 2, "c": 1, "color": "#C9A27E"},
+                  {"r": 2, "c": 2, "color": "#C9A27E"}
+                ]
+              },
+              "slots": [
+                {"id": "f_balloon", "r": 0, "c": 0},
+                {"id": "f_bear", "r": 1, "c": 2},
+                {"id": "f_books", "r": 2, "c": 0},
+                {"id": "h1", "r": 0, "c": 1, "accepts": {"tags": ["rare"]}, "required": false},
+                {"id": "h2", "r": 0, "c": 2, "accepts": {"tags": ["rare"]}, "required": false},
+                {"id": "r10", "r": 1, "c": 0, "accepts": {"any": true}, "required": false},
+                {"id": "r11", "r": 1, "c": 1, "accepts": {"any": true}, "required": false},
+                {"id": "r21", "r": 2, "c": 1, "accepts": {"any": true}, "required": false},
+                {"id": "r22", "r": 2, "c": 2, "accepts": {"any": true}, "required": false}
+              ],
+              "fixed": [
+                {
+                  "slot": "f_balloon",
+                  "token": {"id": "balloon", "emoji": "🎈", "tags": ["rare"], "say": "بالون الحفلات"}
+                },
+                {"slot": "f_bear", "token": {"id": "bear", "emoji": "🧸", "tags": ["toy"], "say": "دُبّ لعبة"}},
+                {"slot": "f_books", "token": {"id": "books", "emoji": "📚", "tags": ["book"], "say": "كتب"}}
+              ],
+              "tray": [
+                {"id": "brush", "emoji": "🖌️", "tags": ["need"], "say": "فُرشاة"},
+                {"id": "ruler", "emoji": "📏", "tags": ["need"], "say": "مِسطرة"},
+                {"id": "crayon", "emoji": "🖍️", "tags": ["need"], "say": "قلم تلوين"}
+              ],
+              "goal": {"type": "allTokens"},
+              "hints": ["الرف العالي بعيد عن يد برق.", "الأماكن الفارغة في الرفين السفليين تصلح كلها."],
+              "solution": [
+                {"token": "brush", "slot": "r10"},
+                {"token": "ruler", "slot": "r11"},
+                {"token": "crayon", "slot": "r21"}
+              ]
+            },
+            {
+              "type": "place",
+              "layout": "grid",
+              "say": "جاءت سلة وأخذت مكانًا على الرف. رتّب الأدوات الثلاث ترتيبًا آخر يصل إليه برق.",
+              "board": {
+                "rows": 3,
+                "cols": 3,
+                "axis": "none",
+                "cells": [
+                  {"r": 0, "c": 0, "color": "#D9D9D9"},
+                  {"r": 0, "c": 1, "color": "#D9D9D9"},
+                  {"r": 0, "c": 2, "color": "#D9D9D9"},
+                  {"r": 1, "c": 0, "color": "#FFE5A2"},
+                  {"r": 1, "c": 1, "color": "#FFE5A2"},
+                  {"r": 1, "c": 2, "color": "#FFE5A2"},
+                  {"r": 2, "c": 0, "color": "#C9A27E"},
+                  {"r": 2, "c": 1, "color": "#C9A27E"},
+                  {"r": 2, "c": 2, "color": "#C9A27E"}
+                ]
+              },
+              "slots": [
+                {"id": "f_balloon", "r": 0, "c": 0},
+                {"id": "f_bear", "r": 1, "c": 2},
+                {"id": "f_books", "r": 2, "c": 0},
+                {"id": "f_basket", "r": 1, "c": 1},
+                {"id": "h1", "r": 0, "c": 1, "accepts": {"tags": ["rare"]}, "required": false},
+                {"id": "h2", "r": 0, "c": 2, "accepts": {"tags": ["rare"]}, "required": false},
+                {"id": "r10", "r": 1, "c": 0, "accepts": {"any": true}, "required": false},
+                {"id": "r21", "r": 2, "c": 1, "accepts": {"any": true}, "required": false},
+                {"id": "r22", "r": 2, "c": 2, "accepts": {"any": true}, "required": false}
+              ],
+              "fixed": [
+                {
+                  "slot": "f_balloon",
+                  "token": {"id": "balloon", "emoji": "🎈", "tags": ["rare"], "say": "بالون الحفلات"}
+                },
+                {"slot": "f_bear", "token": {"id": "bear", "emoji": "🧸", "tags": ["toy"], "say": "دُبّ لعبة"}},
+                {"slot": "f_books", "token": {"id": "books", "emoji": "📚", "tags": ["book"], "say": "كتب"}},
+                {"slot": "f_basket", "token": {"id": "basket", "emoji": "🧺", "tags": ["basket"], "say": "سلة"}}
+              ],
+              "tray": [
+                {"id": "brush", "emoji": "🖌️", "tags": ["need"], "say": "فُرشاة"},
+                {"id": "ruler", "emoji": "📏", "tags": ["need"], "say": "مِسطرة"},
+                {"id": "crayon", "emoji": "🖍️", "tags": ["need"], "say": "قلم تلوين"}
+              ],
+              "goal": {"type": "allTokens"},
+              "hints": ["السلة الجديدة أخذت مكانًا كان فارغًا.", "بقيت ثلاثة أماكن قريبة فارغة؛ ضع في كل منها أداة."],
+              "solution": [
+                {"token": "brush", "slot": "r22"},
+                {"token": "ruler", "slot": "r10"},
+                {"token": "crayon", "slot": "r21"}
+              ]
+            }
+          ],
+          "success": "وصل برق إلى أدواته في الترتيبين، ولم يتحرك شيء آخر من مكانه.",
+          "adaptation": "لا يقارن المحرك ترتيبين في خطوتين، فيُبنى الترتيب الثاني بعد أن تشغل سلة مكانًا قريبًا فتتغيّر الأماكن المتاحة، ويكون نجاح كل خطوة هو محاولة برق للوصول.",
+          "fixtureStatus": "draft"
+        }
+      ]
+    },
+    {
+      "id": "J13G03",
+      "journeyId": "J13",
+      "number": 3,
+      "title": "محطة إعادة الاستخدام",
+      "skill": "تصنيف بحسب حالة الشيء ووظيفته",
+      "icon": "♻️",
+      "summary": "يختار الطفل من أشياء نظيفة افتراضية ما يصلح لإعادة الاستخدام أو لصندوق الفرز المعلَّم بحسب قواعد المحطة، دون لمس نفايات حقيقية.",
+      "origin": "proposed",
+      "ideaStatus": "proposed",
+      "levels": [
+        {
+          "id": "J13G03L01",
+          "number": 1,
+          "title": "علبة تصير حافظة",
+          "source": "ضع علبة سليمة في رف إعادة الاستخدام ثم شاهد تحولها إلى حافظة أقلام.",
+          "steps": [
+            {
+              "type": "place",
+              "layout": "bins",
+              "say": "هذه علبة نظيفة سليمة. ضعها على رف إعادة الاستخدام.",
+              "slots": [{"id": "reuse", "accepts": {"tags": ["intact"]}, "label": "♻️", "color": "#4FA37C"}],
+              "tray": [{"id": "can", "emoji": "🥫", "tags": ["intact", "clean"], "say": "علبة نظيفة سليمة"}],
+              "goal": {"type": "allSlots"},
+              "hints": ["رف إعادة الاستخدام عليه علامة الأسهم الخضراء.", "اسحب العلبة إلى الرف الأخضر."],
+              "solution": [{"token": "can", "slot": "reuse"}]
+            },
+            {
+              "type": "tap",
+              "layout": "row",
+              "say": "المس العلبة وشاهدها تتحول.",
+              "items": [{"id": "can", "states": [{"emoji": "🥫"}, {"emoji": "✏️", "color": "#FFE5A2"}], "start": 0}],
+              "goal": {"states": {"can": 1}},
+              "hints": ["العلبة جاهزة على الرف.", "المس العلبة مرة واحدة."],
+              "solution": [{"tap": "can"}]
+            }
+          ],
+          "success": "صارت العلبة حافظة أقلام تقف فيها الأقلام.",
+          "fixtureStatus": "draft"
+        },
+        {
+          "id": "J13G03L02",
+          "number": 2,
+          "title": "صندوقان للفرز",
+          "source": "صنّف ورقة نظيفة وعلبة معدنية فارغة في صندوقين بعلامات المادة وفق تعليمات المحطة.",
+          "steps": [
+            {
+              "type": "place",
+              "layout": "bins",
+              "say": "انظر إلى لوحة المحطة، ثم ضع كل غرض في الصندوق الذي يناسب مادته.",
+              "legend": [
+                {"left": {"emoji": "📄"}, "right": {"shape": "square", "color": "#4C9FD8"}},
+                {"left": {"emoji": "🥫"}, "right": {"shape": "square", "color": "#F2C94C"}}
+              ],
+              "slots": [
+                {"id": "paper", "accepts": {"tags": ["paper"]}, "label": "📄", "color": "#4C9FD8"},
+                {"id": "metal", "accepts": {"tags": ["metal"]}, "label": "🥫", "color": "#F2C94C"}
+              ],
+              "tray": [
+                {"id": "sheet", "emoji": "📄", "tags": ["paper"], "say": "ورقة نظيفة"},
+                {"id": "can", "emoji": "🥫", "tags": ["metal"], "say": "علبة معدنية فارغة"}
+              ],
+              "goal": {"type": "allTokens"},
+              "hints": ["في لوحة المحطة: الورقة بجانب اللون الأزرق.", "الورقة إلى الصندوق الأزرق، والعلبة إلى الصندوق الأصفر."],
+              "solution": [{"token": "sheet", "slot": "paper"}, {"token": "can", "slot": "metal"}]
+            }
+          ],
+          "success": "ذهبت الورقة إلى صندوق الورق والعلبة إلى صندوق المعدن، كما تقول لوحة المحطة.",
+          "fixtureStatus": "draft"
+        },
+        {
+          "id": "J13G03L03",
+          "number": 3,
+          "title": "علبة تتسع للأقلام",
+          "source": "اختر من ثلاث علب سليمة علبة تتسع للأقلام المطلوبة؛ اختبرها.",
+          "steps": [
+            {
+              "type": "choose",
+              "graded": false,
+              "say": "معنا خمسة أقلام. أي علبة تظن أنها تتسع لها؟",
+              "prompt": {"tokens": [{"id": "pens", "emoji": "✏️", "label": "٥"}]},
+              "options": [
+                {"id": "small", "token": {"emoji": "🥫", "size": 0.7}, "say": "العلبة الصغيرة"},
+                {"id": "mid", "token": {"emoji": "🥫", "size": 1.0}, "say": "العلبة المتوسطة"},
+                {"id": "big", "token": {"emoji": "🥫", "size": 1.4}, "say": "العلبة الكبيرة"}
+              ],
+              "hints": ["لا يوجد توقع خاطئ هنا. اختر ما تظنه.", "انظر إلى حجم كل علبة."],
+              "solution": [{"pick": "small"}]
+            },
+            {
+              "type": "experiment",
+              "say": "جرّب العلب لترى كم قلمًا يقف في كل واحدة. نريد علبة تتسع للأقلام الخمسة.",
+              "settings": [
+                {"id": "small", "label": "صغيرة", "token": {"emoji": "🥫", "size": 0.7}, "outcome": 2},
+                {"id": "mid", "label": "متوسطة", "token": {"emoji": "🥫", "size": 1.0}, "outcome": 5},
+                {"id": "big", "label": "كبيرة", "token": {"emoji": "🥫", "size": 1.4}, "outcome": 8}
+              ],
+              "scale": {"kind": "line", "min": 0, "max": 8, "zone": {"from": 5, "to": 8, "label": "تتسع للخمسة"}},
+              "actor": {"emoji": "✏️"},
+              "goal": {"zone": true},
+              "hints": ["بعد كل تجربة انظر: هل وصلت الأقلام إلى المنطقة الملوّنة؟", "العلبة الصغيرة لا تكفي؛ جرّب علبة أكبر."],
+              "solution": [{"run": "small"}, {"run": "mid"}]
+            }
+          ],
+          "success": "وقفت الأقلام الخمسة في العلبة التي اخترتها.",
+          "fixtureStatus": "draft"
+        },
+        {
+          "id": "J13G03L04",
+          "number": 4,
+          "title": "قطعة حادة",
+          "source": "تعامل مع قطعة تالفة حادة في المشهد ببطاقة اطلب مساعدة بالغ، دون لمسها.",
+          "steps": [
+            {
+              "type": "choose",
+              "say": "في المحطة قطعة مكسورة حادة. ماذا نفعل؟",
+              "scene": {"emoji": "⚠️", "caption": "قطعة مكسورة حادة على الأرض"},
+              "options": [
+                {
+                  "id": "grab",
+                  "token": {"emoji": "✋"},
+                  "say": "ألتقطها بيدي",
+                  "reveal": "القطعة حادة وقد تجرح اليد، فلا نلمسها."
+                },
+                {
+                  "id": "kick",
+                  "token": {"emoji": "🦶"},
+                  "say": "أدفعها بقدمي",
+                  "reveal": "لا نقترب منها بأي جزء من جسمنا."
+                },
+                {"id": "help", "token": {"emoji": "🙋"}, "say": "أرفع بطاقة: أحتاج مساعدة كبير"}
+              ],
+              "answer": ["help"],
+              "hints": ["القطعة حادة: هل نلمسها بأي جزء من جسمنا؟", "اختر البطاقة التي تنادي كبيرًا يساعدنا."],
+              "solution": [{"pick": "help"}]
+            },
+            {
+              "type": "choose",
+              "say": "الكبير قادم ليرفعها بأمان. ماذا نفعل حتى يصل؟",
+              "options": [
+                {"id": "away", "token": {"emoji": "🧍"}, "say": "أبقى بعيدًا وأنتظر"},
+                {
+                  "id": "look",
+                  "token": {"emoji": "👀"},
+                  "say": "أقترب لأنظر إليها",
+                  "reveal": "الاقتراب قد يجعلنا نلمسها دون قصد، فنبقى بعيدًا."
+                }
+              ],
+              "answer": ["away"],
+              "hints": ["أين يكون المكان الآمن من القطعة الحادة؟", "الانتظار بعيدًا عنها هو الأمان."],
+              "solution": [{"pick": "away"}]
+            }
+          ],
+          "success": "رفع الكبير القطعة الحادة بأمان، وبقيت يداك سالمتين.",
+          "fixtureStatus": "draft"
+        },
+        {
+          "id": "J13G03L05",
+          "number": 5,
+          "title": "علبتان مفيدتان",
+          "source": "اصنع غرضين مفيدين من علبتين نظيفتين بحسب احتياجين مصورين؛ كل اختيار يؤدي الوظيفة مقبول.",
+          "steps": [
+            {
+              "type": "place",
+              "layout": "grid",
+              "say": "عندنا حاجتان: مكان للأقلام، وإناء للنبتة. اختر لكل حاجة علبة نظيفة تؤدي عملها.",
+              "board": {
+                "rows": 2,
+                "cols": 2,
+                "axis": "none",
+                "cells": [
+                  {"r": 0, "c": 0, "color": "#FFE5A2", "token": {"id": "n_pens", "emoji": "✏️"}},
+                  {"r": 0, "c": 1, "color": "#D9EFC8", "token": {"id": "n_plant", "emoji": "🌱"}}
+                ]
+              },
+              "slots": [
+                {"id": "holder", "r": 1, "c": 0, "accepts": {"tags": ["holder"]}, "color": "#4FA37C"},
+                {"id": "pot", "r": 1, "c": 1, "accepts": {"tags": ["pot"]}, "color": "#4FA37C"}
+              ],
+              "tray": [
+                {"id": "can", "emoji": "🥫", "tags": ["holder", "pot"], "say": "علبة معدنية نظيفة"},
+                {"id": "carton", "emoji": "🧃", "tags": ["holder", "pot"], "say": "علبة عصير نظيفة"},
+                {"id": "box", "emoji": "📦", "tags": ["holder"], "say": "علبة كرتون صغيرة"},
+                {"id": "sheet", "emoji": "📄", "tags": ["flat"], "say": "ورقة مسطّحة", "distractor": true}
+              ],
+              "goal": {"type": "allSlots"},
+              "hints": [
+                "انظر إلى الصورتين فوق المكانين: أقلام ونبتة.",
+                "العلبة المعدنية وعلبة العصير تصلحان للاثنين، والكرتون للأقلام فقط."
+              ],
+              "solution": [{"token": "box", "slot": "holder"}, {"token": "can", "slot": "pot"}]
+            }
+          ],
+          "success": "صارت عندنا حافظة للأقلام وإناء للنبتة من علب نظيفة.",
+          "fixtureStatus": "draft"
+        }
+      ]
+    },
+    {
+      "id": "J13G04",
+      "journeyId": "J13",
+      "number": 4,
+      "title": "طريق آمن",
+      "skill": "التوقف والتحقق وطلب مساعدة بالغ",
+      "icon": "🛑",
+      "summary": "يمرّ سيف أو ليلى بمواقف صغيرة آمنة، فيختار الطفل الوقوف وطلب مساعدة كبير يعرفه بدل العبور وحده أو الاقتراب من الخطر.",
+      "origin": "proposed",
+      "ideaStatus": "proposed",
+      "levels": [
+        {
+          "id": "J13G04L01",
+          "number": 1,
+          "title": "بجانب الكبير",
+          "source": "عند الوصول لحافة طريق، اختر الوقوف بجانب البالغ؛ تبقى الشخصية على الرصيف.",
+          "steps": [
+            {
+              "type": "choose",
+              "say": "وصلنا إلى حافة الطريق. أين نقف؟",
+              "scene": {"emoji": "🛣️", "caption": "حافة الطريق، والكبير الذي معنا على الرصيف"},
+              "options": [
+                {"id": "adult", "token": {"emoji": "🧍"}, "say": "أقف على الرصيف بجانب الكبير"},
+                {
+                  "id": "run",
+                  "token": {"emoji": "🏃"},
+                  "say": "أركض إلى الجهة الأخرى وحدي",
+                  "reveal": "لا نعبر الطريق وحدنا. نبقى على الرصيف بجانب الكبير."
+                }
+              ],
+              "answer": ["adult"],
+              "hints": ["من معنا عند الطريق؟", "المكان الآمن على الرصيف بجانب الكبير الذي نعرفه."],
+              "solution": [{"pick": "adult"}]
+            }
+          ],
+          "success": "بقيت الشخصية على الرصيف بجانب الكبير الذي تعرفه.",
+          "fixtureStatus": "draft"
+        },
+        {
+          "id": "J13G04L02",
+          "number": 2,
+          "title": "القدر الساخن",
+          "source": "يظهر جسم ساخن في المطبخ؛ اختر الابتعاد وإخبار البالغ بدل اللمس.",
+          "steps": [
+            {
+              "type": "choose",
+              "multi": true,
+              "say": "على الطاولة قِدْرٌ ساخن. اختر ما نفعله، ويمكنك اختيار أكثر من بطاقة.",
+              "scene": {"emoji": "🍲", "caption": "قدر ساخن يتصاعد منه البخار"},
+              "options": [
+                {"id": "away", "token": {"emoji": "🚶"}, "say": "أبتعد عنه"},
+                {"id": "tell", "token": {"emoji": "🗣️"}, "say": "أخبر الكبير"},
+                {
+                  "id": "touch",
+                  "token": {"emoji": "✋"},
+                  "say": "ألمسه لأعرف",
+                  "reveal": "القدر ساخن، واللمس يؤذي اليد. نبتعد ونخبر الكبير."
+                },
+                {
+                  "id": "stir",
+                  "token": {"emoji": "🥄"},
+                  "say": "أحرّك ما فيه",
+                  "reveal": "التحريك عمل الكبار. نحن نبتعد ونخبره."
+                }
+              ],
+              "answer": ["away", "tell"],
+              "hints": ["البخار يخبرنا أن القدر ساخن جدًا.", "اختر بطاقة الابتعاد وبطاقة إخبار الكبير."],
+              "solution": [{"toggle": "away"}, {"toggle": "tell"}, {"submit": true}]
+            }
+          ],
+          "success": "ابتعدت عن القدر الساخن وأخبرت الكبير، فبقيت يداك سالمتين.",
+          "fixtureStatus": "draft"
+        },
+        {
+          "id": "J13G04L03",
+          "number": 3,
+          "title": "إذا ضعت",
+          "source": "عند ضياع الطريق في مكان عام، اختر طلب المساعدة من موظف واضح في المشهد والبقاء في مكان آمن مع إشراف القصة.",
+          "steps": [
+            {
+              "type": "choose",
+              "say": "في السوق الكبير لم تعد ترى من جاء معك. ممن تطلب المساعدة؟",
+              "scene": {"emoji": "🛒", "caption": "سوق كبير فيه مكتب للمساعدة"},
+              "options": [
+                {"id": "staff", "token": {"emoji": "💁"}, "say": "الموظفة عند مكتب المساعدة"},
+                {
+                  "id": "out",
+                  "token": {"emoji": "🚪"},
+                  "say": "أخرج من الباب وحدي",
+                  "reveal": "نبقى داخل المكان ولا نخرج وحدنا."
+                },
+                {
+                  "id": "run",
+                  "token": {"emoji": "🏃"},
+                  "say": "أركض وأبحث وحدي",
+                  "reveal": "الركض قد يبعدنا أكثر. نطلب المساعدة من موظف."
+                }
+              ],
+              "answer": ["staff"],
+              "hints": ["ابحث عن شخص يعمل في المكان ويلبس لباس العمل.", "في مكتب المساعدة موظفة تساعد من ضاع."],
+              "solution": [{"pick": "staff"}]
+            },
+            {
+              "type": "choose",
+              "say": "الموظفة ستنادي من جاء معك. أين تنتظر؟",
+              "options": [
+                {"id": "desk", "token": {"emoji": "🪑"}, "say": "أجلس قرب مكتب المساعدة"},
+                {
+                  "id": "parking",
+                  "token": {"emoji": "🚗"},
+                  "say": "عند السيارات في الخارج",
+                  "reveal": "مكان السيارات ليس آمنًا للانتظار. ننتظر عند المكتب."
+                }
+              ],
+              "answer": ["desk"],
+              "hints": ["المكان الآمن قريب من الموظفة.", "ابقَ حيث يراك من يساعدك."],
+              "solution": [{"pick": "desk"}]
+            }
+          ],
+          "success": "انتظرت قرب مكتب المساعدة حتى جاء من كان معك.",
+          "fixtureStatus": "draft"
+        },
+        {
+          "id": "J13G04L04",
+          "number": 4,
+          "title": "الكرة في الطريق",
+          "source": "اختر تسلسل الوقوف ثم تنبيه البالغ عند كرة خرجت إلى الطريق؛ لا تدخل الشخصية الشارع وحدها.",
+          "steps": [
+            {
+              "type": "sequence",
+              "mode": "tray",
+              "length": 3,
+              "say": "خرجت الكرة إلى الطريق. رتّب ما نفعله، ثم اضغط شغّل.",
+              "scene": {"emoji": "⚽", "caption": "الكرة تدحرجت إلى الطريق"},
+              "tray": [
+                {"id": "tell", "emoji": "🗣️", "say": "أنادي الكبير"},
+                {"id": "adult", "emoji": "🧑", "say": "الكبير يُحضر الكرة"},
+                {"id": "stop", "emoji": "🛑", "say": "أقف على الرصيف"}
+              ],
+              "goal": {"orders": [["stop", "tell", "adult"]]},
+              "run": {"label": "شغّل", "actor": "🧒"},
+              "hints": ["أول شيء عند الطريق: نتوقف.", "بعد التوقف ننادي الكبير، ثم يُحضر هو الكرة."],
+              "solution": [{"token": "stop", "index": 0}, {"token": "tell", "index": 1}, {"token": "adult", "index": 2}]
+            }
+          ],
+          "success": "وقفت الشخصية على الرصيف ونادت الكبير، فأحضر الكرة وبقيت في أمان.",
+          "fixtureStatus": "draft"
+        },
+        {
+          "id": "J13G04L05",
+          "number": 5,
+          "title": "ثلاثة مواقف آمنة",
+          "source": "اختر فعلًا آمنًا في ثلاث مواقف جديدة (سلك تالف، جسم مجهول، طريق)؛ يقبل الابتعاد وطلب المساعدة في كل منها دون تنفيذ الخطر.",
+          "steps": [
+            {
+              "type": "choose",
+              "say": "سلك مقطوع يخرج من الجدار. ماذا نفعل؟",
+              "scene": {"emoji": "🔌", "caption": "سلك مقطوع قرب الجدار"},
+              "options": [
+                {"id": "away", "token": {"emoji": "🚶"}, "say": "أبتعد عنه"},
+                {"id": "help", "token": {"emoji": "🙋"}, "say": "أطلب مساعدة كبير"},
+                {
+                  "id": "touch",
+                  "token": {"emoji": "✋"},
+                  "say": "ألمسه لأرى",
+                  "reveal": "الأسلاك المقطوعة خطرة. لا نلمسها، بل نبتعد ونطلب كبيرًا."
+                }
+              ],
+              "answer": ["away", "help"],
+              "hints": ["السلك المقطوع لا نلمسه أبدًا.", "الابتعاد وطلب الكبير كلاهما آمن."],
+              "solution": [{"pick": "help"}]
+            },
+            {
+              "type": "choose",
+              "say": "وجدنا قارورة لا نعرف ما فيها. ماذا نفعل؟",
+              "scene": {"emoji": "🧴", "caption": "قارورة مجهولة على الأرض"},
+              "options": [
+                {"id": "away", "token": {"emoji": "🚶"}, "say": "أتركها وأبتعد"},
+                {"id": "help", "token": {"emoji": "🙋"}, "say": "أخبر كبيرًا"},
+                {
+                  "id": "open",
+                  "token": {"emoji": "✋"},
+                  "say": "أفتحها وأشمّها",
+                  "reveal": "لا نفتح شيئًا لا نعرفه. نتركه ونخبر كبيرًا."
+                }
+              ],
+              "answer": ["away", "help"],
+              "hints": ["لا نعرف ما في القارورة.", "اتركها وابتعد، أو أخبر كبيرًا؛ كلاهما آمن."],
+              "solution": [{"pick": "away"}]
+            },
+            {
+              "type": "choose",
+              "say": "صديقك في الجهة الأخرى من الطريق يناديك. ماذا نفعل؟",
+              "scene": {"emoji": "🛣️", "caption": "صديق ينادي من الجهة الأخرى"},
+              "options": [
+                {"id": "stay", "token": {"emoji": "🧍"}, "say": "أبقى على الرصيف"},
+                {"id": "help", "token": {"emoji": "🙋"}, "say": "أطلب من الكبير أن يرافقني"},
+                {
+                  "id": "cross",
+                  "token": {"emoji": "🏃"},
+                  "say": "أعبر إليه وحدي",
+                  "reveal": "لا نعبر وحدنا. نبقى على الرصيف ونطلب الكبير."
+                }
+              ],
+              "answer": ["stay", "help"],
+              "hints": ["الطريق بيننا وبين الصديق.", "البقاء على الرصيف أو طلب الكبير كلاهما آمن."],
+              "solution": [{"pick": "stay"}]
+            }
+          ],
+          "success": "في المواقف الثلاثة اخترت الأمان: ابتعدت أو طلبت مساعدة كبير.",
+          "fixtureStatus": "draft"
+        }
+      ]
+    },
+    {
+      "id": "J13G05",
+      "journeyId": "J13",
+      "number": 5,
+      "title": "يومي المرن",
+      "skill": "تخطيط روتين ومرونة عند التغيير",
+      "icon": "🗓️",
+      "summary": "يرتّب الطفل رموز أنشطة يومية بحسب موقف محدد ويشغّل الشريط ليرى الشخصية تنفّذ خطته، دون فرض روتين أسري واحد.",
+      "origin": "proposed",
+      "ideaStatus": "proposed",
+      "levels": [
+        {
+          "id": "J13G05L01",
+          "number": 1,
+          "title": "اليدان قبل الوجبة",
+          "source": "ضع غسل اليدين قبل تناول الوجبة في قصة من خطوتين.",
+          "steps": [
+            {
+              "type": "sequence",
+              "mode": "tray",
+              "length": 2,
+              "say": "رتّب القصة: ماذا نفعل قبل الوجبة؟ ثم اضغط شغّل.",
+              "tray": [{"id": "meal", "emoji": "🍽️", "say": "الوجبة"}, {"id": "wash", "emoji": "🧼", "say": "غسل اليدين"}],
+              "goal": {"orders": [["wash", "meal"]]},
+              "run": {"label": "شغّل", "actor": "🧒"},
+              "hints": ["الوجبة تأتي في النهاية.", "ضع غسل اليدين في الخانة الأولى عند اليمين."],
+              "solution": [{"token": "wash", "index": 0}, {"token": "meal", "index": 1}]
+            }
+          ],
+          "success": "غسلت الشخصية يديها ثم جلست إلى الوجبة.",
+          "fixtureStatus": "draft"
+        },
+        {
+          "id": "J13G05L02",
+          "number": 2,
+          "title": "الحقيبة قبل الخروج",
+          "source": "رتب تجهيز الحقيبة قبل الخروج ثم العودة في ثلاث صور.",
+          "steps": [
+            {
+              "type": "sequence",
+              "mode": "tray",
+              "length": 3,
+              "say": "رتّب صور الخروج من البداية إلى النهاية، ثم اضغط شغّل.",
+              "tray": [
+                {"id": "home", "emoji": "🏠", "say": "العودة إلى البيت"},
+                {"id": "pack", "emoji": "🎒", "say": "تجهيز الحقيبة"},
+                {"id": "out", "emoji": "🚪", "say": "الخروج"}
+              ],
+              "goal": {"orders": [["pack", "out", "home"]]},
+              "run": {"label": "شغّل", "actor": "🧒"},
+              "hints": ["قبل أن نخرج نحتاج حقيبتنا.", "الحقيبة أولًا، ثم الخروج، ثم العودة إلى البيت."],
+              "solution": [{"token": "pack", "index": 0}, {"token": "out", "index": 1}, {"token": "home", "index": 2}]
+            }
+          ],
+          "success": "جهّزت الشخصية حقيبتها ثم خرجت وعادت إلى البيت.",
+          "fixtureStatus": "draft"
+        },
+        {
+          "id": "J13G05L03",
+          "number": 3,
+          "title": "هدوء قبل النوم",
+          "source": "اختر مكان نشاط هادئ قبل النوم في شريط يحتوي وجبة ولعبًا ووقت نوم مصورًا.",
+          "steps": [
+            {
+              "type": "sequence",
+              "mode": "tray",
+              "length": 4,
+              "say": "في الشريط وجبة ولعب ونوم. ضع القصة الهادئة في المكان الذي يساعدنا على النوم، ثم اضغط شغّل.",
+              "tray": [
+                {"id": "story", "emoji": "📖", "say": "قصة هادئة"},
+                {"id": "meal", "emoji": "🍽️", "say": "الوجبة"},
+                {"id": "play", "emoji": "⚽", "say": "اللعب بالكرة"}
+              ],
+              "fixed": [{"index": 3, "token": {"id": "sleep", "emoji": "🛏️", "say": "وقت النوم"}}],
+              "goal": {"orders": [["meal", "play", "story", "sleep"], ["play", "meal", "story", "sleep"]]},
+              "run": {"label": "شغّل", "actor": "🧒"},
+              "hints": ["النشاط الهادئ يجعل الجسم مستعدًا للنوم.", "ضع القصة الهادئة قبل السرير مباشرة."],
+              "solution": [{"token": "meal", "index": 0}, {"token": "play", "index": 1}, {"token": "story", "index": 2}]
+            }
+          ],
+          "success": "قرأت الشخصية قصة هادئة ثم نامت مرتاحة.",
+          "fixtureStatus": "draft"
+        },
+        {
+          "id": "J13G05L04",
+          "number": 4,
+          "title": "المطر غيّر الخطة",
+          "source": "تلغى نزهة بسبب المطر؛ استبدلها بنشاط داخلي اختاره الطفل مع بقاء وقت الوجبة.",
+          "steps": [
+            {
+              "type": "sequence",
+              "mode": "tray",
+              "length": 3,
+              "say": "أُلغيت النزهة لأن المطر ينزل. اختر نشاطًا داخل البيت مكانها، ووقت الوجبة باقٍ.",
+              "scene": {"emoji": "🌧️", "caption": "المطر ينزل، فأُلغيت النزهة"},
+              "tray": [
+                {"id": "picnic", "emoji": "🏞️", "say": "النزهة في الحديقة"},
+                {"id": "puzzle", "emoji": "🧩", "say": "أحجية"},
+                {"id": "draw", "emoji": "🎨", "say": "رسم"},
+                {"id": "blocks", "emoji": "🧱", "say": "بناء بالمكعبات"}
+              ],
+              "fixed": [
+                {"index": 1, "token": {"id": "meal", "emoji": "🍽️", "say": "الوجبة"}},
+                {"index": 2, "token": {"id": "nap", "emoji": "🛏️", "say": "قيلولة"}}
+              ],
+              "goal": {"orders": [["puzzle", "meal", "nap"], ["draw", "meal", "nap"], ["blocks", "meal", "nap"]]},
+              "run": {"label": "شغّل", "actor": "🧒"},
+              "hints": ["المطر في الخارج: أي نشاط نلعبه داخل البيت؟", "اختر أي نشاط داخلي تحبه وضعه في الخانة الفارغة."],
+              "solution": [{"token": "puzzle", "index": 0}]
+            }
+          ],
+          "success": "لعبت الشخصية نشاطًا داخليًا اخترته، ثم جاء وقت الوجبة كما كان.",
+          "fixtureStatus": "draft"
+        },
+        {
+          "id": "J13G05L05",
+          "number": 5,
+          "title": "خطتان ليوم واحد",
+          "source": "خطط لثلاثة أنشطة نهارية تشمل حركة وراحة، ثم اصنع خطة بديلة عند تغير مكان اللعب؛ تحقق من وجود النشاطين والراحة في الخطتين.",
+          "steps": [
+            {
+              "type": "sequence",
+              "mode": "tray",
+              "length": 3,
+              "say": "خطّط ليوم في الحديقة: ثلاثة أنشطة فيها حركة واستراحة. ثم اضغط شغّل.",
+              "scene": {"emoji": "🏞️", "caption": "اليوم نلعب في الحديقة"},
+              "tray": [
+                {"id": "kite", "emoji": "🪁", "tags": ["move", "out"], "say": "طائرة ورقية"},
+                {"id": "bike", "emoji": "🚲", "tags": ["move", "out"], "say": "ركوب الدراجة"},
+                {"id": "dance", "emoji": "💃", "tags": ["move", "in"], "say": "رقص"},
+                {"id": "puzzle", "emoji": "🧩", "tags": ["calm", "in"], "say": "أحجية"},
+                {"id": "rest", "emoji": "🛋️", "tags": ["rest", "in"], "say": "استراحة"}
+              ],
+              "goal": {
+                "orders": [
+                  ["kite", "bike", "rest"],
+                  ["kite", "dance", "rest"],
+                  ["kite", "puzzle", "rest"],
+                  ["kite", "rest", "bike"],
+                  ["kite", "rest", "dance"],
+                  ["kite", "rest", "puzzle"],
+                  ["bike", "kite", "rest"],
+                  ["bike", "dance", "rest"],
+                  ["bike", "puzzle", "rest"],
+                  ["bike", "rest", "kite"],
+                  ["bike", "rest", "dance"],
+                  ["bike", "rest", "puzzle"],
+                  ["dance", "kite", "rest"],
+                  ["dance", "bike", "rest"],
+                  ["dance", "puzzle", "rest"],
+                  ["dance", "rest", "kite"],
+                  ["dance", "rest", "bike"],
+                  ["dance", "rest", "puzzle"],
+                  ["puzzle", "kite", "rest"],
+                  ["puzzle", "bike", "rest"],
+                  ["puzzle", "dance", "rest"],
+                  ["puzzle", "rest", "kite"],
+                  ["puzzle", "rest", "bike"],
+                  ["puzzle", "rest", "dance"],
+                  ["rest", "kite", "bike"],
+                  ["rest", "kite", "dance"],
+                  ["rest", "kite", "puzzle"],
+                  ["rest", "bike", "kite"],
+                  ["rest", "bike", "dance"],
+                  ["rest", "bike", "puzzle"],
+                  ["rest", "dance", "kite"],
+                  ["rest", "dance", "bike"],
+                  ["rest", "dance", "puzzle"],
+                  ["rest", "puzzle", "kite"],
+                  ["rest", "puzzle", "bike"],
+                  ["rest", "puzzle", "dance"]
+                ]
+              },
+              "run": {"label": "شغّل", "actor": "🧒"},
+              "hints": ["هل في خطتك نشاط نتحرك فيه؟ وهل فيها استراحة؟", "ضع الاستراحة ونشاطًا متحركًا، ثم أي نشاط ثالث تحبه."],
+              "solution": [{"token": "kite", "index": 0}, {"token": "rest", "index": 1}, {"token": "puzzle", "index": 2}]
+            },
+            {
+              "type": "sequence",
+              "mode": "tray",
+              "length": 3,
+              "say": "تغيّر المكان: سنلعب داخل البيت اليوم. اصنع خطة بديلة فيها حركة واستراحة.",
+              "scene": {"emoji": "🏠", "caption": "الحديقة مغلقة، واللعب داخل البيت"},
+              "tray": [
+                {"id": "kite", "emoji": "🪁", "tags": ["move", "out"], "say": "طائرة ورقية"},
+                {"id": "bike", "emoji": "🚲", "tags": ["move", "out"], "say": "ركوب الدراجة"},
+                {"id": "dance", "emoji": "💃", "tags": ["move", "in"], "say": "رقص"},
+                {"id": "exercise", "emoji": "🤸", "tags": ["move", "in"], "say": "تمارين"},
+                {"id": "puzzle", "emoji": "🧩", "tags": ["calm", "in"], "say": "أحجية"},
+                {"id": "rest", "emoji": "🛋️", "tags": ["rest", "in"], "say": "استراحة"}
+              ],
+              "goal": {
+                "orders": [
+                  ["dance", "exercise", "rest"],
+                  ["dance", "puzzle", "rest"],
+                  ["dance", "rest", "exercise"],
+                  ["dance", "rest", "puzzle"],
+                  ["exercise", "dance", "rest"],
+                  ["exercise", "puzzle", "rest"],
+                  ["exercise", "rest", "dance"],
+                  ["exercise", "rest", "puzzle"],
+                  ["puzzle", "dance", "rest"],
+                  ["puzzle", "exercise", "rest"],
+                  ["puzzle", "rest", "dance"],
+                  ["puzzle", "rest", "exercise"],
+                  ["rest", "dance", "exercise"],
+                  ["rest", "dance", "puzzle"],
+                  ["rest", "exercise", "dance"],
+                  ["rest", "exercise", "puzzle"],
+                  ["rest", "puzzle", "dance"],
+                  ["rest", "puzzle", "exercise"]
+                ]
+              },
+              "run": {"label": "شغّل", "actor": "🧒"},
+              "hints": ["الطائرة الورقية والدراجة تحتاجان مكانًا في الخارج.", "داخل البيت نرقص أو نتمرّن، ولا ننسى الاستراحة."],
+              "solution": [{"token": "dance", "index": 0}, {"token": "puzzle", "index": 1}, {"token": "rest", "index": 2}]
+            }
+          ],
+          "success": "صارت عندك خطتان: واحدة للحديقة وأخرى للبيت، وفي كل منهما حركة واستراحة.",
+          "fixtureStatus": "draft"
+        }
+      ]
+    }
+  ]
+}

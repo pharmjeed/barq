@@ -1,0 +1,1319 @@
+{
+  "journey": {
+    "id": "J14",
+    "number": 14,
+    "title": "جبل الإنجاز",
+    "guides": ["barq", "tayf", "uqdah", "judhur", "lamah", "reesha", "nabd", "wamdah"],
+    "color": "#F2B33D",
+    "icon": "⛰️",
+    "story": "يقود الطفل أصدقاءه نحو قمة جبل الإنجاز، ويستعمل ما تعلّمه في مواقف جديدة. كلما أكمل لعبة اقترب نور برق من القمة، وبعد الألعاب الخمس تضيء القطعة الرابعة عشرة وتبدأ خاتمة شرارة الطفل.",
+    "skillSummary": "دمج المهارات ونقلها إلى سياقات جديدة",
+    "origin": "proposed"
+  },
+  "games": [
+    {
+      "id": "J14G01",
+      "journeyId": "J14",
+      "number": 1,
+      "title": "مخيم المستكشفين",
+      "skill": "استدلال مكاني وتخطيط متعدد الشروط",
+      "icon": "⛺",
+      "summary": "يختار الطفل موضع الخيمة على لوحة جبلية، فيكشف المشهد المطر ومسار الحركة وشروطًا مصوّرة لا تعتمد على حفظ حل سابق.",
+      "origin": "proposed",
+      "ideaStatus": "proposed",
+      "levels": [
+        {
+          "id": "J14G01L01",
+          "number": 1,
+          "title": "أرض مستوية",
+          "source": "اختر موضعًا مستويًا من موضعين للخيمة؛ تستقر على المساحة المعلّمة.",
+          "steps": [
+            {
+              "type": "place",
+              "layout": "grid",
+              "say": "أمامك مكانان للخيمة. ضعها في المكان المستوي.",
+              "scene": {"emoji": "⛰️", "caption": "مكان مستوٍ ومكان مائل على الجبل"},
+              "board": {
+                "rows": 2,
+                "cols": 4,
+                "axis": "none",
+                "cells": [
+                  {"r": 0, "c": 0, "color": "#BFE0F7"},
+                  {"r": 0, "c": 1, "color": "#BFE0F7"},
+                  {"r": 0, "c": 2, "color": "#C9A27E", "token": {"id": "d1", "emoji": "⛰️"}},
+                  {"r": 0, "c": 3, "color": "#C9A27E"},
+                  {"r": 1, "c": 0, "color": "#9CCB6B"},
+                  {"r": 1, "c": 1, "color": "#9CCB6B"},
+                  {"r": 1, "c": 2, "color": "#C9A27E"},
+                  {"r": 1, "c": 3, "color": "#C9A27E"}
+                ]
+              },
+              "slots": [
+                {"id": "flat", "r": 1, "c": 1, "accepts": {"tags": ["tent"]}, "color": "#9CCB6B"},
+                {"id": "slope", "r": 0, "c": 3, "accepts": {"tags": ["none"]}, "required": false, "color": "#C9A27E"}
+              ],
+              "tray": [{"id": "tent", "emoji": "⛺", "tags": ["tent"], "say": "خيمة"}],
+              "goal": {"type": "allSlots"},
+              "hints": ["انظر إلى الأرض تحت كل مكان: أيها مستوية؟", "المكان الأخضر في الأسفل مستوٍ."],
+              "solution": [{"token": "tent", "slot": "flat"}]
+            }
+          ],
+          "success": "استقرت الخيمة على الأرض المستوية ولم تنزلق.",
+          "fixtureStatus": "draft"
+        },
+        {
+          "id": "J14G01L02",
+          "number": 2,
+          "title": "بعيدًا عن المجرى",
+          "source": "ضع الخيمة خارج مجرى الماء المرسوم ثم شغّل المطر؛ تبقى جافة.",
+          "steps": [
+            {
+              "type": "place",
+              "layout": "grid",
+              "say": "المجرى الأزرق يمتلئ ماءً حين تمطر. ضع الخيمة في مكان جاف.",
+              "board": {
+                "rows": 3,
+                "cols": 4,
+                "axis": "none",
+                "cells": [
+                  {"r": 0, "c": 0, "color": "#9CCB6B"},
+                  {"r": 0, "c": 1, "color": "#9CCB6B"},
+                  {"r": 0, "c": 2, "color": "#7FB8E6", "token": {"id": "d1", "emoji": "💧"}},
+                  {"r": 0, "c": 3, "color": "#9CCB6B"},
+                  {"r": 1, "c": 0, "color": "#9CCB6B"},
+                  {"r": 1, "c": 1, "color": "#9CCB6B"},
+                  {"r": 1, "c": 2, "color": "#7FB8E6"},
+                  {"r": 1, "c": 3, "color": "#9CCB6B"},
+                  {"r": 2, "c": 0, "color": "#9CCB6B"},
+                  {"r": 2, "c": 1, "color": "#9CCB6B"},
+                  {"r": 2, "c": 2, "color": "#7FB8E6"},
+                  {"r": 2, "c": 3, "color": "#9CCB6B"}
+                ]
+              },
+              "slots": [
+                {"id": "in1", "r": 1, "c": 2, "accepts": {"tags": ["none"]}, "required": false},
+                {"id": "in2", "r": 2, "c": 2, "accepts": {"tags": ["none"]}, "required": false},
+                {"id": "d1", "r": 1, "c": 0, "accepts": {"tags": ["tent"]}, "required": false},
+                {"id": "d2", "r": 2, "c": 1, "accepts": {"tags": ["tent"]}, "required": false},
+                {"id": "d3", "r": 1, "c": 3, "accepts": {"tags": ["tent"]}, "required": false}
+              ],
+              "tray": [{"id": "tent", "emoji": "⛺", "tags": ["tent"], "say": "خيمة"}],
+              "goal": {"type": "allTokens"},
+              "hints": ["تتبّع المجرى الأزرق من أعلى إلى أسفل.", "اختر أي مكان أخضر بعيد عن المجرى."],
+              "solution": [{"token": "tent", "slot": "d3"}]
+            },
+            {
+              "type": "tap",
+              "layout": "row",
+              "say": "المس الغيمة ليبدأ المطر، وراقب أين يجري الماء.",
+              "items": [{"id": "cloud", "states": [{"emoji": "☁️"}, {"emoji": "🌧️"}], "start": 0}],
+              "goal": {"states": {"cloud": 1}},
+              "hints": ["الغيمة تنتظر لمستك.", "المس الغيمة مرة واحدة."],
+              "solution": [{"tap": "cloud"}]
+            }
+          ],
+          "success": "جرى ماء المطر في المجرى، وبقيت الخيمة جافة.",
+          "fixtureStatus": "draft"
+        },
+        {
+          "id": "J14G01L03",
+          "number": 3,
+          "title": "جافة والممر مفتوح",
+          "source": "ضع الخيمة بحيث يبقى الممر المؤدي للماء مفتوحًا أيضًا.",
+          "steps": [
+            {
+              "type": "place",
+              "layout": "grid",
+              "say": "ضع الخيمة في مكان جاف، ولا تسدّ الممر الرملي المؤدي إلى الماء.",
+              "board": {
+                "rows": 3,
+                "cols": 5,
+                "axis": "none",
+                "cells": [
+                  {"r": 0, "c": 0, "color": "#9CCB6B"},
+                  {"r": 0, "c": 1, "color": "#E8D5A8"},
+                  {"r": 0, "c": 2, "color": "#E8D5A8"},
+                  {"r": 0, "c": 3, "color": "#E8D5A8"},
+                  {"r": 0, "c": 4, "color": "#7FB8E6", "token": {"id": "d1", "emoji": "💧"}},
+                  {"r": 1, "c": 0, "color": "#9CCB6B"},
+                  {"r": 1, "c": 1, "color": "#E8D5A8"},
+                  {"r": 1, "c": 2, "color": "#9CCB6B"},
+                  {"r": 1, "c": 3, "color": "#9CCB6B"},
+                  {"r": 1, "c": 4, "color": "#7FB8E6"},
+                  {"r": 2, "c": 0, "color": "#9CCB6B"},
+                  {"r": 2, "c": 1, "color": "#E8D5A8", "token": {"id": "d2", "emoji": "👣"}},
+                  {"r": 2, "c": 2, "color": "#9CCB6B"},
+                  {"r": 2, "c": 3, "color": "#9CCB6B"},
+                  {"r": 2, "c": 4, "color": "#7FB8E6"}
+                ]
+              },
+              "slots": [
+                {"id": "p1", "r": 1, "c": 1, "accepts": {"tags": ["none"]}, "required": false},
+                {"id": "p2", "r": 0, "c": 2, "accepts": {"tags": ["none"]}, "required": false},
+                {"id": "c1", "r": 1, "c": 4, "accepts": {"tags": ["none"]}, "required": false},
+                {"id": "g1", "r": 1, "c": 2, "accepts": {"tags": ["tent"]}, "required": false},
+                {"id": "g2", "r": 2, "c": 3, "accepts": {"tags": ["tent"]}, "required": false},
+                {"id": "g3", "r": 1, "c": 0, "accepts": {"tags": ["tent"]}, "required": false}
+              ],
+              "tray": [{"id": "tent", "emoji": "⛺", "tags": ["tent"], "say": "خيمة"}],
+              "goal": {"type": "allTokens"},
+              "hints": ["هناك شرطان: بعيدًا عن الأزرق، وخارج الممر الرملي.", "اختر مكانًا أخضر ليس على الأزرق ولا على الرملي."],
+              "solution": [{"token": "tent", "slot": "g2"}]
+            }
+          ],
+          "success": "بقيت الخيمة جافة، وبقي الممر إلى الماء مفتوحًا.",
+          "fixtureStatus": "draft"
+        },
+        {
+          "id": "J14G01L04",
+          "number": 4,
+          "title": "أصلح المخيم",
+          "source": "أصلح مخيمًا جافًا لكن ممره مسدود بتحريك قطعة واحدة؛ تحقق من الشرطين.",
+          "steps": [
+            {
+              "type": "place",
+              "layout": "grid",
+              "say": "صندوق المؤن كان يسدّ الممر، فرفعناه. ضعه في مكان جاف لا يسدّ الممر.",
+              "board": {
+                "rows": 3,
+                "cols": 5,
+                "axis": "none",
+                "cells": [
+                  {"r": 0, "c": 0, "color": "#7FB8E6", "token": {"id": "d1", "emoji": "💧"}},
+                  {"r": 0, "c": 1, "color": "#E8D5A8", "token": {"id": "d2", "emoji": "👣"}},
+                  {"r": 0, "c": 2, "color": "#E8D5A8"},
+                  {"r": 0, "c": 3, "color": "#E8D5A8"},
+                  {"r": 0, "c": 4, "color": "#E8D5A8"},
+                  {"r": 1, "c": 0, "color": "#9CCB6B"},
+                  {"r": 1, "c": 1, "color": "#7FB8E6"},
+                  {"r": 1, "c": 2, "color": "#9CCB6B"},
+                  {"r": 1, "c": 3, "color": "#9CCB6B"},
+                  {"r": 1, "c": 4, "color": "#9CCB6B"},
+                  {"r": 2, "c": 0, "color": "#9CCB6B"},
+                  {"r": 2, "c": 1, "color": "#7FB8E6"},
+                  {"r": 2, "c": 2, "color": "#9CCB6B"},
+                  {"r": 2, "c": 3, "color": "#9CCB6B"},
+                  {"r": 2, "c": 4, "color": "#9CCB6B"}
+                ]
+              },
+              "slots": [
+                {"id": "tent", "r": 1, "c": 4, "accepts": {"tags": ["tent"]}},
+                {"id": "p1", "r": 0, "c": 2, "accepts": {"tags": ["none"]}, "required": false},
+                {"id": "p2", "r": 0, "c": 3, "accepts": {"tags": ["none"]}, "required": false},
+                {"id": "c1", "r": 1, "c": 1, "accepts": {"tags": ["none"]}, "required": false},
+                {"id": "g1", "r": 1, "c": 2, "accepts": {"tags": ["crate"]}, "required": false},
+                {"id": "g2", "r": 2, "c": 3, "accepts": {"tags": ["crate"]}, "required": false},
+                {"id": "g3", "r": 2, "c": 0, "accepts": {"tags": ["crate"]}, "required": false}
+              ],
+              "fixed": [{"slot": "tent", "token": {"id": "tent", "emoji": "⛺", "tags": ["tent"], "say": "خيمة"}}],
+              "tray": [{"id": "crate", "emoji": "📦", "tags": ["crate"], "say": "صندوق المؤن"}],
+              "goal": {"type": "allTokens"},
+              "hints": ["الخيمة جافة؛ الصندوق وحده يحتاج مكانًا جديدًا.", "ضعه على العشب الأخضر بعيدًا عن الرمل والماء."],
+              "solution": [{"token": "crate", "slot": "g2"}]
+            },
+            {
+              "type": "path",
+              "say": "تحقّق من الممر: أوصل المستكشف من الخيمة إلى النبع، ثم اضغط شغّل.",
+              "rows": 3,
+              "cols": 5,
+              "start": {"r": 1, "c": 4},
+              "target": {"r": 0, "c": 0},
+              "walls": [{"r": 1, "c": 1}, {"r": 2, "c": 1}],
+              "actor": "🚶",
+              "targetToken": {"emoji": "💧"},
+              "palette": ["up", "down", "left", "right"],
+              "maxCommands": 6,
+              "stepButton": true,
+              "hints": ["الممر الرملي يبدأ فوق الخيمة.", "اصعد خطوة، ثم اتجه يسارًا حتى النبع."],
+              "solution": [{"append": "up"}, {"append": "left"}, {"append": "left"}, {"append": "left"}, {"append": "left"}]
+            }
+          ],
+          "success": "بقيت الخيمة جافة، وصار الممر مفتوحًا فوصل المستكشف إلى النبع.",
+          "adaptation": "يظهر صندوق المؤن خارج اللوحة بعد رفعه عن الممر لأن المحرك لا يبدأ بقطعة متحركة على اللوحة، فيضعه الطفل في مكان جاف خارج الممر ثم يتحقق من الشرطين بتسيير المستكشف إلى النبع.",
+          "fixtureStatus": "draft"
+        },
+        {
+          "id": "J14G01L05",
+          "number": 5,
+          "title": "مخيمان مختلفان",
+          "source": "ابنِ مخيمين مختلفين يحققان الاستقرار والجفاف وفتح الممر؛ يقبل كل تركيب صالح.",
+          "steps": [
+            {
+              "type": "place",
+              "layout": "grid",
+              "say": "ابنِ مخيمين في مكانين مختلفين. كل خيمة على أرض مستوية جافة، ولا تسدّ الممر.",
+              "board": {
+                "rows": 4,
+                "cols": 6,
+                "axis": "none",
+                "cells": [
+                  {"r": 0, "c": 0, "color": "#C9A27E", "token": {"id": "d1", "emoji": "⛰️"}},
+                  {"r": 0, "c": 1, "color": "#C9A27E"},
+                  {"r": 0, "c": 2, "color": "#E8D5A8", "token": {"id": "d2", "emoji": "👣"}},
+                  {"r": 0, "c": 3, "color": "#9CCB6B"},
+                  {"r": 0, "c": 4, "color": "#C9A27E"},
+                  {"r": 0, "c": 5, "color": "#C9A27E"},
+                  {"r": 1, "c": 0, "color": "#9CCB6B"},
+                  {"r": 1, "c": 1, "color": "#9CCB6B"},
+                  {"r": 1, "c": 2, "color": "#E8D5A8"},
+                  {"r": 1, "c": 3, "color": "#7FB8E6"},
+                  {"r": 1, "c": 4, "color": "#9CCB6B"},
+                  {"r": 1, "c": 5, "color": "#9CCB6B"},
+                  {"r": 2, "c": 0, "color": "#9CCB6B"},
+                  {"r": 2, "c": 1, "color": "#9CCB6B"},
+                  {"r": 2, "c": 2, "color": "#E8D5A8"},
+                  {"r": 2, "c": 3, "color": "#7FB8E6"},
+                  {"r": 2, "c": 4, "color": "#9CCB6B"},
+                  {"r": 2, "c": 5, "color": "#9CCB6B"},
+                  {"r": 3, "c": 0, "color": "#9CCB6B"},
+                  {"r": 3, "c": 1, "color": "#9CCB6B"},
+                  {"r": 3, "c": 2, "color": "#7FB8E6", "token": {"id": "d3", "emoji": "💧"}},
+                  {"r": 3, "c": 3, "color": "#7FB8E6"},
+                  {"r": 3, "c": 4, "color": "#9CCB6B"},
+                  {"r": 3, "c": 5, "color": "#9CCB6B"}
+                ]
+              },
+              "slots": [
+                {"id": "s1", "r": 0, "c": 1, "accepts": {"tags": ["none"]}, "required": false},
+                {"id": "s2", "r": 0, "c": 5, "accepts": {"tags": ["none"]}, "required": false},
+                {"id": "p1", "r": 1, "c": 2, "accepts": {"tags": ["none"]}, "required": false},
+                {"id": "c1", "r": 2, "c": 3, "accepts": {"tags": ["none"]}, "required": false},
+                {"id": "v1", "r": 1, "c": 0, "accepts": {"tags": ["tent"]}, "required": false},
+                {"id": "v2", "r": 2, "c": 1, "accepts": {"tags": ["tent"]}, "required": false},
+                {"id": "v3", "r": 3, "c": 0, "accepts": {"tags": ["tent"]}, "required": false},
+                {"id": "v4", "r": 1, "c": 4, "accepts": {"tags": ["tent"]}, "required": false},
+                {"id": "v5", "r": 2, "c": 5, "accepts": {"tags": ["tent"]}, "required": false},
+                {"id": "v6", "r": 3, "c": 4, "accepts": {"tags": ["tent"]}, "required": false}
+              ],
+              "tray": [
+                {"id": "tentA", "emoji": "⛺", "tags": ["tent"], "say": "خيمة"},
+                {"id": "tentB", "emoji": "⛺", "tags": ["tent"], "say": "خيمة"}
+              ],
+              "goal": {"type": "allTokens"},
+              "hints": [
+                "تذكّر الشروط الثلاثة: لا منحدر بنّي، ولا ماء أزرق، ولا ممر رملي.",
+                "الأماكن الخضراء على جانبي اللوحة تحقق الشروط كلها."
+              ],
+              "solution": [{"token": "tentA", "slot": "v1"}, {"token": "tentB", "slot": "v4"}]
+            },
+            {
+              "type": "tap",
+              "layout": "row",
+              "say": "المس الغيمة ليبدأ المطر، وراقب أين يجري الماء.",
+              "items": [{"id": "cloud", "states": [{"emoji": "☁️"}, {"emoji": "🌧️"}], "start": 0}],
+              "goal": {"states": {"cloud": 1}},
+              "hints": ["الغيمة تنتظر لمستك.", "المس الغيمة مرة واحدة."],
+              "solution": [{"tap": "cloud"}]
+            }
+          ],
+          "success": "قام مخيمان مختلفان، كلاهما مستقر وجاف، وبقي الممر إلى النبع مفتوحًا.",
+          "fixtureStatus": "draft"
+        }
+      ]
+    },
+    {
+      "id": "J14G02",
+      "journeyId": "J14",
+      "number": 2,
+      "title": "رسالة القمة",
+      "skill": "ترميز وتسلسل وقراءة الدليل",
+      "icon": "🚩",
+      "summary": "يرسل الطفل رسالة ببطاقات مصوّرة من محطة إلى أخرى، فينفّذ الصديق الأوامر ويرى الطفل أثرها ويصلح الرسالة قبل وصولها.",
+      "origin": "proposed",
+      "ideaStatus": "proposed",
+      "levels": [
+        {
+          "id": "J14G02L01",
+          "number": 1,
+          "title": "علم المحطة",
+          "source": "اختر رمز علم من مفتاح يربط العلم بمحطة معلومة؛ تصل الرسالة إليها.",
+          "steps": [
+            {
+              "type": "choose",
+              "say": "نريد أن تصل الرسالة إلى محطة البحيرة. انظر إلى المفتاح واختر علمها.",
+              "legend": [
+                {"left": {"shape": "triangle", "color": "#E2484F"}, "right": {"emoji": "🌲"}},
+                {"left": {"shape": "circle", "color": "#4C9FD8"}, "right": {"emoji": "💧"}},
+                {"left": {"shape": "square", "color": "#F2C94C"}, "right": {"emoji": "⛺"}}
+              ],
+              "prompt": {"tokens": [{"id": "lake", "emoji": "💧"}]},
+              "options": [
+                {
+                  "id": "red",
+                  "token": {"shape": "triangle", "color": "#E2484F"},
+                  "say": "المثلث الأحمر",
+                  "reveal": "المثلث الأحمر يذهب إلى محطة الغابة."
+                },
+                {"id": "blue", "token": {"shape": "circle", "color": "#4C9FD8"}, "say": "الدائرة الزرقاء"},
+                {
+                  "id": "yellow",
+                  "token": {"shape": "square", "color": "#F2C94C"},
+                  "say": "المربع الأصفر",
+                  "reveal": "المربع الأصفر يذهب إلى محطة المخيم."
+                }
+              ],
+              "answer": ["blue"],
+              "hints": ["ابحث في المفتاح عن صورة الماء.", "العلم المرسوم بجانب الماء في المفتاح هو علم البحيرة."],
+              "solution": [{"pick": "blue"}]
+            }
+          ],
+          "success": "رفرف العلم الأزرق، فوصلت الرسالة إلى محطة البحيرة.",
+          "fixtureStatus": "draft"
+        },
+        {
+          "id": "J14G02L02",
+          "number": 2,
+          "title": "ماء ثم صندوق",
+          "source": "ضع رمزين بالترتيب لإحضار ماء ثم فتح الصندوق.",
+          "steps": [
+            {
+              "type": "sequence",
+              "mode": "tray",
+              "length": 2,
+              "say": "استعمل المفتاح: اكتب رسالة تقول أحضِر الماء ثم افتح الصندوق، ثم اضغط أرسل.",
+              "legend": [
+                {"left": {"shape": "circle", "color": "#4C9FD8"}, "right": {"emoji": "💧"}},
+                {"left": {"shape": "square", "color": "#6FA84B"}, "right": {"emoji": "🌉"}},
+                {"left": {"shape": "star", "color": "#F2B33D"}, "right": {"emoji": "🔑"}}
+              ],
+              "tray": [
+                {"id": "k", "shape": "star", "color": "#F2B33D", "say": "نجمة ذهبية"},
+                {"id": "b", "shape": "square", "color": "#6FA84B", "say": "مربع أخضر"},
+                {"id": "w", "shape": "circle", "color": "#4C9FD8", "say": "دائرة زرقاء"}
+              ],
+              "goal": {"orders": [["w", "k"]]},
+              "run": {"label": "أرسل", "actor": "🚶"},
+              "hints": [
+                "في المفتاح: الماء دائرة زرقاء، والصندوق نجمة ذهبية.",
+                "ضع الدائرة الزرقاء في الخانة الأولى عند اليمين، ثم النجمة."
+              ],
+              "solution": [{"token": "w", "index": 0}, {"token": "k", "index": 1}]
+            }
+          ],
+          "success": "أحضر الصديق الماء ثم فتح الصندوق كما قالت رسالتك.",
+          "fixtureStatus": "draft"
+        },
+        {
+          "id": "J14G02L03",
+          "number": 3,
+          "title": "أصلح الرمز",
+          "source": "اقرأ ثلاثة رموز وفق مفتاح مرئي وأصلح رمزًا مخالفًا للمهمة قبل تشغيلها.",
+          "steps": [
+            {
+              "type": "tap",
+              "layout": "row",
+              "cols": 3,
+              "say": "المهمة: ماء، ثم جسر، ثم صندوق. اقرأ الرسالة بالمفتاح، وأصلح الرمز المخالف قبل إرسالها.",
+              "scene": {"emoji": "✉️", "caption": "رسالة من ثلاثة رموز"},
+              "legend": [
+                {"left": {"shape": "circle", "color": "#4C9FD8"}, "right": {"emoji": "💧"}},
+                {"left": {"shape": "square", "color": "#6FA84B"}, "right": {"emoji": "🌉"}},
+                {"left": {"shape": "star", "color": "#F2B33D"}, "right": {"emoji": "🔑"}}
+              ],
+              "items": [
+                {
+                  "id": "m1",
+                  "states": [
+                    {"shape": "circle", "color": "#4C9FD8"},
+                    {"shape": "square", "color": "#6FA84B"},
+                    {"shape": "star", "color": "#F2B33D"}
+                  ],
+                  "start": 0
+                },
+                {
+                  "id": "m2",
+                  "states": [
+                    {"shape": "circle", "color": "#4C9FD8"},
+                    {"shape": "square", "color": "#6FA84B"},
+                    {"shape": "star", "color": "#F2B33D"}
+                  ],
+                  "start": 2
+                },
+                {
+                  "id": "m3",
+                  "states": [
+                    {"shape": "circle", "color": "#4C9FD8"},
+                    {"shape": "square", "color": "#6FA84B"},
+                    {"shape": "star", "color": "#F2B33D"}
+                  ],
+                  "start": 2
+                }
+              ],
+              "goal": {"states": {"m1": 0, "m2": 1, "m3": 2}},
+              "hints": [
+                "اقرأ كل رمز بالمفتاح: هل يطابق المهمة؟",
+                "الرمز الأوسط يجب أن يعني الجسر؛ المسه حتى يصير مربعًا أخضر."
+              ],
+              "solution": [{"tap": "m2"}, {"tap": "m2"}]
+            }
+          ],
+          "success": "صارت الرسالة: ماء ثم جسر ثم صندوق، فنفّذها الصديق كاملة.",
+          "fixtureStatus": "draft"
+        },
+        {
+          "id": "J14G02L04",
+          "number": 4,
+          "title": "مفتاح محطة جديدة",
+          "source": "يتغير مفتاح رمز واحد في محطة جديدة؛ عدّل الرسالة لتبقى المهمة نفسها.",
+          "steps": [
+            {
+              "type": "choose",
+              "say": "هذا مفتاح المحطة الجديدة. أي رمز في رسالتنا لم يعد يعني الماء؟",
+              "legend": [
+                {"left": {"shape": "drop", "color": "#4C9FD8"}, "right": {"emoji": "💧"}},
+                {"left": {"shape": "square", "color": "#6FA84B"}, "right": {"emoji": "🌉"}},
+                {"left": {"shape": "star", "color": "#F2B33D"}, "right": {"emoji": "🔑"}}
+              ],
+              "prompt": {
+                "tokens": [
+                  {"id": "r1", "shape": "circle", "color": "#4C9FD8"},
+                  {"id": "r2", "shape": "square", "color": "#6FA84B"},
+                  {"id": "r3", "shape": "star", "color": "#F2B33D"}
+                ]
+              },
+              "options": [
+                {"id": "circle", "token": {"shape": "circle", "color": "#4C9FD8"}, "say": "الدائرة الزرقاء"},
+                {
+                  "id": "square",
+                  "token": {"shape": "square", "color": "#6FA84B"},
+                  "say": "المربع الأخضر",
+                  "reveal": "المربع ما زال يعني الجسر في المفتاح الجديد."
+                },
+                {
+                  "id": "star",
+                  "token": {"shape": "star", "color": "#F2B33D"},
+                  "say": "النجمة الذهبية",
+                  "reveal": "النجمة ما زالت تعني الصندوق في المفتاح الجديد."
+                }
+              ],
+              "answer": ["circle"],
+              "hints": ["قارن كل رمز في الرسالة بالمفتاح الجديد.", "ابحث عن الماء في المفتاح الجديد: هل رمزه دائرة؟"],
+              "solution": [{"pick": "circle"}]
+            },
+            {
+              "type": "tap",
+              "layout": "row",
+              "cols": 3,
+              "say": "غيّر بطاقة الماء إلى رمزها الجديد، لتبقى المهمة: ماء، ثم جسر، ثم صندوق.",
+              "legend": [
+                {"left": {"shape": "drop", "color": "#4C9FD8"}, "right": {"emoji": "💧"}},
+                {"left": {"shape": "square", "color": "#6FA84B"}, "right": {"emoji": "🌉"}},
+                {"left": {"shape": "star", "color": "#F2B33D"}, "right": {"emoji": "🔑"}}
+              ],
+              "items": [
+                {
+                  "id": "m1",
+                  "states": [
+                    {"shape": "circle", "color": "#4C9FD8"},
+                    {"shape": "square", "color": "#6FA84B"},
+                    {"shape": "star", "color": "#F2B33D"},
+                    {"shape": "drop", "color": "#4C9FD8"}
+                  ],
+                  "start": 0
+                },
+                {
+                  "id": "m2",
+                  "states": [
+                    {"shape": "circle", "color": "#4C9FD8"},
+                    {"shape": "square", "color": "#6FA84B"},
+                    {"shape": "star", "color": "#F2B33D"},
+                    {"shape": "drop", "color": "#4C9FD8"}
+                  ],
+                  "start": 1
+                },
+                {
+                  "id": "m3",
+                  "states": [
+                    {"shape": "circle", "color": "#4C9FD8"},
+                    {"shape": "square", "color": "#6FA84B"},
+                    {"shape": "star", "color": "#F2B33D"},
+                    {"shape": "drop", "color": "#4C9FD8"}
+                  ],
+                  "start": 2
+                }
+              ],
+              "goal": {"states": {"m1": 3, "m2": 1, "m3": 2}},
+              "hints": ["في المفتاح الجديد، الماء قطرة زرقاء.", "المس بطاقة الماء حتى تصير قطرة."],
+              "solution": [{"tap": "m1"}, {"tap": "m1"}, {"tap": "m1"}]
+            }
+          ],
+          "success": "فهمت المحطة الجديدة الرسالة، فأحضر الصديق الماء ثم عبر الجسر وفتح الصندوق.",
+          "fixtureStatus": "draft"
+        },
+        {
+          "id": "J14G02L05",
+          "number": 5,
+          "title": "رسالتان لهدفين",
+          "source": "اختر هدفًا من هدفين وصمم رسالة من ٣ رموز أو أقل تصل إليه، ثم صمم رسالة مختلفة لهدف آخر وتحقق بالتنفيذ.",
+          "steps": [
+            {
+              "type": "path",
+              "say": "صمّم رسالة من ثلاثة أسهم أو أقل توصل الصديق إلى العلم، ثم اضغط شغّل.",
+              "rows": 3,
+              "cols": 4,
+              "start": {"r": 2, "c": 0},
+              "target": {"r": 0, "c": 1},
+              "walls": [],
+              "actor": "🚶",
+              "targetToken": {"emoji": "🚩"},
+              "palette": ["up", "down", "left", "right"],
+              "maxCommands": 3,
+              "stepButton": true,
+              "hints": ["العلم فوق الصديق وإلى جانبه بخانة.", "سهمان إلى الأعلى وسهم نحو العلم، بأي ترتيب يصل."],
+              "solution": [{"append": "up"}, {"append": "up"}, {"append": "right"}]
+            },
+            {
+              "type": "path",
+              "say": "صمّم الآن رسالة مختلفة من ثلاثة أسهم أو أقل توصل الصديق إلى الهدية.",
+              "rows": 3,
+              "cols": 4,
+              "start": {"r": 2, "c": 0},
+              "target": {"r": 1, "c": 2},
+              "walls": [{"r": 2, "c": 2}],
+              "actor": "🚶",
+              "targetToken": {"emoji": "🎁"},
+              "palette": ["up", "down", "left", "right"],
+              "maxCommands": 3,
+              "stepButton": true,
+              "hints": ["صخرة تقف في الصف الأسفل قرب الهدية.", "اصعد خطوة ثم اتجه إلى الهدية، أو تقدّم خطوة ثم اصعد."],
+              "solution": [{"append": "up"}, {"append": "right"}, {"append": "right"}]
+            }
+          ],
+          "success": "وصلت رسالتاك المختلفتان: الأولى إلى العلم والثانية إلى الهدية.",
+          "adaptation": "يُصمَّم المساران بترتيب ثابت، العلم ثم الهدية، لأن المحرك لا يغيّر الخطوة التالية بحسب اختيار الطفل، وتُقبل كل رسالة من ثلاثة أسهم أو أقل تصل.",
+          "fixtureStatus": "draft"
+        }
+      ]
+    },
+    {
+      "id": "J14G03",
+      "journeyId": "J14",
+      "number": 3,
+      "title": "معرض الأدلة",
+      "skill": "الاستنتاج والتحقق من فرضيات مختلفة",
+      "icon": "🔍",
+      "summary": "يعرض الأصدقاء صندوقًا فيه آثار من ثلاث محطات، فيفتح الطفل الأدلة ويضعها بجوار ادعاء مصوّر، ولا يُقبل ادعاء بلا دليل مناسب.",
+      "origin": "proposed",
+      "ideaStatus": "proposed",
+      "levels": [
+        {
+          "id": "J14G03L01",
+          "number": 1,
+          "title": "صاحب الأثر",
+          "source": "حدد من ترك أثر قدم مطابقًا من صورتين، بعد رؤية الأثر.",
+          "steps": [
+            {
+              "type": "choose",
+              "say": "في الطين أثر قدم. من تركه؟",
+              "prompt": {"tokens": [{"id": "print", "emoji": "🐾", "size": 1.3}]},
+              "options": [
+                {"id": "dog", "token": {"emoji": "🐕"}, "say": "الكلب"},
+                {
+                  "id": "rooster",
+                  "token": {"emoji": "🐓"},
+                  "say": "الديك",
+                  "reveal": "قدم الديك تترك خطوطًا رفيعة كالأغصان، لا وسائد مستديرة."
+                }
+              ],
+              "answer": ["dog"],
+              "hints": ["انظر إلى الأثر: وسائد صغيرة مستديرة.", "الحيوان ذو الكفوف المستديرة يترك هذا الأثر."],
+              "solution": [{"pick": "dog"}]
+            }
+          ],
+          "success": "طابق أثرُ الكلب الطبعةَ في الطين، فعرفنا من مرّ من هنا.",
+          "fixtureStatus": "draft"
+        },
+        {
+          "id": "J14G03L02",
+          "number": 2,
+          "title": "صورة الشروق",
+          "source": "اختر صورة الزمن المناسبة لتثبت وجود طائر في وقت معلّم.",
+          "steps": [
+            {
+              "type": "choose",
+              "say": "يقول طيف: كان الطائر عند الشجرة وقت الشروق. أي صورة تثبت ذلك؟",
+              "prompt": {"tokens": [{"id": "t", "emoji": "🌅"}, {"id": "b", "emoji": "🐦"}]},
+              "options": [
+                {"id": "sunrise", "token": {"emoji": "🐦", "color": "#F6B26B"}, "say": "صورة الطائر وقت الشروق"},
+                {
+                  "id": "night",
+                  "token": {"emoji": "🐦", "color": "#1F3350"},
+                  "say": "صورة الطائر في الليل",
+                  "reveal": "هذه الصورة في الليل، لا وقت الشروق."
+                },
+                {
+                  "id": "tree",
+                  "token": {"emoji": "🌳", "color": "#F6B26B"},
+                  "say": "صورة الشجرة وقت الشروق",
+                  "reveal": "الوقت صحيح في هذه الصورة، لكن الطائر ليس فيها."
+                }
+              ],
+              "answer": ["sunrise"],
+              "hints": ["نحتاج صورة فيها الطائر، ولونها لون الشروق.", "الصورة المطلوبة فيها الطائر وخلفيتها برتقالية."],
+              "solution": [{"pick": "sunrise"}]
+            }
+          ],
+          "success": "ظهرت صورة الطائر بلون الشروق، فثبت أنه كان هناك في ذلك الوقت.",
+          "fixtureStatus": "draft"
+        },
+        {
+          "id": "J14G03L03",
+          "number": 3,
+          "title": "أحتاج دليلًا",
+          "source": "أظهر موقفًا فيه أثران متعارضان واختر أحتاج دليلًا ثم افتح الصورة الأقرب للحدث.",
+          "steps": [
+            {
+              "type": "choose",
+              "say": "من أكل الجزرة؟ بجانبها أثر كفوف وريشة.",
+              "prompt": {"tokens": [{"id": "c", "emoji": "🥕"}, {"id": "p", "emoji": "🐾"}, {"id": "f", "emoji": "🪶"}]},
+              "options": [
+                {
+                  "id": "rabbit",
+                  "token": {"emoji": "🐇"},
+                  "say": "الأرنب",
+                  "reveal": "لكن الريشة تقول شيئًا آخر؛ نحتاج دليلًا أوضح."
+                },
+                {
+                  "id": "bird",
+                  "token": {"emoji": "🐦"},
+                  "say": "الطائر",
+                  "reveal": "لكن أثر الكفوف يقول شيئًا آخر؛ نحتاج دليلًا أوضح."
+                },
+                {"id": "need", "token": {"emoji": "🔍"}, "say": "أحتاج دليلًا"}
+              ],
+              "answer": ["need"],
+              "hints": ["الأثران لا يقولان الشيء نفسه.", "حين يختلف الأثران نطلب دليلًا آخر."],
+              "solution": [{"pick": "need"}]
+            },
+            {
+              "type": "tap",
+              "layout": "row",
+              "cols": 3,
+              "say": "اختفت الجزرة وقت الظهر. افتح الصورة الأقرب لوقت ما حدث.",
+              "items": [
+                {
+                  "id": "morning",
+                  "states": [{"shape": "square", "color": "#F6B26B", "label": "🌅"}, {"emoji": "🥕", "color": "#F6B26B"}]
+                },
+                {
+                  "id": "noon",
+                  "states": [{"shape": "square", "color": "#FFE5A2", "label": "☀️"}, {"emoji": "🐇", "color": "#FFE5A2"}]
+                },
+                {
+                  "id": "night",
+                  "states": [{"shape": "square", "color": "#1F3350", "label": "🌙"}, {"emoji": "🦉", "color": "#1F3350"}]
+                }
+              ],
+              "goal": {"states": {"noon": 1}},
+              "hints": ["على كل صورة رمز وقتها: شروق، وظهر، وليل.", "افتح الصورة التي عليها الشمس العالية."],
+              "solution": [{"tap": "noon"}]
+            },
+            {
+              "type": "choose",
+              "say": "رأيت صورة الظهر. من أكل الجزرة؟",
+              "options": [
+                {"id": "rabbit", "token": {"emoji": "🐇"}, "say": "الأرنب"},
+                {
+                  "id": "bird",
+                  "token": {"emoji": "🐦"},
+                  "say": "الطائر",
+                  "reveal": "صورة الظهر لا تُظهر الطائر عند الجزرة."
+                }
+              ],
+              "answer": ["rabbit"],
+              "hints": ["تذكّر ما ظهر في صورة الظهر.", "في صورة الظهر كان الأرنب عند الجزرة."],
+              "solution": [{"pick": "rabbit"}]
+            }
+          ],
+          "success": "أظهرت صورة الظهر الأرنب عند الجزرة، فصار للادعاء دليل.",
+          "fixtureStatus": "draft"
+        },
+        {
+          "id": "J14G03L04",
+          "number": 4,
+          "title": "أصلح السجل",
+          "source": "أصلح سجلًا فيه دليل مكرر وآخر مفقود؛ يربط الطفل كل ادعاء بأثره الصحيح.",
+          "steps": [
+            {
+              "type": "tap",
+              "layout": "grid",
+              "rows": 2,
+              "cols": 3,
+              "say": "في السجل دليل مكرر وآخر ناقص. المس بطاقات الأدلة حتى يأخذ كل ادعاء أثره.",
+              "items": [
+                {"id": "k1", "states": [{"emoji": "🐈"}], "locked": true, "r": 0, "c": 0},
+                {"id": "k2", "states": [{"emoji": "🐦"}], "locked": true, "r": 0, "c": 1},
+                {"id": "k3", "states": [{"emoji": "🌧️"}], "locked": true, "r": 0, "c": 2},
+                {
+                  "id": "e1",
+                  "states": [
+                    {"shape": "square", "color": "#E8E8E8", "label": "؟"},
+                    {"emoji": "🐾"},
+                    {"emoji": "🪶"},
+                    {"emoji": "💧"}
+                  ],
+                  "start": 1,
+                  "r": 1,
+                  "c": 0
+                },
+                {
+                  "id": "e2",
+                  "states": [
+                    {"shape": "square", "color": "#E8E8E8", "label": "؟"},
+                    {"emoji": "🐾"},
+                    {"emoji": "🪶"},
+                    {"emoji": "💧"}
+                  ],
+                  "start": 1,
+                  "r": 1,
+                  "c": 1
+                },
+                {
+                  "id": "e3",
+                  "states": [
+                    {"shape": "square", "color": "#E8E8E8", "label": "؟"},
+                    {"emoji": "🐾"},
+                    {"emoji": "🪶"},
+                    {"emoji": "💧"}
+                  ],
+                  "start": 0,
+                  "r": 1,
+                  "c": 2
+                }
+              ],
+              "goal": {"states": {"e1": 1, "e2": 2, "e3": 3}},
+              "hints": [
+                "القطة تترك كفوفًا، والطائر ريشة، والمطر ماءً.",
+                "بطاقة الطائر تحتاج ريشة، وبطاقة المطر تحتاج قطرة ماء."
+              ],
+              "solution": [{"tap": "e2"}, {"tap": "e3"}, {"tap": "e3"}, {"tap": "e3"}]
+            }
+          ],
+          "success": "صار لكل ادعاء أثره: الكفوف للقطة، والريشة للطائر، والماء للمطر.",
+          "fixtureStatus": "draft"
+        },
+        {
+          "id": "J14G03L05",
+          "number": 5,
+          "title": "لماذا توقفت العربة؟",
+          "source": "اختر بين فرضيتين حول سبب توقف عربة، واختبر متغيرًا واحدًا (حاجز أو سطح)؛ سجّل الاستنتاج المطابق للنتيجة، لا يشترط صحة التخمين.",
+          "steps": [
+            {
+              "type": "choose",
+              "graded": false,
+              "say": "توقفت العربة على الرمل قبل الحاجز. ما السبب في رأيك؟",
+              "scene": {"emoji": "🚗", "caption": "عربة توقفت على أرض رملية قبل حاجز"},
+              "options": [
+                {"id": "barrier", "token": {"emoji": "🧱"}, "say": "الحاجز أوقفها"},
+                {"id": "sand", "token": {"emoji": "🏖️"}, "say": "الرمل أبطأها"}
+              ],
+              "hints": ["لا يوجد تخمين خاطئ هنا.", "اختر السبب الذي تظنه، ثم نختبره."],
+              "solution": [{"pick": "barrier"}]
+            },
+            {
+              "type": "experiment",
+              "say": "غيّر شيئًا واحدًا: أزل الحاجز، أو اجعل الأرض ملساء. ثم اضغط جرّب.",
+              "settings": [
+                {"id": "nobar", "label": "بلا حاجز", "token": {"emoji": "🧱", "color": "#D9D9D9"}, "outcome": 3},
+                {"id": "smooth", "label": "أرض ملساء", "token": {"shape": "rect", "color": "#BFE0F7"}, "outcome": 7}
+              ],
+              "scale": {"kind": "line", "min": 0, "max": 10, "zone": {"from": 0, "to": 10, "label": "طريق العربة"}},
+              "actor": {"emoji": "🚗"},
+              "goal": {"zone": true},
+              "hints": [
+                "غيّر شيئًا واحدًا فقط، ثم انظر أين تتوقف العربة.",
+                "اختر بطاقة: إزالة الحاجز أو الأرض الملساء، ثم اضغط جرّب."
+              ],
+              "solution": [{"run": "nobar"}]
+            },
+            {
+              "type": "choose",
+              "say": "انظر أين توقفت العربة في تجربتك. ما الذي أوقفها؟",
+              "options": [
+                {"id": "sand", "token": {"emoji": "🏖️"}, "say": "الرمل أبطأها"},
+                {
+                  "id": "barrier",
+                  "token": {"emoji": "🧱"},
+                  "say": "الحاجز أوقفها",
+                  "reveal": "بلا حاجز توقفت العربة في المكان نفسه، وعلى الأرض الملساء سارت أبعد."
+                }
+              ],
+              "answer": ["sand"],
+              "hints": [
+                "قارن: هل تغيّر مكان التوقف حين غيّرت الشيء الذي اخترته؟",
+                "بلا حاجز بقيت العربة تتوقف في الرمل، وعلى الأرض الملساء سارت أبعد."
+              ],
+              "solution": [{"pick": "sand"}]
+            }
+          ],
+          "success": "أظهرت التجربة أن الرمل هو ما أبطأ العربة، أيًّا كان تخمينك الأول.",
+          "fixtureStatus": "draft"
+        }
+      ]
+    },
+    {
+      "id": "J14G04",
+      "journeyId": "J14",
+      "number": 4,
+      "title": "هدية لكل صديق",
+      "skill": "حل مشكلة مشتركة بالموارد والتعاطف",
+      "icon": "🎁",
+      "summary": "يصنع الطفل حزمًا لأصدقاء يقولون ما يحتاجونه، ولكل غرض وظيفة وكمية محدودة، فتظهر النتيجة حين يستعمل الأصدقاء الأغراض.",
+      "origin": "proposed",
+      "ideaStatus": "proposed",
+      "levels": [
+        {
+          "id": "J14G04L01",
+          "number": 1,
+          "title": "قلم لريشة",
+          "source": "اختر لصديق يحتاج رسمًا قلمًا من غرضين.",
+          "steps": [
+            {
+              "type": "place",
+              "layout": "bins",
+              "say": "تقول ريشة: أريد أن أرسم. ضع لها هدية من الغرضين.",
+              "slots": [{"id": "reesha", "accepts": {"tags": ["draw"]}, "label": "ريشة", "color": "#A98FDD"}],
+              "tray": [
+                {"id": "crayon", "emoji": "🖍️", "tags": ["draw"], "say": "قلم تلوين"},
+                {"id": "ball", "emoji": "⚽", "tags": ["play"], "say": "كرة"}
+              ],
+              "goal": {"type": "allSlots"},
+              "hints": ["بماذا نرسم؟", "قلم التلوين هدية تناسب من يريد الرسم."],
+              "solution": [{"token": "crayon", "slot": "reesha"}]
+            }
+          ],
+          "success": "أمسكت ريشة القلم وبدأت ترسم.",
+          "fixtureStatus": "draft"
+        },
+        {
+          "id": "J14G04L02",
+          "number": 2,
+          "title": "لكل صديق طلبه",
+          "source": "وزّع غرضين مختلفين على صديقين وفق طلبهما.",
+          "steps": [
+            {
+              "type": "place",
+              "layout": "bins",
+              "say": "ريشة تريد أن ترسم، وومضة تريد أن تجري وتلعب. أعطِ كل صديق ما يريد.",
+              "slots": [
+                {"id": "reesha", "accepts": {"tags": ["draw"]}, "label": "ريشة", "color": "#A98FDD"},
+                {"id": "wamdah", "accepts": {"tags": ["play"]}, "label": "ومضة", "color": "#F2913D"}
+              ],
+              "tray": [
+                {"id": "ball", "emoji": "⚽", "tags": ["play"], "say": "كرة"},
+                {"id": "crayon", "emoji": "🖍️", "tags": ["draw"], "say": "قلم تلوين"}
+              ],
+              "goal": {"type": "allSlots"},
+              "hints": ["المس كل غرض لتسمع اسمه، وتذكّر طلب كل صديق.", "القلم لريشة، والكرة لومضة."],
+              "solution": [{"token": "crayon", "slot": "reesha"}, {"token": "ball", "slot": "wamdah"}]
+            }
+          ],
+          "success": "رسمت ريشة بالقلم، ولعبت ومضة بالكرة.",
+          "fixtureStatus": "draft"
+        },
+        {
+          "id": "J14G04L03",
+          "number": 3,
+          "title": "مخزون محدود",
+          "source": "لثلاثة أصدقاء، استخدم مخزونًا محدودًا فيه بديلان صالحان لوظيفة واحدة؛ تحقق من إشباع الاحتياجات الثلاثة.",
+          "steps": [
+            {
+              "type": "place",
+              "layout": "bins",
+              "say": "لمعة تريد رؤية نملة صغيرة، ونبض يقول إنه يشعر بالبرد، وجذور يريد سقي نبتته. من كل غرض قطعة واحدة.",
+              "slots": [
+                {"id": "lamah", "accepts": {"tags": ["see"]}, "label": "لمعة", "color": "#4C9FD8"},
+                {"id": "nabd", "accepts": {"tags": ["warm"]}, "label": "نبض", "color": "#E2484F"},
+                {"id": "judhur", "accepts": {"tags": ["water"]}, "label": "جذور", "color": "#6FA84B"}
+              ],
+              "tray": [
+                {"id": "lens", "emoji": "🔍", "tags": ["see"], "say": "عدسة مكبّرة"},
+                {"id": "scarf", "emoji": "🧣", "tags": ["warm"], "say": "وِشاح"},
+                {"id": "gloves", "emoji": "🧤", "tags": ["warm"], "say": "قُفّازان"},
+                {"id": "bucket", "emoji": "🪣", "tags": ["water"], "say": "دلو ماء"},
+                {"id": "ball", "emoji": "⚽", "tags": ["play"], "say": "كرة"}
+              ],
+              "goal": {"type": "allSlots"},
+              "hints": ["لكل صديق حاجة: رؤية، ودفء، وماء.", "للدفء غرضان يصلحان: الوشاح أو القفازان؛ اختر واحدًا."],
+              "solution": [
+                {"token": "lens", "slot": "lamah"},
+                {"token": "scarf", "slot": "nabd"},
+                {"token": "bucket", "slot": "judhur"}
+              ]
+            }
+          ],
+          "success": "رأت لمعة النملة، ودفئ نبض، وسقى جذور نبتته.",
+          "fixtureStatus": "draft"
+        },
+        {
+          "id": "J14G04L04",
+          "number": 4,
+          "title": "طلب تغيّر",
+          "source": "يتغير طلب صديق بعد سؤال منه؛ عدّل حزمة واحدة مع بقاء الآخرين مكتفين.",
+          "steps": [
+            {
+              "type": "choose",
+              "say": "سأل نبض أصدقاءه: هل ما زالت هداياكم مناسبة؟ اسمع الرد، ثم اختر من تغيّر طلبه.",
+              "prompt": {"sound": {"say": "قال جذور: صارت نبتتي في الشمس الحارة، وتحتاج ظلًّا لا ماءً."}},
+              "options": [
+                {
+                  "id": "lamah",
+                  "token": {"emoji": "🔍", "color": "#4C9FD8"},
+                  "say": "لمعة",
+                  "reveal": "لمعة ما زالت تحتاج العدسة."
+                },
+                {
+                  "id": "nabd",
+                  "token": {"emoji": "🧣", "color": "#E2484F"},
+                  "say": "نبض",
+                  "reveal": "نبض ما زال يحتاج الدفء."
+                },
+                {"id": "judhur", "token": {"emoji": "🪣", "color": "#6FA84B"}, "say": "جذور"}
+              ],
+              "answer": ["judhur"],
+              "hints": ["اسمع الرد مرة أخرى: من الذي تكلّم؟", "جذور قال إن نبتته تحتاج ظلًّا."],
+              "solution": [{"pick": "judhur"}]
+            },
+            {
+              "type": "place",
+              "layout": "bins",
+              "say": "أعاد جذور الدلو. ضع في حزمته ما يظلّل نبتته، وأبقِ هدايا الآخرين.",
+              "slots": [
+                {"id": "lamah", "accepts": {"tags": ["see"]}, "label": "لمعة", "color": "#4C9FD8"},
+                {"id": "nabd", "accepts": {"tags": ["warm"]}, "label": "نبض", "color": "#E2484F"},
+                {"id": "judhur", "accepts": {"tags": ["shade"]}, "label": "جذور", "color": "#6FA84B"}
+              ],
+              "fixed": [
+                {"slot": "lamah", "token": {"id": "lens", "emoji": "🔍", "tags": ["see"], "say": "عدسة مكبّرة"}},
+                {"slot": "nabd", "token": {"id": "scarf", "emoji": "🧣", "tags": ["warm"], "say": "وِشاح"}}
+              ],
+              "tray": [
+                {"id": "bucket", "emoji": "🪣", "tags": ["water"], "say": "الدلو الذي أعاده جذور"},
+                {"id": "parasol", "emoji": "⛱️", "tags": ["shade"], "say": "مِظَلَّة شمس"},
+                {"id": "umbrella", "emoji": "☂️", "tags": ["shade", "rain"], "say": "مِظَلَّة"},
+                {"id": "gloves", "emoji": "🧤", "tags": ["warm"], "say": "قُفّازان"}
+              ],
+              "goal": {"type": "allSlots"},
+              "hints": ["النبتة تحتاج شيئًا يحجب الشمس عنها.", "المظلتان تصنعان ظلًّا؛ اختر واحدة منهما."],
+              "solution": [{"token": "parasol", "slot": "judhur"}]
+            }
+          ],
+          "success": "استظلّت نبتة جذور، وبقيت لمعة ونبض مع هديتيهما.",
+          "adaptation": "يبدأ مكان حزمة جذور فارغًا بعد أن أعاد الدلو لأن المحرك لا يبدأ بغرض متحرك داخل الحزمة، وهدايا الصديقين الآخرين ثابتة فيبقيان مكتفيين.",
+          "fixtureStatus": "draft"
+        },
+        {
+          "id": "J14G04L05",
+          "number": 5,
+          "title": "توزيعان مختلفان",
+          "source": "أوجد توزيعين مختلفين يلبيان طلبات الأصدقاء الثلاثة من المخزون نفسه دون تكرار غرض غير متاح؛ كل الحلول الصالحة مقبولة.",
+          "steps": [
+            {
+              "type": "place",
+              "layout": "grid",
+              "say": "اصنع توزيعين مختلفين في الصفين. كل صديق يأخذ حاجته في كل صف، ولا يُستعمل غرض مرتين.",
+              "board": {
+                "rows": 3,
+                "cols": 3,
+                "axis": "none",
+                "cells": [
+                  {"r": 0, "c": 0, "color": "#4C9FD8", "token": {"id": "n1", "emoji": "🐜"}},
+                  {"r": 0, "c": 1, "color": "#E2484F", "token": {"id": "n2", "emoji": "❄️"}},
+                  {"r": 0, "c": 2, "color": "#6FA84B", "token": {"id": "n3", "emoji": "🌱"}},
+                  {"r": 1, "c": 0, "color": "#FFE5A2"},
+                  {"r": 1, "c": 1, "color": "#FFE5A2"},
+                  {"r": 1, "c": 2, "color": "#FFE5A2"},
+                  {"r": 2, "c": 0, "color": "#D6EAF8"},
+                  {"r": 2, "c": 1, "color": "#D6EAF8"},
+                  {"r": 2, "c": 2, "color": "#D6EAF8"}
+                ]
+              },
+              "slots": [
+                {"id": "a0", "r": 1, "c": 0, "accepts": {"tags": ["see"]}},
+                {"id": "a1", "r": 1, "c": 1, "accepts": {"tags": ["warm"]}},
+                {"id": "a2", "r": 1, "c": 2, "accepts": {"tags": ["water"]}},
+                {"id": "b0", "r": 2, "c": 0, "accepts": {"tags": ["see"]}},
+                {"id": "b1", "r": 2, "c": 1, "accepts": {"tags": ["warm"]}},
+                {"id": "b2", "r": 2, "c": 2, "accepts": {"tags": ["water"]}}
+              ],
+              "tray": [
+                {"id": "lens", "emoji": "🔍", "tags": ["see"], "say": "عدسة مكبّرة"},
+                {"id": "micro", "emoji": "🔬", "tags": ["see"], "say": "مِجهَر صغير"},
+                {"id": "scarf", "emoji": "🧣", "tags": ["warm"], "say": "وِشاح"},
+                {"id": "gloves", "emoji": "🧤", "tags": ["warm"], "say": "قُفّازان"},
+                {"id": "coat", "emoji": "🧥", "tags": ["warm"], "say": "مِعطف"},
+                {"id": "bucket", "emoji": "🪣", "tags": ["water"], "say": "دلو ماء"},
+                {"id": "cup", "emoji": "🥤", "tags": ["water"], "say": "كوب ماء"}
+              ],
+              "goal": {"type": "allSlots"},
+              "hints": [
+                "فوق كل عمود حاجة صديق: نملة صغيرة، وبرد، ونبتة.",
+                "لكل حاجة غرضان أو أكثر؛ ضع واحدًا في الصف الأول وآخر في الصف الثاني."
+              ],
+              "solution": [
+                {"token": "lens", "slot": "a0"},
+                {"token": "scarf", "slot": "a1"},
+                {"token": "bucket", "slot": "a2"},
+                {"token": "micro", "slot": "b0"},
+                {"token": "gloves", "slot": "b1"},
+                {"token": "cup", "slot": "b2"}
+              ]
+            }
+          ],
+          "success": "صار عندك توزيعان مختلفان، وفي كليهما أخذ كل صديق ما يحتاجه.",
+          "adaptation": "يظهر التوزيعان صفين متجاورين من مخزون واحد لأن المحرك لا يقارن خطوتين، فلا يتكرر غرض ويختلف التوزيعان حتمًا، ويُقبل كل توزيع يلبّي الحاجات.",
+          "fixtureStatus": "draft"
+        }
+      ]
+    },
+    {
+      "id": "J14G05",
+      "journeyId": "J14",
+      "number": 5,
+      "title": "مختبر شرارة الطفل",
+      "skill": "الابتكار والتخطيط واختبار الحل وشرحه",
+      "icon": "✨",
+      "summary": "يبني الطفل طريقًا يوصل شرارة إلى منصة برق بقطع مسار ومفاتيح وحواجز آمنة، فيجرّب ويعدّل، ولا يُقاس إبداعه بعدد النقرات.",
+      "origin": "proposed",
+      "ideaStatus": "proposed",
+      "levels": [
+        {
+          "id": "J14G05L01",
+          "number": 1,
+          "title": "قطعتان للشرارة",
+          "source": "صل قطعتين من المسار بين نقطة البداية والمنصة ثم أطلق الشرارة.",
+          "steps": [
+            {
+              "type": "path",
+              "say": "صِل قطعتين من المسار بين الشرارة ومنصة برق، ثم اضغط شغّل لتطلقها.",
+              "rows": 2,
+              "cols": 3,
+              "start": {"r": 1, "c": 0},
+              "target": {"r": 1, "c": 2},
+              "walls": [],
+              "maxCommands": 2,
+              "actor": "✨",
+              "targetToken": {"emoji": "🌟"},
+              "palette": ["up", "down", "left", "right"],
+              "stepButton": true,
+              "hints": ["المنصة في الصف نفسه، على بُعد خانتين.", "ضع قطعتين نحو المنصة."],
+              "solution": [{"append": "right"}, {"append": "right"}]
+            }
+          ],
+          "success": "انطلقت الشرارة على القطعتين ووصلت إلى منصة برق.",
+          "fixtureStatus": "draft"
+        },
+        {
+          "id": "J14G05L02",
+          "number": 2,
+          "title": "فوق الحاجز",
+          "source": "اختر من قطعتين منحنيتين ما يتجاوز حاجزًا ويصل إلى المنصة.",
+          "steps": [
+            {
+              "type": "choose",
+              "graded": false,
+              "say": "بين الشرارة والمنصة حاجز. أي قطعة منحنية تظن أنها تتجاوزه؟",
+              "options": [
+                {"id": "over", "token": {"emoji": "⤴️"}, "say": "منحنية إلى الأعلى"},
+                {"id": "under", "token": {"emoji": "⤵️"}, "say": "منحنية إلى الأسفل"}
+              ],
+              "hints": ["لا يوجد توقع خاطئ هنا.", "فكّر: هل نمرّ فوق الحاجز أم تحت الأرض؟"],
+              "solution": [{"pick": "over"}]
+            },
+            {
+              "type": "path",
+              "say": "جرّب: ابنِ منحنًى يتجاوز الحاجز إلى المنصة، ثم اضغط شغّل.",
+              "rows": 2,
+              "cols": 3,
+              "start": {"r": 1, "c": 0},
+              "target": {"r": 1, "c": 2},
+              "walls": [{"r": 1, "c": 1}],
+              "maxCommands": 4,
+              "actor": "✨",
+              "targetToken": {"emoji": "🌟"},
+              "palette": ["up", "down", "left", "right"],
+              "stepButton": true,
+              "hints": ["تحت الصف السفلي أرض صلبة لا تمرّ فيها الشرارة.", "اصعد فوق الحاجز، ثم تقدّم، ثم انزل إلى المنصة."],
+              "solution": [{"append": "up"}, {"append": "right"}, {"append": "right"}, {"append": "down"}]
+            }
+          ],
+          "success": "قفزت الشرارة فوق الحاجز بالمنحنى ووصلت إلى المنصة.",
+          "adaptation": "يُبنى المنحنى من أسهم (أعلى ثم تقدّم ثم أسفل) لأن المحرك لا يملك قطعًا منحنية، فيتوقع الطفل أولًا أي المنحنيين يتجاوز الحاجز ثم يختبره.",
+          "fixtureStatus": "draft"
+        },
+        {
+          "id": "J14G05L03",
+          "number": 3,
+          "title": "البوابة أولًا",
+          "source": "توجد بوابتان، إحداهما يجب أن تفتح قبل الإطلاق؛ خطط للتشغيل وأوصل الشرارة.",
+          "steps": [
+            {
+              "type": "tap",
+              "layout": "grid",
+              "rows": 3,
+              "cols": 4,
+              "say": "على طريق الشرارة بوابة مغلقة. افتح البوابة التي يمرّ بها الطريق قبل الإطلاق.",
+              "items": [
+                {"id": "start", "states": [{"emoji": "✨"}], "locked": true, "r": 2, "c": 0},
+                {"id": "t1", "states": [{"shape": "rect", "color": "#C88912"}], "locked": true, "r": 2, "c": 1},
+                {
+                  "id": "gA",
+                  "states": [{"emoji": "🚧"}, {"shape": "rect", "color": "#9CCB6B"}],
+                  "start": 0,
+                  "r": 2,
+                  "c": 2
+                },
+                {"id": "t2", "states": [{"shape": "rect", "color": "#C88912"}], "locked": true, "r": 2, "c": 3},
+                {"id": "t3", "states": [{"shape": "rect", "color": "#C88912"}], "locked": true, "r": 1, "c": 3},
+                {"id": "platform", "states": [{"emoji": "🌟"}], "locked": true, "r": 0, "c": 3},
+                {"id": "t4", "states": [{"shape": "rect", "color": "#C88912"}], "locked": true, "r": 0, "c": 0},
+                {
+                  "id": "gB",
+                  "states": [{"emoji": "🚧"}, {"shape": "rect", "color": "#9CCB6B"}],
+                  "start": 0,
+                  "r": 0,
+                  "c": 1
+                },
+                {"id": "rock1", "states": [{"emoji": "🪨"}], "locked": true, "r": 0, "c": 2},
+                {"id": "rock2", "states": [{"emoji": "🪨"}], "locked": true, "r": 1, "c": 2}
+              ],
+              "goal": {"states": {"gA": 1}},
+              "hints": [
+                "تتبّع طريق الشرارة من البداية إلى المنصة.",
+                "البوابة التي في الصف السفلي على طريق الشرارة؛ المسها لتنفتح."
+              ],
+              "solution": [{"tap": "gA"}]
+            },
+            {
+              "type": "path",
+              "say": "البوابة مفتوحة. ابنِ طريق الشرارة عبرها إلى المنصة، ثم اضغط شغّل.",
+              "rows": 3,
+              "cols": 4,
+              "start": {"r": 2, "c": 0},
+              "target": {"r": 0, "c": 3},
+              "walls": [{"r": 0, "c": 2}, {"r": 1, "c": 2}],
+              "checkpoints": [{"r": 2, "c": 2}],
+              "maxCommands": 7,
+              "actor": "✨",
+              "targetToken": {"emoji": "🌟"},
+              "palette": ["up", "down", "left", "right"],
+              "stepButton": true,
+              "hints": [
+                "الصخرتان تسدّان الطريق العلوي؛ البوابة المفتوحة في الأسفل.",
+                "ثلاث قطع في الصف السفلي حتى آخره، ثم قطعتان إلى الأعلى."
+              ],
+              "solution": [{"append": "right"}, {"append": "right"}, {"append": "right"}, {"append": "up"}, {"append": "up"}]
+            }
+          ],
+          "success": "فُتحت البوابة قبل الإطلاق، فمرّت الشرارة منها إلى المنصة.",
+          "fixtureStatus": "draft"
+        },
+        {
+          "id": "J14G05L04",
+          "number": 4,
+          "title": "أصلح التصميم",
+          "source": "أصلح تصميمًا يتوقف فيه المسار عند موضع ظاهر، ثم شغّله وراقب نجاحه.",
+          "steps": [
+            {
+              "type": "path",
+              "say": "هذا التصميم يتوقف عند الحاجز. شغّله وانظر أين يتوقف، ثم أصلح القطع حتى تصل الشرارة.",
+              "rows": 3,
+              "cols": 4,
+              "start": {"r": 2, "c": 0},
+              "target": {"r": 0, "c": 3},
+              "walls": [{"r": 2, "c": 2}],
+              "program": ["right", "right", "right", "up", "up"],
+              "maxCommands": 7,
+              "actor": "✨",
+              "targetToken": {"emoji": "🌟"},
+              "palette": ["up", "down", "left", "right"],
+              "stepButton": true,
+              "hints": ["شغّل التصميم وراقب: عند أي قطعة توقفت الشرارة؟", "اصعد قبل الحاجز، ثم أكمل نحو المنصة."],
+              "solution": [{"replaceAt": 1, "cmd": "up"}, {"replaceAt": 4, "cmd": "right"}]
+            }
+          ],
+          "success": "عبرت الشرارة فوق الحاجز بعد إصلاحك ووصلت إلى المنصة.",
+          "fixtureStatus": "draft"
+        },
+        {
+          "id": "J14G05L05",
+          "number": 5,
+          "title": "تصميمان لشرارتك",
+          "source": "صمم مسارين مختلفين صالحين من القطع المتاحة أو غيّر موضع المنصة ضمن نقاط محددة؛ احفظ الحلين واختر بطاقة تصف ما غيرته. بعدها تضيء الشرارة عند استيفاء بقية ألعاب الجبل.",
+          "steps": [
+            {
+              "type": "path",
+              "say": "صمّم طريقًا للشرارة يمرّ بالمفتاح، ثم يصل إلى المنصة. ثم اضغط شغّل.",
+              "rows": 4,
+              "cols": 5,
+              "start": {"r": 3, "c": 0},
+              "target": {"r": 0, "c": 4},
+              "walls": [{"r": 3, "c": 3}],
+              "checkpoints": [{"r": 1, "c": 1}],
+              "maxCommands": 8,
+              "actor": "✨",
+              "targetToken": {"emoji": "🌟"},
+              "palette": ["up", "down", "left", "right"],
+              "stepButton": true,
+              "hints": ["المفتاح في أعلى اللوحة جهة البداية.", "اصعد نحو المفتاح أولًا، ثم اتجه إلى المنصة."],
+              "solution": [
+                {"append": "up"},
+                {"append": "up"},
+                {"append": "right"},
+                {"append": "up"},
+                {"append": "right"},
+                {"append": "right"},
+                {"append": "right"}
+              ]
+            },
+            {
+              "type": "path",
+              "say": "صمّم طريقًا ثانيًا مختلفًا يمرّ بالمفتاح الآخر، ثم يصل إلى المنصة.",
+              "rows": 4,
+              "cols": 5,
+              "start": {"r": 3, "c": 0},
+              "target": {"r": 0, "c": 4},
+              "walls": [{"r": 3, "c": 3}],
+              "checkpoints": [{"r": 2, "c": 3}],
+              "maxCommands": 8,
+              "actor": "✨",
+              "targetToken": {"emoji": "🌟"},
+              "palette": ["up", "down", "left", "right"],
+              "stepButton": true,
+              "hints": ["المفتاح الآخر فوق الصخرة مباشرة.", "اصعد خطوة، ثم تقدّم حتى المفتاح، ثم اصعد إلى المنصة."],
+              "solution": [
+                {"append": "up"},
+                {"append": "right"},
+                {"append": "right"},
+                {"append": "right"},
+                {"append": "up"},
+                {"append": "up"},
+                {"append": "right"}
+              ]
+            },
+            {
+              "type": "choose",
+              "say": "قارن تصميميك. اختر بطاقة تصف ما غيّرته.",
+              "options": [
+                {"id": "route", "token": {"emoji": "🔀"}, "say": "غيّرت طريق الشرارة"},
+                {"id": "switch", "token": {"emoji": "🔘"}, "say": "مرّت الشرارة بمفتاح آخر"},
+                {
+                  "id": "platform",
+                  "token": {"emoji": "🌟"},
+                  "say": "نقلت المنصة",
+                  "reveal": "المنصة بقيت في مكانها في التصميمين."
+                }
+              ],
+              "answer": ["route", "switch"],
+              "hints": ["هل تغيّر مكان المنصة، أم الطريق إليها؟", "المنصة بقيت مكانها؛ اختر بطاقة عن الطريق أو المفتاح."],
+              "solution": [{"pick": "route"}]
+            }
+          ],
+          "success": "صار لشرارتك تصميمان مختلفان يصلان إلى منصة برق، وحين تكتمل ألعاب الجبل تضيء القطعة الأخيرة.",
+          "adaptation": "يمرّ التصميم الثاني بمفتاح آخر لا يجتمع مع الأول ضمن ثمانية أسهم، فيختلف التصميمان حتمًا لأن المحرك لا يقارن خطوتين ولا يتيح نقل المنصة، وتُقبل كل الطرق التي تمرّ بالمفتاح، ويظهر كل تصميم عند نجاحه بدل حفظ لقطة.",
+          "fixtureStatus": "draft"
+        }
+      ]
+    }
+  ]
+}
